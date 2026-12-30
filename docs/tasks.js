@@ -1,3 +1,5 @@
+import { arrange, details, heading, isAction, lists, localDay, todayGroup, visibleIn } from './planner.js'
+import { setupTaskForm } from './task-form.js'
 import { icon } from './icon.js'
 import { statuses } from './store.js'
 
@@ -12,38 +14,57 @@ const normalize = value => value.normalize().toLocaleLowerCase('pl-PL')
 const goalLabel = goal => goal.status === 'active' && !goal.trashed
   ? goal.title : (goal.trashed ? 'Cel w koszu' : statuses[goal.status]) + ' · ' + goal.title
 
-export function setupTasks(getState, save, openCard) {
-  const editor = el('task-editor')
-  const title = el('task-title')
-  const note = el('task-note')
-  const goalField = el('task-goal')
+export function setupTasks(getState, save, openCard, feedback) {
   const picker = el('task-picker')
   const choice = el('task-choice')
   const query = el('task-query')
-  const filters = document.querySelectorAll('[data-tasks]')
-  let filter = 'all', busy = false, editing, original, linkedGoalId, returnTaskId
+  const filters = document.querySelectorAll('#task-tools button[data-view], [data-tasks]')
+  const view = el('task-view')
+  const context = el('context-filter')
+  const calendar = el('calendar-day')
+  const views = {all:'Wszystkie sprawy', ...lists, today:'Dzisiaj', open:'Do zrobienia', done:'Wykonane', cancelled:'Anulowane', trash:'Kosz'}
+  for (const [value,name] of Object.entries(views)) view.add(new Option(name,value))
+  let busy = false, linkedGoalId, returnTaskId, today = localDay()
   let goals = new Map(), byGoal = new Map()
-  const values = () => ({title:title.value, note:note.value, goalId:goalField.value || null})
-  const dirty = () => editor.open && JSON.stringify(values()) !== original
   const forGoal = id => byGoal.get(id) || []
+  const linkable = t => !t.trashed && !t.cancelled && isAction(t)
 
-  // Oba widoki pokazują tę samą listę zadań. Przypięcie zmienia tylko goalId.
   function render(goalMap) {
     goals = goalMap
     byGoal = new Map()
     const {tasks} = getState()
-    let open = 0
+    today = localDay()
+    const contexts = new Map()
     for (const task of tasks) {
-      if (!task.completed) open++
-      if (!task.goalId) continue
+      if (!task.trashed) {
+        for (const name of task.contexts) contexts.set(normalize(name),name)
+      }
+      if (!task.goalId || !linkable(task)) continue
       if (!byGoal.has(task.goalId)) byGoal.set(task.goalId, [])
       byGoal.get(task.goalId).push(task)
     }
-    el('open-tasks').textContent = 'Do zrobienia (' + open + ')'
-    el('task-tools').hidden = !tasks.length
-    el('task-empty').hidden = !!tasks.length
+    const selected = context.value
+    context.replaceChildren(new Option('Każdy kontekst',''),new Option('Bez kontekstu','-'))
+    el('known-contexts').replaceChildren()
+    for (const name of new Set(['Telefon','Dom','Komputer','Poza domem',...contexts.values()]))
+      el('known-contexts').append(new Option(name,name))
+    for (const name of [...contexts.values()].sort((a,b)=>a.localeCompare(b,'pl')))
+      context.add(new Option(name,'@'+normalize(name)))
+    context.value = selected === '-' || contexts.has(selected.slice(1)) ? selected : ''
+    for (const option of view.options) {
+      const n = tasks.filter(task=>visibleIn(task,option.value,today)).length
+      option.textContent = views[option.value]+' ('+n+')'
+      if (option.value === 'inbox') {
+        el('open-tasks').textContent = option.textContent
+        el('inbox-tab').textContent = n ? option.textContent : 'Skrzynka'
+      }
+    }
     renderList()
     if (el('card').open) show(linkedGoalId)
+  }
+
+  function tick() {
+    if (getState() && today !== localDay()) render(goals)
   }
 
   function show(id) {
@@ -54,28 +75,72 @@ export function setupTasks(getState, save, openCard) {
     const linked = forGoal(id)
     el('goal-task-count').textContent = linked.length
       ? 'Wykonano ' + linked.filter(t=>t.completed).length + ' z ' + linked.length : 'Brak zadań'
-    el('link-task').hidden = getState().tasks.length === linked.length
+    el('link-task').hidden = !getState().tasks.some(t=>linkable(t) && t.goalId!==id)
     el('linked-tasks').replaceChildren(...linked.map(task => row(task,true)))
   }
 
   function renderList() {
+    if (!getState()) return
     const {tasks} = getState()
+    const filter = view.value
     const term = normalize(query.value.trim())
     const matches = tasks.filter(task => {
-      if (filter !== 'all' && !!task.completed !== (filter === 'done')) return false
-      return !term || [task.title, task.note, goals.get(task.goalId)?.title || ''].some(v=>normalize(v).includes(term))
+      if (!visibleIn(task,filter,today)) return false
+      if (filter === 'calendar' && calendar.value && task.day !== calendar.value) return false
+      if (filter === 'next' && context.value) {
+        if (context.value === '-' ? task.contexts.length : !task.contexts.some(c=>'@'+normalize(c)===context.value)) return false
+      }
+      return !term || [task.title, task.note, task.waiting, ...task.contexts, goals.get(task.goalId)?.title || ''].some(v=>normalize(v).includes(term))
     })
-    for (const button of filters) button.setAttribute('aria-pressed',String(button.dataset.tasks === filter))
-    el('task-count').textContent = 'Widoczne zadania (' + matches.length + ')'
+    for (const button of filters) button.setAttribute('aria-pressed',String((button.dataset.tasks || button.dataset.view) === filter))
+    const empty = !tasks.length && filter==='all'
+    el('task-empty').hidden = !empty
+    el('states').hidden = empty || !['all','open','done'].includes(filter)
+    el('context-tools').hidden = filter!=='next'
+    el('calendar-tools').hidden = filter!=='calendar'
+    el('add-task-label').textContent = filter==='inbox' ? 'Do skrzynki' : 'Dodaj'
+    el('task-search').hidden = !tasks.length
+    const narrowed = term || (filter==='next' && context.value) || (filter==='calendar' && calendar.value)
+    el('task-count').hidden = !narrowed && (filter!=='inbox' || !matches.length)
+    el('task-count').textContent = narrowed ? 'Widoczne wpisy (' + matches.length + ')' :
+      'Od najstarszej sprawy. Otwórz wpis, aby wybrać, co z nim zrobić.'
     el('tasks').hidden = !matches.length
-    el('task-none').hidden = !tasks.length || !!matches.length
-    el('tasks').replaceChildren(...matches.map(task => row(task,false)))
+    el('task-none').hidden = empty || !!matches.length
+    el('task-none').textContent = term || (filter==='next' && context.value) ? 'Brak wyników dla tych filtrów.' :
+      ({today:'Na dziś nie ma zaplanowanych spraw. Zajrzyj do „Następnych”.', inbox:'Skrzynka jest pusta. Dodaj sprawę plusem na górnym pasku.',
+        calendar:'Brak zaplanowanych działań. Wybierz inny dzień lub dodaj zadanie.'})[filter] || 'Brak wpisów w tym widoku.'
+    let last = ''
+    const result = document.createDocumentFragment()
+    for (const task of arrange(matches,filter,today)) {
+      const group = heading(task,filter,today)
+      const item = row(task,false)
+      if (group && group!==last) item.prepend(node('h3',group,'task-heading'))
+      last = group
+      result.append(item)
+    }
+    el('tasks').replaceChildren(result)
   }
-  query.oninput = renderList
-  for (const button of filters) button.onclick = () => {
-    filter = button.dataset.tasks
+  function selectView(value) {
+    view.value = value
+    query.value = context.value = calendar.value = ''
+    el('task-result').textContent = ''
     renderList()
   }
+  for (const button of document.querySelectorAll('[data-tasks], [data-view]'))
+    button.onclick = () => selectView(button.dataset.view || button.dataset.tasks)
+  view.onchange = () => selectView(view.value)
+  query.oninput = context.onchange = calendar.onchange = renderList
+  el('clear-tasks').onclick = () => selectView('next')
+  function shiftDay(by) {
+    const date = new Date((calendar.value || today)+'T12:00')
+    date.setDate(date.getDate()+by)
+    if (date.getFullYear()>0 && date.getFullYear()<=9999) calendar.value = localDay(date)
+    renderList()
+  }
+  el('prev-day').onclick = () => shiftDay(-1)
+  el('next-day').onclick = () => shiftDay(1)
+  el('this-day').onclick = () => { calendar.value = today; renderList() }
+  el('any-day').onclick = () => { calendar.value = ''; renderList() }
 
   function row(task, linked) {
     const item = node('li','')
@@ -97,7 +162,9 @@ export function setupTasks(getState, save, openCard) {
     const edit = node('button',task.title,'task-edit')
     edit.append(icon('pen'))
     edit.setAttribute('aria-label','Edytuj zadanie „' + task.title + '”')
-    edit.onclick = () => openEditor(task,task.goalId)
+    edit.onclick = () => form.open(task,task.goalId)
+    if (task.list==='inbox' && !task.trashed) edit.setAttribute('aria-label','Uporządkuj „'+task.title+'”')
+    if (task.trashed) edit.setAttribute('aria-label','Otwórz wpis w koszu „'+task.title+'”')
     body.append(edit)
     if (task.note) body.append(node('p',task.note,'task-note'))
     const goal = goals.get(task.goalId)
@@ -111,7 +178,12 @@ export function setupTasks(getState, save, openCard) {
       }
       body.append(link)
     }
-    item.append(label,body)
+    const info = node('p',details(task,today,linked ? '' : view.value),'task-info')
+    if (todayGroup(task,today)===0) info.classList.add('late')
+    if (info.textContent) body.append(info)
+    if (linkable(task)) item.append(label)
+    else body.classList.add('no-check')
+    item.append(body)
     return item
   }
 
@@ -144,6 +216,7 @@ export function setupTasks(getState, save, openCard) {
       error.textContent = 'Cel jest niedostępny. Wybierz inny cel.'
       return false
     }
+    if (next) next.modified = new Date().toISOString()
     const updated = [...tasks]
     if (!previous) updated.unshift(next)
     else if (!next) updated.splice(index,1)
@@ -156,78 +229,43 @@ export function setupTasks(getState, save, openCard) {
     } finally { busy = false }
   }
 
-  function openEditor(task, goalId) {
-    editing = task
-    el('task-editor-title').textContent = task ? 'Edytuj zadanie' : 'Nowe zadanie'
-    el('save-task').textContent = task ? 'Zapisz zmiany' : 'Dodaj zadanie'
-    el('delete-task').hidden = !task
-    el('task-error').textContent = ''
-    title.value = task?.title || ''
-    note.value = task?.note || ''
-    title.setCustomValidity('')
-    goalField.replaceChildren(new Option('Bez celu',''))
-    for (const goal of goals.values()) {
-      if (!goal.trashed || goal.id === goalId) goalField.add(new Option(goalLabel(goal),goal.id))
-    }
-    goalField.value = goalId || ''
-    updateHint()
-    original = JSON.stringify(values())
-    editor.showModal()
+  const form = setupTaskForm({
+    getGoals:()=>goals, goalLabel, saveTask:change, isBusy:()=>busy, onSaved
+  })
+  el('add-task').onclick = el('first-task').onclick = () => {
+    if (view.value==='inbox') return form.open(null,null,'inbox','',true)
+    const initial = ['calendar','waiting','someday','reference'].includes(view.value) ? view.value :
+      view.value==='today' ? 'calendar' : 'next'
+    form.open(null,null,initial,initial==='calendar' ? calendar.value || today : '')
   }
-  function updateHint() {
-    const old = goals.get(editing?.goalId)
-    const goal = goals.get(goalField.value)
-    const hint = el('task-link-hint')
-    if (old && old !== goal) hint.textContent = 'Po zapisaniu zadanie zostanie odpięte od celu „' + old.title + '”.'
-    else if (goal?.trashed) hint.textContent = 'Cel jest w koszu. Możesz zachować powiązanie lub wybrać inny cel.'
-    else hint.textContent = goal ? goal.title : 'Zadanie możesz przypiąć do celu później.'
-  }
-  goalField.onchange = updateHint
-  el('add-task').onclick = el('first-task').onclick = () => openEditor(null,null)
-  el('new-goal-task').onclick = () => openEditor(null,linkedGoalId)
-  title.oninput = () => title.setCustomValidity('')
-  el('task-form').onsubmit = async event => {
-    event.preventDefault()
-    if (busy || !editor.open) return
-    const fields = values()
-    fields.title = fields.title.trim()
-    if (!fields.title) {
-      title.setCustomValidity('Wpisz treść zadania.')
-      title.reportValidity()
+  el('new-goal-task').onclick = () => form.open(null,linkedGoalId)
+  let notice
+  function onSaved(next, previous, capture) {
+    if (capture) {
+      feedback('Dodano do skrzynki.')
       return
     }
-    const base = editing || {id:crypto.randomUUID(), created:new Date().toISOString(), completed:null}
-    if (!await change(editing,{...base,...fields},el('task-error'))) return
-    if (!editing && !el('card').open) {
-      filter = 'all'
-      query.value = ''
-      renderList()
+    if (!el('card').open) {
+      const result = el('task-result')
+      if (!previous) {
+        const destination = next.completed ? 'done' : visibleIn(next,view.value,today) ? view.value : next.list
+        if (destination==='calendar' && calendar.value===next.day) {
+          query.value = ''
+          renderList()
+        } else selectView(destination)
+      }
+      clearTimeout(notice)
+      result.textContent = !next ? 'Usunięto trwale.' : next.trashed ? 'Przeniesiono do kosza.' :
+        next.completed ? 'Zapisano jako wykonane.' : next.cancelled ? 'Zadanie anulowane.' :
+        'Zapisano na liście „'+lists[next.list]+'”.'
+      notice = setTimeout(()=>{result.textContent=''},4000)
     }
-    editor.close()
-    focusTask(base.id)
-  }
-  el('cancel-task').onclick = () => {
-    if (busy) return
-    if (dirty()) el('discard').showModal()
-    else editor.close()
-  }
-  editor.oncancel = event => { event.preventDefault(); el('cancel-task').click() }
-  el('delete-task').onclick = () => {
-    el('task-removal').textContent = editing.title
-    el('remove-task').showModal()
-  }
-  el('keep-task').onclick = () => el('remove-task').close()
-  el('erase-task').onclick = async () => {
-    el('remove-task').close()
-    if (await change(editing,null,el('task-error'))) {
-      editor.close()
-      focusTask(editing.id)
-    }
+    focusTask((next || previous).id)
   }
 
   let candidates
   el('link-task').onclick = () => {
-    candidates = getState().tasks.filter(task=>task.goalId!==linkedGoalId)
+    candidates = getState().tasks.filter(task=>linkable(task) && task.goalId!==linkedGoalId)
     choice.replaceChildren(new Option('Wybierz zadanie',''))
     for (const task of candidates) {
       choice.add(new Option((task.completed ? 'Wykonane · ' : '') + task.title,task.id))
@@ -259,5 +297,5 @@ export function setupTasks(getState, save, openCard) {
       focusTask(task.id)
     }
   }
-  return {render, show, dirty, forGoal, resume}
+  return {render, show, dirty:form.dirty, forGoal, resume, tick, selectView}
 }

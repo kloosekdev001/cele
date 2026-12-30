@@ -10,7 +10,7 @@ Wybierz **Dalej**, aby zobaczyć kolejny krok, lub **Wstecz**, aby wrócić do p
 
 ## Jak poruszać się po aplikacji?
 
-Na górnym pasku siatka otwiera **Moją przestrzeń**, tarcza prowadzi do **Marzeń i celów**, a lista z zaznaczeniami do modułu **Moje zadania**. Podświetlenie wskazuje bieżący ekran. Trzy kreski po prawej otwierają menu. Stuknij jedną z pięciu miniaturek, żeby wybrać stały motyw. Rozmiar tekstu zmienisz w **Wygląd i ustawienia**.
+Na górnym pasku siatka otwiera **Moją przestrzeń**, tarcza prowadzi do **Marzeń i celów**, a lista z zaznaczeniami do modułu **Moje zadania**. Podświetlenie wskazuje bieżący ekran. Plus dodaje sprawę do skrzynki z dowolnego ekranu. Trzy kreski po prawej otwierają menu. Stuknij jedną z pięciu miniaturek, żeby wybrać stały motyw. Rozmiar tekstu zmienisz w **Wygląd i ustawienia**.
 
 | Ekran główny | Menu i motywy |
 | --- | --- |
@@ -82,6 +82,42 @@ Wybierz **Zapisz komentarz**. Odpowiedź znajdziesz też w **Komentarzach** i **
 
 Po powrocie z wyprawy otwórz cel i wybierz **Zmień stan → Oznacz jako osiągnięte**. W przełączniku list wybierz **Osiągnięte**. Wpis zachowa datę osiągnięcia, komentarze i historię. Możesz go później ponownie dodać do aktywnej listy.
 
+## Jak uporządkować skrzynkę?
+
+Przypomina Ci się, że trzeba kupić bilety. Stuknij **+** na górnym pasku, wpisz „Kupić bilety” i wybierz **Do skrzynki**. Nadal jesteś na poprzednim ekranie. Po powrocie na ekran główny obok **Skrzynki** zobaczysz liczbę spraw do uporządkowania.
+
+Otwórz **Skrzynkę**. Najstarsze sprawy są na początku. Stuknij treść wpisu. W polu **Czy wymaga działania?** wybierz, co chcesz zrobić. Jeśli przerwiesz edycję, oryginał zostanie w skrzynce.
+
+| Sytuacja | Wybór |
+| --- | --- |
+| Mogę teraz zadzwonić do schroniska | **Następne**. Dodaj kontekst „Telefon”. |
+| Kupuję bilety w piątek o 8.15 | **Kalendarz**. Wybierz dzień. Godzina jest opcjonalna. |
+| Czekam na potwierdzenie noclegu | **Czekam**. Wpisz, od kogo lub na co czekasz. Możesz wybrać dzień sprawdzenia. |
+| Spakowanie kompasu zajmie mniej niż dwie minuty | **Zrobię od razu**. Po wykonaniu wybierz **Potwierdzam wykonanie**. |
+| Przyda mi się numer do przewodnika | **Materiały**. Treść i notatkę znajdziesz później przez wyszukiwarkę. |
+| Może wrócę tu jesienią | **Kiedyś / może**. Gdy zechcesz zacząć, zmień listę na **Następne**. |
+| Mam nieaktualny rozkład | **Niepotrzebne · do kosza**. Możesz później wybrać **Kosz**, otworzyć wpis i go przywrócić. |
+
+Zatwierdź decyzję przyciskiem u dołu formularza. Możesz też zacząć bezpośrednio od **Następnych** i wybrać **Dodaj**.
+
+| Skrzynka | Dzisiaj |
+| --- | --- |
+| ![Sprawy w kolejności dodawania](poradnik/skrzynka.png) | ![Zaległe zadanie i plan dnia z terminem zakupu biletów](poradnik/dzisiaj.png) |
+
+### Co oznaczają trzy daty?
+
+- **Dzień wykonania** określa, kiedy planujesz czynność. W **Kalendarzu** przechodź strzałkami między dniami, wskaż datę albo wybierz **Wszystkie dni**. Wpis bez godziny zostaje w wybranym dniu.
+- **Termin graniczny** określa, do kiedy zadanie musi być gotowe. Jeżeli kupujesz bilety w dniu upływu terminu, w **Dzisiaj** zobaczysz jeden wpis z godziną i informacją o terminie.
+- **Sprawdź ponownie** to dzień, w którym warto wrócić do oczekiwania. Po tej dacie sprawa pozostaje w sekcji **Do sprawdzenia**. Zaległość powstaje dopiero po przekroczeniu dnia wykonania lub terminu granicznego.
+
+Widok **Dzisiaj** działa według lokalnej daty urządzenia. Po północy otwarte sprawy zachowują daty. Kalendarz działa w aplikacji, bez integracji z kalendarzem telefonu i bez powiadomień systemowych.
+
+### Jak znaleźć sprawę, anulować zadanie albo cofnąć wykonanie?
+
+Rozwiń pole wyboru listy pod skrótami **Skrzynka**, **Dzisiaj**, **Następne**. Wybierz **Wszystkie sprawy**, by przeszukać wpisy poza koszem. W **Następnych** możesz wskazać kontekst, np. „Dom”, lub wybrać **Bez kontekstu**. Własne konteksty wpisz w zadaniu, oddzielając je przecinkami. **Wyczyść filtry** usuwa kontekst i szukaną frazę z widoku.
+
+Stuknij kwadrat, aby zakończyć zadanie. Odznacz go w **Wykonanych**, aby przywrócić zadanie na poprzednią listę z jego datami i celem. Żeby zrezygnować z zadania, otwórz je i zmień **Stan** na **Anulowane**. Możesz je wznowić z listy **Anulowane**. Wpisy w koszu można przywrócić lub usunąć trwale po potwierdzeniu.
+
 ## Jak połączyć zadania z celem?
 
 1. Otwórz **Marzenia i cele** i stuknij w treść celu „Przejść z plecakiem przez Bieszczady”.
@@ -95,7 +131,7 @@ Po powrocie z wyprawy otwórz cel i wybierz **Zmień stan → Oznacz jako osiąg
 
 **Możesz też zacząć od zadania.** W module [Moje zadania](https://kloosekdev001.github.io/cele/#zadania) wybierz **Dodaj** albo stuknij w treść istniejącego zadania. W polu **Cel** wybierz jeden wpis lub **Bez celu** i zapisz. Odpięcie zachowuje zadanie. Nazwa celu pod zadaniem otwiera jego kartę.
 
-Wyszukiwarka obejmuje treść zadania, notatkę i nazwę celu. Przełączaj widoki **Wszystkie**, **Do zrobienia** i **Wykonane**. Osobne ćwiczenie **Przykład planowania wyjazdu** resetuje się po odświeżeniu. Własne zadania są zapisywane na urządzeniu.
+Wyszukiwarka obejmuje treść, notatkę, konteksty, opis oczekiwania i nazwę celu. Na karcie celu widać otwarte i wykonane działania. Wpisy w skrzynce, materiały, sprawy odłożone, anulowane i przeniesione do kosza zachowują wybrany cel, ale nie wchodzą do licznika działań. Przełączaj widoki **Wszystkie**, **Do zrobienia** i **Wykonane**. Osobne ćwiczenie **Przykład planowania wyjazdu** resetuje się po odświeżeniu. Własne zadania są zapisywane na urządzeniu.
 
 **Co z zadaniami po usunięciu celu?** Zadania pozostają na liście. Jeśli cel jest w koszu, możesz go przywrócić lub przypisać zadanie do innego celu. Przywrócenie starego celu zachowa nowe przypisanie. Trwałe usunięcie celu odpina jego zadania.
 
@@ -145,7 +181,7 @@ Wpisy zostają w profilu przeglądarki. Aplikacja nie wysyła ich na serwer. Dos
 3. Na nowym urządzeniu wybierz **Kopia zapasowa → Wybierz plik JSON**. Przeczytaj podsumowanie przed potwierdzeniem. **Przywrócenie pełnej kopii zastępuje dotychczasowe dane na urządzeniu docelowym.**
 4. Sprawdź kolejność, komentarze i przypisania zadań, zanim usuniesz dane ze starego urządzenia.
 
-Do przeniesienia zadań potrzebujesz Cele 0.4.5 lub nowszej wersji. **Przywrócenie pełnej kopii z wersji 0.2–0.4.4 usuwa obecne zadania**, ponieważ w tych plikach ich nie było. Przed przywróceniem pobierz aktualną kopię.
+Do przeniesienia spraw z wersji 0.5 potrzebujesz Cele 0.5.0 lub nowszej wersji. Przy aktualizacji z 0.4.5 otwarte zadania trafią do **Następnych**, a ukończone znajdziesz w **Wykonanych**. **Przywrócenie pełnej kopii z wersji 0.2–0.4.4 usuwa obecne zadania**, ponieważ w tych plikach ich nie było. Przed przywróceniem pobierz aktualną kopię.
 
 **Jak zainstalować i aktualizować aplikację? Czy działa offline?**
 

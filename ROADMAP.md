@@ -11,20 +11,20 @@ Numery wersji oznaczają planowane wydania. Faktycznie opublikowane zmiany opisu
 | 4 · 0.4 | Próba samodzielnego modułu przez kilka dni | Na telefonie sprawdzamy siedem scenariuszy z projektu modułu. Rozwiązujemy błędy zapisu i ergonomii przed pracą nad GTD. |
 | 4 · 0.4.5 | Moje zadania i część W02–W05 | Dodaję zadanie na karcie celu, przypinam istniejące lub wybieram „Bez celu”. Widzę zmiany z obu stron. |
 | 5 · 0.5 | Skrzynka, decyzje, kalendarz i konteksty. Z01–Z06 | Każdy wariant jednoetapowy trafia na właściwą listę. „Dzisiaj” nie powiela pozycji. |
-| 6 · 0.6 | Projekty i przegląd tygodnia. Z07–Z08 oraz wariant projektu w Z02 | Znajduję projekt bez kroku. Wznawiam przerwany przegląd i dopisuję działanie. |
+| 6 · 0.6 | Projekty i przegląd tygodnia. Z07–Z08, wariant projektu w Z02 i filtr projektu w Z06 | Znajduję projekt bez kroku. Wznawiam przerwany przegląd i dopisuję działanie. |
 | 7 · 0.7 | Powiązania projektów i analiza celu. Uzupełnienie W01–W06 i C06 | Przypinam i odpinam projekt i odtwarzam usunięty cel. Zakończenie zadania nie zamyka celu. |
 | 8 · 0.8 | Wydajność, dostępność, obsługa błędów | Testujemy długie listy, duży tekst, klawiaturę, brak miejsca i utratę połączenia. |
 | 9 · 0.9 | Pełny odbiór P0 | Sprawdzamy wszystkie 27 wymagań, aktualizację ze starszej wersji, import oraz próbę z pięcioma użytkownikami. |
 | 10 · 1.0 | Pierwsze stabilne wydanie | Działa instalacja na iPhonie i Androidzie, instrukcja, link i kod QR. Udostępnianie aplikacji nie ujawnia wpisów. |
 
-## Stan wersji 0.4.5
+## Stan wersji 0.5.0
 
-Działają własne listy, czytanie z opcjonalnym licznikiem, komentarze, historia zmian i refleksje. Wersja 0.4.1 wprowadziła [samouczek i przewodnik](docs/przewodnik.md) oraz nawigację w stylu Fiszki. W 0.4.4 uprościliśmy przechodzenie między krokami samouczka. Od 0.4.2 można udostępnić aplikację przez wiadomość, link lub kod QR. Od 0.4.3 wygląd może dostosowywać się do ustawień urządzenia. W 0.4.5 przyspieszyliśmy połączenie celów z pojedynczymi zadaniami. Działają trwała lista zadań, wyszukiwanie, filtry, przypinanie i odpinanie. Skrzynka GTD i projekty pozostają w kolejnych etapach. W 0.7 uzupełnimy analizę celu o powiązane działania i oczekiwania. Makiety z etapu 0 są dostępne w [osobnym pliku](docs/makiety.html).
+Działają własne listy, czytanie z opcjonalnym licznikiem, komentarze, historia zmian i refleksje. Wersja 0.4.1 wprowadziła [samouczek i przewodnik](docs/przewodnik.md) oraz nawigację w stylu Fiszki. W 0.4.4 uprościliśmy przechodzenie między krokami samouczka. Od 0.4.2 można udostępnić aplikację przez wiadomość, link lub kod QR. Od 0.4.3 wygląd może dostosowywać się do ustawień urządzenia. W 0.4.5 przyspieszyliśmy połączenie celów z pojedynczymi zadaniami. Działają trwała lista zadań, wyszukiwanie, filtry, przypinanie i odpinanie. W 0.5.0 dodaliśmy [skrzynkę i listy GTD](docs/przewodnik.md#jak-uporządkować-skrzynkę), widok „Dzisiaj”, kalendarz i konteksty. Wariant projektu w Z02 oraz filtr projektu w Z06 wymagają projektów z etapu 6. W 0.7 uzupełnimy analizę celu o powiązane działania i oczekiwania. Makiety z etapu 0 są dostępne w [osobnym pliku](docs/makiety.html).
 
 ## Etap 4 · Próba na telefonach
 
 C01–C07 przeszły w WebKit i Chromium na ekranie 360 × 640 z zegarem ustawionym na trzy kolejne dni. Sprawdziliśmy przeglądy przez północ, uruchomienie bez serwera, eksport, odtworzenie w drugim profilu i powrót po zamknięciu połączenia z bazą. W 0.4.0 poprawiliśmy też dostęp do czytania i zamykania karty celu.
 
-**Pozostaje otwarte** sprawdzenie na fizycznym iPhonie i telefonie z Androidem według [planu próby](docs/proba-0.4.md). Przed etapem 5 trzeba zweryfikować start z ikony, działanie po uśpieniu, obsługę klawiaturą ekranową i pliki kopii na obu systemach oraz rozwiązać wykryte problemy z zapisem i ergonomią.
+**Pozostaje otwarte** sprawdzenie na fizycznym iPhonie i telefonie z Androidem według [planu próby](docs/proba-0.4.md). Na obu urządzeniach trzeba zweryfikować start z ikony, działanie po uśpieniu, obsługę klawiaturą ekranową i pliki kopii oraz rozwiązać wykryte problemy z zapisem i ergonomią.
 
 Po 1.0 rozważymy funkcje P1, zaczynając od przypomnień i cykliczności. Decyzję podejmiemy na podstawie prób użytkowych.

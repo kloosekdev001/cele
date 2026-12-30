@@ -1,0 +1,172 @@
+import { isAction, taskDefaults } from './planner.js'
+
+const el = id => document.getElementById(id)
+const hints = {
+  inbox:'Wróć do tej sprawy później lub wybierz inną listę.',
+  next:'Zapisz konkretną czynność, którą możesz wykonać przy najbliższej okazji.',
+  calendar:'Wybierz dzień, w którym chcesz wykonać tę czynność.',
+  waiting:'Data sprawdzenia przypomni Ci o kontakcie w widoku „Dzisiaj”.',
+  reference:'Zachowaj informację do wyszukania w materiałach.',
+  someday:'Wróć do pomysłu później. Możesz wtedy przenieść go do „Następnych”.',
+  now:'Zajmie mniej niż dwie minuty? Zrób to teraz i dopiero potem potwierdź wykonanie.',
+  trash:'Wpis będzie można przywrócić z kosza.'
+}
+function contexts(value) {
+  const unique = new Map()
+  for (const word of value.split(',')) {
+    const name = word.trim()
+    if (name) unique.set(name.normalize().toLocaleLowerCase('pl-PL'),name)
+  }
+  return [...unique.values()]
+}
+
+export function setupTaskForm({getGoals,goalLabel,saveTask,onSaved,isBusy}) {
+  const editor = el('task-editor')
+  const form = el('task-form')
+  const title = el('task-title')
+  const quick = el('capture-text')
+  const list = el('task-list')
+  const state = el('task-state')
+  const goal = el('task-goal')
+  const waiting = el('task-waiting')
+  const day = el('task-day')
+  const save = el('save-task')
+  const error = el('task-error')
+  let editing, capture, original
+  const draft = () => JSON.stringify([...form.querySelectorAll('textarea,input,select')].map(field=>field.value))
+  const dirty = () => editor.open && draft()!==original
+
+  function updateHint() {
+    const old = getGoals().get(editing?.goalId)
+    const target = getGoals().get(goal.value)
+    const hint = el('task-link-hint')
+    if (old && old !== target) hint.textContent = 'Po zapisaniu wpis zostanie odpięty od celu „' + old.title + '”.'
+    else if (target?.trashed) hint.textContent = 'Cel jest w koszu. Możesz zachować powiązanie lub wybrać inny cel.'
+    else hint.textContent = target ? target.title : 'Cel możesz wybrać później.'
+  }
+  goal.onchange = updateHint
+  function updateFields() {
+    const value = list.value
+    const action = isAction({list:value})
+    el('schedule-fields').hidden = value!=='calendar'
+    el('waiting-fields').hidden = value!=='waiting'
+    day.required = value==='calendar' && !editing?.trashed
+    waiting.required = value==='waiting' && !editing?.trashed
+    waiting.setCustomValidity('')
+    el('deadline-field').hidden = !action
+    el('state-field').hidden = !action || !editing
+    el('decision-hint').textContent = hints[value]
+    const lost = []
+    if (editing?.day && value!=='calendar') lost.push('dzień i godzinę wykonania')
+    if (editing?.waiting && value!=='waiting') lost.push('dane oczekiwania')
+    if (editing?.due && !action) lost.push('termin graniczny')
+    if ((editing?.completed || editing?.cancelled) && !action) lost.push('stan zadania')
+    el('decision-warning').textContent = lost.length ? 'Zmiana listy usunie ' + lost.join(', ') + '.' : ''
+    save.textContent = capture ? 'Do skrzynki' : editing?.trashed ? 'Przywróć' :
+      value==='now' ? 'Potwierdzam wykonanie' : value==='trash' ? 'Do kosza' :
+      editing ? 'Zapisz zmiany' : action ? 'Dodaj zadanie' : 'Zapisz wpis'
+  }
+  list.onchange = updateFields
+
+  function open(task, goalId, initial = 'next', date = '', fast = false) {
+    editing = task
+    capture = fast
+    const inbox = task?.list === 'inbox'
+    el('task-editor-title').textContent = fast ? 'Dodaj do skrzynki' : task?.trashed ? 'Wpis w koszu' :
+      inbox ? 'Uporządkuj sprawę' : task ? 'Edytuj wpis' : 'Nowe zadanie'
+    el('decision-label').textContent = inbox ? 'Czy wymaga działania?' : 'Lista'
+    el('capture-line').hidden = el('capture-hint').hidden = !fast
+    el('task-fields').hidden = fast
+    for (const field of el('task-fields').querySelectorAll('input,textarea,select')) field.disabled = fast || !!task?.trashed
+    quick.disabled = !fast
+    quick.required = fast
+    quick.value = ''
+    error.textContent = ''
+    title.value = task?.title || ''
+    quick.setCustomValidity('')
+    title.setCustomValidity('')
+    el('task-note').value = task?.note || ''
+    list.value = task?.list || initial
+    list.querySelector('[value=trash]').hidden = !inbox
+    list.querySelector('[value=now]').hidden = !!task && !inbox
+    for (const key of ['waiting','time','review','due']) el('task-'+key).value = task?.[key] || ''
+    day.value = task?.day || date
+    el('task-contexts').value = task?.contexts.join(', ') || ''
+    state.value = task?.completed ? 'done' : task?.cancelled ? 'cancelled' : 'open'
+    goal.replaceChildren(new Option('Bez celu',''))
+    for (const item of getGoals().values()) {
+      if (!item.trashed || item.id === goalId) goal.add(new Option(goalLabel(item),item.id))
+    }
+    goal.value = goalId || ''
+    el('delete-task').hidden = !task || inbox && !task.trashed
+    el('delete-task-label').textContent = task?.trashed ? 'Usuń trwale' : 'Do kosza'
+    updateHint()
+    updateFields()
+    original = draft()
+    editor.showModal()
+    editor.scrollTop = 0
+    const focus = fast ? quick : task?.trashed ? save : inbox ? list : title
+    focus.focus()
+  }
+  el('capture').onclick = () => open(null,null,'inbox','',true)
+  for (const field of [title,quick,waiting]) field.oninput = () => field.setCustomValidity('')
+  async function commit(next) {
+    if (!await saveTask(editing,next,error)) return
+    editor.close()
+    onSaved(next,editing,capture)
+  }
+
+  form.onsubmit = async event => {
+    event.preventDefault()
+    if (isBusy() || !editor.open) return
+    if (editing?.trashed) return commit({...editing,trashed:null})
+    const content = capture ? quick : title
+    if (!content.value.trim()) {
+      content.setCustomValidity('Wpisz treść sprawy.')
+      content.reportValidity()
+      return
+    }
+    if (list.value==='waiting' && !waiting.value.trim()) {
+      waiting.setCustomValidity('Wpisz, na kogo lub na co czekasz.')
+      waiting.reportValidity()
+      return
+    }
+    const now = new Date().toISOString()
+    const base = editing || {id:crypto.randomUUID(), created:now, completed:null, ...taskDefaults}
+    const fields = {
+      title:content.value.trim(), note:el('task-note').value, goalId:goal.value || null,
+      contexts:contexts(el('task-contexts').value)
+    }
+    if (list.value==='trash') return commit({...base,...fields,trashed:now})
+    const next = {...base,...fields,list:list.value==='now' ? 'next' : list.value}
+    const action = isAction(next)
+    next.completed = action && (state.value==='done' || list.value==='now') ? base.completed || now : null
+    next.cancelled = action && state.value==='cancelled' ? base.cancelled || now : null
+    next.day = next.list==='calendar' ? day.value : ''
+    next.time = next.day ? el('task-time').value : ''
+    next.waiting = next.list==='waiting' ? waiting.value.trim() : ''
+    next.review = next.waiting ? el('task-review').value : ''
+    next.due = action ? el('task-due').value : ''
+    await commit(next)
+  }
+  el('cancel-task').onclick = () => {
+    if (isBusy()) return
+    if (dirty()) el('discard').showModal()
+    else editor.close()
+  }
+  editor.oncancel = event => { event.preventDefault(); el('cancel-task').click() }
+  el('delete-task').onclick = () => {
+    el('task-removal').textContent = editing.title
+    el('remove-task-title').textContent = editing.trashed ? 'Usunąć wpis na zawsze?' : 'Przenieść wpis do kosza?'
+    el('removal-hint').textContent = editing.trashed ? 'Cel pozostanie bez zmian. Tej operacji nie można cofnąć.' :
+      'Ostatnią zapisaną wersję możesz przywrócić z kosza w Moich zadaniach.'
+    el('erase-task').textContent = editing.trashed ? 'Usuń trwale' : 'Do kosza'
+    el('remove-task').showModal()
+  }
+  el('keep-task').onclick = () => el('remove-task').close()
+  el('erase-task').onclick = async () => {
+    el('remove-task').close()
+    await commit(editing.trashed ? null : {...editing,trashed:new Date().toISOString()})
+  }
+  return {open,dirty}
+}

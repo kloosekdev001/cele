@@ -68,6 +68,7 @@
       <a href="#marzenia" aria-label="Marzenia i cele" title="Marzenia i cele"><svg aria-hidden="true"><use href="#target"/></svg></a>
       <a href="#zadania" aria-label="Moje zadania" title="Moje zadania"><svg aria-hidden="true"><use href="#list"/></svg></a>
     </nav>
+    <button id="capture" class="primary" aria-label="Dodaj do skrzynki" title="Dodaj do skrzynki" aria-haspopup="dialog" disabled><svg aria-hidden="true"><use href="#plus"/></svg></button>
     <button id="open-menu" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true"><use href="#hamburger"/></svg></button>
   </div>
 </header>
@@ -134,14 +135,17 @@
           <a href="#czytanie" id="quick-read" class="study" hidden><svg aria-hidden="true"><use href="#book"/></svg>Czytaj</a>
         </div>
       </div>
-      <a class="module paper tasks" href="#zadania">
+      <div class="module paper tasks">
         <img src="art/rejs.svg" width="100" height="82" alt="">
         <div class="copy">
-          <h2>Moje zadania</h2>
-          <p>Zaplanuj konkretne kroki, połącz je z celami i zaznaczaj wykonane zadania.</p>
+          <h2><a href="#zadania" data-view="all">Moje zadania</a></h2>
+          <p>Zbierz sprawy w skrzynce i wybierz następny krok. Sprawdź plan na dziś.</p>
         </div>
-        <span class="go explore"><svg aria-hidden="true"><use href="#list"/></svg><span id="open-tasks">Moje zadania</span></span>
-      </a>
+        <div class="shortcuts">
+          <a href="#zadania" class="go explore" data-view="inbox"><svg aria-hidden="true"><use href="#list"/></svg><span id="open-tasks">Skrzynka</span></a>
+          <a href="#zadania" class="study" data-view="today"><svg aria-hidden="true"><use href="#calendar"/></svg>Dzisiaj</a>
+        </div>
+      </div>
     </div>
     <a class="guide-link study" href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Jak zacząć? Zobacz samouczek</a>
   </section>
@@ -202,26 +206,46 @@
   <section id="zadania" hidden>
     <div class="spread">
       <h1 tabindex="-1">Moje zadania</h1>
-      <button class="primary" id="add-task" disabled><svg aria-hidden="true"><use href="#plus"/></svg>Dodaj</button>
+      <button class="primary" id="add-task" disabled><svg aria-hidden="true"><use href="#plus"/></svg><span id="add-task-label">Dodaj</span></button>
     </div>
-    <div id="task-tools" hidden>
-      <div class="journal-switch" role="group" aria-label="Stan zadania">
+    <div id="task-tools">
+      <div class="journal-switch" role="group" aria-label="Najczęściej używane listy">
+        <button data-view="inbox" id="inbox-tab">Skrzynka</button>
+        <button data-view="today">Dzisiaj</button>
+        <button data-view="next">Następne</button>
+      </div>
+      <select id="task-view" aria-label="Wybierz listę"></select>
+      <div id="calendar-tools" hidden>
+        <div class="day-picker">
+          <button class="secondary" id="prev-day" aria-label="Poprzedni dzień"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <input type="date" min="0001-01-01" max="9999-12-31" id="calendar-day" aria-label="Dzień w kalendarzu">
+          <button class="secondary" id="next-day" aria-label="Następny dzień"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <button class="explore" id="this-day">Dzisiaj</button>
+        <button class="explore" id="any-day">Wszystkie dni</button>
+      </div>
+      <div class="journal-switch" id="states" role="group" aria-label="Stan zadania">
         <button data-tasks="all" aria-pressed="true">Wszystkie</button>
         <button data-tasks="open" aria-pressed="false">Do zrobienia</button>
         <button data-tasks="done" aria-pressed="false">Wykonane</button>
       </div>
-      <div class="search-box">
+      <div id="context-tools" class="spread" hidden>
+        <select id="context-filter" aria-label="Kontekst"></select>
+        <button class="secondary" id="clear-tasks">Wyczyść filtry</button>
+      </div>
+      <div class="search-box" id="task-search">
         <svg aria-hidden="true"><use href="#search"/></svg>
-        <input id="task-query" type="search" autocomplete="off" placeholder="Szukaj zadania lub celu" aria-label="Szukaj zadania lub celu">
+        <input id="task-query" type="search" autocomplete="off" placeholder="Szukaj sprawy lub celu" aria-label="Szukaj sprawy lub celu">
       </div>
       <p id="task-count" role="status"></p>
     </div>
     <div id="task-empty" class="paper stack" hidden>
       <img class="trip" src="art/jezioro.webp" alt="" width="800" height="400">
       <h2>Jaki będzie pierwszy krok?</h2>
-      <p>Zapisz zadanie samodzielnie lub przypnij je do celu. Możesz to też zrobić później na karcie celu.</p>
+      <p>Masz już konkretną czynność? Dodaj zadanie. Jeśli decyzję chcesz podjąć później, użyj plusa na górnym pasku.</p>
       <button class="primary" id="first-task" disabled><svg aria-hidden="true"><use href="#plus"/></svg>Dodaj pierwsze zadanie</button>
     </div>
+    <p id="task-result" role="status"></p>
     <ul class="paper task-list" id="tasks" hidden></ul>
     <p class="paper stack" id="task-none" hidden>Brak zadań w tym widoku.</p>
     <details id="task-demo">
@@ -268,7 +292,7 @@
     <h1 tabindex="-1">Kopia zapasowa</h1>
     <div class="paper stack">
       <h2>Pobierz kopię danych</h2>
-      <p>Plik JSON zawiera cele, zadania i ich powiązania, kosz, kolejność, komentarze, historię zmian, zakończone przeglądy i ustawienia. Jest niezaszyfrowany. Przechowuj go w bezpiecznym miejscu.</p>
+      <p>Plik JSON zawiera cele, skrzynkę, zadania i ich powiązania, materiały, konteksty, daty, kosz, kolejność, komentarze, historię zmian, zakończone przeglądy i ustawienia. Jest niezaszyfrowany. Przechowuj go w bezpiecznym miejscu.</p>
       <button class="primary" data-export><svg aria-hidden="true"><use href="#download"/></svg>Pobierz kopię</button>
       <p id="last" aria-live="polite"></p>
     </div>
@@ -283,7 +307,7 @@
   <section id="instalacja" hidden>
     <h1 tabindex="-1">Instalacja i aktualizacje</h1>
     <div class="paper stack" id="updates">
-      <h2><span id="version-label">Wersja</span> <span id="app-version">0.4.5</span></h2>
+      <h2><span id="version-label">Wersja</span> <span id="app-version">0.5.0</span></h2>
       <button id="check-update" class="secondary" aria-describedby="update-note">Sprawdź aktualizacje</button>
       <div role="status" id="update-note"></div>
       <p>Aktualizacja zachowuje wpisy. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline” w stopce.</p>
@@ -383,6 +407,15 @@
       <h2>Częste pytania</h2>
       <div id="guide-faq">
         <details>
+          <summary>Jak zacząć od skrzynki?</summary>
+          <p>Stuknij plus na górnym pasku, wpisz sprawę i wybierz <b>Do skrzynki</b>. W <a href="#zadania" data-view="inbox">Skrzynce</a> otwórz najstarszy wpis. W polu <b>Czy wymaga działania?</b> wybierz listę i zapisz decyzję.</p>
+          <p>Jeśli wystarczą dwie minuty, zrób to od razu i potwierdź wykonanie. Inne czynności zapisz w <b>Następnych</b>, dodając np. kontekst „Telefon”. W <b>Czekam</b> wpisz, kto ma odpowiedzieć. Informacje zachowaj w <b>Materiałach</b>, pomysły w <b>Kiedyś / może</b>. Z <b>Kosza</b> możesz przywrócić wpis.</p>
+        </details>
+        <details>
+          <summary>Co zobaczę w widoku „Dzisiaj”?</summary>
+          <p>Najpierw zaległości, potem plan z kalendarza, dzisiejsze terminy i oczekiwania do sprawdzenia. Wybierz <b>Kalendarz</b> dla czynności zaplanowanej na konkretny dzień. Termin graniczny określa, do kiedy zadanie musi być gotowe. Data sprawdzenia przypomina o kontakcie i nie zmienia terminu.</p>
+        </details>
+        <details>
           <summary>Jak połączyć zadanie z celem?</summary>
           <p>Otwórz cel i wybierz <b>Dodaj zadanie</b>. Jeśli masz już zadanie na liście, wybierz <b>Przypnij istniejące</b>. Ta opcja pojawi się, gdy masz zadanie do przypięcia. Możesz też otworzyć zadanie w module <a href="#zadania">Moje zadania</a> i wybrać cel. Aby je odpiąć, wybierz <b>Bez celu</b> i zapisz zmiany.</p>
           <p>Wykonanie zadań nie zmienia stanu celu. Tylko Ty decydujesz o jego osiągnięciu. Po usunięciu celu zadania pozostają na liście.</p>
@@ -427,8 +460,8 @@
   <section id="informacje" hidden>
     <h1 tabindex="-1">O aplikacji Cele</h1>
     <div class="paper stack">
-      <h2>Wersja próbna 0.4.5</h2>
-      <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. W „Moich zadaniach” możesz planować działania, przypinać je do celów i zaznaczać wykonane kroki.</p>
+      <h2>Wersja próbna 0.5.0</h2>
+      <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. W „Moich zadaniach” możesz zebrać sprawy w skrzynce, przypisać działania do celów i zaplanować dzień. Plus na górnym pasku dodaje sprawę do skrzynki.</p>
       <a class="secondary" href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Samouczek i pomoc</a>
       <p>Dane pozostają w profilu przeglądarki. Skrypty innych aplikacji w tej samej domenie mogą mieć do nich dostęp. Zachowaj kopię przed zmianą urządzenia lub przeglądarki.</p>
       <p>Autor — Kloosek. Aplikacja jest bezpłatna do prywatnego, niekomercyjnego planowania.</p>
@@ -439,7 +472,7 @@
   <footer class="spread">
     <a href="#instalacja" id="offline"><svg aria-hidden="true" hidden><use href="#check"/></svg><span role="status">Przygotowuję tryb offline…</span></a>
     <a class="install" href="#instalacja"><svg aria-hidden="true"><use href="#download"/></svg>Zainstaluj</a>
-    <a href="#informacje">Cele 0.4.5</a>
+    <a href="#informacje">Cele 0.5.0</a>
   </footer>
 </main>
 <template id="row">
@@ -515,16 +548,54 @@
 <dialog id="task-editor" aria-labelledby="task-editor-title">
   <h2 id="task-editor-title">Nowe zadanie</h2>
   <form id="task-form" autocomplete="off">
-    <label>Co chcesz zrobić?<textarea id="task-title" rows="2" required autofocus placeholder="Np. sprawdzić dojazd do Cisnej"></textarea></label>
-    <label>Cel<select id="task-goal"></select></label>
-    <p id="task-link-hint"></p>
-    <label>Notatka (opcjonalnie)<textarea id="task-note" rows="2"></textarea></label>
+    <label id="capture-line" hidden>Co chcesz zapamiętać?<input id="capture-text" type="text" placeholder="Wpisz jedną sprawę"></label>
+    <p id="capture-hint" hidden>Decyzję podejmiesz później w skrzynce. Wpisy pozostają w tym profilu przeglądarki. Inni użytkownicy profilu i aplikacje w tej domenie mogą mieć do nich dostęp.</p>
+    <div id="task-fields">
+      <label>Treść<textarea id="task-title" rows="2" required placeholder="Np. sprawdzić dojazd do Cisnej"></textarea></label>
+      <label><span id="decision-label">Lista</span>
+        <select id="task-list">
+          <option value="inbox">Skrzynka · zdecyduję później</option>
+          <optgroup label="Tak, wymaga działania">
+            <option value="next">Następne</option>
+            <option value="calendar">Kalendarz</option>
+            <option value="waiting">Czekam</option>
+            <option value="now">Zrobię od razu</option>
+          </optgroup>
+          <optgroup label="Nie wymaga działania">
+            <option value="reference">Materiały</option>
+            <option value="someday">Kiedyś / może</option>
+            <option value="trash">Niepotrzebne · do kosza</option>
+          </optgroup>
+        </select>
+      </label>
+      <p id="decision-hint"></p>
+      <p id="decision-warning" role="status"></p>
+      <div id="schedule-fields" hidden>
+        <label>Dzień wykonania<input id="task-day" type="date" min="0001-01-01" max="9999-12-31"></label>
+        <label>Godzina (opcjonalnie)<input id="task-time" type="time"></label>
+      </div>
+      <div id="waiting-fields" hidden>
+        <label>Na kogo lub na co czekasz?<input type="text" id="task-waiting"></label>
+        <label>Sprawdź ponownie (opcjonalnie)<input id="task-review" type="date" min="0001-01-01" max="9999-12-31"></label>
+      </div>
+      <label id="deadline-field">Termin graniczny (opcjonalnie)<input id="task-due" type="date" min="0001-01-01" max="9999-12-31"></label>
+      <label id="context-field">Konteksty (oddziel przecinkiem)<input id="task-contexts" type="text" list="known-contexts" placeholder="Np. Telefon, Dom"></label>
+      <datalist id="known-contexts"></datalist>
+      <label id="state-field">Stan<select id="task-state">
+        <option value="open">Do zrobienia</option>
+        <option value="done">Wykonane</option>
+        <option value="cancelled">Anulowane</option>
+      </select></label>
+      <label>Cel<select id="task-goal"></select></label>
+      <p id="task-link-hint"></p>
+      <label>Notatka (opcjonalnie)<textarea id="task-note" rows="2"></textarea></label>
+    </div>
     <p id="task-error" role="alert"></p>
     <div class="buttons">
       <button type="submit" class="primary" id="save-task">Dodaj zadanie</button>
       <button type="button" class="secondary" id="cancel-task">Anuluj</button>
     </div>
-    <button id="delete-task" type="button" hidden><svg aria-hidden="true"><use href="#bin"/></svg>Usuń zadanie</button>
+    <button id="delete-task" type="button" hidden><svg aria-hidden="true"><use href="#bin"/></svg><span id="delete-task-label">Do kosza</span></button>
   </form>
 </dialog>
 <dialog id="task-picker" aria-labelledby="task-picker-title">
@@ -540,12 +611,12 @@
   </form>
 </dialog>
 <dialog id="remove-task" aria-labelledby="remove-task-title">
-  <h2 id="remove-task-title">Usunąć zadanie na zawsze?</h2>
+  <h2 id="remove-task-title">Usunąć wpis na zawsze?</h2>
   <p id="task-removal"></p>
-  <p>Cel pozostanie bez zmian. Tej operacji nie można cofnąć.</p>
+  <p id="removal-hint">Cel pozostanie bez zmian. Tej operacji nie można cofnąć.</p>
   <div class="buttons">
     <button class="secondary" id="keep-task" autofocus>Anuluj</button>
-    <button id="erase-task">Usuń zadanie</button>
+    <button id="erase-task">Usuń trwale</button>
   </div>
 </dialog>
 <dialog id="comment" aria-labelledby="comment-title">

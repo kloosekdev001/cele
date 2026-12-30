@@ -1,11 +1,7 @@
+import { localDay } from './planner.js'
 const el = id => document.getElementById(id)
 const finish = el('finish')
 const reading = el('reading')
-const two = n => String(n).padStart(2,'0')
-function localDay(date) {
-  return [date.getFullYear(),two(date.getMonth()+1),two(date.getDate())].join('-')
-}
-
 export function setupReading(getState, save, openCard) {
   let session, pending = false, anchor
   function enter() {

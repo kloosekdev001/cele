@@ -1,3 +1,5 @@
+import { lists, isAction, taskDefaults } from './planner.js'
+
 export const themes = {light:'Jasny', sage:'Szałwia', sepia:'Sepia', dark:'Ciemny', oled:'OLED', system:'Systemowy'}
 export const sizes = {normal:'Zwykły', large:'Duży', larger:'Bardzo duży'}
 export const statuses = {active:'Na liście', idea:'Pomysły', later:'Odłożone', done:'Osiągnięte'}
@@ -7,7 +9,7 @@ export const prompts = {
   obstacle:'Co mi przeszkadza?',
   step:'Jaki krok mogę podjąć?'
 }
-const schema = 4
+const schema = 5
 
 function exactly(value, keys) {
   return value !== null && typeof value === 'object' && !Array.isArray(value) &&
@@ -73,16 +75,37 @@ function validateSessions(sessions) {
   }
 }
 
-function validateTasks(tasks, goals) {
+function validPlan(task) {
+  const {contexts, day, time, due, waiting, review, cancelled, trashed} = task
+  if (!option(lists,task.list) || !timestamp(task.modified) ||
+      !(trashed === null || timestamp(trashed)) || !(cancelled === null || timestamp(cancelled)) ||
+      (cancelled && task.completed) || !Array.isArray(contexts) ||
+      !contexts.every(v=>typeof v==='string' && v.trim()===v && v && !v.includes(',')) ||
+      new Set(contexts.map(v=>v.normalize().toLocaleLowerCase('pl-PL'))).size !== contexts.length) return false
+  if (!isAction(task) && (task.completed || cancelled || due)) return false
+  if (!date(day) || !date(due) || !date(review) || typeof time !== 'string' ||
+      (time && !/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(time)) || typeof waiting !== 'string') return false
+  if (task.list === 'calendar' ? !day : day || time) return false
+  return task.list === 'waiting' ? !!waiting.trim() : !waiting && !review
+}
+
+function validateTasks(tasks, goals, legacy = false) {
   const ids = new Set()
   const goalIds = new Set(goals.map(goal => goal.id))
+  const keys = ['id','title','note','goalId','created','completed']
+  if (!legacy) keys.push('modified',...Object.keys(taskDefaults))
   if (!Array.isArray(tasks) || !tasks.every(task =>
-    exactly(task, ['id','title','note','goalId','created','completed']) &&
-    uniqueId(task.id, ids) && typeof task.title === 'string' && task.title.trim() &&
+    exactly(task, keys) && uniqueId(task.id, ids) && typeof task.title === 'string' && task.title.trim() &&
     typeof task.note === 'string' && (task.goalId === null || goalIds.has(task.goalId)) &&
-    timestamp(task.created) && (task.completed === null || timestamp(task.completed)))) {
+    timestamp(task.created) && (task.completed === null || timestamp(task.completed)) &&
+    (legacy || validPlan(task)))) {
     throw new Error('Nieprawidłowe zadanie lub powiązanie z celem.')
   }
+}
+
+function migrateTasks({tasks,goals}) {
+  validateTasks(tasks,goals,true)
+  return tasks.map(task=>({...task,...taskDefaults,modified:task.completed || task.created}))
 }
 
 const oldFields = ['id','title','description','criterion','target','status','created','modified',
@@ -128,7 +151,7 @@ export async function readBackup(file) {
   try { copy = JSON.parse(await file.text()) }
   catch { throw new Error('Nie udało się odczytać pliku JSON.') }
   if (copy?.app !== 'cele') throw new Error('To nie jest kopia Cele.')
-  if (![1,2,3,schema].includes(copy.schema)) throw new Error('Ta wersja kopii nie jest obsługiwana.')
+  if (![1,2,3,4,schema].includes(copy.schema)) throw new Error('Ta wersja kopii nie jest obsługiwana.')
   const keys = ['app','schema','exportedAt','settings']
   if (copy.schema >= 2) keys.push('goals','order')
   if (copy.schema >= 3) keys.push('sessions')
@@ -141,14 +164,14 @@ export async function readBackup(file) {
   if (copy.schema === 2) return {settings:{...settings, counter:true}, ...migrateList(copy)}
   validateList(copy)
   validateSessions(sessions)
-  const tasks = copy.schema === 3 ? [] : copy.tasks
+  const tasks = copy.schema === 3 ? [] : copy.schema === 4 ? migrateTasks(copy) : copy.tasks
   validateTasks(tasks, goals)
   return {settings, goals, order, sessions, tasks}
 }
 
 export function openDatabase(onUpgrade, onDisconnect) {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open('cele', 4)
+    const req = indexedDB.open('cele', schema)
     req.onupgradeneeded = event => {
       if (event.oldVersion < 1) req.result.createObjectStore('preferences')
       if (event.oldVersion < 2) req.result.createObjectStore('lists')
@@ -163,12 +186,16 @@ export function openDatabase(onUpgrade, onDisconnect) {
           prefs.put(read.result, 'current')
         }
       }
-      if (event.oldVersion === 2 || event.oldVersion === 3) {
+      if (event.oldVersion >= 2) {
         const lists = req.transaction.objectStore('lists')
         const read = lists.get('goals')
         read.onsuccess = () => {
           if (!read.result) return
-          const upgraded = event.oldVersion === 2 ? migrateList(read.result) : {...read.result, tasks:[]}
+          const upgraded = event.oldVersion === 2 ? migrateList(read.result) :
+            {...read.result, tasks:event.oldVersion === 4 ? migrateTasks(read.result) : []}
+          validateList(upgraded)
+          validateSessions(upgraded.sessions)
+          validateTasks(upgraded.tasks,upgraded.goals)
           lists.put(upgraded, 'goals')
         }
       }

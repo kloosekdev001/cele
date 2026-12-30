@@ -26,7 +26,7 @@ export function setupGoals(getState, save) {
   let selected, editing, timer, busy = false
   let ranks = new Map()
   const reading = setupReading(getState, save, openCard)
-  const tasks = setupTasks(getState, save, openCard)
+  const tasks = setupTasks(getState, save, openCard, feedback)
   const journal = setupJournal(async (previous, comments) => {
     const next = {...previous, comments, modified:new Date().toISOString()}
     if (await change(previous,next)) {
@@ -165,7 +165,7 @@ export function setupGoals(getState, save) {
         const patch = {goals:updated, order:ids}
         // W koszu powiązanie pozostaje do przywrócenia. Dopiero trwałe usunięcie je zrywa.
         if (!next) patch.tasks = getState().tasks.map(task =>
-          task.goalId === previous.id ? {...task, goalId:null} : task)
+          task.goalId === previous.id ? {...task, goalId:null, modified:new Date().toISOString()} : task)
         return patch
       })
       if (!ok) error.textContent = el('error').textContent
@@ -268,7 +268,7 @@ export function setupGoals(getState, save) {
   el('recover').onclick = () => recover(selected)
   el('delete').onclick = () => {
     el('delete-summary').textContent = '„' + selected.title + '”. Liczba usuwanych komentarzy — ' + selected.comments.length + '. Usuniesz również historię celu. Tej operacji nie można cofnąć.'
-    if (tasks.forGoal(selected.id).length) el('delete-summary').textContent += ' Powiązane zadania pozostaną na liście bez celu.'
+    if (getState().tasks.some(task=>task.goalId===selected.id)) el('delete-summary').textContent += ' Powiązane zadania pozostaną na liście bez celu.'
     el('permanent').showModal()
   }
   el('keep').onclick = () => el('permanent').close()
@@ -423,5 +423,5 @@ export function setupGoals(getState, save) {
       else move(goal,index)
     }
   }
-  return {render, dirty, reading}
+  return {render, dirty, reading, tasks}
 }

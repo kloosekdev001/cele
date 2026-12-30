@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 0.5.0 – Skrzynka i plan dnia
+
+- Plus na górnym pasku dodaje sprawę do skrzynki z dowolnego ekranu. W skrzynce najstarsze sprawy są na początku. Każdą możesz wykonać od razu, zaplanować, przekazać do „Czekam”, zachować na później, zapisać jako materiał lub przenieść do kosza.
+- „Dzisiaj” pokazuje zaległości, plan dnia, terminy i oczekiwania do sprawdzenia. Wpis spełniający kilka kryteriów pojawia się raz. Kalendarz obsługuje daty z godziną i bez niej.
+- „Następne” umożliwiają filtrowanie po własnych kontekstach. Zadania można anulować, wznawiać i przywracać z kosza. Wykonanie zadania zachowuje listę i cel.
+- Aktualizacja oraz import z 0.4.5 zachowują dotychczasowe zadania i przypisania. Nowe kopie wymagają wersji co najmniej 0.5.0. [Przewodnik po skrzynce i planowaniu](docs/przewodnik.md#jak-uporządkować-skrzynkę).
+
 ## 0.4.5 – Zadania powiązane z celami
 
 - Na karcie celu możesz dodać nowe zadanie lub przypiąć istniejące. Widzisz też, ile zadań udało się wykonać. O osiągnięciu celu decydujesz samodzielnie.

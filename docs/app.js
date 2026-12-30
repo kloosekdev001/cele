@@ -9,6 +9,7 @@ let dateTimer
 function showDate() {
   clearTimeout(dateTimer)
   goals.reading.counter()
+  goals.tasks.tick()
   const date = new Date()
   el('today').textContent = date.toLocaleDateString('pl-PL', {weekday:'long', day:'numeric', month:'long'})
   el('today').dateTime = date.toISOString()
@@ -51,6 +52,7 @@ function renderRoute() {
   }
   for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close()
   el('feedback').hidden = true
+  el('task-result').textContent = ''
   for (const node of pages) node.hidden = node !== page
   for (const link of document.querySelectorAll('nav a, #menu a')) {
     if (link.hash === '#' + page.id) link.setAttribute('aria-current', 'page')
@@ -166,7 +168,7 @@ for (const [value, symbol] of Object.entries(themeIcons)) {
 
 let db, opening, state, pending, outdated = false
 const dialog = el('confirm')
-const controls = document.querySelectorAll('[data-add], #add-task, #first-task, #group, #query, #ustawienia input, [data-choice], [data-export], #choose, #restore')
+const controls = document.querySelectorAll('[data-add], #add-task, #first-task, #capture, #group, #query, #ustawienia input, [data-choice], [data-export], #choose, #restore')
 const lock = locked => controls.forEach(node => { node.disabled = locked })
 function showError(message) {
   if (message && menu.open) menu.close()
@@ -299,9 +301,9 @@ el('file').onchange = async event => {
     const {settings,goals} = pending
     el('confirm-title').textContent = goals ? 'Zastąpić wszystkie dane?' : 'Zastąpić ustawienia?'
     const counts = goals
-      ? 'Kopia zastąpi wszystkie obecne cele (' + state.goals.length + ') i zadania (' + state.tasks.length +
+      ? 'Kopia zastąpi wszystkie obecne cele (' + state.goals.length + ') i sprawy (' + state.tasks.length +
         '). Cele w kopii — ' + goals.length + ', w tym w koszu — ' + goals.filter(g => g.trashed).length +
-        '. Zadania w kopii — ' + pending.tasks.length + '. ' +
+        '. Sprawy w kopii (w tym skrzynka, materiały i kosz) — ' + pending.tasks.length + '. ' +
         (state.tasks.length && !pending.tasks.length ? 'Ta kopia usunie wszystkie obecne zadania i ich powiązania. ' : '')
       : 'Kopia z wersji 0.1. Twoje wpisy pozostaną bez zmian. '
     const details = goals ? 'Komentarze — ' + goals.reduce((n,g) => n + g.comments.length,0) +
@@ -320,6 +322,7 @@ el('restore').onclick = async () => {
     if (copy.goals) {
       el('group').value = 'active'
       el('group').onchange()
+      goals.tasks.selectView('all')
     }
     el('result').textContent = 'Przywrócono dane z pliku.'
   }

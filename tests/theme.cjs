@@ -66,6 +66,7 @@ module.exports = async function theme(url, serverOnline) {
     await check('sage','sage')
     await p.goto(url+'#kopia')
     await p.setInputFiles('#file',{name:'cele.json',mimeType:'application/json',buffer:data})
+    await p.waitForSelector('#confirm[open]')
     assert.match(await p.textContent('#summary'),/Systemowy/)
     await p.tap('#restore')
     await check('system','dark')
