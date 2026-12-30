@@ -47,7 +47,7 @@ button, .primary, .secondary, nav a {
   min-height:44px; border:0; border-radius:12px; color:inherit; background:none; text-decoration:none;
   display:inline-flex; align-items:center; justify-content:center; gap:9px; max-width:100%;
 }
-button:disabled { opacity:.55; cursor:wait }
+button:disabled, button[aria-disabled="true"] { opacity:.55; cursor:wait }
 :focus-visible { outline:3px solid var(--warm); outline-offset:4px }
 h1:focus { outline:none }
 h1, h2, p { margin:0 }
@@ -96,6 +96,9 @@ h1+p { margin-top:12px }
 .primary { background:var(--accent); color:var(--contrast); padding:12px 18px }
 .secondary, .notice { color:var(--warm); background:var(--peach) }
 .notice { padding:16px; border-radius:16px; margin-bottom:18px }
+main:has(#instalacja:not([hidden])) #update, #update-note:empty { display:none }
+#check-update { width:100%; padding:12px 18px }
+#update-note { color:var(--ink) }
 .notice button { text-decoration:underline }
 dialog { width:min(92%,460px); margin:auto }
 dialog::backdrop { background:#15151277 }
@@ -210,7 +213,7 @@ dialog .spread { gap:8px }
 #choices button { justify-content:start; text-align:left }
 #moves { display:flex; flex-wrap:wrap; justify-content:space-between }
 #moves button { padding:8px }
-#moves button:disabled { cursor:default; opacity:.42 }
+#moves button:disabled, button[aria-disabled="true"] { cursor:default; opacity:.42 }
 #goal-info p, #goal-title, #reading p { white-space:pre-wrap }
 #goal-info b { display:block; margin-top:14px; font-size:.91rem }
 #goal-info p { margin-top:4px }

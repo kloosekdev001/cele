@@ -3,7 +3,8 @@ export function setupPwa(dirty) {
   const install = el('install-now')
   let promptEvent
   function installed() {
-    el('install-title').textContent = 'Cele są zainstalowane'
+    el('install-guide').hidden = true
+    el('version-label').textContent = 'Zainstalowana wersja'
     document.querySelector('.install').hidden = true
     install.hidden = true
   }
@@ -35,13 +36,17 @@ export function setupPwa(dirty) {
     return
   }
   let registration
+  function activateUpdate() {
+    if (registration.waiting) registration.waiting.postMessage('activate')
+    else location.reload()
+  }
   function offerUpdate() {
     el('update').hidden = false
-    note.textContent = 'Nowa wersja jest gotowa.'
-    el('refresh').onclick = () => {
-      if (registration.waiting) registration.waiting.postMessage('activate')
-      else location.reload()
-    }
+    el('refresh').onclick = activateUpdate
+    // Na ekranie aktualizacji zachowaj położenie i fokus tego samego przycisku.
+    check.textContent = 'Zaktualizuj teraz'
+    check.className = 'primary'
+    note.textContent = 'Nowa wersja jest gotowa do zainstalowania.'
   }
   let controlled = !!navigator.serviceWorker.controller
   navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -82,15 +87,17 @@ export function setupPwa(dirty) {
     offline.querySelector('svg').removeAttribute('hidden')
   }
   check.onclick = async () => {
-    check.disabled = true
+    if (check.hasAttribute('aria-disabled')) return
+    if (!el('update').hidden) return activateUpdate()
+    check.setAttribute('aria-disabled','true')
     note.textContent = 'Sprawdzam…'
     try {
       if (!registration?.active) await register()
       await registration.update()
-      if (registration.waiting) offerUpdate()
+      if (registration.waiting || !el('update').hidden) offerUpdate()
       else note.textContent = registration.installing ? 'Pobieram aktualizację…' : 'Masz aktualną wersję.'
     } catch { note.textContent = 'Nie udało się sprawdzić aktualizacji. Połącz się z siecią i spróbuj ponownie.' }
-    finally { check.disabled = false }
+    finally { check.removeAttribute('aria-disabled') }
   }
   register().catch(unavailable)
 }

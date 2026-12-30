@@ -13,9 +13,15 @@ Bezpłatna aplikacja do prywatnego planowania. Działa bez konta i po pobraniu z
 5. Otwórz cel. W **Komentarzach** dodaj prywatną notatkę, w **Analizie** zapisz, co się zmieniło, co Ci przeszkadza lub jaki krok możesz podjąć. **Historia** pokazuje wcześniejsze wersje celu, zmiany stanu i komentarze. Wyszukiwarka obejmuje treść komentarzy.
 6. Wybierz **Przeczytaj listę**. Podczas czytania możesz otworzyć kartę celu i wrócić w to samo miejsce. Dopiero **Kończę przegląd** zapisuje sesję. Licznik zaczyna nowy dzień o lokalnej północy. Możesz go ukryć w menu **Wygląd i ustawienia**. Aplikacja nadal zapisuje zakończone sesje.
 
-Aktualizacja z 0.2 zachowuje cele, ich kolejność, daty osiągnięć i wygląd. Historia poprzednich wersji celu zaczyna się od pierwszej edycji w 0.3. Jeśli w stopce nadal widzisz starszą wersję, wybierz **Instalacja i aktualizacje** → **Sprawdź aktualizacje** → **Zaktualizuj teraz**.
+Aktualizacja z 0.2 zachowuje cele, ich kolejność, daty osiągnięć i wygląd. Historia poprzednich wersji celu zaczyna się od pierwszej edycji w 0.3.
 
 „Zadania i projekty” to nadal przykładowe dane, które resetują się po odświeżeniu.
+
+### Aktualizowanie aplikacji
+
+W menu wybierz **Instalacja i aktualizacje**. Od wersji 0.3.1 po wybraniu **Sprawdź aktualizacje** ten sam przycisk zmieni się w **Zaktualizuj teraz**, gdy nowe wydanie będzie gotowe. Stuknij go ponownie. Wersję aplikacji sprawdzisz także w stopce.
+
+**Jeśli masz jeszcze 0.3 lub starszą wersję**, po sprawdzeniu aktualizacji przewiń na samą górę ekranu i tam wybierz **Zaktualizuj teraz**. Nie usuwaj aplikacji ani danych przeglądarki.
 
 ![Widok główny Cele w wersji 0.3](docs/ekran.webp)
 
@@ -43,6 +49,8 @@ Do sprawdzenia lokalnego można użyć `python3 -m http.server 8080 --bind 127.0
 ## Testy
 
 Uruchom `node tests/cele.cjs` z katalogu głównego w środowisku z Node.js, pakietem `playwright` oraz Chromium. Domyślna ścieżka to `/usr/bin/chromium`. Można ją zmienić zmienną `CHROMIUM`. Test korzysta z tymczasowego profilu i lokalnego serwera pod ścieżką `/cele/`. Obejmuje kryteria instalowalności w Chromium, migrację z 0.1 i 0.2, import kopii z 0.1–0.3, awarie, edycję, wyszukiwanie, kosz, komentarze, historię, analizę i przegląd przez północ w strefie Europe/Warsaw. Sprawdza też przeciąganie symulowanym dotykiem i myszą, obsługę klawiaturą, odłączenie sieci i aktualizacje. Faktyczna instalacja i uruchomienie z ikony wymagają oddzielnej próby na urządzeniach.
+
+Test aktualizacji w symulowanym trybie samodzielnym uruchom poleceniem `node tests/cele.cjs --updates`. Dodaj `--webkit`, aby użyć silnika WebKit z Playwright. Test sprawdza położenie przycisku na ekranie 360 × 620, ochronę niezapisanego szkicu i ponowne otwarcie aplikacji po odłączeniu serwera.
 
 ## Prywatność i warunki korzystania
 

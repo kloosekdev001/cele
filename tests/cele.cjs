@@ -7,8 +7,10 @@ const { chromium } = require('playwright')
 
 const root = path.resolve('docs')
 const baseVersion = fs.readFileSync('docs/sw.js','utf8').match(/cacheName = prefix \+ '([^']+)'/)[1]
+assert(fs.readFileSync('docs/index.html','utf8').includes('id="app-version">' + baseVersion + '<'))
 let version = baseVersion, broken = false
 const server = http.createServer((req, res) => {
+  if (version === null) return req.destroy()
   const name = new URL(req.url,'http://localhost').pathname
   const file = path.resolve(root, name.slice('/cele/'.length) || 'index.html')
   if (!name.startsWith('/cele/') || !file.startsWith(root + '/') || !fs.existsSync(file) ||
@@ -20,12 +22,17 @@ const server = http.createServer((req, res) => {
     png:'image/png', svg:'image/svg+xml', webp:'image/webp', webmanifest:'application/manifest+json'}
   res.setHeader('content-type', types[file.split('.').pop()] || 'text/plain')
   res.setHeader('cache-control','no-store')
-  res.end(file.endsWith('sw.js') ? fs.readFileSync(file,'utf8').replace(baseVersion, version) : fs.readFileSync(file))
+  if (/\/(sw\.js|index\.html)$/.test(file)) {
+    res.end(fs.readFileSync(file,'utf8').replaceAll(baseVersion, version))
+  } else res.end(fs.readFileSync(file))
 })
 
 async function run() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
   const url = 'http://127.0.0.1:' + server.address().port + '/cele/'
+  if (process.argv.includes('--updates')) {
+    return require('./updates.cjs')(url, value => {version = value})
+  }
   const context = await chromium.launchPersistentContext('', {executablePath:process.env.CHROMIUM || '/usr/bin/chromium',viewport:{width:1280,height:840}})
   try {
     const p = await context.newPage()
@@ -164,15 +171,18 @@ async function run() {
     console.log('Przykłady i wznowienie bez sieci OK')
     await context.setOffline(false)
     await navigate('instalacja')
-    version = 'test-ok'
-    await p.click('#check-update')
-    await see('#refresh')
-    await Promise.all([p.waitForEvent('load'),p.click('#refresh')])
+    version = '8.0.1'
+    await p.focus('#check-update')
+    await p.keyboard.press('Enter')
+    await see('#check-update.primary:not([aria-disabled])')
+    assert.equal(await p.isVisible('#refresh'),false)
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'check-update')
+    await Promise.all([p.waitForEvent('load'),p.keyboard.press('Enter')])
     await ready()
     await theme('sage')
     assert.equal(await p.evaluate(()=>localStorage.getItem('fiszka-theme')),'dark')
-    assert.deepEqual((await p.evaluate(()=>caches.keys())).sort(),['cele-assets-test-ok','fiszka-offline-test'])
-    version = 'test-broken'
+    assert.deepEqual((await p.evaluate(()=>caches.keys())).sort(),['cele-assets-8.0.1','fiszka-offline-test'])
+    version = '8.0.2'
     broken = true
     await p.click('#check-update')
     await p.waitForFunction(()=>document.querySelector('#update-note').textContent.includes('Nie pobrano'))
@@ -180,7 +190,7 @@ async function run() {
     await p.reload()
     await ready()
     await theme('sage')
-    assert(await p.evaluate(()=>caches.has('cele-assets-test-ok')))
+    assert(await p.evaluate(()=>caches.has('cele-assets-8.0.1')))
     assert.deepEqual(errors,[])
     console.log('Aktualizacja, zachowanie danych, oddzielenie Fiszki i przerwane pobieranie OK')
   } finally { await context.close() }

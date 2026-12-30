@@ -1,5 +1,10 @@
 # Historia zmian
 
+## 0.3.1 – Aktualizacja w jednym miejscu
+
+- Na ekranie „Instalacja i aktualizacje” przycisk „Sprawdź aktualizacje” zmienia się w „Zaktualizuj teraz”. Zachowuje miejsce na ekranie i fokus klawiatury.
+- Numer wersji i przycisk są na początku ekranu. Aplikacja otwarta z ikony ukrywa instrukcję instalacji.
+
 ## 0.3 – Przeglądy, komentarze i historia
 
 - Dodano zakończenie przeglądu, powrót do miejsca czytania i opcjonalny dzienny licznik z godzinami zakończenia.

@@ -187,23 +187,23 @@
   <section id="instalacja" hidden>
     <h1 tabindex="-1">Instalacja i aktualizacje</h1>
     <div class="paper stack">
-      <h2 id="install-title">Dodaj Cele do ekranu głównego</h2>
+      <h2><span id="version-label">Wersja</span> <span id="app-version">0.3.1</span></h2>
+      <button id="check-update" class="secondary" aria-describedby="update-note">Sprawdź aktualizacje</button>
+      <div role="status" id="update-note"></div>
+      <p>Aktualizacja zachowuje wpisy. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline” w stopce.</p>
+    </div>
+    <div class="paper stack" id="install-guide">
+      <h2>Dodaj Cele do ekranu głównego</h2>
       <button id="install-now" class="primary" hidden>Zainstaluj aplikację</button>
       <p><b>Android</b> — otwórz stronę w Chrome. W menu wybierz „Dodaj do ekranu głównego” i potwierdź instalację.</p>
       <p><b>iPhone lub iPad</b> — otwórz stronę w Safari. Wybierz „Udostępnij”, „Do ekranu początkowego”, a potem „Dodaj”.</p>
       <p><b>Komputer</b> — w Chrome lub Edge użyj ikony instalacji w pasku adresu, jeśli jest dostępna.</p>
     </div>
-    <div class="paper stack">
-      <h2>Wersja 0.3</h2>
-      <p>Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline” na dole ekranu. Aktualizacje zachowują dane.</p>
-      <button id="check-update" class="secondary">Sprawdź aktualizacje</button>
-      <div role="status" id="update-note"></div>
-    </div>
   </section>
   <section id="informacje" hidden>
     <h1 tabindex="-1">O aplikacji Cele</h1>
     <div class="paper stack">
-      <h2>Wersja próbna 0.3</h2>
+      <h2>Wersja próbna 0.3.1</h2>
       <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. Moduł „Zadania i projekty” zawiera na razie przykłady.</p>
       <p>Dane pozostają w profilu przeglądarki. Skrypty innych aplikacji w tej samej domenie mogą mieć do nich dostęp. Zachowaj kopię przed zmianą urządzenia lub przeglądarki.</p>
       <p>Autor — Kloosek. Aplikacja jest bezpłatna do prywatnego, niekomercyjnego planowania.</p>
@@ -213,7 +213,7 @@
   </section>
   <footer class="spread">
     <a href="#instalacja" id="offline"><svg aria-hidden="true" hidden><use href="#check"/></svg><span role="status">Przygotowuję tryb offline…</span></a>
-    <a href="#informacje">Cele 0.3</a>
+    <a href="#informacje">Cele 0.3.1</a>
   </footer>
 </main>
 <template id="row">
