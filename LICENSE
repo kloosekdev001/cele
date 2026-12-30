@@ -1,0 +1,57 @@
+CELE — LICENCJA NA PRYWATNY UŻYTEK NIEKOMERCYJNY
+
+Copyright © 2026 Kloosek (kloosekdev001)
+Wszelkie prawa zastrzeżone z uwzględnieniem poniższych postanowień.
+
+1. Przedmiot i zakres
+
+Kloosek udziela osobie fizycznej bezpłatnej, niewyłącznej i nieprzenoszalnej
+licencji na korzystanie z aplikacji Cele do własnego, prywatnego
+i niekomercyjnego planowania. Licencja obowiązuje na całym świecie,
+na czas nieoznaczony, bez prawa udzielania sublicencji.
+
+Licencja obejmuje aplikację Cele, jej kod, interfejs, makiety, dokumentację,
+przykłady i narzędzia w zakresie praw przysługujących Klooskowi.
+
+2. Dozwolone korzystanie
+
+W ramach prywatnego użytku niekomercyjnego możesz bezpłatnie
+
+a) przeglądać dokumentację i makiety, otwierać i uruchamiać oficjalną
+   aplikację w przeglądarce, instalować ją na swoich urządzeniach jako
+   PWA, aktualizować i korzystać z niej offline,
+b) wykonywać kopie techniczne niezbędne do tych czynności,
+c) tworzyć, edytować i porządkować własne cele, komentarze, projekty,
+   zadania i inne wpisy za pomocą funkcji aplikacji,
+d) eksportować, kopiować, przenosić i przywracać własne dane,
+e) wysyłać innym linki i kody QR prowadzące do oficjalnej aplikacji
+   oraz przekazywać własne materiały, do których masz takie prawa.
+
+3. Ograniczenia
+
+Korzystanie poza zakresem punktu 2 wymaga uprzedniej, wyraźnej zgody
+autora w zakresie jego praw, z zastrzeżeniem punktu 4. Dotyczy to
+w szczególności wykorzystywania aplikacji komercyjnie, zawodowo lub
+instytucjonalnie, kopiowania kodu lub materiałów, wprowadzania zmian
+programistycznych, tworzenia i rozpowszechniania przeróbek, włączania
+kodu do innych projektów, publikowania kopii, udostępniania aplikacji
+na własnych serwerach i osadzania jej w innych usługach. Ograniczenia
+obejmują także bezpłatne kopie i zmiany na własny użytek.
+
+Publiczna dostępność repozytorium i funkcje eksportu danych nie rozszerzają
+licencji. Kontakt z autorem przez https://github.com/kloosekdev001.
+
+4. Prawa zachowane i odrębne warunki
+
+Niniejsze warunki nie ograniczają uprawnień, których nie można wyłączyć
+umową, w tym wynikających z bezwzględnie obowiązujących przepisów
+o programach komputerowych (w Polsce w szczególności art. 75 ust. 2 i 3
+oraz art. 76 ustawy o prawie autorskim i prawach pokrewnych). Zachowane
+są również prawa przyznane odrębnie, w tym w warunkach korzystania
+z GitHuba dotyczących przeglądania publicznego repozytorium i tworzenia
+jego kopii w ramach funkcji fork na tej platformie.
+
+Krój Inter jest objęty własną licencją SIL Open Font License 1.1
+(docs/font/OFL.txt). Niniejsze warunki nie nakładają na niego ograniczeń.
+Zachowujesz prawa do swoich wpisów. Licencja nie obejmuje samych faktów,
+cudzych utworów ani elementów pozostających w domenie publicznej.

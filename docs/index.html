@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cele – projekt pierwszego modułu</title>
+  <meta name="description" content="Projekt aplikacji Cele. Zobacz, jak będzie wyglądać lista marzeń, karta celu i codzienne czytanie.">
+  <link rel="stylesheet" href="makiety.css">
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="sun" viewBox="0 0 32 32">
+      <path d="M8 20a8 8 0 0 1 16 0M3 20h26M8 25h16M16 3v4M5 8l3 3m16 0 3-3M2 14l2 1m24 0 2-1"/>
+    </symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="pines" viewBox="0 0 30 55">
+      <path d="M15 0 6 23h4L3 36h5L0 49h13v6h4v-6h13l-8-13h5l-7-13h4Z"/>
+    </symbol>
+  </defs>
+</svg>
+<header><div class="wrap">
+  <strong class="brand"><svg aria-hidden="true"><use href="#sun"/></svg>Cele</strong>
+  <a href="https://github.com/kloosekdev001/cele">Repozytorium ↗</a>
+</div></header>
+<main class="wrap">
+  <h1>Marzenia i cele</h1>
+  <p>Trzy makiety pierwszego modułu. Pokazują przykładowe dane, a przyciski są częścią ilustracji.</p>
+  <div class="views">
+    <section>
+      <h2>01 &nbsp; Moja lista</h2>
+      <div class="screen">
+        <div class="bar"><svg aria-hidden="true"><use href="#back"/></svg>Marzenia i cele<svg aria-hidden="true"><use href="#search"/></svg></div>
+        <div class="inside">
+          <div class="row"><b>Na liście (5) ﹀</b><span class="action">＋ Dodaj</span></div>
+          <div class="paper">
+            <ol>
+              <li>Przejść z plecakiem przez Bieszczady</li>
+              <li>Swobodnie rozmawiać po włosku</li>
+              <li>Nauczyć się piec chleb na zakwasie</li>
+              <li>Założyć ogród na balkonie</li>
+              <li>Nagrać opowieści babci</li>
+            </ol>
+          </div>
+          <span class="cta"><svg aria-hidden="true"><use href="#book"/></svg>Przeczytaj listę</span>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>02 &nbsp; Karta celu</h2>
+      <div class="screen">
+        <div class="bar"><svg aria-hidden="true"><use href="#back"/></svg>Mój cel<span class="edit">Edytuj</span></div>
+        <div class="inside">
+          <div class="paper detail">
+            <svg class="art" viewBox="0 0 320 110" aria-label="Panorama Bieszczad o wschodzie słońca" role="img">
+              <rect width="320" height="110" fill="#f2e4d7"/>
+              <circle cx="220" cy="39" r="24" fill="#e9b179"/>
+              <path d="M0 50 42 21 68 36 83 33 133 63 196 43 219 52 274 30 320 51V110H0" fill="#d2b59b"/>
+              <path d="M0 61 48 46 72 56 105 40 127 45 172 64 238 48 253 52 320 38V110H0" fill="#a2aaa0"/>
+              <path d="M0 55Q59 51 142 84Q194 70 245 68L320 49V110H0" fill="#6c8c7d"/>
+              <path d="M0 69 Q81 67 193 110H0M320 65Q208 80 153 110H320" fill="#3c6356"/>
+              <g fill="#2c5146">
+                <use href="#pines" x="-4" y="34" width="32" height="68"/>
+                <use href="#pines" x="21" y="48" width="24" height="54"/>
+                <use href="#pines" x="40" y="62" width="22" height="42"/>
+                <use href="#pines" x="282" y="56" width="22" height="56"/>
+                <use href="#pines" x="298" y="34" width="32" height="76"/>
+              </g>
+              <path d="M0 88Q62 75 172 110H0M320 82Q269 76 211 110H320" fill="#2c5146"/>
+              <path d="M123 18q5-1 7 3 2-4 7-4m12 10q4 0 6 3 1-3 5-4" stroke="#674d37" stroke-width="1.6" fill="none"/>
+            </svg>
+            <div class="pad">
+              <small>Na liście · Pozycja 1 z 5</small>
+              <h3>Przejść z plecakiem przez Bieszczady</h3>
+              <b>Po czym poznam, że się udało?</b>
+              <p>Przejdę z Cisnej do Wołosatego w cztery dni.</p>
+            </div>
+          </div>
+          <div class="row"><b>Historia</b><span class="edit">＋ Komentarz</span></div>
+          <div class="paper note"><small>12 maja · Komentarz</small><p>Wolę wrzesień. Na szlakach będzie już spokojniej.</p></div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>03 &nbsp; Codzienne czytanie</h2>
+      <div class="screen">
+        <div class="bar"><svg aria-hidden="true"><use href="#back"/></svg>Czytanie<span class="counter">Dziś 1 z 3</span></div>
+        <div class="inside">
+          <div class="paper read">
+            <svg aria-hidden="true"><use href="#sun"/></svg>
+            <p>Przejść z plecakiem przez Bieszczady</p>
+            <p>Swobodnie rozmawiać po włosku</p>
+            <p>Nauczyć się piec chleb na zakwasie</p>
+            <p>Założyć ogród na balkonie</p>
+            <p>Nagrać opowieści babci</p>
+          </div>
+          <span class="cta">Kończę przegląd</span>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer><a href="https://github.com/kloosekdev001/cele/blob/main/docs/marzenia.md">Jak będzie działać moduł ↗</a>
+  <a href="https://github.com/kloosekdev001/cele/blob/main/ROADMAP.md">Plan wydań ↗</a></footer>
+</main>
+</body></html>
