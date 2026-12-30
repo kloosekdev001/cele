@@ -220,7 +220,7 @@ for (const [value, symbol] of Object.entries(themeIcons)) {
 
 let db, opening, state, pending, outdated = false
 const dialog = el('confirm')
-const controls = document.querySelectorAll('[data-new-note], [data-new-list], #note-query, #task-view, #task-tools input, #task-tools select, #task-tools button, #global-query, [data-add], [data-planning], #add-task, #first-task, #capture, #group, #query, #ustawienia input, [data-choice], [data-export], #choose, #restore')
+const controls = document.querySelectorAll('#practice-note, [data-new-note], [data-new-list], #note-query, #task-view, #task-tools input, #task-tools select, #task-tools button, #global-query, [data-add], [data-planning], #add-task, #first-task, #capture, #group, #query, #ustawienia input, [data-choice], [data-export], #choose, #restore')
 const lock = locked => controls.forEach(node => { node.disabled = locked })
 function showError(message) {
   if (message) {
@@ -328,9 +328,22 @@ function syncSystemTheme() {
 if (systemDark.addEventListener) systemDark.addEventListener('change', syncSystemTheme)
 else systemDark.addListener(syncSystemTheme)
 
+// Skróty ćwiczenia otwierają te same formularze co zwykłe wpisy.
+function renderPractice() {
+  const button = el('practice-note')
+  if (!button) return
+  const note = state.notes[0]
+  button.textContent = note ? msg('Otwórz notatkę') : msg('Dodaj notatkę')
+  button.onclick = ()=>notebook.openNote(note)
+  const garden = state.goals.find(g=>g.id==='g1' && !g.trashed)
+  el('practice-goal').disabled = !garden
+  el('practice-goal').onclick = ()=>goals.openCard(garden,false)
+}
+
 function paint() {
   goals.render()
   notebook.render()
+  if (trial) renderPractice()
   const { theme, size } = state.settings
   applyTheme(theme)
   document.documentElement.dataset.size = size

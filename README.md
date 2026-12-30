@@ -14,7 +14,10 @@ Pomysł na prywatną listę marzeń i regularne czytanie pochodzi z „It Works!
 
 W menu wybierz **Samouczek i pomoc**. U góry możesz od razu wybrać **Cele i zadania** lub **Notatki i zakupy**. Każdy temat ma pięć kroków i działa offline po pobraniu aplikacji. Przyciski **Dalej** i **Wstecz** prowadzą między krokami. W ostatnim kroku wybierz **Zakończ samouczek**.
 
-## Nowości w wersji próbnej 0.11.1
+## Nowości w wersji 0.11.2
+
+- W trybie próbnym wybierz **Wyjdź z trybu próbnego** u góry ekranu lub w menu. Wrócisz do zwykłej aplikacji. Wpisy z ćwiczenia znikną.
+- [Przećwicz zamianę notatki w zadania lub zakupy](https://kloosekdev001.github.io/cele/proba.html?practice=organize&lang=pl). Zapisz „Bazylia”, dodaj „Mięta” i powiąż wynik z celem „Założyć ogród na balkonie”. Wybierz **Sprawdź cel**, żeby zobaczyć efekt.
 
 - Na telefonie górny pasek i rozwijane menu mają dodatkowe 12 px odstępu od paska systemowego. Po obróceniu ekranu uwzględniają boczne wycięcie.
 

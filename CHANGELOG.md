@@ -1,5 +1,11 @@
 # Historia zmian
 
+## 0.11.2 – Wyjście z próby i ćwiczenie z szybką notatką
+
+- W każdej próbie przycisk **Wyjdź z trybu próbnego** jest widoczny nad instrukcją i w menu. Otwiera zwykły ekran główny bez przenoszenia fikcyjnych wpisów. Wyjście jest dostępne także przy błędzie ładowania próby.
+- W temacie **Notatki i zakupy** dodaliśmy ćwiczenie **Od szybkiej notatki do celu**. Można utworzyć dwa zadania albo listę zakupów, a potem sprawdzić wynik na karcie przykładowego celu. Instrukcję można rozwinąć również w edytorze notatki.
+- Oba języki działają offline po pobraniu aktualizacji. Schemat danych i kopii pozostaje w wersji 9.
+
 ## 0.11.1 – Górny pasek na iPhonie
 
 - Nazwa aplikacji, skróty i rozwijane menu na telefonie mają dodatkowe 12 px odstępu od obszaru systemowego. Aplikacja uwzględnia większy z bieżącego i maksymalnego odstępu podawanego przez przeglądarkę.

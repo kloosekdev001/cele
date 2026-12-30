@@ -460,5 +460,5 @@ export function setupGoals(getState, save, notebook) {
       else move(goal,index)
     }
   }
-  return {render, dirty, reading, tasks}
+  return {render, dirty, reading, tasks, openCard}
 }

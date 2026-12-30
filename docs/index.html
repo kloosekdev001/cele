@@ -431,7 +431,7 @@
   <section id="instalacja" hidden>
     <h1 tabindex="-1">Instalacja i aktualizacje</h1>
     <div class="paper stack" id="updates">
-      <h2><span id="version-label">Wersja</span> <span id="app-version">0.11.1</span></h2>
+      <h2><span id="version-label">Wersja</span> <span id="app-version">0.11.2</span></h2>
       <button id="check-update" class="secondary" aria-describedby="update-note">Sprawdź aktualizacje</button>
       <div role="status" id="update-note"></div>
       <p>Aktualizacja zachowuje wpisy. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline” w stopce.</p>
@@ -543,6 +543,7 @@
           <p>Otwórz zapisaną notatkę i uzupełnij tekst. W polu „Co chcesz zrobić?” wybierz „Utwórz jedno zadanie” lub „Podziel na zadania”. Wybierz „Następne” albo „Skrzynka” i opcjonalnie wskaż cel.</p>
           <p>Do zakupów wybierz „Utwórz listę zakupów” lub „Dopisz do listy zakupów”. Przy podziale każdy niepusty wiersz tworzy jedno zadanie lub produkt. Sprawdź liczbę pozycji przed zapisem.</p>
           <p>Opcja „Zachowaj notatkę” jest domyślnie zaznaczona. Wolna notatka połączy się z jednym zadaniem lub listą. Przy kilku zadaniach pozostanie osobno. Jeśli odznaczysz tę opcję, po udanym zapisie pozostanie tylko wynik.</p>
+          <a data-organize class="study" href="proba.html?practice=organize" target="_blank" rel="noopener">Przećwicz zamianę notatki w nowej karcie</a>
         </details>
         <details>
           <summary>Jak odpiąć lub usunąć notatkę?</summary>
@@ -605,7 +606,22 @@
       </article>
       <article data-notebook hidden>
         <h3 tabindex="-1">Przećwicz na fikcyjnych danych</h3>
-        <p>W trybie próbnym możesz wykonać te kroki bez zmieniania własnych wpisów. Odświeżenie karty próbnej usuwa wyniki ćwiczenia.</p>
+        <p>W trybie próbnym możesz wykonać te kroki bez zmieniania własnych wpisów. Po ćwiczeniu wybierz „Wyjdź z trybu próbnego”. Wpisy próbne znikną.</p>
+        <div class="example practice-card">
+          <h4>Od szybkiej notatki do celu</h4>
+          <ol id="organize-exercise">
+            <li>Wybierz „Dodaj notatkę”. Wpisz „Bazylia” i stuknij „Zapisz notatkę”.</li>
+            <li>Wybierz „Otwórz notatkę”. Dopisz „Mięta” w drugim wierszu. W polu „Co chcesz zrobić?” wybierz jeden z dwóch wariantów.
+              <ul>
+                <li><b>Zadania</b> — zmień wiersze na „Posadzić bazylię” i „Posadzić miętę”. Wybierz „Podziel na zadania”, pozostaw „Następne” i wskaż cel „Założyć ogród na balkonie”. Stuknij „Utwórz zadania”.</li>
+                <li><b>Zakupy</b> — zostaw nazwy ziół. Wybierz „Utwórz listę zakupów” i nazwij ją „Zioła”. W polu „Powiązanie listy” wybierz „Cel” → „Założyć ogród na balkonie”. Stuknij „Utwórz listę”.</li>
+              </ul>
+            </li>
+            <li>Wybierz „Sprawdź cel”. Na karcie ogrodu odszukaj dwa nowe zadania lub otwórz listę „Zioła” i sprawdź oba produkty.</li>
+          </ol>
+          <a id="lesson-organize" data-organize class="primary" href="proba.html?practice=organize" target="_blank" rel="noopener">Przećwicz zamianę notatki w nowej karcie</a>
+        </div>
+        <h4>Przypinanie notatki i odhaczanie zakupów</h4>
         <ol class="example" id="notebook-exercise">
           <li>Stuknij plus przy „Notatkach”. Wpisz „Słońce po południu”. Wybierz „Powiązanie” → „Zadanie” → „Wybrać nasiona ziół”. Zapisz notatkę i sprawdź w „Notatkach”, czy widzisz pod nią nazwę zadania.</li>
           <li>Wróć na ekran główny. Stuknij plus przy „Zakupach”. Nazwij listę „Balkon”. Wpisz „Ziemia” i stuknij „Dodaj”. Tak samo dodaj „Doniczki”.</li>
@@ -736,7 +752,7 @@
   <section id="informacje" hidden>
     <h1 tabindex="-1">O aplikacji Cele</h1>
     <div class="paper stack">
-      <h2><span>Wersja próbna</span> 0.11.1</h2>
+      <h2><span>Wersja beta</span> 0.11.2</h2>
       <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. W „Moich zadaniach” możesz zebrać sprawy w skrzynce, przypisać działania do celów i zaplanować dzień. Plus na górnym pasku dodaje sprawę do skrzynki. Na karcie celu zaplanujesz projekt i sprawdzisz postępy. Wyszukiwarka obejmuje też notatki i listy zakupów. Na długich listach możesz wybrać zakres wpisów, a w opcjach celu wpisać jego nową pozycję.</p>
       <a class="secondary" href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Samouczek i pomoc</a>
       <a id="open-trial" class="study" href="proba.html" target="_blank" rel="noopener">Wypróbuj na fikcyjnych danych (nowa karta)</a>
@@ -749,7 +765,7 @@
   <footer class="spread">
     <a href="#instalacja" id="offline"><svg aria-hidden="true" hidden><use href="#check"/></svg><span role="status">Przygotowuję tryb offline…</span></a>
     <a class="install" href="#instalacja"><svg aria-hidden="true"><use href="#download"/></svg>Zainstaluj</a>
-    <a href="#informacje">Cele 0.11.1</a>
+    <a href="#informacje">Cele 0.11.2</a>
   </footer>
 </main>
 <template id="row">

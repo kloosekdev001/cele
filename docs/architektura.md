@@ -62,7 +62,7 @@ Numery stron i zapytania pozostają w pamięci widoku. Baza nadal przechowuje ca
 
 ## Tryb próbny w wersji 0.9
 
-Strona `proba.html` ładuje interfejs z `index.html`. Gdy w pamięci podręcznej jest starsza wersja bez obsługi ćwiczenia, pokazuje komunikat o aktualizacji i przerywa start. Moduł `proba.js` dołącza instrukcję przed uruchomieniem aplikacji. Obecność panelu próby wyznacza wybór magazynu w `app.js`. Zmiana fragmentu adresu nie przełącza magazynu.
+Strona `proba.html` ładuje interfejs z `index.html`. Gdy w pamięci podręcznej jest starsza wersja bez obsługi ćwiczenia, pokazuje komunikat o aktualizacji i przerywa start. Moduł `proba.js` dołącza instrukcję przed uruchomieniem aplikacji. Obecność panelu próby wyznacza wybór magazynu w `app.js`. Zmiana fragmentu adresu nie przełącza magazynu. Od wersji 0.11.2 wyjście z próby ładuje zwykły dokument aplikacji przez `location.replace`. Wariant `practice=organize` pobiera kroki z samouczka i otwiera standardowy edytor notatki oraz kartę przykładowego celu.
 
 Moduł `trial-store.js` udostępnia ten sam odczyt i zapis z kontrolą rewizji i walidacją co zwykły magazyn. Trzyma fikcyjne dane tylko w pamięci dokumentu. Nie otwiera IndexedDB, nie importuje ani nie eksportuje plików. Próba nie rejestruje własnego service workera i nie zbiera odpowiedzi. Zwykła aplikacja buforuje pliki próby w ramach własnej instalacji offline. Oddzielenie widoków nie zmienia granicy prywatności wspólnej domeny.
 

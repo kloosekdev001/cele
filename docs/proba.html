@@ -15,10 +15,17 @@
     <h1>Próba Cele</h1>
     <p id="loading" role="status">Przygotowuję fikcyjne wpisy…</p>
     <p id="boot-error" class="notice" role="alert" hidden>Nie udało się uruchomić Cele. Sprawdź połączenie i odśwież stronę. <span lang="en">Cele could not start. Check your connection and reload the page.</span></p>
+    <a class="secondary" id="trial-fallback" href="./#start">Wyjdź z trybu próbnego</a>
     <noscript>Włącz JavaScript, aby rozpocząć próbę. <span lang="en">Enable JavaScript to start the exercise.</span></noscript>
   </main>
   <template id="trial-template">
     <aside id="trial" aria-label="Próba Cele">
+      <a class="secondary exit-trial" href="./#start"><svg aria-hidden="true"><use href="#arrow"/></svg>Wyjdź z trybu próbnego</a>
+      <div id="practice-actions" class="buttons">
+        <button id="practice-note" class="primary" disabled>Dodaj notatkę</button>
+        <button id="practice-goal" class="secondary" disabled>Sprawdź cel</button>
+      </div>
+      <p>Używaj fikcyjnych danych. Wyjście lub odświeżenie usuwa wpisy próbne.</p>
       <details>
         <summary>Tryb próbny · zobacz ćwiczenie</summary>
         <ol>
@@ -28,7 +35,6 @@
           <li>Odszukaj sprawę, w której czekasz na odpowiedź schroniska. Na kiedy zaplanowano sprawdzenie odpowiedzi?</li>
         </ol>
       </details>
-      <p>Używaj fikcyjnych danych. Odświeżenie rozpoczyna próbę od nowa.</p>
     </aside>
   </template>
 </body>

@@ -89,6 +89,21 @@ Cele nie przechowują dźwięku. Dyktowanie systemowe może wymagać internetu l
 
 ### Ćwiczenie na fikcyjnych danych
 
+#### Od szybkiej notatki do celu
+
+W [samouczku](https://kloosekdev001.github.io/cele/#samouczek) wybierz **Notatki i zakupy**. W kroku 2 rozwiń **Jak zamienić notatkę w zadania lub zakupy?** i wybierz **Przećwicz zamianę notatki w nowej karcie**. Ten sam przycisk znajdziesz na końcu tematu. Możesz też [otworzyć ćwiczenie bezpośrednio](https://kloosekdev001.github.io/cele/proba.html?practice=organize&lang=pl).
+
+1. Wybierz **Dodaj notatkę**, wpisz „Bazylia” i stuknij **Zapisz notatkę**. Na razie zostaw ją bez powiązania.
+2. Stuknij **Otwórz notatkę**. Pod słowem „Bazylia” dopisz „Mięta” w osobnym wierszu. Jeśli potrzebujesz podpowiedzi, rozwiń **Instrukcja ćwiczenia** w edytorze.
+3. W polu **Co chcesz zrobić?** wybierz jeden wariant.
+   - **Zadania**. Zmień tekst na „Posadzić bazylię” i „Posadzić miętę”, każde w osobnym wierszu. Wybierz **Podziel na zadania**, pozostaw **Następne** i wskaż cel **Założyć ogród na balkonie**. Wybierz **Utwórz zadania**.
+   - **Zakupy**. Zachowaj nazwy ziół. Wybierz **Utwórz listę zakupów** i nazwij ją „Zioła”. Wybierz **Powiązanie listy → Cel → Założyć ogród na balkonie**. Stuknij **Utwórz listę**.
+4. Wybierz **Sprawdź cel**. Na karcie ogrodu znajdź oba nowe zadania albo otwórz listę „Zioła” i sprawdź, czy są na niej bazylia i mięta.
+
+Odśwież kartę, aby wypróbować drugi wariant od początku. Po zakończeniu wybierz **Wyjdź z trybu próbnego** nad instrukcją lub w menu. Wrócisz do zwykłej aplikacji. Wyniki ćwiczenia znikną.
+
+#### Przypinanie notatki i odhaczanie zakupów
+
 Na końcu tematu **Notatki i zakupy** wybierz **Otwórz ćwiczenie w nowej karcie** lub [przejdź do ćwiczenia](https://kloosekdev001.github.io/cele/proba.html?practice=notes&lang=pl). Rozwiń **Tryb próbny · zobacz ćwiczenie**, aby mieć instrukcję pod ręką. Możesz tu przećwiczyć oba moduły bez zmieniania własnych wpisów.
 
 1. Stuknij **+** przy **Notatkach**. Zapisz „Słońce po południu”, wybierając **Powiązanie → Zadanie → Wybrać nasiona ziół**. Otwórz **Notatki** i sprawdź, czy pod tekstem widzisz nazwę zadania.
@@ -124,7 +139,7 @@ Zwykła aplikacja pamięta wybór w tym profilu przeglądarki. W trybie próbnym
 
 ## Jak wypróbować Cele na fikcyjnych danych?
 
-Wybierz **Menu → O aplikacji → Wypróbuj na fikcyjnych danych** lub [otwórz tryb próbny](https://kloosekdev001.github.io/cele/proba.html). Rozwiń **Tryb próbny · zobacz ćwiczenie**. W tej karcie możesz używać formularzy, zmieniać kolejność i łączyć zadania z celami. Odświeżenie strony przywraca dwa przykładowe cele i cztery sprawy. Po ćwiczeniu zamknij kartę.
+Wybierz **Menu → O aplikacji → Wypróbuj na fikcyjnych danych** lub [otwórz tryb próbny](https://kloosekdev001.github.io/cele/proba.html). Rozwiń **Tryb próbny · zobacz ćwiczenie**. W tej karcie możesz używać formularzy, zmieniać kolejność i łączyć zadania z celami. Odświeżenie strony przywraca dwa przykładowe cele i cztery sprawy. Aby wrócić do własnych wpisów w tej przeglądarce, wybierz **Wyjdź z trybu próbnego** nad instrukcją lub w menu. Przycisk **Wróć** służy do poruszania się między ekranami w obrębie próby.
 
 ![Polecenia i przykładowa lista w trybie próbnym](poradnik/proba.png)
 

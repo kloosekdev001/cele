@@ -65,6 +65,7 @@ export function setupLanguage(trial, refresh) {
     const practice = document.getElementById('open-trial')
     if (practice) practice.href = code==='en' ? 'proba.html?lang=en' : 'proba.html'
     document.getElementById('lesson-practice').href = 'proba.html?practice=notes&lang='+code
+    for (const link of document.querySelectorAll('[data-organize]')) link.href = 'proba.html?practice=organize&lang='+code
   }
   apply(preferredLanguage())
   if (!trial && language==='en') {
