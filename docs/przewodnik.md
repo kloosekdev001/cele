@@ -10,11 +10,31 @@ Wybierz **Dalej**, aby zobaczyć kolejny krok, lub **Wstecz**, aby wrócić do p
 
 ## Notatki, zakupy i dyktowanie
 
+### Kiedy wybrać notatkę, zadanie lub listę zakupów?
+
+Załóżmy, że chcesz założyć ogród na balkonie. To Twój **cel**. Pozostałe wpisy dobierz do tego, co chcesz z nimi zrobić.
+
+| Co chcesz zrobić? | Gdzie to zapisać? | Przykład |
+| --- | --- | --- |
+| Zachować informację, do której wrócisz | **Notatki** | „Słońce dociera na balkon dopiero po południu”. |
+| Zaplanować czynność i oznaczyć ją jako wykonaną | **Moje zadania** | „Zmierzyć szerokość parapetu przed zakupem doniczek”. |
+| Odhaczać produkty w sklepie i widzieć, czego jeszcze brakuje | **Zakupy** | Lista „Balkon” z ziemią, doniczkami i nasionami bazylii. |
+
+**Notatkę** możesz zapisać od razu, nawet jeśli jeszcze nie wiesz, do czego się przyda. Wybierz **Bez powiązania**. Gdy informacja dotyczy całego planu, przypnij ją do celu. Jeżeli przyda się przy jednej czynności, przypnij ją do zadania. Na przykład informację o nasłonecznieniu warto mieć pod ręką przy zadaniu „Wybrać nasiona ziół”.
+
+**Listę zakupów** utwórz dla konkretnego wyjścia do sklepu lub większego wydatku. W sekcji **Na teraz** możesz trzymać listę na najbliższe zakupy, a w **Na później** odłożyć zakup mebli balkonowych. Wybór dotyczy całej listy. Jeśli chcesz zaplanować wyjście do sklepu na sobotę, dodaj osobne zadanie w **Kalendarzu**. Odhaczenie produktów zmienia licznik zakupów, a wykonanie zadania zaznaczasz osobno.
+
+### Czym przypięta notatka różni się od komentarza?
+
+W **Komentarzach** na karcie celu możesz opisać postęp, np. „Dziś pojawiły się pierwsze listki bazylii”. Komentarz trafia do historii celu. Przypiętą notatkę znajdziesz zarówno na karcie celu, jak i w **Notatkach**. Możesz ją później odpiąć lub przenieść do innego wpisu.
+
+W edytorze zadania pole **Notatka (opcjonalnie)** służy do dopisania szczegółów samego zadania. Jeśli tekst ma być też dostępny w **Notatkach**, otwórz zapisane zadanie i wybierz **Dodaj notatkę**.
+
 ### Jak szybko zapisać myśl?
 
 1. Na ekranie głównym stuknij **+** przy **Notatkach**. Plus na górnym pasku nadal prowadzi do skrzynki zadań.
-2. Wpisz lub podyktuj tekst. Możesz od razu wybrać **Zapisz notatkę**.
-3. Aby powiązać wpis, wybierz **Cel** lub **Zadanie** i wskaż pozycję z listy. Możesz też zacząć od **Dodaj notatkę** na karcie celu lub w edycji istniejącego zadania.
+2. Wpisz lub podyktuj tekst. W polu **Powiązanie** zostaw **Bez powiązania** albo wybierz **Cel** lub **Zadanie** i wskaż pozycję z listy.
+3. Stuknij **Zapisz notatkę**. Jeśli zaczniesz od przycisku **Dodaj notatkę** na karcie celu lub w edycji istniejącego zadania, aplikacja sama wybierze powiązanie.
 4. W [Notatkach](https://kloosekdev001.github.io/cele/#notatki) wyszukaj fragment tekstu. Otwórz wpis, aby go poprawić, przypiąć w innym miejscu lub wybrać **Bez powiązania**.
 
 Notatka zachowuje powiązanie z wpisem przeniesionym do kosza. Po trwałym usunięciu wpisu lub zamianie sprawy ze skrzynki w projekt notatka pozostanie osobno. Samodzielne usunięcie notatki wymaga potwierdzenia i jest trwałe.
@@ -33,11 +53,23 @@ Notatka zachowuje powiązanie z wpisem przeniesionym do kosza. Po trwałym usuni
 
 ### Jak dyktować?
 
+Dyktowanie zamienia mowę na tekst. Możesz w ten sposób zapisać myśl lub dodać produkt, gdy wygodniej Ci mówić niż pisać.
+
 Stuknij w pole tekstowe. Na iPhonie użyj mikrofonu na klawiaturze. Jeśli go nie widzisz, sprawdź **Ustawienia → Ogólne → Klawiatura → Włącz dyktowanie**. Na Androidzie użyj mikrofonu klawiatury i sprawdź ustawienia pisania głosowego. Możesz dyktować jeden produkt naraz i zatwierdzać go przyciskiem **Dodaj**.
 
 Przycisk **Jak dyktować?** ustawia kursor w polu i pokazuje wskazówkę. W przeglądarkach obsługujących lokalne rozpoznawanie mowy pojawia się **Dyktuj**. Po przyznaniu dostępu do mikrofonu możesz mówić w języku interfejsu. Potrzebny jest zainstalowany lokalny pakiet tego języka. Jeśli go brakuje, skorzystaj z klawiatury. Sprawdź tekst przed zapisaniem.
 
 Cele nie przechowują dźwięku. Dyktowanie systemowe może wymagać internetu lub przetwarzać mowę poza urządzeniem, zależnie od dostawcy klawiatury i ustawień telefonu.
+
+### Ćwiczenie na fikcyjnych danych
+
+Otwórz [tryb próbny](https://kloosekdev001.github.io/cele/proba.html?lang=pl). Możesz tu przećwiczyć oba moduły bez zmieniania własnych wpisów.
+
+1. Stuknij **+** przy **Notatkach**. Zapisz „Słońce po południu”, wybierając **Powiązanie → Zadanie → Wybrać nasiona ziół**. Otwórz **Notatki** i sprawdź, czy pod tekstem widzisz nazwę zadania.
+2. Wróć na ekran główny. Stuknij **+** przy **Zakupach** i nazwij listę „Balkon”. Dodaj kolejno „Ziemia” i „Doniczki”. Po każdym produkcie stuknij **Dodaj**.
+3. Zaznacz „Ziemia”. Licznik pokaże **Kupione · 1 / 2**. Stuknij **Gotowe**, a następnie otwórz **Zakupy → Balkon**. Sprawdź, który produkt pozostał do kupienia.
+
+Odświeżenie karty próbnej usuwa wyniki ćwiczenia i przywraca dane przykładowe.
 
 ## Skąd wiem, czy zmiana się zapisała?
 
@@ -233,8 +265,8 @@ Na ekranie startowym lub w menu wybierz [Szukaj w Cele](https://kloosekdev001.gi
 | --- | --- |
 | ![Otwarte działanie, oczekiwanie, ostatni wykonany krok i projekt](poradnik/analiza.png) | ![Trzy wyniki dla frazy „plan wyprawy”](poradnik/szukaj.png) |
 
-- **Bieżące** obejmują m.in. aktywne cele, komentarze, projekty, działania, skrzynkę i materiały.
-- **Wszystkie** dodają wpisy odłożone, zakończone i anulowane.
+- **Bieżące** obejmują m.in. aktywne cele, komentarze, projekty, działania, skrzynkę, materiały, notatki i listy zakupów **Na teraz**.
+- **Wszystkie** dodają wpisy odłożone, zakończone i anulowane oraz listy zakupów **Na później**. Listę znajdziesz po jej nazwie lub po nazwie produktu.
 - **Kosz** pokazuje wyłącznie przeniesione tam wpisy. Wyczyść pole, aby zobaczyć cały kosz. Otwórz wpis i wybierz **Przywróć**. Kosz projektów znajdziesz też bezpośrednio w **Projektach**.
 
 **Co dzieje się z zadaniami w czasie przywracania?** Gdy przeniesiesz projekt do kosza, jego zadania pozostaną na listach bez projektu. Załóżmy, że w tym czasie przypiszesz „Sprawdzić trasę na mapie” do innego celu. Po przywróceniu projektu to zadanie zachowa nowszy cel. Wolne oczekiwanie „Potwierdzić nocleg” wróci do projektu. Aplikacja pokaże liczbę pominiętych powiązań. Trwałe usunięcie projektu wymaga potwierdzenia i pozostawia zadania na listach.
@@ -311,7 +343,7 @@ Wybierz **Na liście** i wyczyść wyszukiwanie. Do czytania wystarczy jeden akt
 
 **Jak poprawić cel lub komentarz?**
 
-Stuknij w treść celu i wybierz **Edytuj**. Poprzednie brzmienie znajdziesz w zakładce **Historia**. W zakładce **Komentarze** możesz dodać, poprawić lub usunąć notatkę. Po usunięciu znika ona też z historii, wyszukiwania i kolejnych kopii. Wcześniej pobrane pliki pozostają bez zmian.
+Stuknij w treść celu i wybierz **Edytuj**. Poprzednie brzmienie znajdziesz w zakładce **Historia**. W zakładce **Komentarze** możesz dodać, poprawić lub usunąć komentarz. Po usunięciu znika on też z historii, wyszukiwania i kolejnych kopii. Wcześniej pobrane pliki pozostają bez zmian.
 
 **Jak odzyskać usunięty cel?**
 

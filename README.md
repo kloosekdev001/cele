@@ -16,11 +16,11 @@ W menu wybierz **Samouczek i pomoc**. Na przykładzie wyprawy w Bieszczady prze�
 
 ## Nowości w wersji próbnej 0.10.1
 
-- [Notatki](https://kloosekdev001.github.io/cele/#notatki) możesz zapisać osobno albo połączyć z wybranym celem lub zadaniem.
-- [Listy zakupów](https://kloosekdev001.github.io/cele/#zakupy) dzielą się na „Na teraz” i „Na później”. Dodaj kilka produktów naraz i odhaczaj je podczas zakupów.
+- W [Notatkach](https://kloosekdev001.github.io/cele/#notatki) zapisz pomysł lub informację, do której chcesz wrócić. Notatkę możesz zostawić osobno albo przypiąć do celu lub zadania.
+- W [Zakupach](https://kloosekdev001.github.io/cele/#zakupy) utwórz listę na najbliższe zakupy lub odłóż większy wydatek na później. Odhaczaj produkty w sklepie. Jeśli chcesz zaplanować dzień zakupów, dodaj zadanie w kalendarzu.
 - Do dyktowania na telefonie użyj mikrofonu klawiatury. Na urządzeniach z obsługą lokalnego rozpoznawania mowy i odpowiednim pakietem językowym działa też przycisk **Dyktuj**.
 
-[Jak zapisać notatkę, zrobić zakupy i dyktować](docs/przewodnik.md#notatki-zakupy-i-dyktowanie)
+[Kiedy wybrać notatkę, zadanie lub listę zakupów?](docs/przewodnik.md#notatki-zakupy-i-dyktowanie) · [Ćwiczenie na fikcyjnych danych](docs/przewodnik.md#ćwiczenie-na-fikcyjnych-danych)
 
 ## Potwierdzenia zapisu
 
@@ -54,7 +54,7 @@ W menu pod motywami wybierz **Język interfejsu → English**. Zmiana obejmuje o
 
 - **Zaplanuj krok** na karcie celu. Dodaj projekt, przypnij istniejący lub zapisz pojedyncze zadanie. Stuknij nazwę celu w projekcie, żeby wrócić do jego karty.
 - **Analiza** pokazuje, co możesz zrobić, na co czekasz i jaki krok udało się ostatnio wykonać. Otwórz działanie, żeby je zaktualizować. Możesz też dopisać refleksję bez tworzenia zadania.
-- **[Szukaj w Cele](https://kloosekdev001.github.io/cele/#szukaj)** przeszukuje oba moduły, w tym komentarze i materiały. Działa offline. Filtr **Wszystkie** uwzględnia także zakończone i odłożone wpisy.
+- **[Szukaj w Cele](https://kloosekdev001.github.io/cele/#szukaj)** przeszukuje cele, zadania, projekty, komentarze, materiały, notatki i listy zakupów. Działa offline. Filtr **Wszystkie** uwzględnia także zakończone i odłożone wpisy oraz zakupy **Na później**.
 - **Kosz** pozwala przywrócić cel lub projekt. Zadania pozostają na swoich listach. Aplikacja zachowuje nowsze przypisania i informuje o pominiętych powiązaniach.
 
 [Jak zaplanować projekt na karcie celu](docs/przewodnik.md#jak-zaplanować-projekt-na-karcie-celu) · [Wyszukiwanie i kosz](docs/przewodnik.md#jak-znaleźć-wpis-w-obu-modułach)
@@ -85,7 +85,7 @@ Możesz przypisywać zadania do celów i śledzić wykonane kroki, również off
 2. Dodaj wpis na koniec listy albo zachowaj go w pomysłach. Przeciągnij za uchwyt lub użyj opcji „W górę”, „W dół” i „Na początek”.
 3. Wybierz treść, aby otworzyć szczegóły. W menu wpisu możesz go edytować, odłożyć, oznaczyć jako osiągnięty lub przenieść do kosza.
 4. Użyj przełącznika list, aby znaleźć pomysły, odłożone i osiągnięte cele albo przywrócić usunięty wpis. „Wszystkie” przeszukuje wpisy spoza kosza. Po wyczyszczeniu wyszukiwania możesz ponownie układać aktywną listę.
-5. Otwórz cel. W **Komentarzach** dodaj prywatną notatkę, w **Analizie** zapisz, co się zmieniło, co Ci przeszkadza lub jaki krok możesz podjąć. **Historia** pokazuje wcześniejsze wersje celu, zmiany stanu i komentarze. Wyszukiwarka obejmuje treść komentarzy.
+5. Otwórz cel. W **Komentarzach** opisz postępy, a w **Analizie** zapisz, co się zmieniło, co Ci przeszkadza lub jaki krok możesz podjąć. **Historia** pokazuje wcześniejsze wersje celu, zmiany stanu i komentarze. Wyszukiwarka obejmuje treść komentarzy.
 6. Nad aktywną listą wybierz **Przeczytaj listę**. Obok napisu widać licznik dzisiejszych przeglądów. Podczas czytania możesz otworzyć kartę celu i wrócić w to samo miejsce. Dopiero **Kończę przegląd** zapisuje sesję. Licznik zaczyna nowy dzień o lokalnej północy. Możesz go ukryć w menu **Wygląd i ustawienia**. Aplikacja nadal zapisuje zakończone sesje.
 
 Aktualizacja z 0.2 zachowuje cele, ich kolejność, daty osiągnięć i wygląd. Historia poprzednich wersji celu zaczyna się od pierwszej edycji w 0.3.
