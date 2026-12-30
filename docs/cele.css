@@ -239,12 +239,13 @@ details p { padding:0 8px 18px }
 .list-footer a { font-size:.92rem; display:inline-flex; min-height:44px; align-items:center }
 body:has(dialog[open]) main > #feedback { visibility:hidden }
 #feedback {
+  flex-wrap:wrap; font-size:.875rem; line-height:1.35;
   pointer-events:none; display:flex; align-items:center; gap:6px; min-height:46px; padding:6px 16px; border:1px solid var(--line);
   position:fixed; z-index:2; bottom:calc(14px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
   background:var(--ink); color:var(--surface); width:max-content; max-width:94%; border-radius:15px; box-shadow:0 5px 18px #211d1820;
 }
-#feedback span { overflow-wrap:anywhere }
-#undo { pointer-events:auto; text-decoration:underline; text-underline-offset:.2em }
+#feedback span { flex:1 1 10em; min-width:0; max-height:34dvh; overflow:auto; overflow-wrap:anywhere }
+#undo { flex:none; margin-inline-start:auto; pointer-events:auto; text-decoration:underline; text-underline-offset:.2em }
 #undo:focus-visible { outline-color:currentColor }
 body:has(dialog[open]) { overflow:hidden }
 dialog { max-width:94%; max-height:91dvh; overscroll-behavior:contain; overflow-wrap:anywhere; width:min(94%,510px) }
@@ -476,14 +477,21 @@ dialog .spread { gap:8px }
 #task-form input:is([type=date],[type=time]), #calendar-day { appearance:none; padding-inline:9px }
 #task-tools select, #calendar-day, #uiLanguage { background:var(--surface) }
 #task-view { font-weight:620 }
-#task-tools #context-filter { flex:1 1 152px }
+#task-tools #context-filter { flex:1 1 max(152px,10.5rem) }
 #clear-tasks, #calendar-tools button { font-size:.87rem; padding:9px 12px }
+#calendar-tools { container-type:inline-size }
 .day-picker { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; gap:7px; margin-bottom:9px }
+@container (width < calc(10rem + 104px)) {
+  .day-picker { grid-template-columns:1fr 1fr }
+  #calendar-day { grid-row:1; grid-column:1 / -1 }
+}
 #prev-day svg { transform:rotate(180deg) }
 #decision-warning { font-size:.88rem; color:var(--danger); margin-top:8px }
 #decision-warning:empty { display:none }
 #capture-hint, #decision-hint, .task-info { font-size:.88rem; line-height:1.45 }
 [role=alert]:not(:empty) { color:var(--danger); font-weight:550; overflow-wrap:anywhere }
+.validation-error { color:var(--danger); flex-basis:100%; margin-block:6px; font-size:.9rem }
+[aria-invalid=true] { border-color:var(--danger) }
 [role=alert]:focus { outline:2px solid currentColor; outline-offset:3px; border-radius:8px }
 #result:empty, #install-error:empty, #decision-hint:empty { display:none }
 .task-list li { flex-wrap:wrap }
@@ -512,7 +520,7 @@ dialog .spread { gap:8px }
 /* Projekty i przegląd tygodnia */
 .planning-links { display:flex; flex-wrap:wrap; margin-top:16px; gap:8px }
 .planning-links a { flex:1 1 auto; font-size:.86rem; padding:9px 10px; gap:6px }
-#task-tools #project-filter { flex:1 1 152px }
+#task-tools #project-filter { flex:1 1 max(152px,10.5rem) }
 #review-nudge, .review-link { width:100%; margin-top:16px; text-align:center }
 #review-nudge { border:1px solid var(--green) }
 .project-intro, #project-count { margin:16px 0 }
@@ -619,8 +627,8 @@ dialog .spread { gap:8px }
 input::placeholder, textarea::placeholder, #query::placeholder { color:var(--muted); opacity:1 }
 #clear:focus-visible { outline-offset:-4px }
 #goals .actions, #goals .handle { flex:none }
-#task-editor:has(#task-error:not(:empty)) .buttons { position:static }
-#task-editor:has(#task-error:not(:empty)) { scroll-padding-bottom:12px }
+#task-editor:has(#task-error:not(:empty),.validation-error) .buttons { position:static }
+#task-editor:has(#task-error:not(:empty),.validation-error) { scroll-padding-bottom:12px }
 @media (max-width:560px) {
   #task-form { container-type:inline-size }
   @container (width < 17em) {

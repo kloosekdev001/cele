@@ -1,6 +1,6 @@
 // Zmień wersję przy każdej zmianie plików aplikacji.
 const prefix = 'cele-assets-'
-const cacheName = prefix + '0.10.0'
+const cacheName = prefix + '0.10.1'
 const assets = [
   'index.html', 'i18n.js', 'en.js', 'manifest-en.webmanifest', 'art/instalacja-en.png', 'proba.html', 'proba.js', 'trial-store.js', 'cele.css', 'app.js', 'feedback.js', 'notebook.js', 'dictation.js', 'icon.js', 'share.js', 'goals.js', 'tasks.js', 'planner.js', 'projects.js', 'weekly.js', 'relations.js', 'search.js', 'pages.js', 'task-form.js', 'journal.js', 'reading.js', 'store.js', 'pwa.js', 'manifest.webmanifest',
   'font/Inter.woff2', 'font/OFL.txt', 'art/gory.webp', 'art/jezioro.webp',
@@ -33,7 +33,8 @@ self.addEventListener('fetch', event => {
   url.hash = ''
   const key = url.href === self.registration.scope ? assets[0] : url.href
   if (!assets.includes(key)) return
-  event.respondWith(caches.open(cacheName).then(async cache =>
-    (await cache.match(key)) || fetch(event.request)
-  ))
+  event.respondWith(caches.open(cacheName)
+    .then(cache => cache.match(key))
+    .catch(() => undefined)
+    .then(cached => cached || fetch(event.request)))
 })

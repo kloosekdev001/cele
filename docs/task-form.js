@@ -64,6 +64,7 @@ export function setupTaskForm({notebook,getGoals,goalLabel,saveTask,onSaved,isBu
     el('first-label').hidden = firstType.value==='none'
     el('first-prompt').textContent = firstType.value==='waiting' ? msg('Na kogo lub na co czekasz?') : msg('Co zrobisz najpierw?')
     el('first-check').hidden = firstType.value!=='waiting'
+    el('first-review').disabled = !active || firstType.value!=='waiting' || capture || !!editing?.trashed
     first.required = active && firstType.value!=='none'
     first.setCustomValidity('')
     el('context-field').hidden = list.value==='project' && !first.required
@@ -83,6 +84,11 @@ export function setupTaskForm({notebook,getGoals,goalLabel,saveTask,onSaved,isBu
     waiting.required = value==='waiting' && !editing?.trashed
     waiting.setCustomValidity('')
     el('deadline-field').hidden = !action
+    // Ukryte daty zachowaj na wypadek powrotu do listy, ale pomiń przy walidacji.
+    for (const id of ['schedule-fields','waiting-fields','deadline-field']) {
+      const group = el(id)
+      for (const input of group.querySelectorAll('input')) input.disabled = group.hidden || capture || !!editing?.trashed
+    }
     el('state-field').hidden = !action || !editing
     el('decision-hint').textContent = editingProject ? msg('Zmiana celu obejmie wszystkie kroki tego projektu.') : msg(hints[value])
     const lost = []

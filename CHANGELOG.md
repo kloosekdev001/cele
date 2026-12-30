@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 0.10.1 – Formularze i układ na małych ekranach
+
+- Przy błędnej dacie w szczegółach celu aplikacja rozwija formularz i wskazuje pole. Po zmianie listy zadania ukryte pola daty i godziny nie blokują zapisu. Komunikaty formularzy i kalendarza są dostępne po polsku i angielsku.
+- Przy powiększonym tekście filtry zadań, kalendarz i przyciski potwierdzeń mają więcej miejsca. Kolejne działanie zamyka zwykły komunikat o powodzeniu.
+- Dodaliśmy komunikaty na wypadek problemu przy wczytywaniu aplikacji, uruchamianiu aktualizacji i zatrzymywaniu dyktowania. Gdy zawiedzie odczyt zasobów z pamięci podręcznej, aplikacja próbuje pobrać je z sieci.
+- Przy szybkim wyborze dwóch kopii zapasowych aplikacja uwzględnia ostatni plik. Schemat danych i kopii pozostaje w wersji 8.
+
 ## 0.10.0 – Notatki, listy zakupów i dyktowanie
 
 - Na ekranie głównym pojawiły się skróty do notatek i zakupów. Plus przy każdym skrócie od razu otwiera edytor. Plus w górnym pasku nadal dodaje sprawę do skrzynki.

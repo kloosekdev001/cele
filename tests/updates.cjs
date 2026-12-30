@@ -24,6 +24,18 @@ module.exports = async function updates(url, release) {
       assert.deepEqual(box,before)
       if (process.env.UPDATE_PREVIEW) await p.screenshot({path:process.env.UPDATE_PREVIEW})
       assert(box.y >= 0 && box.y+box.height <= 620, 'Aktualizacja poza ekranem')
+      await p.evaluate(()=>{
+        const send = ServiceWorker.prototype.postMessage
+        ServiceWorker.prototype.postMessage = function(...args) {
+          if (args[0]!=='activate') return send.apply(this,args)
+          ServiceWorker.prototype.postMessage = send
+          throw new Error('TEST_SECRET')
+        }
+      })
+      await button.tap()
+      await message('Nie udało się uruchomić aktualizacji')
+      assert.equal(await p.textContent('#update-message'),await p.textContent('#update-note'))
+      assert(await button.isEnabled())
       await Promise.all([p.waitForEvent('load'),button.tap()])
       await ready()
       assert.equal(await p.textContent('#app-version'),version)

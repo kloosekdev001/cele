@@ -223,13 +223,59 @@ function watchAlert(alert) {
 }
 for (const alert of document.querySelectorAll('[role=alert]')) watchAlert(alert)
 
+// Systemowy dymek może mieć inny język niż aplikacja i nie otwiera
+// zwiniętych szczegółów we wszystkich przeglądarkach.
+function validationMessage(field) {
+  if (field.validity.customError) return field.validationMessage
+  if (field.type==='date') return msg('Podaj poprawną datę z rokiem od 1 do 9999.')
+  if (field.type==='time') return msg('Podaj poprawną godzinę.')
+  if (field.type==='number') return msg('Podaj całkowitą pozycję od 1 do ') + field.max + '.'
+  if (field.localName==='select') return msg('Wybierz pozycję z listy.')
+  return msg('Uzupełnij to pole.')
+}
+for (const form of document.querySelectorAll('dialog form')) {
+  const notice = document.createElement('p')
+  notice.id = form.id+'-validation'
+  notice.className = 'validation-error'
+  notice.setAttribute('role','alert')
+  let invalid
+  function clearValidation() {
+    if (!invalid) return
+    invalid.removeAttribute('aria-invalid')
+    invalid.removeAttribute('aria-describedby')
+    notice.remove()
+    invalid = null
+  }
+  form.addEventListener('invalid', event=>{
+    event.preventDefault()
+    const field = event.target
+    if (form.querySelector(':invalid')!==field) return
+    clearFeedback()
+    clearValidation()
+    const details = field.closest('details')
+    if (details) details.open = true
+    invalid = field
+    field.setAttribute('aria-invalid','true')
+    field.setAttribute('aria-describedby',notice.id)
+    const anchor = field.closest('label') || field
+    anchor.after(notice)
+    notice.textContent = validationMessage(field)
+    field.focus({preventScroll:true})
+    field.scrollIntoView({block:'center'})
+  },true)
+  form.addEventListener('input',event=>{ if (invalid===event.target) clearValidation() })
+  form.addEventListener('change',()=>{ if (invalid && !invalid.matches(':invalid')) clearValidation() })
+  form.addEventListener('submit',clearValidation,true)
+  form.closest('dialog').addEventListener('close',clearValidation)
+}
+
 // Wyjątek może nastąpić również po zatwierdzeniu transakcji. Nigdy nie
 // wstawiaj do widoku komunikatu wyjątku ani treści prywatnego wpisu.
 function reportProblem(message) {
   showError(message)
   const panel = activePanel()
   if (!panel) return
-  let alert = panel.querySelector('[role=alert]')
+  let alert = panel.querySelector('[role=alert]:not(.validation-error)')
   if (!alert) {
     alert = document.createElement('p')
     alert.setAttribute('role','alert')
@@ -414,18 +460,22 @@ for (const button of document.querySelectorAll('[data-export]')) {
   }
 }
 el('choose').onclick = () => el('file').click()
+let backupRequest = 0
 el('file').onchange = async event => {
   if (trial) return
   const file = event.target.files[0]
   event.target.value = ''
   if (!file) return
+  const request = ++backupRequest
   pending = null
   clearFeedback()
   showError('')
   el('result').textContent = ''
   el('result').setAttribute('role','alert')
   try {
-    pending = await readBackup(file)
+    const backup = await readBackup(file)
+    if (request!==backupRequest) return
+    pending = backup
     const {settings,goals} = pending
     el('confirm-title').textContent = goals ? msg('Zastąpić wszystkie dane?') : msg('Zastąpić ustawienia?')
     const counts = goals
@@ -446,6 +496,7 @@ el('file').onchange = async event => {
     el('summary').textContent = counts + details + msg('Motyw „') + msg(themes[settings.theme]) + msg('”, rozmiar tekstu „') + msg(sizes[settings.size]) + '”.'
     dialog.showModal()
   } catch (error) {
+    if (request!==backupRequest) return
     const reason = error instanceof DataError ? error.message : msg('Nie udało się odczytać pliku JSON.')
     el('result').textContent = reason + msg(' Dane pozostały bez zmian.')
   }
@@ -485,7 +536,7 @@ function localiseView() {
   setPageTitle(current)
 }
 setupLanguage(trial, previous=>{
-  for (const id of ['network','update-note','version-label','check-update','error','install-error','session-error','review-error']) {
+  for (const id of ['network','update-message','update-note','version-label','check-update','error','install-error','session-error','review-error']) {
     for (const part of el(id).childNodes) translateStatus(part,previous)
   }
   translateStatus(el('offline').querySelector('span'),previous)

@@ -155,9 +155,14 @@ export function setupTasks(getState, save, openCard, notebook) {
     const {tasks} = getState()
     const filter = view.value
     const term = normalize(query.value.trim())
+    const badDate = filter==='calendar' && !calendar.validity.valid
+    const calendarError = el('calendar-error')
+    calendarError.hidden = !badDate
+    calendarError.textContent = badDate ? msg('Podaj poprawną datę z rokiem od 1 do 9999.') : ''
+    calendar.setAttribute('aria-invalid',String(badDate))
     const matches = tasks.filter(task => {
       if (!visibleIn(task,filter,today)) return false
-      if (filter === 'calendar' && calendar.value && task.day !== calendar.value) return false
+      if (filter === 'calendar' && !badDate && calendar.value && task.day !== calendar.value) return false
       if (filter==='next' && projectFilter.value && projectFilter.value!==(task.projectId ? '@'+task.projectId : '-')) return false
       if (filter === 'next' && context.value) {
         if (context.value === '-' ? task.contexts.length : !task.contexts.some(c=>'@'+normalize(c)===context.value)) return false
@@ -202,7 +207,7 @@ export function setupTasks(getState, save, openCard, notebook) {
   query.oninput = context.onchange = projectFilter.onchange = calendar.onchange = renderList
   el('clear-tasks').onclick = () => selectView('next')
   function shiftDay(by) {
-    const date = new Date((calendar.value || today)+'T12:00')
+    const date = new Date((calendar.validity.valid && calendar.value || today)+'T12:00')
     date.setDate(date.getDate()+by)
     if (date.getFullYear()>0 && date.getFullYear()<=9999) calendar.value = localDay(date)
     renderList()
@@ -328,7 +333,7 @@ export function setupTasks(getState, save, openCard, notebook) {
           !el('card').open && !el('project-card').open) {
         const project = projects.find(next.projectId)
         if (project && projects.status(project)===msg('Brak kroku')) {
-          feedback(msg('Ostatni krok wykonany. Możesz zamknąć projekt lub dodać kolejny krok.'),()=>{
+          feedback(msg('Ostatni krok wykonany.'),()=>{
             el('feedback').hidden = true
             projects.open(project.id)
           },msg('Otwórz projekt'))
@@ -345,6 +350,11 @@ export function setupTasks(getState, save, openCard, notebook) {
   const search = setupSearch({getState,notebook,projects,openCard,openTask:t=>form.open(t,projects.goalId(t))})
   const weekly = setupWeekly({getState,save,form,projects,row,openCard})
   el('add-task').onclick = el('first-task').onclick = () => {
+    if (view.value==='calendar' && !calendar.validity.valid) {
+      renderList()
+      calendar.focus()
+      return
+    }
     if (view.value==='inbox') return form.open(null,null,'inbox','',true)
     const initial = ['calendar','waiting','someday','reference'].includes(view.value) ? view.value :
       view.value==='today' ? 'calendar' : 'next'

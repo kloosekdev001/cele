@@ -682,7 +682,7 @@ export const english = {
   "Zadanie zmieniono w innej karcie. Sprawdź bieżący wpis przed ponowną edycją.": "This task changed in another tab. Check the current entry before editing again.",
   "Wznów projekt przed przywróceniem zadania lub wybierz aktywny projekt.": "Reopen the project before restoring the task or choose an active project.",
   "Najpierw wznów zamknięty projekt.": "Reopen the closed project first.",
-  "Ostatni krok wykonany. Możesz zamknąć projekt lub dodać kolejny krok.": "Last step completed. Close the project or add another step.",
+  "Ostatni krok wykonany.": "Last step completed.",
   "Otwórz projekt": "Open project",
   "Dodano do skrzynki.": "Added to inbox.",
   "Usunięto trwale.": "Permanently deleted.",
@@ -827,5 +827,14 @@ export const english = {
   "Zapisz notatkę": "Save note",
   "Zatrzymaj": "Stop",
   "Nazwa i termin": "Name and timing",
-  "Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. W „Moich zadaniach” możesz zebrać sprawy w skrzynce, przypisać działania do celów i zaplanować dzień. Plus na górnym pasku dodaje sprawę do skrzynki. Na karcie celu zaplanujesz projekt i sprawdzisz postępy. Wyszukiwarka obejmuje też notatki i listy zakupów. Na długich listach możesz wybrać zakres wpisów, a w opcjach celu wpisać jego nową pozycję.": "Save dreams and goals, rank them by importance and read them offline. On a goal card, add comments, answer questions and review changes. In “My tasks”, capture items in your inbox, link actions to goals and plan your day. The plus button at the top adds an item to the inbox. Plan a project and track progress on the goal card. Search covers all modules, including notes and shopping lists. On long lists you can choose a range of entries or enter a new position in a goal’s options."
+  "Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. W „Moich zadaniach” możesz zebrać sprawy w skrzynce, przypisać działania do celów i zaplanować dzień. Plus na górnym pasku dodaje sprawę do skrzynki. Na karcie celu zaplanujesz projekt i sprawdzisz postępy. Wyszukiwarka obejmuje też notatki i listy zakupów. Na długich listach możesz wybrać zakres wpisów, a w opcjach celu wpisać jego nową pozycję.": "Save dreams and goals, rank them by importance and read them offline. On a goal card, add comments, answer questions and review changes. In “My tasks”, capture items in your inbox, link actions to goals and plan your day. The plus button at the top adds an item to the inbox. Plan a project and track progress on the goal card. Search covers all modules, including notes and shopping lists. On long lists you can choose a range of entries or enter a new position in a goal’s options.",
+  "Podaj poprawną datę z rokiem od 1 do 9999.": "Enter a valid date with a year from 1 to 9999.",
+  "Podaj poprawną godzinę.": "Enter a valid time.",
+  "Podaj całkowitą pozycję od 1 do": "Enter a whole number from 1 to",
+  "Wybierz pozycję z listy.": "Select an item from the list.",
+  "Uzupełnij to pole.": "Fill in this field.",
+  "Nie udało się uruchomić aktualizacji. Spróbuj ponownie.": "Could not start the update. Try again.",
+  "Nie udało się zakończyć dyktowania. Sprawdź tekst i spróbuj ponownie.": "Could not finish dictation. Check your text and try again.",
+  "Nie udało się uruchomić Cele. Sprawdź połączenie i odśwież stronę.": "Cele could not start. Check your connection and reload the page.",
+  "Cele could not start. Check your connection and reload the page.": "Cele could not start. Check your connection and reload the page."
 }

@@ -8,12 +8,13 @@
   <title>Próba Cele</title>
   <link rel="icon" href="art/cele.svg">
   <link rel="stylesheet" href="cele.css">
-  <script type="module" src="proba.js"></script>
+  <script type="module" onerror="document.getElementById('loading').hidden=true;document.getElementById('boot-error').hidden=false" src="proba.js"></script>
 </head>
 <body>
   <main>
     <h1>Próba Cele</h1>
     <p id="loading" role="status">Przygotowuję fikcyjne wpisy…</p>
+    <p id="boot-error" class="notice" role="alert" hidden>Nie udało się uruchomić Cele. Sprawdź połączenie i odśwież stronę. <span lang="en">Cele could not start. Check your connection and reload the page.</span></p>
     <noscript>Włącz JavaScript, aby rozpocząć próbę. <span lang="en">Enable JavaScript to start the exercise.</span></noscript>
   </main>
   <template id="trial-template">

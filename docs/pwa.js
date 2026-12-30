@@ -54,10 +54,15 @@ export function setupPwa(dirty) {
   }
   let registration
   function activateUpdate() {
-    if (registration.waiting) registration.waiting.postMessage('activate')
-    else location.reload()
+    try {
+      if (registration.waiting) registration.waiting.postMessage('activate')
+      else location.reload()
+    } catch {
+      note.textContent = el('update-message').textContent = msg('Nie udało się uruchomić aktualizacji. Spróbuj ponownie.')
+    }
   }
   function offerUpdate() {
+    el('update-message').textContent = msg('Nowa wersja jest gotowa.')
     el('update').hidden = false
     el('refresh').onclick = activateUpdate
     // Na ekranie aktualizacji zachowaj położenie i fokus tego samego przycisku.

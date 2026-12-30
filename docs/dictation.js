@@ -18,14 +18,22 @@ export function setupDictation() {
     if (!active) return
     const engine = active.started && active.engine
     reset(active)
-    if (engine) engine.abort()
+    if (engine) {
+      // Po zamknięciu okna przeglądarka mogła już zakończyć sesję.
+      try { engine.abort() } catch { /* Spóźnione wyniki pomija current(). */ }
+    }
   }
   async function start(control) {
     const {field,button,caption,status,dialog} = control
     const help = msg('Stuknij mikrofon na klawiaturze urządzenia i zacznij mówić.')
     if (active===control) {
-      if (control.started) control.engine.stop()
-      else abort()
+      if (!control.started) return abort()
+      try {
+        control.engine.stop()
+      } catch {
+        abort()
+        status.textContent = msg('Nie udało się zakończyć dyktowania. Sprawdź tekst i spróbuj ponownie.')
+      }
       return
     }
     abort()

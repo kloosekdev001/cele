@@ -30,6 +30,7 @@ const server = http.createServer((req, res) => {
 async function run() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
   const url = 'http://127.0.0.1:' + server.address().port + '/cele/'
+  if (process.argv.includes('--layout')) return require('./layout.cjs')(url)
   if (process.argv.includes('--notebook')) return require('./notebook.cjs')(url, online => {version = online ? baseVersion : null})
   if (process.argv.includes('--feedback')) return require('./feedback.cjs')(url, online => {version = online ? baseVersion : null})
   if (process.argv.includes('--language')) return require('./language.cjs')(url, online => {version = online ? baseVersion : null})

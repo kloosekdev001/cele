@@ -14,7 +14,7 @@ Pomysł na prywatną listę marzeń i regularne czytanie pochodzi z „It Works!
 
 W menu wybierz **Samouczek i pomoc**. Na przykładzie wyprawy w Bieszczady przećwiczysz pięć kroków bez zmiany własnych wpisów ani licznika. Przyciski **Dalej** i **Wstecz** prowadzą między krokami. W ostatnim kroku wybierz **Zakończ samouczek**. Ćwiczenie działa też offline.
 
-## Nowości w wersji próbnej 0.10.0
+## Nowości w wersji próbnej 0.10.1
 
 - [Notatki](https://kloosekdev001.github.io/cele/#notatki) możesz zapisać osobno albo połączyć z wybranym celem lub zadaniem.
 - [Listy zakupów](https://kloosekdev001.github.io/cele/#zakupy) dzielą się na „Na teraz” i „Na później”. Dodaj kilka produktów naraz i odhaczaj je podczas zakupów.
@@ -135,7 +135,9 @@ Jeden cel może mieć wiele zadań. W edycji zadania możesz zmienić cel lub wy
 
 Uruchom `node tests/cele.cjs` z katalogu głównego w środowisku z Node.js, pakietem `playwright` oraz Chromium. Domyślna ścieżka to `/usr/bin/chromium`. Można ją zmienić zmienną `CHROMIUM`. Test korzysta z tymczasowego profilu i lokalnego serwera pod ścieżką `/cele/`. Obejmuje kryteria instalowalności w Chromium, migrację z wersji bazy 1–7, import kopii, awarie, edycję, wyszukiwanie, kosz, komentarze, historię, analizę i przegląd przez północ w strefie Europe/Warsaw. Sprawdza też przeciąganie symulowanym dotykiem i myszą, obsługę klawiaturą, odłączenie sieci i aktualizacje. Faktyczna instalacja i uruchomienie z ikony wymagają oddzielnej próby na urządzeniach.
 
-Do pełnego odbioru technicznego użyj `node tests/p0.cjs`. Potrzebny jest także WebKit z Playwright (`npx playwright install webkit`). Skrypt sprawdza listę wymagań w raporcie i uruchamia 29 zestawów testów. Próby na prawdziwych telefonach oraz badanie z uczestnikami prowadzi się osobno.
+Do pełnego odbioru technicznego użyj `node tests/p0.cjs`. Potrzebny jest także WebKit z Playwright (`npx playwright install webkit`). Skrypt sprawdza listę wymagań w raporcie i uruchamia 31 zestawów testów. Próby na prawdziwych telefonach oraz badanie z uczestnikami prowadzi się osobno.
+
+Układ ekranów sprawdzisz przez `node tests/cele.cjs --layout` oraz `node tests/cele.cjs --layout --webkit`. Test przechodzi przez 14 sekcji i okna dialogowe w obu językach. Sprawdza wymiary, nakładanie się kontrolek i dostęp do przycisków po przewinięciu okna. Używa długich nazw, szerokości od 320 do 1280 px i tekstu do 200%.
 
 Uruchom `node tests/cele.cjs --notebook` w Chromium lub dodaj `--webkit`. Test obejmuje notatki, powiązania, zakupy, tryb offline, ochronę szkicu, awarie zapisu, odtworzenie i odrzucanie kopii oraz symulację rozpoznawania mowy. Do sprawdzenia mikrofonu i klawiatury potrzebny jest prawdziwy telefon.
 

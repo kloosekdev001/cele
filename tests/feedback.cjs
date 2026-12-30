@@ -41,10 +41,34 @@ module.exports = async function feedback(url, serverOnline) {
       assert(await p.isHidden('#feedback'))
     }
 
+    const broken = await browser.newPage()
+    await broken.route('**/i18n.js',route=>route.abort())
+    for (const path of ['','proba.html']) {
+      await broken.goto(url+path)
+      await broken.waitForSelector('#boot-error',{timeout:5000})
+      assert.match(await broken.textContent('#boot-error'),/Cele could not start/)
+    }
+    await broken.close()
+    // Ogranicz datę w teście, bo nie każdy silnik pozwala wpisać rok 10000.
+    const invalidDate = sel=>p.locator(sel).evaluate(field=>{
+      field.min = '2031-02-01'
+      field.value = '2028-01-01'
+    })
     await go('zadania')
     await p.waitForSelector('#offline svg')
+    await p.selectOption('#task-view','calendar')
+    await invalidDate('#calendar-day')
+    await p.tap('#add-task')
+    await p.waitForSelector('#calendar-day[aria-invalid=true]:focus')
+    assert.match(await p.textContent('#calendar-error'),/poprawną datę/)
+    await p.tap('#any-day')
+    assert(await p.isHidden('#calendar-error'))
     await p.tap('#add-task')
     await p.fill('#task-title','Wybrać trasę')
+    await p.selectOption('#task-list','calendar')
+    await invalidDate('#task-day')
+    await p.selectOption('#task-list','next')
+    assert(await p.isDisabled('#task-day'))
     await enter('#save-task')
     await notice('Zapisano na liście „Następne”.')
     await quota()
@@ -58,6 +82,15 @@ module.exports = async function feedback(url, serverOnline) {
     await go('marzenia')
     await p.tap('#empty button')
     await p.fill('[name=title]','Przejść szlak')
+    await p.tap('#extras summary')
+    await invalidDate('[name=target]')
+    await p.tap('#extras summary')
+    await enter('#save-goal')
+    await p.waitForSelector('#extras[open] [name=target][aria-invalid=true]:focus')
+    assert.match(await p.textContent('#goal-form-validation'),/poprawną datę/)
+    assert.equal(await p.inputValue('[name=title]'),'Przejść szlak')
+    await p.fill('[name=target]','2032-01-01')
+    assert(await p.isHidden('#goal-form-validation'))
     await p.tap('#save-goal')
     await p.tap('.title-button')
     await p.tap('.add-comment')
@@ -95,6 +128,12 @@ module.exports = async function feedback(url, serverOnline) {
     await p.selectOption('#uiLanguage','en')
     console.log('Błąd odhaczania, ponowienie zapisu komentarza, 200%, menu i restart offline OK')
 
+    await p.tap('#capture')
+    await enter('#save-task')
+    await p.waitForSelector('#capture-text[aria-invalid=true]:focus')
+    assert.match(await p.textContent('#task-form-validation'),/Fill in this field/)
+    await p.keyboard.press('Escape')
+    await p.waitForSelector('#task-editor',{state:'hidden'})
     await go('kopia')
     await p.evaluate(()=>{
       const create = URL.createObjectURL
@@ -116,7 +155,21 @@ module.exports = async function feedback(url, serverOnline) {
     await Promise.all([p.waitForEvent('download'),p.tap(download)])
     await notice('Backup prepared. Check your downloads.')
     assert.notEqual(await p.textContent('#last'),before)
+    // Spóźniona odpowiedź z poprzedniego pliku nie może zastąpić wyniku drugiego.
+    await p.evaluate(()=>{
+      const read = File.prototype.text
+      File.prototype.text = function(){
+        File.prototype.text = read
+        return new Promise(resolve=>{ window.completeRead = ()=>resolve('{"app":"other"}') })
+      }
+    })
+    await p.setInputFiles('#file',{name:'slow.json',mimeType:'application/json',buffer:Buffer.from('{}')})
+    await p.waitForFunction(()=>!!window.completeRead)
     await p.setInputFiles('#file',{name:'cele.json',mimeType:'application/json',buffer:Buffer.from('TEST_SECRET')})
+    await alert('#result',/unchanged/)
+    const latest = await p.textContent('#result')
+    await p.evaluate(()=>window.completeRead())
+    assert.equal(await p.textContent('#result'),latest)
     await alert('#result',/unchanged/)
     console.log('Awaria eksportu, osobny błąd zapisu daty, poprawna kopia i błędny import OK')
 
