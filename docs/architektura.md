@@ -6,9 +6,11 @@ Od wersji 0.1 katalog `docs/` zawiera aplikację, statyczny podgląd makiet i do
 
 Manifest, adres startowy i zakres service workera muszą pozostać wewnątrz `/cele/`. Ścieżki zasobów są względne. Nowa pamięć podręczna otrzymuje nazwę `cele-assets-<wersja>`. Aktywujemy ją po pobraniu kompletu plików. Proponujemy przeładowanie po zapisie formularza. Przy błędzie zachowujemy poprzednią działającą wersję. Usuwamy tylko własne stare pamięci podręczne.
 
-**Granica prywatności.** Pod wspólnym adresem kloosekdev001.github.io aplikacje Cele i Fiszka mają ten sam origin. Osobne nazwy magazynów zapobiegają kolizjom, ale nie odcinają dostępu innym skryptom tej domeny. W 0.3 zachowujemy dotychczasowy adres, aby umożliwić aktualizację i migrację ustawień. Przed pierwszym zapisem informujemy o granicach prywatności. Dla pełnej izolacji od pozostałych aplikacji zalecana jest osobna domena. Zmiana domeny po wydaniu wymaga eksportu i importu. Profil przeglądarki i plik kopii nie zapewniają szyfrowania aplikacyjnego.
+**Granica prywatności.** Pod wspólnym adresem kloosekdev001.github.io aplikacje Cele i Fiszka mają ten sam origin. Osobne nazwy magazynów zapobiegają kolizjom, ale nie odcinają dostępu innym skryptom tej domeny. W 0.4 zachowujemy dotychczasowy adres, aby umożliwić aktualizację i migrację ustawień. Przed pierwszym zapisem informujemy o granicach prywatności. Dla pełnej izolacji od pozostałych aplikacji zalecana jest osobna domena. Zmiana domeny po wydaniu wymaga eksportu i importu. Profil przeglądarki i plik kopii nie zapewniają szyfrowania aplikacyjnego.
 
-## Zapis w wersji 0.3
+## Zapis w wersji 0.4
+
+Wersja 0.4.0 używa tego samego schematu bazy i kopii co 0.3. Po nieoczekiwanym zamknięciu połączenia następna operacja otwiera bazę ponownie. Nie powtarzamy automatycznie zapisów. Zmiana wersji bazy w innej karcie blokuje zapis do czasu odświeżenia. Po powrocie z tła odczytujemy aktualną rewizję i odświeżamy widok, jeśli nie trwa zapis, przeciąganie ani edycja. Zmiana w innej karcie podczas edycji nadal wywołuje kontrolę konfliktu.
 
 Baza IndexedDB `cele` w wersji 3 zachowuje magazyn `preferences` z rekordem `current` i magazyn `lists` z rekordem `goals`. Zmiana wersji odbywa się w jednej transakcji. Przy aktualizacji z 0.1 lub 0.2 do ustawień dochodzi widoczny domyślnie licznik. Każdy dotychczasowy cel dostaje puste tablice komentarzy i historii. Kolejność, pozycje w koszu i daty osiągnięć z 0.2 pozostają bez zmian. Przy konflikcie między kartami zapis jest odrzucany, a wpisany tekst pozostaje w otwartym edytorze.
 

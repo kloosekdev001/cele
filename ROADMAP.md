@@ -16,14 +16,14 @@ Numery wersji oznaczają planowane wydania. Faktycznie opublikowane zmiany opisu
 | 9 · 0.9 | Pełny odbiór P0 | Sprawdzamy wszystkie 27 wymagań, aktualizację ze starszej wersji, import oraz próbę z pięcioma użytkownikami. |
 | 10 · 1.0 | Pierwsze stabilne wydanie | Działa instalacja na iPhonie i Androidzie, instrukcja, link i kod QR. Udostępnianie aplikacji nie ujawnia wpisów. |
 
-## Stan wersji 0.3
+## Stan wersji 0.4.0
 
 Działają własne listy, czytanie z opcjonalnym licznikiem, komentarze, historia zmian i refleksje. Zadania pozostają przykładowe do czasu wdrożenia GTD. W 0.7 uzupełnimy analizę celu o powiązane działania i oczekiwania. Makiety z etapu 0 są dostępne w [osobnym pliku](docs/makiety.html).
 
-## Próba na telefonach w 0.4
+## Etap 4 · Próba na telefonach
 
-1. Na Androidzie i iPhonie otworzyć aplikację z ikony. Przez kilka dni przejść [siedem prób modułu](docs/marzenia.md#próby-odbioru-pierwszego-modułu) na fikcyjnych danych.
-2. Przerwać czytanie, wrócić do celu po edycji i zakończyć przegląd offline. Porównać licznik przed północą i po niej, również po wznowieniu z tła.
-3. Odtworzyć kopię w osobnym profilu. Sprawdzić kolejność, historię, daty i komentarze. Zanotować problemy z zapisem i obsługą na małym ekranie przed rozpoczęciem GTD.
+C01–C07 przeszły w WebKit i Chromium na ekranie 360 × 640 z zegarem ustawionym na trzy kolejne dni. Sprawdziliśmy przeglądy przez północ, uruchomienie bez serwera, eksport, odtworzenie w drugim profilu i powrót po zamknięciu połączenia z bazą. W 0.4.0 poprawiliśmy też dostęp do czytania i zamykania karty celu.
+
+**Pozostaje otwarte** sprawdzenie na fizycznym iPhonie i telefonie z Androidem według [planu próby](docs/proba-0.4.md). Przed etapem 5 trzeba zweryfikować start z ikony, działanie po uśpieniu, obsługę klawiaturą ekranową i pliki kopii na obu systemach oraz rozwiązać wykryte problemy z zapisem i ergonomią.
 
 Po 1.0 rozważymy funkcje P1, zaczynając od przypomnień i cykliczności. Decyzję podejmiemy na podstawie prób użytkowych.

@@ -131,7 +131,7 @@ export async function readBackup(file) {
   return {settings, goals, order, sessions}
 }
 
-export function openDatabase(onClose) {
+export function openDatabase(onUpgrade, onDisconnect) {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open('cele', 3)
     req.onupgradeneeded = event => {
@@ -156,11 +156,16 @@ export function openDatabase(onClose) {
         }
       }
     }
-    req.onerror = req.onblocked = () => reject(new Error('Nie można otworzyć bazy Cele.'))
+    let blocked = false
+    req.onerror = req.onblocked = () => {
+      blocked = true
+      reject(new Error('Nie można otworzyć bazy Cele.'))
+    }
     req.onsuccess = () => {
       const db = req.result
-      db.onversionchange = () => { db.close(); onClose() }
-      db.onclose = onClose
+      if (blocked) return db.close()
+      db.onversionchange = () => { db.close(); onUpgrade() }
+      db.onclose = () => onDisconnect(db)
       resolve(db)
     }
   })

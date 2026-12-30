@@ -187,15 +187,15 @@ details p { padding:0 8px 18px }
 .handle { touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none }
 #goals .dragging { position:relative; z-index:1; box-shadow:0 5px 22px #14130e26; border-radius:12px; outline:2px solid var(--accent) }
 .dragging .handle { cursor:grabbing }
-.list-footer { margin-top:20px; gap:15px }
-.list-footer a:not(.primary) { font-size:.92rem; display:flex; min-height:44px; align-items:center }
+.list-footer { margin-top:20px }
+.list-footer a { font-size:.92rem; display:inline-flex; min-height:44px; align-items:center }
 body:has(dialog[open]) #feedback { visibility:hidden }
 #feedback {
-  display:flex; align-items:center; gap:6px; min-height:46px; padding:6px 16px; border:1px solid var(--line);
+  pointer-events:none; display:flex; align-items:center; gap:6px; min-height:46px; padding:6px 16px; border:1px solid var(--line);
   position:fixed; z-index:2; bottom:calc(14px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
   background:var(--ink); color:var(--surface); width:max-content; max-width:94%; border-radius:15px; box-shadow:0 5px 18px #211d1820;
 }
-#undo { text-decoration:underline; text-underline-offset:.2em }
+#undo { pointer-events:auto; text-decoration:underline; text-underline-offset:.2em }
 #undo:focus-visible { outline-color:currentColor }
 body:has(dialog[open]) { overflow:hidden }
 dialog { max-width:94%; max-height:91dvh; overscroll-behavior:contain; overflow-wrap:anywhere; width:min(94%,510px) }
@@ -226,19 +226,23 @@ dialog .spread { gap:8px }
   #goals { padding-inline:8px; border-radius:19px }
   .title-button { padding:14px 0; gap:9px; font-size:.98rem }
   .rank { min-width:1.96em; min-height:2.1em }
-  #goals .actions, #goals .handle { width:38px; font-size:17px; min-height:48px }
+  #goals .actions, #goals .handle { font-size:17px; min-height:48px }
   #tools { gap:9px; margin:16px 0 12px }
   #group, .search-box { flex:1 1 100% }
   #empty img { aspect-ratio:2.4 }
   #empty { padding:9px 9px 24px }
   #marzenia h1 { font-size:1.45rem }
   #add { padding:10px 13px }
-  .list-footer .primary { width:100% }
   #quick-read { padding:0 8px }
 }
 /* Codzienny przegląd */
 .progress-label { color:var(--green); background:var(--mint); font-weight:650; font-size:.91rem; padding:7px 12px; border-radius:12px; width:fit-content }
-#list-counter { margin-top:12px }
+#read-list { display:flex; flex-wrap:wrap; margin-bottom:14px; padding:11px 16px; gap:8px 14px }
+#read-list > span:first-child { display:inline-flex; align-items:center; gap:9px }
+#list-counter { margin-left:auto; font-size:.91rem; font-weight:550; border-left:1px solid currentColor; padding-left:14px }
+@media (max-width:19em) {
+  #list-counter { margin:0; border:none; padding:0 }
+}
 #reading button { font:inherit; letter-spacing:inherit; color:inherit; white-space:pre-wrap; padding:4px 8px; text-wrap:balance }
 #empty-reading button { margin-top:16px }
 #rhythm { text-align:center; font-size:.91rem; margin-block:18px 24px }
@@ -253,11 +257,21 @@ dialog .spread { gap:8px }
 
 /* Karta celu, refleksje i oś czasu */
 #card { width:min(94%,570px) }
+/* Zamknięcie karty pozostaje pod ręką również na końcu długiej historii. */
+@media (min-height:480px) {
+  #card, #editor { --inset:clamp(17px,3.8vw,30px); scroll-padding-top:calc(44px + 2rem) }
+  #card > .spread, #editor > .spread {
+    position:sticky; top:calc(-1 * var(--inset)); z-index:2;
+    margin:calc(-1 * var(--inset)) calc(-1 * var(--inset)) 0;
+    padding:10px var(--inset); background:var(--surface); border-bottom:1px solid var(--line);
+  }
+  #meta, #editor-title { flex:1; min-width:0 }
+}
 #card #goal-title { margin-top:8px; font-size:1.55rem }
 #card #goal-info { font-size:.96rem }
 #journal { border-top:1px solid var(--line); padding-top:18px }
 .journal-switch { display:flex; flex-wrap:wrap; background:var(--soft); border-radius:14px; padding:4px; gap:3px }
-.journal-switch button { font-size:.875rem; flex:1 1 auto; padding:6px; min-height:40px; color:var(--muted) }
+.journal-switch button { font-size:.875rem; flex:1 1 auto; padding:6px; min-height:44px; color:var(--muted) }
 .journal-switch button[aria-pressed=true] { background:var(--surface); color:var(--ink); border-radius:11px; box-shadow:0 1px 5px #0001 }
 #journal-content { margin-top:15px; font-size:.96rem }
 #journal-content > p { text-align:center; margin:15px auto 0 }

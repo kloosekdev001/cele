@@ -30,6 +30,9 @@ const server = http.createServer((req, res) => {
 async function run() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
   const url = 'http://127.0.0.1:' + server.address().port + '/cele/'
+  if (process.argv.includes('--mobile')) {
+    return require('./mobile.cjs')(url, online => {version = online ? baseVersion : null})
+  }
   if (process.argv.includes('--updates')) {
     return require('./updates.cjs')(url, value => {version = value})
   }

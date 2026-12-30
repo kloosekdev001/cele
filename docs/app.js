@@ -102,7 +102,7 @@ for (const [value, name] of Object.entries(themes)) {
   el('themes').append(label)
 }
 
-let db, state, pending
+let db, opening, state, pending, outdated = false
 const dialog = el('confirm')
 const controls = document.querySelectorAll('[data-add], #group, #query, #ustawienia input, [data-export], #choose, #restore')
 const lock = locked => controls.forEach(node => { node.disabled = locked })
@@ -124,6 +124,26 @@ function paint() {
     ? 'Ostatnio utworzona kopia — ' + new Date(state.lastExport).toLocaleString('pl-PL')
     : 'Na tym urządzeniu nie utworzono jeszcze kopii.'
 }
+// Po uśpieniu telefonu przeglądarka może zamknąć połączenie z IndexedDB.
+// Otwieramy je raz dla wszystkich oczekujących operacji. Rewizja pozostaje
+// bez zmian, więc wznowiony zapis nadal wykrywa konflikt z drugą kartą.
+async function connection() {
+  if (outdated) throw new Error('Zmieniono wersję bazy.')
+  if (db) return db
+  if (!opening) {
+    opening = openDatabase(() => {
+      outdated = true
+      unavailable()
+    }, closed => {
+      if (db === closed) db = null
+    }).then(opened => {
+      db = opened
+      return db
+    }).finally(() => { opening = null })
+  }
+  return opening
+}
+
 function unavailable() {
   db = null
   lock(true)
@@ -138,13 +158,16 @@ function save(getPatch) {
 
 async function commit(patch) {
   try {
-    state = await snapshot(db, patch, state.revision)
+    state = await snapshot(await connection(), patch, state.revision)
     showError('')
     paint()
     return true
   } catch (error) {
-    if (error?.message === 'conflict') {
-      try { state = await snapshot(db) } catch { unavailable(); return false }
+    if (outdated) return false
+    if (!db) {
+      showError('Nie można połączyć się z bazą. Zachowaj wpisany tekst i ponów zapis.')
+    } else if (error?.message === 'conflict') {
+      try { state = await snapshot(await connection()) } catch { unavailable(); return false }
       showError('Dane zmieniono w innej karcie. Sprawdź bieżący stan i ponów zmianę.')
     } else {
       showError('Nie udało się zapisać danych. Sprawdź wolne miejsce i spróbuj ponownie.')
@@ -164,7 +187,7 @@ for (const button of document.querySelectorAll('[data-export]')) {
     // Nie eksportuj nieaktualnej listy po edycji w drugiej karcie.
     await queue
     let current
-    try { current = await snapshot(db) } catch {
+    try { current = await snapshot(await connection()) } catch {
       dialog.close()
       showError('Nie można odczytać bieżących danych. Spróbuj ponownie utworzyć kopię.')
       return
@@ -226,13 +249,30 @@ el('restore').onclick = async () => {
 const goals = setupGoals(() => state, save)
 renderRoute()
 showDate()
-document.addEventListener('visibilitychange', () => { if (!document.hidden) showDate() })
-window.addEventListener('pageshow', showDate)
+async function resume() {
+  if (document.hidden) return
+  showDate()
+  // Nie podmieniaj danych pod otwartym formularzem ani w trakcie zapisu.
+  const idle = () => !document.querySelector('dialog[open], .dragging')
+  if (!state || outdated || !idle()) return
+  await queue
+  const before = state
+  const writes = queue
+  try {
+    const current = await snapshot(await connection())
+    if (state !== before || queue !== writes || !idle() || current.revision === before.revision) return
+    state = current
+    paint()
+  } catch {
+    if (!outdated && queue === writes) showError('Nie udało się odświeżyć danych. Sprawdź dostęp do pamięci urządzenia.')
+  }
+}
+document.addEventListener('visibilitychange', resume)
+window.addEventListener('pageshow', event => { if (event.persisted) resume() })
 setupPwa(goals.dirty)
 lock(true)
 try {
-  db = await openDatabase(unavailable)
-  state = await snapshot(db)
+  state = await snapshot(await connection())
   paint()
   lock(false)
 } catch { unavailable() }

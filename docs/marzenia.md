@@ -1,6 +1,6 @@
 # Marzenia i cele
 
-W 0.3 działają C01–C05, C07 i część C06 dotycząca refleksji. Powiązania z zadaniami i projektami są zaplanowane na 0.7. Makiety z etapu 0 pokazują pierwotny projekt ekranów.
+W 0.4 działają C01–C05, C07 i część C06 dotycząca refleksji. Powiązania z zadaniami i projektami są zaplanowane na 0.7. Makiety z etapu 0 pokazują pierwotny projekt ekranów.
 
 Najkrótsza ścieżka to „Dodaj”, wpisanie treści i „Dodaj do mojej listy”. Użytkownik może też zostawić pomysł na później. Cel, marzenie i pomysł korzystają z jednego formularza. Decyzja o umieszczeniu na liście określa, co pojawi się podczas czytania.
 
@@ -47,6 +47,8 @@ W „Analizie” można odczytać ostatnią notatkę i najnowszą odpowiedź na 
 Oś czasu pokazuje najpierw najnowsze komentarze i zdarzenia. Zapis edycji zachowuje wcześniejszą treść celu. Usuniętych komentarzy nie przechowujemy w historii. Identyczny zapis ani ruch na liście nie tworzą zdarzenia. Od 0.7 pojawią się „Zaplanuj krok”, ostatnie ukończone działanie, lista spraw otwartych i oczekiwania. Nie wyliczamy stopnia realizacji marzenia z liczby zadań.
 
 ## 3. Przeczytaj listę
+
+Przycisk „Przeczytaj listę” z licznikiem znajduje się nad aktywną listą. Przy włączonym wyszukiwaniu trzeba wyczyścić zapytanie, aby wrócić do pełnej listy.
 
 Jedna przewijana strona zawiera pełną treść aktywnych celów w kolejności użytkownika. Nie ma przycisków edycji ani pól wyboru. Stuknięcie celu otwiera szczegóły. Po powrocie odnajdujemy go po identyfikatorze, a po odłożeniu wracamy do kolejnej pozycji.
 

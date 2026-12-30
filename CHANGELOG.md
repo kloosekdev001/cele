@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 0.4.0 – Próba modułu na telefonie
+
+- Przycisk czytania i dzienny licznik są razem nad aktywną listą. Powiększono pola dotykowe uchwytów, menu i zakładek. Na ekranach o wysokości od 480 px przycisk zamykania karty i edytora pozostaje widoczny podczas przewijania.
+- Po przerwaniu połączenia z IndexedDB aplikacja ponownie otwiera bazę przy następnym odczycie lub zapisie. Po błędzie można ponowić zapis z tym samym tekstem.
+- Po powrocie z tła aplikacja sprawdza zmiany w innych kartach. Chroni otwarte formularze i wykrywa konflikty przy zapisie. Utrzymano format kopii z 0.3.
+- Dodano testy C01–C07 w WebKit i Chromium oraz [plan próby na telefonach](docs/proba-0.4.md).
+
 ## 0.3.1 – Aktualizacja w jednym miejscu
 
 - Na ekranie „Instalacja i aktualizacje” przycisk „Sprawdź aktualizacje” zmienia się w „Zaktualizuj teraz”. Zachowuje miejsce na ekranie i fokus klawiatury.

@@ -4,14 +4,16 @@
 
 Bezpłatna aplikacja do prywatnego planowania. Działa bez konta i po pobraniu zasobów również offline.
 
-## Marzenia i cele w wersji 0.3
+## Marzenia i cele w wersji 0.4
+
+**Wersja próbna 0.4.0** ułatwia czytanie listy na telefonie i wznawianie pracy po przerwie. [Trzydniowa próba na iPhonie i Androidzie](docs/proba-0.4.md) obejmuje siedem scenariuszy, również bez połączenia z siecią.
 
 1. Wybierz **Marzenia i cele** i dodaj pierwszy cel. Wystarczy treść. Opis, kryterium osiągnięcia i planowana data są opcjonalne.
 2. Dodaj wpis na koniec listy albo zachowaj go w pomysłach. Przeciągnij za uchwyt lub użyj opcji „W górę”, „W dół” i „Na początek”.
 3. Wybierz treść, aby otworzyć szczegóły. W menu wpisu możesz go edytować, odłożyć, oznaczyć jako osiągnięty lub przenieść do kosza.
 4. Użyj przełącznika list, aby znaleźć pomysły, odłożone i osiągnięte cele albo przywrócić usunięty wpis. „Wszystkie” przeszukuje wpisy spoza kosza. Po wyczyszczeniu wyszukiwania możesz ponownie układać aktywną listę.
 5. Otwórz cel. W **Komentarzach** dodaj prywatną notatkę, w **Analizie** zapisz, co się zmieniło, co Ci przeszkadza lub jaki krok możesz podjąć. **Historia** pokazuje wcześniejsze wersje celu, zmiany stanu i komentarze. Wyszukiwarka obejmuje treść komentarzy.
-6. Wybierz **Przeczytaj listę**. Podczas czytania możesz otworzyć kartę celu i wrócić w to samo miejsce. Dopiero **Kończę przegląd** zapisuje sesję. Licznik zaczyna nowy dzień o lokalnej północy. Możesz go ukryć w menu **Wygląd i ustawienia**. Aplikacja nadal zapisuje zakończone sesje.
+6. Nad aktywną listą wybierz **Przeczytaj listę**. Obok napisu widać licznik dzisiejszych przeglądów. Podczas czytania możesz otworzyć kartę celu i wrócić w to samo miejsce. Dopiero **Kończę przegląd** zapisuje sesję. Licznik zaczyna nowy dzień o lokalnej północy. Możesz go ukryć w menu **Wygląd i ustawienia**. Aplikacja nadal zapisuje zakończone sesje.
 
 Aktualizacja z 0.2 zachowuje cele, ich kolejność, daty osiągnięć i wygląd. Historia poprzednich wersji celu zaczyna się od pierwszej edycji w 0.3.
 
@@ -23,7 +25,7 @@ W menu wybierz **Instalacja i aktualizacje**. Od wersji 0.3.1 po wybraniu **Spra
 
 **Jeśli masz jeszcze 0.3 lub starszą wersję**, po sprawdzeniu aktualizacji przewiń na samą górę ekranu i tam wybierz **Zaktualizuj teraz**. Nie usuwaj aplikacji ani danych przeglądarki.
 
-![Widok główny Cele w wersji 0.3](docs/ekran.webp)
+![Widok główny Cele w wersji 0.4](docs/ekran.webp)
 
 W menu znajdziesz pięć motywów, zmianę rozmiaru tekstu, kopię zapasową danych oraz instrukcję instalacji. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline”. Do działania aplikacji potrzebna jest przeglądarka z obsługą JavaScript.
 
@@ -50,6 +52,8 @@ Do sprawdzenia lokalnego można użyć `python3 -m http.server 8080 --bind 127.0
 
 Uruchom `node tests/cele.cjs` z katalogu głównego w środowisku z Node.js, pakietem `playwright` oraz Chromium. Domyślna ścieżka to `/usr/bin/chromium`. Można ją zmienić zmienną `CHROMIUM`. Test korzysta z tymczasowego profilu i lokalnego serwera pod ścieżką `/cele/`. Obejmuje kryteria instalowalności w Chromium, migrację z 0.1 i 0.2, import kopii z 0.1–0.3, awarie, edycję, wyszukiwanie, kosz, komentarze, historię, analizę i przegląd przez północ w strefie Europe/Warsaw. Sprawdza też przeciąganie symulowanym dotykiem i myszą, obsługę klawiaturą, odłączenie sieci i aktualizacje. Faktyczna instalacja i uruchomienie z ikony wymagają oddzielnej próby na urządzeniach.
 
+Uruchom `node tests/cele.cjs --mobile` w Chromium albo `node tests/cele.cjs --mobile --webkit` w WebKit. Test obejmuje C01–C07, trzy symulowane dni ze zmianą czasu w Polsce, przerwę w dostępie do IndexedDB i odtworzenie kopii w osobnym profilu. Próby na telefonach są opisane [oddzielnie](docs/proba-0.4.md).
+
 Test aktualizacji w symulowanym trybie samodzielnym uruchom poleceniem `node tests/cele.cjs --updates`. Dodaj `--webkit`, aby użyć silnika WebKit z Playwright. Test sprawdza położenie przycisku na ekranie 360 × 620, ochronę niezapisanego szkicu i ponowne otwarcie aplikacji po odłączeniu serwera.
 
 ## Prywatność i warunki korzystania
@@ -58,7 +62,7 @@ Aplikacja działa bez konta. Cele i ustawienia pozostają w profilu przeglądark
 
 Pobieraj kopię z menu **Kopia zapasowa**, szczególnie przed czyszczeniem danych lub zmianą urządzenia. Plik JSON zawiera również kosz, komentarze, historię celu i daty przeglądów. Nie jest szyfrowany. Usunięcie komentarza nie zmienia wcześniej pobranych kopii.
 
-Przywrócenie kopii z 0.3 lub 0.2 zastępuje wszystkie wpisy i ustawienia. **Kopia z 0.2 nie zawiera komentarzy, historii zmian ani sesji**, więc jej przywrócenie usuwa te dane z aplikacji. Plik z 0.1 zmienia tylko motyw i rozmiar tekstu. Nigdy nie załączaj prywatnych wpisów ani kopii danych do publicznych zgłoszeń.
+Przywrócenie kopii z 0.4, 0.3 lub 0.2 zastępuje wszystkie wpisy i ustawienia. **Kopia z 0.2 nie zawiera komentarzy, historii zmian ani sesji**, więc jej przywrócenie usuwa te dane z aplikacji. Plik z 0.1 zmienia tylko motyw i rozmiar tekstu. Nigdy nie załączaj prywatnych wpisów ani kopii danych do publicznych zgłoszeń.
 
 [Licencja](LICENSE) przewiduje bezpłatne korzystanie do prywatnego, niekomercyjnego planowania. Zachowujesz prawa do swoich wpisów. Krój [Inter](https://github.com/rsms/inter) pochodzi z dystrybucji [Fiszki](https://github.com/kloosekdev001/fiszka/blob/main/telefon/index.html) i podlega [SIL OFL 1.1](docs/font/OFL.txt).
 

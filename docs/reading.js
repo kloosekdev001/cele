@@ -26,7 +26,7 @@ export function setupReading(getState, save, openCard) {
     const n = today.length
     const label = 'Dziś ' + Math.min(n,3) + ' z 3' + (n > 3 ? ' (+' + (n-3) + ')' : '')
     el('day-count').textContent = label
-    el('list-counter').textContent = 'Przeglądy · ' + label
+    el('list-counter').textContent = label
     const times = today.map(item => new Date(item.finished).toLocaleTimeString('pl-PL',{timeStyle:'short'}))
     for (const [index,slot] of Array.from(el('periods').children).entries()) {
       slot.classList.toggle('completed', index < n)
