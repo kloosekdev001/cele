@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 0.9.2 – Potwierdzenia zapisu i komunikaty o błędach
+
+- Krótkie potwierdzenia pojawiają się także w otwartej karcie celu, projekcie i menu. Przy dłuższym oczekiwaniu widać „Zapisywanie…”. W trybie próbnym komunikat ma oznaczenie „Próba”.
+- Gdy operacja się nie powiedzie, aplikacja kieruje uwagę na komunikat z instrukcją. Błąd przy odświeżaniu widoku po udanym zapisie ma osobne wyjaśnienie.
+- Przy eksporcie odróżniamy przygotowanie pliku od zapisu daty kopii. Błędy importu, instalacji i nieoczekiwane wyjątki mają komunikaty w obu językach. Aplikacja nie wysyła raportów ani treści wpisów.
+- Schemat bazy i kopii pozostaje w wersji 7.
+
 ## 0.9.1 – Polski i angielski
 
 - Pod motywami w menu można wybrać **Polski** lub **English**. Przełączenie języka zachowuje otwarty ekran, krok samouczka, filtry i treść wpisów.

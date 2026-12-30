@@ -124,8 +124,8 @@
 </dialog>
 <main>
   <noscript>Włącz JavaScript, aby korzystać z aplikacji Cele. <span lang="en">Enable JavaScript to use Cele.</span></noscript>
-  <div id="feedback" role="status" hidden><span></span><button id="undo">Cofnij</button></div>
-  <p id="language-warning" class="notice" role="status" hidden>Nie udało się zapamiętać języka. Zmiana działa do odświeżenia strony.</p>
+  <div id="feedback" role="status" aria-atomic="true" hidden><span></span><button id="undo">Cofnij</button></div>
+  <p id="language-warning" class="notice" role="alert" hidden>Nie udało się zapamiętać języka. Zmiana działa do odświeżenia strony.</p>
   <div id="network" class="notice" role="status" hidden></div>
   <div id="error" class="notice" role="alert" hidden></div>
   <button id="retry-storage" class="secondary" hidden>Spróbuj ponownie otworzyć dane</button>
@@ -280,7 +280,6 @@
       <p>Masz już konkretną czynność? Dodaj zadanie. Jeśli decyzję chcesz podjąć później, użyj plusa na górnym pasku.</p>
       <button class="primary" id="first-task" disabled><svg aria-hidden="true"><use href="#plus"/></svg>Dodaj pierwsze zadanie</button>
     </div>
-    <p id="task-result" role="status"></p>
     <ul class="paper task-list" id="tasks" aria-label="Lista spraw" hidden></ul>
     <p class="paper stack" id="task-none" hidden>Brak zadań w tym widoku.</p>
     <details id="task-demo">
@@ -388,13 +387,13 @@
       <p>Wyczyszczenie danych przeglądarki usuwa wpisy i ustawienia. Plik kopii pozwala je odzyskać lub przenieść na inne urządzenie.</p>
       <button class="secondary" id="choose"><svg aria-hidden="true"><use href="#folder"/></svg>Wybierz plik JSON</button>
       <input type="file" id="file" aria-label="Plik kopii Cele" accept=".json,application/json" hidden>
-      <div role="status" id="result"></div>
+      <div role="alert" id="result"></div>
     </div>
   </section>
   <section id="instalacja" hidden>
     <h1 tabindex="-1">Instalacja i aktualizacje</h1>
     <div class="paper stack" id="updates">
-      <h2><span id="version-label">Wersja</span> <span id="app-version">0.9.1</span></h2>
+      <h2><span id="version-label">Wersja</span> <span id="app-version">0.9.2</span></h2>
       <button id="check-update" class="secondary" aria-describedby="update-note">Sprawdź aktualizacje</button>
       <div role="status" id="update-note"></div>
       <p>Aktualizacja zachowuje wpisy. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline” w stopce.</p>
@@ -403,6 +402,7 @@
       <h2>Dodaj Cele do ekranu głównego</h2>
       <p>W Cele zapiszesz marzenia, ułożysz je według ważności i zaplanujesz następny krok. Aplikacja jest bezpłatna i działa bez konta.</p>
       <button id="install-now" class="primary" hidden>Zainstaluj aplikację</button>
+      <p id="install-error" role="alert"></p>
       <p id="install-android"><b>Android</b> — otwórz link w Chrome. W menu ⋮ wybierz „Dodaj do ekranu głównego” i potwierdź instalację.</p>
       <p id="install-ios"><b>iPhone lub iPad</b> — otwórz link w Safari. Wybierz „Udostępnij”, „Do ekranu początkowego”, a potem „Dodaj”.</p>
       <p><b>Komputer</b> — w Chrome lub Edge użyj ikony instalacji w pasku adresu, jeśli jest dostępna.</p>
@@ -567,6 +567,7 @@
         </details>
         <details>
           <summary>Co zrobić, jeśli zapis się nie udał?</summary>
+          <p>Po zapisie zobaczysz krótkie potwierdzenie. „Zapisywanie…” oznacza, że operacja nadal trwa. Jeśli pojawi się błąd, przeczytaj wskazówki przed ponowną próbą.</p>
           <p>Zostaw formularz otwarty. Skopiuj tekst w bezpieczne miejsce. Jeśli zabrakło miejsca, zwolnij je bez usuwania danych Cele i ponów zapis tym samym przyciskiem. Jeśli wpis zmienił się w innej karcie, porównaj obie wersje przed kolejną próbą.</p>
           <p>Jeśli przy starcie nie można otworzyć bazy, zamknij pozostałe karty Cele, sprawdź dostęp przeglądarki do pamięci i wybierz <b>Spróbuj ponownie otworzyć dane</b>. Nie usuwaj aplikacji ani danych przeglądarki.</p>
         </details>
@@ -581,7 +582,7 @@
   <section id="informacje" hidden>
     <h1 tabindex="-1">O aplikacji Cele</h1>
     <div class="paper stack">
-      <h2><span>Wersja próbna</span> 0.9.1</h2>
+      <h2><span>Wersja próbna</span> 0.9.2</h2>
       <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. W „Moich zadaniach” możesz zebrać sprawy w skrzynce, przypisać działania do celów i zaplanować dzień. Plus na górnym pasku dodaje sprawę do skrzynki. Na karcie celu zaplanujesz projekt i sprawdzisz postępy. Wyszukiwarka obejmuje oba moduły. Na długich listach możesz wybrać zakres wpisów, a w opcjach celu wpisać jego nową pozycję.</p>
       <a class="secondary" href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Samouczek i pomoc</a>
       <a id="open-trial" class="study" href="proba.html" target="_blank" rel="noopener">Wypróbuj na fikcyjnych danych (nowa karta)</a>
@@ -594,7 +595,7 @@
   <footer class="spread">
     <a href="#instalacja" id="offline"><svg aria-hidden="true" hidden><use href="#check"/></svg><span role="status">Przygotowuję tryb offline…</span></a>
     <a class="install" href="#instalacja"><svg aria-hidden="true"><use href="#download"/></svg>Zainstaluj</a>
-    <a href="#informacje">Cele 0.9.1</a>
+    <a href="#informacje">Cele 0.9.2</a>
   </footer>
 </main>
 <template id="row">

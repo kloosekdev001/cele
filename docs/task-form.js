@@ -1,3 +1,4 @@
+import { feedback } from './feedback.js'
 import { msg } from './i18n.js'
 import { isAction, taskDefaults } from './planner.js'
 
@@ -193,6 +194,7 @@ export function setupTaskForm({getGoals,goalLabel,saveTask,onSaved,isBusy,getSta
       editor.close()
       if (editingProject) el('edit-project').focus()
       else getProjects().open(result.id)
+      feedback(msg('Zapisano projekt.'))
       return
     }
     if (list.value==='trash') return commit({...base,...fields,trashed:now})

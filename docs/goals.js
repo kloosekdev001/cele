@@ -1,3 +1,4 @@
+import { feedback } from './feedback.js'
 import { msg, locale } from './i18n.js'
 import { pages } from './pages.js'
 import { remember, recoveryPlan, forget } from './relations.js'
@@ -28,10 +29,10 @@ const text = (tag, value) => {
 export function setupGoals(getState, save) {
   const pager = pages(list,'Marzenia i cele')
   const position = el('move-position')
-  let selected, editing, timer, busy = false
+  let selected, editing, busy = false
   let ranks = new Map()
   const reading = setupReading(getState, save, openCard)
-  const tasks = setupTasks(getState, save, openCard, feedback)
+  const tasks = setupTasks(getState, save, openCard)
   const journal = setupJournal(async (previous, comments) => {
     const next = {...previous, comments, modified:new Date().toISOString()}
     if (await change(previous,next)) {
@@ -132,17 +133,6 @@ export function setupGoals(getState, save) {
     const row = Array.from(list.children).find(node => node.dataset.id === id)
     if (row) row.querySelector(selector).focus()
     else (el('tools').hidden ? el('empty').querySelector('button') : group).focus()
-  }
-
-  function feedback(message, undo, label = msg('Cofnij')) {
-    clearTimeout(timer)
-    const bar = el('feedback')
-    bar.firstElementChild.textContent = message
-    el('undo').textContent = label
-    el('undo').hidden = !undo
-    el('undo').onclick = undo || null
-    bar.hidden = false
-    timer = setTimeout(() => { bar.hidden = true }, undo ? 9000 : 3200)
   }
 
   // Zmiana wpisu i jego miejsca na liście to jedna operacja.

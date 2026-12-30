@@ -20,6 +20,12 @@ Wzorem dla 0.4.1 jest [wydanie telefoniczne Fiszki](https://github.com/kloosekde
 
 W trybie systemowym w bazie oraz w kopii zapisujemy `settings.theme` o wartości `system`. W atrybucie `data-theme` dokumentu ustawiamy aktualny wariant `light` lub `dark` zgodnie z `prefers-color-scheme`. Zmiana wyglądu urządzenia aktualizuje tylko kolory strony i metadane `theme-color`. Nie zmienia rewizji danych. Wersje sprzed 0.4.3 nie rozpoznają wartości `system`.
 
+## Komunikaty po zapisie od 0.9.2
+
+Potwierdzenie operacji wywołujemy przez `feedback()` po pomyślnym zakończeniu transakcji. Przy dłuższym oczekiwaniu `saving()` sygnalizuje trwający zapis. Komunikat ma rolę `status`, pozostawia fokus na kontrolce i trafia do aktywnego okna. Jednocześnie widoczny jest jeden pasek z wynikiem lub akcją, np. „Cofnij”.
+
+Błąd zapisu pozostawia formularz otwarty. Widoczny komunikat z rolą `alert` otrzymuje fokus. Po zatwierdzeniu transakcji błąd odświeżenia widoku ma osobny komunikat, żeby użytkownik mógł uniknąć powtórnego wpisu. Przy imporcie tylko `DataError` zawiera tekst przeznaczony dla użytkownika. Nie wysyłamy raportów o błędach.
+
 ## Język interfejsu od 0.9.1
 
 Językiem domyślnym jest polski. W menu wybieramy `pl` lub `en`. Preferencja `cele-ui-language` w localStorage jest osobna dla Cele i niezależna od ustawień Fiszki. Nie wchodzi do kopii JSON. Schemat IndexedDB i kopii pozostaje w wersji 7. Brak zapisu preferencji nie blokuje przełączania języka. Karta ćwiczeń nie zapisuje wyboru.

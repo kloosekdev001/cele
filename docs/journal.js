@@ -1,3 +1,4 @@
+import { feedback } from './feedback.js'
 import { msg, locale } from './i18n.js'
 import { icon } from './icon.js'
 import { prompts, statuses } from './store.js'
@@ -70,8 +71,10 @@ export function setupJournal(replaceComments,showPlan) {
         el('comment-error').textContent = el('card-error').textContent
         return
       }
+      const removed = comments.length < goal.comments.length
       goal = updated
       if (editor.open) editor.close()
+      feedback(removed ? msg('Usunięto komentarz.') : msg('Zapisano komentarz.'))
       render()
       document.querySelector('[data-panel="' + panel + '"]').focus()
     } finally { pending = false }

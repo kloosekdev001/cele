@@ -237,12 +237,13 @@ details p { padding:0 8px 18px }
 .dragging .handle { cursor:grabbing }
 .list-footer { margin-top:20px }
 .list-footer a { font-size:.92rem; display:inline-flex; min-height:44px; align-items:center }
-body:has(dialog[open]) #feedback { visibility:hidden }
+body:has(dialog[open]) main > #feedback { visibility:hidden }
 #feedback {
   pointer-events:none; display:flex; align-items:center; gap:6px; min-height:46px; padding:6px 16px; border:1px solid var(--line);
   position:fixed; z-index:2; bottom:calc(14px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
   background:var(--ink); color:var(--surface); width:max-content; max-width:94%; border-radius:15px; box-shadow:0 5px 18px #211d1820;
 }
+#feedback span { overflow-wrap:anywhere }
 #undo { pointer-events:auto; text-decoration:underline; text-underline-offset:.2em }
 #undo:focus-visible { outline-color:currentColor }
 body:has(dialog[open]) { overflow:hidden }
@@ -482,8 +483,9 @@ dialog .spread { gap:8px }
 #decision-warning { font-size:.88rem; color:var(--danger); margin-top:8px }
 #decision-warning:empty { display:none }
 #capture-hint, #decision-hint, .task-info { font-size:.88rem; line-height:1.45 }
-#task-result { color:var(--green); font-size:.91rem; margin-bottom:8px }
-#task-result:empty, #decision-hint:empty { display:none }
+[role=alert]:not(:empty) { color:var(--danger); font-weight:550; overflow-wrap:anywhere }
+[role=alert]:focus { outline:2px solid currentColor; outline-offset:3px; border-radius:8px }
+#result:empty, #install-error:empty, #decision-hint:empty { display:none }
 .task-list li { flex-wrap:wrap }
 .task-list .task-heading { margin:6px 6px 0 10px; flex-basis:100%; color:var(--warm); font-size:1rem; letter-spacing:-.02em }
 .task-list .no-check { margin-left:8px }

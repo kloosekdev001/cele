@@ -19,8 +19,14 @@ export function setupPwa(dirty) {
   install.onclick = async () => {
     if (!promptEvent) return
     install.hidden = true
-    await promptEvent.prompt()
+    const event = promptEvent
     promptEvent = null
+    el('install-error').textContent = ''
+    try {
+      await event.prompt()
+    } catch {
+      el('install-error').textContent = msg('Nie udało się otworzyć instalatora. Skorzystaj z instrukcji poniżej.')
+    }
   }
 
   const note = el('update-note')

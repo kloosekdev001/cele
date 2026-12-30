@@ -1,3 +1,4 @@
+import { feedback } from './feedback.js'
 import { msg } from './i18n.js'
 import { pages } from './pages.js'
 import { forget, remember, recoveryPlan } from './relations.js'
@@ -20,7 +21,7 @@ export function projectStatus(project,tasks) {
   return open.every(t=>t.list==='waiting') ? msg('Czekam') : msg('W toku')
 }
 
-export function setupProjects({getState,save,form,row,feedback,openCard,showPlan}) {
+export function setupProjects({getState,save,form,row,openCard,showPlan}) {
   const pager = pages(el('project-list'),'Projekty')
   const goalProjects = pages(el('linked-projects'),'Projekty celu')
   const steps = pages(el('project-tasks'),'Zadania projektu')
@@ -230,6 +231,7 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
     const projects = data.projects.map(item=>item===p ? {...p,goalId:destination.id,modified:new Date().toISOString()} : item)
     if (!await write({projects},error)) return
     picker.close()
+    feedback(msg('Przypięto projekt do celu.'))
     goalProjects.reveal(p.id)
     const linked = Array.from(el('linked-projects').children).find(btn=>btn.dataset.project===p.id)
     linked?.focus()
@@ -313,7 +315,11 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
     const project = getSelected()
     if (project.closed) {
       const projects = getState().projects.map(p=>p.id===selected ? {...p,closed:null,modified:new Date().toISOString()} : p)
-      if (await write({projects},el('project-error'))) { filter='active'; render() }
+      if (await write({projects},el('project-error'))) {
+        filter='active'
+        render()
+        feedback(msg('Wznowiono projekt.'))
+      }
       return
     }
     closing = {project,open:members(selected).filter(isOpen)}

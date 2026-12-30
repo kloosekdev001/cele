@@ -14,7 +14,11 @@ Pomysł na prywatną listę marzeń i regularne czytanie pochodzi z „It Works!
 
 W menu wybierz **Samouczek i pomoc**. Na przykładzie wyprawy w Bieszczady przećwiczysz pięć kroków bez zmiany własnych wpisów ani licznika. Przyciski **Dalej** i **Wstecz** prowadzą między krokami. W ostatnim kroku wybierz **Zakończ samouczek**. Ćwiczenie działa też offline.
 
-## Nowości w wersji próbnej 0.9.1
+## Nowości w wersji próbnej 0.9.2
+
+Po zapisie sprawdź krótkie potwierdzenie u dołu ekranu. Gdy zabraknie miejsca, zostaw formularz otwarty i postępuj według wskazówek. [Jak rozpoznać wynik zapisu](docs/przewodnik.md#skąd-wiem-czy-zmiana-się-zapisała)
+
+## Wybór języka
 
 W menu pod motywami wybierz **Język interfejsu → English**. Zmiana obejmuje oba moduły, wszystkie formularze, komunikaty, daty, pomoc, samouczek i ćwiczenia. Wybór działa również offline. Zapisuje się w tym profilu przeglądarki. Aplikacja nie tłumaczy prywatnych wpisów.
 
@@ -123,7 +127,9 @@ Jeden cel może mieć wiele zadań. W edycji zadania możesz zmienić cel lub wy
 
 Uruchom `node tests/cele.cjs` z katalogu głównego w środowisku z Node.js, pakietem `playwright` oraz Chromium. Domyślna ścieżka to `/usr/bin/chromium`. Można ją zmienić zmienną `CHROMIUM`. Test korzysta z tymczasowego profilu i lokalnego serwera pod ścieżką `/cele/`. Obejmuje kryteria instalowalności w Chromium, migrację z wersji bazy 1–6, import kopii, awarie, edycję, wyszukiwanie, kosz, komentarze, historię, analizę i przegląd przez północ w strefie Europe/Warsaw. Sprawdza też przeciąganie symulowanym dotykiem i myszą, obsługę klawiaturą, odłączenie sieci i aktualizacje. Faktyczna instalacja i uruchomienie z ikony wymagają oddzielnej próby na urządzeniach.
 
-Do pełnego odbioru technicznego użyj `node tests/p0.cjs`. Potrzebny jest także WebKit z Playwright (`npx playwright install webkit`). Skrypt sprawdza listę wymagań w raporcie i uruchamia 25 zestawów testów. Próby na prawdziwych telefonach oraz badanie z uczestnikami prowadzi się osobno.
+Do pełnego odbioru technicznego użyj `node tests/p0.cjs`. Potrzebny jest także WebKit z Playwright (`npx playwright install webkit`). Skrypt sprawdza listę wymagań w raporcie i uruchamia 27 zestawów testów. Próby na prawdziwych telefonach oraz badanie z uczestnikami prowadzi się osobno.
+
+Uruchom `node tests/cele.cjs --feedback` w Chromium lub dodaj `--webkit`. Test obejmuje opóźniony zapis, brak miejsca, zachowanie szkicu, ponowną próbę, błędy eksportu, importu, instalatora oraz odświeżania widoku.
 
 Uruchom `node tests/cele.cjs --language` w Chromium lub dodaj `--webkit`. Sprawdza zmianę języka podczas samouczka, tekst 200%, zapis wyboru, filtry, prywatne wpisy o treści identycznej z etykietami, projekty, przegląd, uszkodzoną kopię, zaproszenie, tryb próbny, brak sieci oraz zablokowany zapis preferencji.
 

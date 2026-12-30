@@ -40,7 +40,7 @@ Nazwy w ostatniej kolumnie odpowiadają plikom w [tests](../tests). Zestaw `cele
 
 ## Jak powtórzyć testy
 
-Zainstaluj Playwright z Chromium i WebKit zgodnie z [instrukcją testów](../README.md#testy). W katalogu repozytorium wykonaj `node tests/p0.cjs`. Skrypt porównuje identyfikatory wymagań z tabelą, uruchamia zestaw podstawowy w Chromium i 12 zestawów w obu silnikach, w tym od 0.9.1 test języków. Każdy pracuje w tymczasowym profilu. Samo pokrycie identyfikatorów sprawdza kompletność tabeli.
+Zainstaluj Playwright z Chromium i WebKit zgodnie z [instrukcją testów](../README.md#testy). W katalogu repozytorium wykonaj `node tests/p0.cjs`. Skrypt porównuje identyfikatory wymagań z tabelą, uruchamia zestaw podstawowy w Chromium i 13 zestawów w obu silnikach, w tym testy języków i komunikatów po zapisie. Każdy pracuje w tymczasowym profilu. Samo pokrycie identyfikatorów sprawdza kompletność tabeli.
 
 Aby powtórzyć tylko scenariusz łączący oba moduły, wykonaj `node tests/cele.cjs --acceptance` oraz `node tests/cele.cjs --acceptance --webkit`.
 

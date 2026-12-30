@@ -1,3 +1,4 @@
+import { feedback } from './feedback.js'
 import { msg, locale } from './i18n.js'
 import { pages } from './pages.js'
 import { forget } from './relations.js'
@@ -20,7 +21,7 @@ const normalize = value => value.normalize().toLocaleLowerCase(locale)
 const goalLabel = goal => goal.status === 'active' && !goal.trashed
   ? goal.title : (goal.trashed ? msg('Cel w koszu') : msg(statuses[goal.status])) + ' · ' + goal.title
 
-export function setupTasks(getState, save, openCard, feedback) {
+export function setupTasks(getState, save, openCard) {
   const pager = pages(el('tasks'),'Moje zadania')
   const linkedPager = pages(el('linked-tasks'),'Zadania celu')
   const picker = el('task-picker')
@@ -193,7 +194,6 @@ export function setupTasks(getState, save, openCard, feedback) {
   function selectView(value) {
     view.value = value
     query.value = context.value = projectFilter.value = calendar.value = ''
-    el('task-result').textContent = ''
     renderList()
   }
   for (const button of document.querySelectorAll('[data-tasks], [data-view]'))
@@ -224,7 +224,11 @@ export function setupTasks(getState, save, openCard, feedback) {
       const completed = box.checked ? new Date().toISOString() : null
       if (busy) { box.checked = !!task.completed; return }
       const ok = await change(task,{...task, completed},linked==='project' ? el('project-error') : linked===true ? el('card-error') : el('error'))
-      if (!ok) box.checked = !!task.completed
+      if (!ok) {
+        box.checked = !!task.completed
+        return
+      }
+      if (el('feedback').hidden) feedback(completed ? msg('Oznaczono jako wykonane.') : msg('Cofnięto wykonanie zadania.'))
       focusTask(task.id, 'input')
     }
     label.append(box)
@@ -303,7 +307,6 @@ export function setupTasks(getState, save, openCard, feedback) {
     if (next?.projectId && (!projects.find(next.projectId) || projects.find(next.projectId).trashed || (projects.find(next.projectId).closed && isOpen(next)))) {
       error.hidden = false
       error.textContent = msg('Wznów projekt przed przywróceniem zadania lub wybierz aktywny projekt.')
-      if (error===el('error')) feedback(msg('Najpierw wznów zamknięty projekt.'))
       return false
     }
     if (next?.goalId && next.goalId !== (previous && projects.goalId(previous)) &&
@@ -338,7 +341,7 @@ export function setupTasks(getState, save, openCard, feedback) {
   const form = setupTaskForm({
     getGoals:()=>goals, getState, getProjects:()=>projects, goalLabel, saveTask:change, isBusy:()=>busy, onSaved
   })
-  const projects = setupProjects({getState,save,form,row,feedback,openCard,showPlan})
+  const projects = setupProjects({getState,save,form,row,openCard,showPlan})
   const search = setupSearch({getState,projects,openCard,openTask:t=>form.open(t,projects.goalId(t))})
   const weekly = setupWeekly({getState,save,form,projects,row,openCard})
   el('add-task').onclick = el('first-task').onclick = () => {
@@ -349,15 +352,17 @@ export function setupTasks(getState, save, openCard, feedback) {
     form.open(null,projects.find(projectId)?.goalId,initial,initial==='calendar' ? calendar.value || today : '',false,projectId)
   }
   el('new-goal-task').onclick = () => form.open(null,linkedGoalId)
-  let notice
   function onSaved(next, previous, capture) {
     if (capture) {
       feedback(msg('Dodano do skrzynki.'))
       return
     }
+    const message = !next ? msg('Usunięto trwale.') : next.trashed ? msg('Przeniesiono do kosza.') :
+      next.completed ? msg('Zapisano jako wykonane.') : next.cancelled ? msg('Zadanie anulowane.') :
+      msg('Zapisano na liście „')+msg(lists[next.list])+'”.'
+    if (el('feedback').hidden) feedback(message)
     if (!el('szukaj').hidden && !el('card').open && !el('project-card').open) return
     if (!el('card').open && !el('project-card').open && el('przeglad').hidden) {
-      const result = el('task-result')
       if (!previous) {
         const destination = next.completed ? 'done' : visibleIn(next,view.value,today) ? view.value : next.list
         if (destination==='calendar' && calendar.value===next.day) {
@@ -365,11 +370,6 @@ export function setupTasks(getState, save, openCard, feedback) {
           renderList()
         } else selectView(destination)
       }
-      clearTimeout(notice)
-      result.textContent = !next ? msg('Usunięto trwale.') : next.trashed ? msg('Przeniesiono do kosza.') :
-        next.completed ? msg('Zapisano jako wykonane.') : next.cancelled ? msg('Zadanie anulowane.') :
-        msg('Zapisano na liście „')+msg(lists[next.list])+'”.'
-      notice = setTimeout(()=>{result.textContent=''},4000)
     }
     focusTask((next || previous).id)
   }
@@ -405,6 +405,7 @@ export function setupTasks(getState, save, openCard, feedback) {
     if (!task || busy) return
     if (await change(task,{...task,goalId:linkedGoalId},el('link-error'))) {
       picker.close()
+      feedback(msg('Przypięto zadanie do celu.'))
       focusTask(task.id)
     }
   }

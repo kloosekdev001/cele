@@ -17,7 +17,9 @@ Numery wersji oznaczają planowane wydania. Faktycznie opublikowane zmiany opisu
 | 9 · 0.9 | Pełny odbiór P0 | Sprawdzamy wszystkie 27 wymagań, aktualizację ze starszej wersji, import oraz próbę z pięcioma użytkownikami. |
 | 10 · 1.0 | Pierwsze stabilne wydanie | Działa instalacja na iPhonie i Androidzie, instrukcja, link i kod QR. Udostępnianie aplikacji nie ujawnia wpisów. |
 
-## Stan wersji 0.9.1
+## Stan wersji 0.9.2
+
+Dodaliśmy [potwierdzenia i komunikaty o błędach](docs/przewodnik.md#skąd-wiem-czy-zmiana-się-zapisała) w obu językach, także podczas pracy bez internetu.
 
 Przed rozszerzeniem zakresu modułów dodaliśmy [polski i angielski interfejs](docs/przewodnik.md#jak-zmienić-język), pomoc, samouczek i zaproszenia w obu językach. Wybór znajduje się w menu pod motywami, tak jak w Fiszce.
 

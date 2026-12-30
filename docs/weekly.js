@@ -1,3 +1,4 @@
+import { feedback } from './feedback.js'
 import { msg } from './i18n.js'
 import { pages } from './pages.js'
 import { arrange, displayDate, isOpen, localDay, visibleIn } from './planner.js'
@@ -125,7 +126,7 @@ export function setupWeekly({getState,save,form,projects,row,openCard}) {
         if (confirm.open) el('review-error').textContent = el('error').textContent
         return false
       }
-      el('feedback').hidden = true
+      if (value.current) feedback(msg('Zapisano postęp przeglądu.'))
       if (!confirm.open && !el('przeglad').hidden) el('review-title').focus()
       return true
     } finally {busy=false}
@@ -167,6 +168,7 @@ export function setupWeekly({getState,save,form,projects,row,openCard}) {
     const entry = {started:weekly.current.started,finished:now.toISOString(),day:localDay(now),skipped:pending.skipped}
     if (await persist({current:null, history:[...weekly.history,entry]})) {
       confirm.close()
+      feedback(msg('Zakończono przegląd tygodnia.'))
       el('review-history').scrollIntoView({block:'nearest'})
       el('start-review').focus({preventScroll:true})
     }

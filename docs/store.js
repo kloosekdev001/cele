@@ -2,6 +2,9 @@ import { msg } from './i18n.js'
 import { remember, validLinks } from './relations.js'
 import { lists, isAction, isOpen, taskDefaults } from './planner.js'
 
+// Tylko te komunikaty walidacji można bezpiecznie pokazać przy imporcie.
+export class DataError extends Error {}
+
 export const themes = {light:'Jasny', sage:'Szałwia', sepia:'Sepia', dark:'Ciemny', oled:'OLED', system:'Systemowy'}
 export const sizes = {normal:'Zwykły', large:'Duży', larger:'Bardzo duży'}
 export const statuses = {active:'Na liście', idea:'Pomysły', later:'Odłożone', done:'Osiągnięte'}
@@ -22,7 +25,7 @@ function validateSettings(settings, legacy = false) {
   const keys = legacy ? ['theme','size'] : ['theme','size','counter']
   if (!exactly(settings, keys) || (!legacy && typeof settings.counter !== 'boolean') ||
       !option(themes, settings.theme) || !option(sizes, settings.size)) {
-    throw new Error(msg('Nieprawidłowe ustawienia.'))
+    throw new DataError(msg('Nieprawidłowe ustawienia.'))
   }
 }
 
@@ -64,7 +67,7 @@ function validateJournal(goal) {
         exactly(comment, ['id','text','prompt','created','edited']) && uniqueId(comment.id,ids) &&
         typeof comment.text === 'string' && comment.text.trim() && option(prompts,comment.prompt) &&
         timestamp(comment.created) && (comment.edited === null || timestamp(comment.edited)))) {
-    throw new Error(msg('Nieprawidłowe komentarze lub historia celu.'))
+    throw new DataError(msg('Nieprawidłowe komentarze lub historia celu.'))
   }
 }
 
@@ -73,7 +76,7 @@ function validateSessions(sessions) {
   if (!Array.isArray(sessions) || !sessions.every(session =>
     exactly(session, ['id','started','finished','day']) && uniqueId(session.id,ids) &&
     timestamp(session.started) && timestamp(session.finished) && session.day && date(session.day))) {
-    throw new Error(msg('Nieprawidłowe dane przeglądów.'))
+    throw new DataError(msg('Nieprawidłowe dane przeglądów.'))
   }
 }
 
@@ -102,7 +105,7 @@ function validateTasks(tasks, goals, version = schema) {
     typeof task.note === 'string' && (task.goalId === null || goalIds.has(task.goalId)) &&
     timestamp(task.created) && (task.completed === null || timestamp(task.completed)) &&
     (version<5 || validPlan(task)))) {
-    throw new Error(msg('Nieprawidłowe zadanie lub powiązanie z celem.'))
+    throw new DataError(msg('Nieprawidłowe zadanie lub powiązanie z celem.'))
   }
 }
 
@@ -116,7 +119,7 @@ const oldFields = ['id','title','description','criterion','target','status','cre
 
 const fields = [...oldFields,'comments','history']
 function validateList({goals, order}, legacy = false) {
-  if (!Array.isArray(goals) || !Array.isArray(order)) throw new Error(msg('Brak listy celów.'))
+  if (!Array.isArray(goals) || !Array.isArray(order)) throw new DataError(msg('Brak listy celów.'))
   const ids = new Set(), active = new Set()
   for (const goal of goals) {
     if (!exactly(goal, legacy ? oldFields : fields) || !uniqueId(goal.id, ids) ||
@@ -129,13 +132,13 @@ function validateList({goals, order}, legacy = false) {
         (goal.trashed !== null && !timestamp(goal.trashed)) ||
         (goal.trashed && goal.status === 'active'
           ? !Number.isSafeInteger(goal.position) || goal.position < 0 : goal.position !== null)) {
-      throw new Error(msg('Nieprawidłowy lub powtórzony wpis.'))
+      throw new DataError(msg('Nieprawidłowy lub powtórzony wpis.'))
     }
     if (!legacy) validateJournal(goal)
     if (!goal.trashed && goal.status === 'active') active.add(goal.id)
   }
   if (order.length !== active.size || !order.every(id => active.delete(id))) {
-    throw new Error(msg('Nieprawidłowa kolejność celów.'))
+    throw new DataError(msg('Nieprawidłowa kolejność celów.'))
   }
 }
 
@@ -155,16 +158,16 @@ function validateProjects({projects,weekly,tasks,goals,recovery},legacy=false) {
     exactly(p,fields) && (legacy || p.trashed===null || timestamp(p.trashed)) &&
     uniqueId(p.id,ids) && typeof p.title==='string' && p.title.trim() && typeof p.note==='string' &&
     (p.goalId===null || goalIds.has(p.goalId)) && timestamp(p.created) && timestamp(p.modified) &&
-    (p.closed===null || timestamp(p.closed)))) throw new Error(msg('Nieprawidłowe dane projektu.'))
+    (p.closed===null || timestamp(p.closed)))) throw new DataError(msg('Nieprawidłowe dane projektu.'))
   for (const project of projects) {
     if (project.closed) closed.add(project.id)
     if (project.trashed) trashed.add(project.id)
   }
-  if (!legacy && !validLinks({goals,projects,tasks,recovery})) throw new Error(msg('Nieprawidłowe powiązania w koszu.'))
+  if (!legacy && !validLinks({goals,projects,tasks,recovery})) throw new DataError(msg('Nieprawidłowe powiązania w koszu.'))
   for (const task of tasks) {
     if (task.projectId===null) continue
     if (!ids.has(task.projectId) || trashed.has(task.projectId) || !isAction(task) || task.goalId!==null ||
-        (closed.has(task.projectId) && isOpen(task))) throw new Error(msg('Nieprawidłowe powiązanie z projektem.'))
+        (closed.has(task.projectId) && isOpen(task))) throw new DataError(msg('Nieprawidłowe powiązanie z projektem.'))
   }
   const validSteps = (item,limit) => timestamp(item.started) && Array.isArray(item.skipped) &&
     item.skipped.every((n,i)=>Number.isInteger(n) && n>=0 && n<limit && (!i || item.skipped[i-1]<n))
@@ -174,7 +177,7 @@ function validateProjects({projects,weekly,tasks,goals,recovery},legacy=false) {
       !Array.isArray(weekly.history) || !weekly.history.every(entry =>
         exactly(entry,['started','finished','day','skipped']) && timestamp(entry.finished) &&
         entry.day && date(entry.day) && validSteps(entry,3))) {
-    throw new Error(msg('Nieprawidłowy przegląd tygodnia.'))
+    throw new DataError(msg('Nieprawidłowy przegląd tygodnia.'))
   }
 }
 
@@ -211,19 +214,19 @@ export function exportText({settings, goals, order, sessions, tasks, projects, w
 }
 
 export async function readBackup(file) {
-  if (!/\.json$/i.test(file.name)) throw new Error(msg('Wybierz kopię Cele w formacie JSON.'))
+  if (!/\.json$/i.test(file.name)) throw new DataError(msg('Wybierz kopię Cele w formacie JSON.'))
   let copy
   try { copy = JSON.parse(await file.text()) }
-  catch { throw new Error(msg('Nie udało się odczytać pliku JSON.')) }
-  if (copy?.app !== 'cele') throw new Error(msg('To nie jest kopia Cele.'))
-  if (![1,2,3,4,5,6,schema].includes(copy.schema)) throw new Error(msg('Ta wersja kopii nie jest obsługiwana.'))
+  catch { throw new DataError(msg('Nie udało się odczytać pliku JSON.')) }
+  if (copy?.app !== 'cele') throw new DataError(msg('To nie jest kopia Cele.'))
+  if (![1,2,3,4,5,6,schema].includes(copy.schema)) throw new DataError(msg('Ta wersja kopii nie jest obsługiwana.'))
   const keys = ['app','schema','exportedAt','settings']
   if (copy.schema >= 2) keys.push('goals','order')
   if (copy.schema >= 3) keys.push('sessions')
   if (copy.schema >= 4) keys.push('tasks')
   if (copy.schema >= 6) keys.push('projects','weekly')
   if (copy.schema >= 7) keys.push('recovery')
-  if (!exactly(copy, keys) || !timestamp(copy.exportedAt)) throw new Error(msg('Nieprawidłowa struktura kopii.'))
+  if (!exactly(copy, keys) || !timestamp(copy.exportedAt)) throw new DataError(msg('Nieprawidłowa struktura kopii.'))
   const {settings} = copy
   validateSettings(settings, copy.schema < 3)
   // Stara kopia nie zawierała wpisów. Jej przywrócenie nigdy nie kasuje istniejących celów.

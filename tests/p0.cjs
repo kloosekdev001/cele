@@ -9,7 +9,7 @@ assert.equal(new Set(requirements).size,27)
 assert.deepEqual(ids('docs/odbior-0.9.md',/^\| ([CWTZ]\d+) \|/gm),requirements)
 console.log('W raporcie uwzględniono wszystkie 27 wymagań P0.')
 
-const variants = ['mobile','tasks','planner','projects','links','large','guide','share','theme','updates','acceptance','language']
+const variants = ['mobile','tasks','planner','projects','links','large','guide','share','theme','updates','acceptance','language','feedback']
 const runs = [[],...variants.flatMap(name=>[['--'+name],['--'+name,'--webkit']])]
 for (const options of runs) {
   console.log('node tests/cele.cjs', ...options)

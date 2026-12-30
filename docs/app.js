@@ -1,7 +1,8 @@
 import { msg, locale, setupLanguage, translateStatus } from './i18n.js'
+import { feedback, clearFeedback, activePanel, saving } from './feedback.js'
 import { icon } from './icon.js'
 import { setupGoals } from './goals.js'
-import { themes, sizes, readBackup, exportText } from './store.js'
+import { themes, sizes, readBackup, exportText, DataError } from './store.js'
 import { setupSharing } from './share.js'
 import { setupPwa } from './pwa.js'
 
@@ -60,8 +61,7 @@ function renderRoute() {
     return
   }
   for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close()
-  el('feedback').hidden = true
-  el('task-result').textContent = ''
+  clearFeedback()
   for (const node of pages) node.hidden = node !== page
   for (const link of document.querySelectorAll('nav a, #menu a')) {
     if (link.hash === '#' + page.id) link.setAttribute('aria-current', 'page')
@@ -171,7 +171,7 @@ for (const [value, symbol] of Object.entries(themeIcons)) {
     choice.append(preview, name)
     el('theme-choices').append(choice)
   }
-  choice.onclick = () => save(() => ({settings:{...state.settings, theme:value}}))
+  choice.onclick = () => saveSetting('theme',value)
 
   const label = document.createElement('label')
   const input = document.createElement('input')
@@ -191,25 +191,52 @@ const dialog = el('confirm')
 const controls = document.querySelectorAll('#task-view, #task-tools input, #task-tools select, #task-tools button, #global-query, [data-add], [data-planning], #add-task, #first-task, #capture, #group, #query, #ustawienia input, [data-choice], [data-export], #choose, #restore')
 const lock = locked => controls.forEach(node => { node.disabled = locked })
 function showError(message) {
-  if (message && menu.open) menu.close()
+  if (message) {
+    clearFeedback()
+    if (menu.open) menu.close()
+  }
   el('error').hidden = !message
   el('error').textContent = message
 }
 // Błąd może pojawić się poza ekranem, zwłaszcza przy powiększeniu tekstu.
 // Fokus w aktywnym oknie prowadzi od komunikatu do kolejnej próby zapisu.
 const alerts = new MutationObserver(records=>{
-  for (const {target} of records) {
-    if (!target.textContent || !target.getClientRects().length) continue
+  for (const target of new Set(records.map(record=>record.target))) {
+    if (target.getAttribute('role')!=='alert' || !target.textContent || !target.getClientRects().length) continue
     const panel = target.closest('dialog')
     if (!panel && document.querySelector('dialog[open]')) continue
+    clearFeedback()
     target.focus({preventScroll:true})
     if (document.activeElement===target) target.scrollIntoView({block:'center'})
   }
 })
-for (const alert of document.querySelectorAll('[role=alert]')) {
+function watchAlert(alert) {
   alert.tabIndex = -1
-  alerts.observe(alert,{childList:true})
+  alerts.observe(alert,{childList:true,attributeFilter:['hidden']})
 }
+for (const alert of document.querySelectorAll('[role=alert]')) watchAlert(alert)
+
+// Wyjątek może nastąpić również po zatwierdzeniu transakcji. Nigdy nie
+// wstawiaj do widoku komunikatu wyjątku ani treści prywatnego wpisu.
+function reportProblem(message) {
+  showError(message)
+  const panel = activePanel()
+  if (!panel) return
+  let alert = panel.querySelector('[role=alert]')
+  if (!alert) {
+    alert = document.createElement('p')
+    alert.setAttribute('role','alert')
+    watchAlert(alert)
+    panel.prepend(alert)
+    panel.addEventListener('close',()=>alert.remove(),{once:true})
+  }
+  alert.textContent = message
+}
+function unexpected() {
+  reportProblem(msg('Wystąpił nieoczekiwany błąd. Skopiuj wpisany tekst, odśwież aplikację i sprawdź ostatnią zmianę.'))
+}
+window.addEventListener('error', unexpected)
+window.addEventListener('unhandledrejection', unexpected)
 function applyTheme(theme) {
   const active = theme === 'system' ? (systemDark.matches ? 'dark' : 'light') : theme
   document.documentElement.dataset.theme = active
@@ -263,13 +290,16 @@ function unavailable() {
   db = null
   lock(true)
   el('retry-storage').hidden = outdated
-  showError(outdated ? msg('Baza Cele została zaktualizowana. Skopiuj niezapisany tekst i odśwież stronę.') :
+  reportProblem(outdated ? msg('Baza Cele została zaktualizowana. Skopiuj niezapisany tekst i odśwież stronę.') :
     msg('Brak dostępu do bazy Cele. Zamknij inne karty aplikacji i sprawdź ustawienia przeglądarki. Zapis i kopie są wyłączone.'))
 }
 // Zachowaj kolejność szybkich zmian motywu i rozmiaru z tej samej karty.
 let queue = Promise.resolve()
 function save(getPatch) {
-  queue = queue.then(() => commit(getPatch()))
+  queue = queue.then(() => commit(getPatch)).catch(() => {
+    unexpected()
+    return false
+  })
   return queue
 }
 
@@ -286,12 +316,12 @@ async function saveSnapshot(database, patch, original) {
   }
 }
 
-async function commit(patch) {
+async function commit(getPatch) {
+  clearFeedback()
+  const waiting = setTimeout(saving, 500)
   try {
+    const patch = getPatch()
     state = await saveSnapshot(await connection(), patch, state)
-    showError('')
-    paint()
-    return true
   } catch (error) {
     if (outdated) return false
     if (!db) {
@@ -306,17 +336,32 @@ async function commit(patch) {
     }
     paint()
     return false
+  } finally {
+    clearTimeout(waiting)
+    clearFeedback()
   }
+  showError('')
+  try { paint() } catch {
+    reportProblem(msg('Zapisano zmiany, ale nie udało się odświeżyć widoku. Odśwież aplikację, aby zobaczyć aktualne dane.'))
+  }
+  return true
 }
 
+async function saveSetting(name,value) {
+  if (await save(() => ({settings:{...state.settings, [name]:value}}))) {
+    feedback(msg('Zapisano ustawienia.'))
+  }
+}
 el('ustawienia').onchange = event => {
   const {name} = event.target
   const value = event.target.type === 'checkbox' ? event.target.checked : event.target.value
-  save(() => ({settings:{...state.settings, [name]:value}}))
+  saveSetting(name,value)
 }
 for (const button of document.querySelectorAll('[data-export]')) {
   button.onclick = async () => {
     if (trial) return
+    clearFeedback()
+    el('result').textContent = ''
     // Nie eksportuj nieaktualnej listy po edycji w drugiej karcie.
     await queue
     let current
@@ -333,15 +378,31 @@ for (const button of document.querySelectorAll('[data-export]')) {
       return
     }
     const date = new Date().toISOString()
-    const file = new Blob([exportText(current, date)], {type:'application/json'})
     const link = document.createElement('a')
-    link.href = URL.createObjectURL(file)
-    link.download = 'cele-' + date.slice(0,19).replaceAll(':','-') + '.json'
-    document.body.append(link)
-    link.click()
-    link.remove()
-    setTimeout(() => URL.revokeObjectURL(link.href), 60000)
-    if (!await save(() => ({lastExport:date}))) dialog.close()
+    try {
+      const file = new Blob([exportText(current, date)], {type:'application/json'})
+      link.href = URL.createObjectURL(file)
+      link.download = 'cele-' + date.slice(0,19).replaceAll(':','-') + '.json'
+      document.body.append(link)
+      link.click()
+    } catch {
+      dialog.close()
+      showError(msg('Nie udało się przygotować kopii do pobrania. Sprawdź wolne miejsce i spróbuj ponownie.'))
+      return
+    } finally {
+      link.remove()
+      if (link.href) setTimeout(() => URL.revokeObjectURL(link.href), 60000)
+    }
+    if (await save(() => ({lastExport:date}))) {
+      feedback(msg('Przygotowano kopię. Sprawdź pobrane pliki.'))
+    } else {
+      dialog.close()
+      // Dwa osobne zdania można ponownie przetłumaczyć przy zmianie języka.
+      const detail = document.createElement('span')
+      detail.textContent = el('error').textContent
+      showError(msg('Przygotowano kopię, ale nie zapisano jej daty. Sprawdź pobrane pliki.'))
+      el('error').append(' ',detail)
+    }
   }
 }
 el('choose').onclick = () => el('file').click()
@@ -350,7 +411,11 @@ el('file').onchange = async event => {
   const file = event.target.files[0]
   event.target.value = ''
   if (!file) return
+  pending = null
+  clearFeedback()
+  showError('')
   el('result').textContent = ''
+  el('result').setAttribute('role','alert')
   try {
     pending = await readBackup(file)
     const {settings,goals} = pending
@@ -371,7 +436,8 @@ el('file').onchange = async event => {
     el('summary').textContent = counts + details + msg('Motyw „') + msg(themes[settings.theme]) + msg('”, rozmiar tekstu „') + msg(sizes[settings.size]) + '”.'
     dialog.showModal()
   } catch (error) {
-    el('result').textContent = error.message + msg(' Dane pozostały bez zmian.')
+    const reason = error instanceof DataError ? error.message : msg('Nie udało się odczytać pliku JSON.')
+    el('result').textContent = reason + msg(' Dane pozostały bez zmian.')
   }
 }
 el('cancel').onclick = () => dialog.close()
@@ -385,8 +451,11 @@ el('restore').onclick = async () => {
       el('group').onchange()
       goals.tasks.selectView('all')
     }
+    el('result').setAttribute('role','status')
     el('result').textContent = msg('Przywrócono dane z pliku.')
+    el('result').scrollIntoView({block:'nearest'})
   } else {
+    el('result').setAttribute('role','status')
     el('result').textContent = msg('Nie przywrócono kopii. Wpisy nie zostały zastąpione. Wybierz plik ponownie po rozwiązaniu problemu.')
   }
 }
@@ -403,12 +472,11 @@ function localiseView() {
   setPageTitle(current)
 }
 setupLanguage(trial, previous=>{
-  for (const id of ['network','update-note','version-label','check-update','error','session-error','review-error']) {
-    translateStatus(el(id),previous)
+  for (const id of ['network','update-note','version-label','check-update','error','install-error','session-error','review-error']) {
+    for (const part of el(id).childNodes) translateStatus(part,previous)
   }
   translateStatus(el('offline').querySelector('span'),previous)
-  el('feedback').hidden = true
-  el('task-result').textContent = ''
+  clearFeedback()
   el('result').textContent = ''
   if (trial && db && state) db.translateExamples(previous,state)
   if (state) paint()
@@ -448,7 +516,10 @@ async function loadData() {
     paint()
     lock(false)
     showError('')
-    if (!retry.hidden) current.querySelector('h1').focus()
+    if (!retry.hidden) {
+      current.querySelector('h1').focus()
+      feedback(msg('Odzyskano dostęp do danych.'))
+    }
     retry.hidden = true
   } catch {
     db?.close()

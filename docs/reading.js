@@ -1,3 +1,4 @@
+import { feedback } from './feedback.js'
 import { msg, locale, language } from './i18n.js'
 import { localDay } from './planner.js'
 const el = id => document.getElementById(id)
@@ -82,6 +83,7 @@ export function setupReading(getState, save, openCard) {
         el('session-error').textContent = el('error').textContent
       } else if (session?.id === entry.id && !el('czytanie').hidden) {
         session = null
+        window.addEventListener('hashchange', () => feedback(msg('Zapisano przegląd celów.')), {once:true})
         location.hash = 'marzenia'
       }
     } finally { pending = finish.disabled = false }

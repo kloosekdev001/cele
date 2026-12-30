@@ -8,6 +8,17 @@ Cele pomagają wracać do planów, które łatwo odłożyć na później. Możes
 
 Wybierz **Dalej**, aby zobaczyć kolejny krok, lub **Wstecz**, aby wrócić do poprzedniego. W piątym kroku wybierz **Zakończ samouczek**. Na ekranie podsumowania możesz otworzyć własną listę lub powtórzyć samouczek. Nazwy takie jak „Dodaj do mojej listy” w treści instrukcji wskazują przyciski, których użyjesz na własnej liście.
 
+## Skąd wiem, czy zmiana się zapisała?
+
+Po zapisaniu komentarza u dołu karty celu pojawia się **Zapisano komentarz**. Podobne potwierdzenia zobaczysz przy zadaniach, projektach, przeglądach i zmianie ustawień. W trybie próbnym zmiany obowiązują tylko do odświeżenia strony.
+
+- **Zapisywanie…** oznacza, że operacja nadal trwa. Poczekaj na jej wynik.
+- **Brak miejsca** oznacza, że zmiana nie została zapisana. Zostaw formularz otwarty. Skopiuj tekst w bezpieczne miejsce, zwolnij trochę pamięci bez kasowania danych Cele i ponów zapis.
+- Jeśli widzisz informację o **zapisaniu zmian i błędzie widoku**, odśwież aplikację i sprawdź wpis, zanim dodasz go ponownie.
+- Przy **nieoczekiwanym błędzie** wynik operacji może być nieznany. Skopiuj wpisany tekst, odśwież aplikację i sprawdź ostatnią zmianę.
+
+Po przygotowaniu kopii sprawdź, czy plik JSON trafił do pobranych plików. Data kopii w aplikacji oznacza moment przygotowania pliku. Zapis tej daty może się nie udać, nawet gdy przeglądarka pobrała plik.
+
 ## Jak zmienić język?
 
 1. Otwórz menu w prawym górnym rogu. Pod motywami znajdziesz **Język interfejsu**.
