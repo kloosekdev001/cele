@@ -30,6 +30,9 @@ const server = http.createServer((req, res) => {
 async function run() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
   const url = 'http://127.0.0.1:' + server.address().port + '/cele/'
+  if (process.argv.includes('--theme')) {
+    return require('./theme.cjs')(url, online => {version = online ? baseVersion : null})
+  }
   if (process.argv.includes('--share')) {
     return require('./share.cjs')(url, online => {version = online ? baseVersion : null})
   }
@@ -92,6 +95,8 @@ async function run() {
     await theme('dark')
     assert.equal(await p.getAttribute('#theme-choices [aria-pressed=true]','data-choice'),'dark')
     for (let i=0;i<4;i++) await p.keyboard.press('Tab')
+    assert.equal(await p.evaluate(()=>document.activeElement.dataset.choice),'system')
+    await p.keyboard.press('Tab')
     await p.keyboard.press('Enter')
     await see('#ustawienia')
     assert(await p.isChecked('[name=theme][value=dark]'))
@@ -148,10 +153,11 @@ async function run() {
     await navigate('ustawienia')
     await p.check('[value=sepia]')
     await theme('sepia')
-    await other.check('[value=dark]')
+    await other.click('[value=dark]')
     await other.waitForSelector('#error')
     assert.match(await other.textContent('#error'), /innej karcie/)
     assert.equal(await other.locator('html').getAttribute('data-theme'),'sepia')
+    assert(await other.isChecked('[value=sepia]'))
     await other.close()
     await p.check('[value=sage]')
     await theme('sage')
@@ -169,8 +175,10 @@ async function run() {
     await p.evaluate(()=>{
       IDBObjectStore.prototype.put = function () {throw new DOMException('Brak miejsca', 'QuotaExceededError')}
     })
-    await p.check('[value=dark]')
+    await p.click('[value=system]')
     await see('#error')
+    assert(await p.isChecked('[value=sage]'))
+    assert.equal(await p.getAttribute('[data-choice=sage]','aria-pressed'),'true')
     await p.reload()
     await theme('sage')
     console.log('Konflikt kart, brak bazy i brak miejsca OK')

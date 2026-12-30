@@ -1,5 +1,10 @@
 # Historia zmian
 
+## 0.4.3 – Motyw systemowy
+
+- W menu i w „Wygląd i ustawienia” można wybrać **Systemowy**. Jasne i ciemne kolory aplikacji oraz paska przeglądarki zmieniają się zgodnie z ustawieniami urządzenia, także po powrocie z tła.
+- Dotychczasowe wybory pozostają bez zmian. Kopia zapasowa zachowuje ustawienie „Systemowy”. Przed przywróceniem takiej kopii zaktualizuj aplikację na urządzeniu docelowym do wersji co najmniej 0.4.3.
+
 ## 0.4.2 – Udostępnianie aplikacji
 
 - W menu i w „Instalacji i aktualizacjach” są dwie opcje, „Udostępnij aplikację” oraz „Kod QR i link”. Obie prowadzą do okna zaproszenia. Można wysłać opis z instrukcją i podpisem autora lub tylko adres.

@@ -10,13 +10,15 @@ Manifest, adres startowy i zakres service workera muszą pozostać wewnątrz `/c
 
 ## Wspólny wygląd z Fiszką
 
-Wzorem dla 0.4.1 jest [wydanie telefoniczne Fiszki](https://github.com/kloosekdev001/fiszka/blob/ed779d592a519ac777ba3316d86e2ac9db85b9ae/telefon/index.html). W kolejnych modułach korzystamy ze stylów w `cele.css` i lokalnego kroju Inter. Pięć motywów ustala kolory przez zmienne CSS. Wybór motywu w menu i w ustawieniach zmienia tę samą preferencję Cele. Fiszka zachowuje własne ustawienia.
+Wzorem dla 0.4.1 jest [wydanie telefoniczne Fiszki](https://github.com/kloosekdev001/fiszka/blob/ed779d592a519ac777ba3316d86e2ac9db85b9ae/telefon/index.html). W kolejnych modułach korzystamy ze stylów w `cele.css` i lokalnego kroju Inter. Pięć stałych motywów ustala kolory przez zmienne CSS. Wybór motywu w menu i w ustawieniach zmienia tę samą preferencję Cele. Fiszka zachowuje własne ustawienia.
 
 - Karty `.paper` mają delikatną ramkę i zaokrąglenie 20 px. Na telefonie przyciski modułu trafiają pod opis i miniaturę.
 - Główne działanie ma klasę `.primary`, pomocnicze `.secondary`, czytanie i nauka `.study`, przykłady `.explore`. Linki w tekście są podkreślone. Kolory pochodzą z aktywnego motywu.
 - Przyciski dotykowe mają co najmniej 44 px wysokości. Ikony pochodzą z symboli SVG w `index.html`. Przy dynamicznym tworzeniu elementów używamy `icon()` z `icon.js`. Przycisk z samą ikoną wymaga nazwy dostępnej dla czytników ekranu.
 - Miniatury szlaku i rejsu powstały dla Cele. Zachowujemy znak wschodzącego słońca i własne ilustracje krajobrazowe. Wszystkie grafiki interfejsu przechowujemy lokalnie i uwzględniamy w `sw.js`.
 - Samouczek przechowuje tylko numer bieżącego kroku w pamięci strony. Ćwiczenie nie otwiera bazy ani nie zapisuje sesji. Zrzuty do przewodnika można odtworzyć poleceniem `GUIDE_PREVIEW=/tmp/cele node tests/cele.cjs --guide --webkit`.
+
+W trybie systemowym w bazie oraz w kopii zapisujemy `settings.theme` o wartości `system`. W atrybucie `data-theme` dokumentu ustawiamy aktualny wariant `light` lub `dark` zgodnie z `prefers-color-scheme`. Zmiana wyglądu urządzenia aktualizuje tylko kolory strony i metadane `theme-color`. Nie zmienia rewizji danych. Wersje sprzed 0.4.3 nie rozpoznają wartości `system`.
 
 ## Zaproszenie do aplikacji
 
@@ -26,7 +28,7 @@ Kod w `art/instalacja.png` powstał lokalnie z adresu `https://kloosekdev001.git
 
 ## Zapis w wersji 0.4
 
-Wersja 0.4.2 używa tego samego schematu bazy i kopii co 0.3. Po nieoczekiwanym zamknięciu połączenia następna operacja otwiera bazę ponownie. Nie powtarzamy automatycznie zapisów. Zmiana wersji bazy w innej karcie blokuje zapis do czasu odświeżenia. Po powrocie z tła odczytujemy aktualną rewizję i odświeżamy widok, jeśli nie trwa zapis, przeciąganie ani edycja. Zmiana w innej karcie podczas edycji nadal wywołuje kontrolę konfliktu.
+Wersja 0.4.3 używa tego samego schematu bazy i kopii co 0.3. Po nieoczekiwanym zamknięciu połączenia następna operacja otwiera bazę ponownie. Nie powtarzamy automatycznie zapisów. Zmiana wersji bazy w innej karcie blokuje zapis do czasu odświeżenia. Po powrocie z tła odczytujemy aktualną rewizję i odświeżamy widok, jeśli nie trwa zapis, przeciąganie ani edycja. Zmiana w innej karcie podczas edycji nadal wywołuje kontrolę konfliktu.
 
 Baza IndexedDB `cele` w wersji 3 zachowuje magazyn `preferences` z rekordem `current` i magazyn `lists` z rekordem `goals`. Zmiana wersji odbywa się w jednej transakcji. Przy aktualizacji z 0.1 lub 0.2 do ustawień dochodzi widoczny domyślnie licznik. Każdy dotychczasowy cel dostaje puste tablice komentarzy i historii. Kolejność, pozycje w koszu i daty osiągnięć z 0.2 pozostają bez zmian. Przy konflikcie między kartami zapis jest odrzucany, a wpisany tekst pozostaje w otwartym edytorze.
 

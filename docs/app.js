@@ -129,17 +129,23 @@ function filterTasks() {
 el('zadania').onchange = filterTasks
 filterTasks()
 
-const themeIcons = {light:'day', dark:'moon', sage:'leaf', sepia:'book', oled:'bolt'}
+const systemDark = matchMedia('(prefers-color-scheme: dark)')
+const themeIcons = {light:'day', dark:'moon', sage:'leaf', sepia:'book', oled:'bolt', system:'auto'}
 for (const [value, symbol] of Object.entries(themeIcons)) {
   const name = themes[value]
   const choice = document.createElement('button')
   choice.dataset.choice = value
-  const preview = document.createElement('span')
-  preview.dataset.theme = value
-  preview.append(icon(symbol), icon('mark'))
-  choice.append(preview, name)
+  if (value === 'system') {
+    choice.append(icon(symbol), name, icon('mark'))
+    el('theme-choices').after(choice)
+  } else {
+    const preview = document.createElement('span')
+    preview.dataset.theme = value
+    preview.append(icon(symbol), icon('mark'))
+    choice.append(preview, name)
+    el('theme-choices').append(choice)
+  }
   choice.onclick = () => save(() => ({settings:{...state.settings, theme:value}}))
-  el('theme-choices').append(choice)
 
   const label = document.createElement('label')
   const input = document.createElement('input')
@@ -147,7 +153,8 @@ for (const [value, symbol] of Object.entries(themeIcons)) {
   input.name = 'theme'
   input.value = value
   const swatch = document.createElement('i')
-  swatch.dataset.theme = value
+  if (value !== 'system') swatch.dataset.theme = value
+  else input.setAttribute('aria-describedby', 'system-hint')
   swatch.append(icon(symbol))
   label.append(input, swatch, name)
   el('themes').append(label)
@@ -162,17 +169,28 @@ function showError(message) {
   el('error').hidden = !message
   el('error').textContent = message
 }
+function applyTheme(theme) {
+  const active = theme === 'system' ? (systemDark.matches ? 'dark' : 'light') : theme
+  document.documentElement.dataset.theme = active
+  document.querySelector('meta[name=theme-color]').content =
+    getComputedStyle(document.documentElement).getPropertyValue('--header').trim()
+}
+// Zmiana wyglądu systemu nie zapisuje ustawień i nie przebudowuje otwartych formularzy.
+function syncSystemTheme() {
+  if (state?.settings.theme === 'system') applyTheme('system')
+}
+if (systemDark.addEventListener) systemDark.addEventListener('change', syncSystemTheme)
+else systemDark.addListener(syncSystemTheme)
+
 function paint() {
   goals.render()
   const { theme, size } = state.settings
-  document.documentElement.dataset.theme = theme
+  applyTheme(theme)
   document.documentElement.dataset.size = size
-  document.querySelector('meta[name=theme-color]').content =
-    getComputedStyle(document.documentElement).getPropertyValue('--header').trim()
   for (const input of document.querySelectorAll('#ustawienia input')) {
     input.checked = input.type === 'checkbox' ? state.settings[input.name] : state.settings[input.name] === input.value
   }
-  for (const choice of el('theme-choices').children) {
+  for (const choice of menu.querySelectorAll('[data-choice]')) {
     choice.setAttribute('aria-pressed', String(choice.dataset.choice === theme))
   }
   el('last').textContent = state.lastExport
@@ -307,6 +325,7 @@ renderRoute()
 showDate()
 async function resume() {
   if (document.hidden) return
+  syncSystemTheme()
   showDate()
   // Nie podmieniaj danych pod otwartym formularzem ani w trakcie zapisu.
   const idle = () => !document.querySelector('dialog[open], .dragging')

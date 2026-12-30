@@ -97,6 +97,12 @@ nav a[aria-current], #menu a[aria-current] { background:var(--peach); color:var(
   display:block; position:absolute; right:-4px; top:-5px; background:var(--accent); color:var(--contrast);
   width:17px; height:17px; border-radius:50%; padding:2px; stroke-width:3;
 }
+#menu [data-choice=system] {
+  width:100%; margin-top:12px; padding:8px; border:1px solid var(--line); font-size:.875rem;
+}
+#menu [data-choice=system][aria-pressed=true] { color:var(--warm); border-color:currentColor; background:var(--peach) }
+#menu [data-choice=system][aria-pressed=false] svg:last-child { display:none }
+#system-hint { margin-top:10px; font-size:.9rem }
 .menu-group { border-top:1px solid var(--line); padding-top:6px; margin-top:10px }
 #menu a, #menu [data-share] { width:100%; text-align:left; display:flex; padding:6px 5px; justify-content:start; gap:12px; font-size:.875rem }
 #menu .menu-group svg { color:var(--muted); width:19px; height:19px }
@@ -146,10 +152,13 @@ fieldset { border:0; min-width:0; padding:0; margin-inline:0 }
 legend { font-size:1.15rem; font-weight:680; margin-bottom:12px; padding:0 }
 label { cursor:pointer; display:flex; align-items:center; gap:9px; min-height:44px }
 input { accent-color:var(--accent); flex:none; width:1.12rem; height:1.12rem; margin:0 }
-.switch, .themes { display:flex; flex-wrap:wrap; gap:8px }
+.switch { display:flex; flex-wrap:wrap; gap:8px }
+.themes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,8.75rem),1fr)); gap:8px }
 .switch label, .themes label { padding:10px 14px; border:1px solid var(--line); border-radius:12px; font-weight:610 }
+.themes label { padding:10px 6px; gap:5px; font-size:.875rem }
 label:has(input:checked) { background:var(--peach); border-color:var(--warm); color:var(--warm) }
-.themes i { display:grid; place-items:center; background:var(--page); color:var(--warm); width:32px; height:32px; border:1px solid var(--line); border-radius:10px }
+.themes i { display:grid; place-items:center; background:var(--page); color:var(--warm); width:1.75em; height:1.75em; border:1px solid var(--line); border-radius:8px }
+.themes [value=system] + i { width:1.28em; border:0; background:none }
 #samples label, summary { padding:15px 0; gap:12px; font-size:1.04rem; font-weight:600 }
 #samples label:has(:checked) { color:var(--muted); text-decoration:line-through; background:none }
 #samples label+label, details+details { border-top:1px solid var(--line) }

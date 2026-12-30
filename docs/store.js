@@ -1,4 +1,4 @@
-export const themes = {light:'Jasny', sage:'Szałwia', sepia:'Sepia', dark:'Ciemny', oled:'OLED'}
+export const themes = {light:'Jasny', sage:'Szałwia', sepia:'Sepia', dark:'Ciemny', oled:'OLED', system:'Systemowy'}
 export const sizes = {normal:'Zwykły', large:'Duży', larger:'Bardzo duży'}
 export const statuses = {active:'Na liście', idea:'Pomysły', later:'Odłożone', done:'Osiągnięte'}
 export const prompts = {

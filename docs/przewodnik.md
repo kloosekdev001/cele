@@ -8,11 +8,17 @@ Cele pomagają wracać do planów, które łatwo odłożyć na później. Możes
 
 ## Jak poruszać się po aplikacji?
 
-Na górnym pasku siatka otwiera **Moją przestrzeń**, tarcza prowadzi do **Marzeń i celów**, a lista z zaznaczeniami do **Zadań i projektów**. Podświetlenie wskazuje bieżący ekran. Trzy kreski po prawej otwierają menu. Stuknij jedną z pięciu miniaturek, żeby zmienić motyw. Rozmiar tekstu zmienisz w **Wygląd i ustawienia**.
+Na górnym pasku siatka otwiera **Moją przestrzeń**, tarcza prowadzi do **Marzeń i celów**, a lista z zaznaczeniami do **Zadań i projektów**. Podświetlenie wskazuje bieżący ekran. Trzy kreski po prawej otwierają menu. Stuknij jedną z pięciu miniaturek, żeby wybrać stały motyw. Rozmiar tekstu zmienisz w **Wygląd i ustawienia**.
 
 | Ekran główny | Menu i motywy |
 | --- | --- |
-| ![Skróty i dwie karty modułów](poradnik/start.png) | ![Menu z motywami i odnośnikiem do samouczka](poradnik/menu.png) |
+| ![Skróty i dwie karty modułów](poradnik/start.png) | ![Menu z wybranym motywem systemowym w trybie ciemnym](poradnik/menu.png) |
+
+### Jak dopasować wygląd Cele do telefonu?
+
+W menu pod miniaturkami wybierz **Systemowy**. Tę samą opcję znajdziesz w **Wygląd i ustawienia → Motyw**. Jeśli telefon wieczorem przechodzi w tryb ciemny, Cele też zmienią wygląd. Rano aplikacja wróci do jasnych kolorów razem z telefonem.
+
+Ustawienie działa również offline. Po przywróceniu kopii z motywem systemowym Cele dopasują się do nowego urządzenia. Jeśli wolisz zawsze ten sam wygląd, wybierz dowolny z pięciu stałych motywów, np. **Szałwia** lub **OLED**.
 
 ## Skąd ten pomysł?
 
@@ -32,7 +38,7 @@ W metodzie [Getting Things Done](https://gettingthingsdone.com/what-is-gtd/) Dav
 | Jaki wynik wymaga kilku działań? | Mieć zaplanowany dojazd, trasę i noclegi. |
 | Co mogę zrobić teraz? | Sprawdzić piątkowe połączenia do Cisnej. |
 
-W wersji 0.4.2 możesz zapisać następny krok jako komentarz w **Analizie**. [Zadania i projekty](https://kloosekdev001.github.io/cele/#zadania) pokazują na razie przykład wyjazdu. Możesz zmienić widok i zaznaczyć wykonane czynności. Zaznaczenia znikną po odświeżeniu. Własne zadania, projekty i powiązania z celami są w [planie rozwoju](../ROADMAP.md).
+W wersji 0.4.3 możesz zapisać następny krok jako komentarz w **Analizie**. [Zadania i projekty](https://kloosekdev001.github.io/cele/#zadania) pokazują na razie przykład wyjazdu. Możesz zmienić widok i zaznaczyć wykonane czynności. Zaznaczenia znikną po odświeżeniu. Własne zadania, projekty i powiązania z celami są w [planie rozwoju](../ROADMAP.md).
 
 ## Pierwszy cel w pięciu krokach
 
