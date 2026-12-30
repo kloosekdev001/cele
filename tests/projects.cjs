@@ -28,7 +28,7 @@ module.exports = async function projects(url, serverOnline) {
     const closed = selector=>p.waitForSelector(selector,{state:'hidden'})
     const visible = selector=>p.waitForSelector(selector)
     const preview = async name=>{
-      if (process.env.PROJECT_PREVIEW) await p.screenshot({path:process.env.PROJECT_PREVIEW+'-'+name+'.png'})
+      if (process.env.PROJECT_PREVIEW) await p.screenshot({animations:'disabled',path:process.env.PROJECT_PREVIEW+'-'+name+'.png'})
     }
     const go = async name=>{await p.goto(url+'#'+name); await visible('#'+name)}
     const save = async()=>{await tap('#save-task'); await closed('#task-editor')}
@@ -257,7 +257,7 @@ await go('kopia')
     const downloaded = p.waitForEvent('download')
     await tap('#kopia [data-export]')
     const copy = JSON.parse(fs.readFileSync(await (await downloaded).path(),'utf8'))
-    assert.equal(copy.schema,6)
+    assert.equal(copy.schema,7)
     assert.equal(copy.weekly.current.step,1)
     serverOnline(true)
     const other=await page()
@@ -279,12 +279,18 @@ await go('kopia')
       await other.waitForFunction(()=>document.querySelector('#result').textContent.includes('bez zmian'))
       assert.deepEqual(await snapshot(other),saved)
     }
-    const {projects,weekly,...legacy}=copy
+    const {projects,weekly,recovery,...legacy}=copy
+    await upload({...legacy,schema:6,weekly,projects:projects.map(({trashed,...p})=>p)})
+    await other.waitForSelector('#confirm[open]')
+    await other.click('#restore')
+    await other.waitForFunction(()=>document.querySelector('#result').textContent.includes('Przywrócono'))
+    const migrated=await snapshot(other)
+    for (const key of ['tasks','projects','weekly','goals']) assert.deepEqual(migrated[key],copy[key])
     await upload({...legacy,schema:5,tasks:copy.tasks.map(({projectId,...task})=>task)})
     await other.waitForSelector('#confirm[open]')
     assert.match(await other.textContent('#summary'),/usunie wszystkie obecne projekty/)
     await other.click('#cancel')
-    assert.deepEqual(await snapshot(other),saved)
+    assert.deepEqual(await snapshot(other),migrated)
     await other.goto(url+'#przeglad')
     await other.waitForSelector('[data-group=missing]')
     assert.equal(await other.textContent('#review-title'),'Zaktualizuj')

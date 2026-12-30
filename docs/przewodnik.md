@@ -138,6 +138,27 @@ W **Następnych** wybierz projekt i kontekst, np. „Dom”. Filtr **Bez projekt
 
 **Jak zamknąć projekt?** Wybierz **Zamknij projekt**. Jeśli pozostały otwarte zadania, wybierz, czy chcesz je odłączyć, oznaczyć jako wykonane czy anulować. Wybór obejmuje wszystkie otwarte działania i oczekiwania tego projektu. **Wróć** pozostawia wszystko bez zmian. Odłączone zadania zachowają dotychczasowy cel. Zamknięcie projektu nie oznacza osiągnięcia celu. W zakładce **Zamknięte** możesz wybrać **Wznów projekt**. Wznowienie nie cofa wcześniejszych decyzji dotyczących zadań.
 
+## Jak zaplanować projekt na karcie celu?
+
+1. Otwórz [Marzenia i cele](https://kloosekdev001.github.io/cele/#marzenia) i wybierz cel. W sekcji **Zaplanuj krok** stuknij **Dodaj projekt**. Cel jest już wybrany. Podaj wynik i pierwszy krok lub wybierz **Dodam później**.
+2. Jeśli masz już projekt, wybierz **Przypnij projekt**. Przycisk pojawi się, gdy masz projekt do przypięcia. Wskaż go i sprawdź, jaki cel przejmą jego zadania. Anulowanie pozostawi wszystko bez zmian.
+3. Na karcie projektu stuknij nazwę celu, aby do niego wrócić. Wybierz **Przejrzyj otwarte zadania** lub zakładkę **Analiza**. Możesz otworzyć zadanie, sprawdzić, na czyją odpowiedź czekasz, i wrócić do ostatniej notatki. Pod pytaniami możesz dopisać refleksję bez tworzenia zadania.
+4. Jeśli projekt już nie służy temu celowi, wybierz na karcie projektu **Odepnij od celu** i potwierdź. Zachowasz projekt i jego zadania. Jeśli odłożysz cel lub oznaczysz go jako osiągnięty, aplikacja pokaże liczbę otwartych zadań. Wybierz **Przejrzyj**, aby zdecydować, co z nimi zrobić.
+
+## Jak znaleźć wpis w obu modułach?
+
+Na ekranie startowym lub w menu wybierz [Szukaj w Cele](https://kloosekdev001.github.io/cele/#szukaj). Wpisz np. „plan wyprawy”. Jedna fraza może prowadzić do komentarza, projektu i materiału. Stuknij wynik, żeby go otworzyć. Wyszukiwanie działa również offline.
+
+| Analiza celu | Wyniki z obu modułów |
+| --- | --- |
+| ![Otwarte działanie, oczekiwanie, ostatni wykonany krok i projekt](poradnik/analiza.png) | ![Trzy wyniki dla frazy „plan wyprawy”](poradnik/szukaj.png) |
+
+- **Bieżące** obejmują m.in. aktywne cele, komentarze, projekty, działania, skrzynkę i materiały.
+- **Wszystkie** dodają wpisy odłożone, zakończone i anulowane.
+- **Kosz** pokazuje wyłącznie przeniesione tam wpisy. Wyczyść pole, aby zobaczyć cały kosz. Otwórz wpis i wybierz **Przywróć**. Kosz projektów znajdziesz też bezpośrednio w **Projektach**.
+
+**Co dzieje się z zadaniami w czasie przywracania?** Gdy przeniesiesz projekt do kosza, jego zadania pozostaną na listach bez projektu. Załóżmy, że w tym czasie przypiszesz „Sprawdzić trasę na mapie” do innego celu. Po przywróceniu projektu to zadanie zachowa nowszy cel. Wolne oczekiwanie „Potwierdzić nocleg” wróci do projektu. Aplikacja pokaże liczbę pominiętych powiązań. Trwałe usunięcie projektu wymaga potwierdzenia i pozostawia zadania na listach.
+
 ## Jak zrobić przegląd tygodnia?
 
 W **Moich zadaniach** otwórz [Przegląd tygodnia](https://kloosekdev001.github.io/cele/#przeglad) i wybierz **Rozpocznij przegląd**. Rozwiń grupę spraw i stuknij wpis, aby go zmienić.
@@ -213,7 +234,7 @@ Wpisy zostają w profilu przeglądarki. Aplikacja nie wysyła ich na serwer. Dos
 3. Na nowym urządzeniu wybierz **Kopia zapasowa → Wybierz plik JSON**. Przeczytaj podsumowanie przed potwierdzeniem. **Przywrócenie pełnej kopii zastępuje dotychczasowe dane na urządzeniu docelowym.**
 4. Sprawdź kolejność, komentarze i przypisania zadań, zanim usuniesz dane ze starego urządzenia.
 
-Kopię zawierającą projekty i przeglądy tygodniowe otworzysz w Cele 0.6.0 lub nowszej wersji. Przywrócenie starszej pełnej kopii zastąpi też projekty i historię przeglądów tygodnia. Najpierw pobierz aktualną kopię. Przy aktualizacji z 0.4.5 otwarte zadania trafią do **Następnych**, a ukończone znajdziesz w **Wykonanych**. **Przywrócenie pełnej kopii z wersji 0.2–0.4.4 usuwa obecne zadania**, ponieważ w tych plikach ich nie było. Przed przywróceniem pobierz aktualną kopię.
+Kopię z wersji 0.7 otworzysz w Cele 0.7.0 lub nowszej wersji. Zawiera ona także kosz projektów i powiązania potrzebne do przywracania. Cele 0.7 przyjmują kopie z 0.6. Przywrócenie pełnej kopii sprzed 0.6 usunie obecne projekty i historię przeglądów tygodnia. Najpierw pobierz aktualną kopię. Przy aktualizacji z 0.4.5 otwarte zadania trafią do **Następnych**, a ukończone znajdziesz w **Wykonanych**. **Przywrócenie pełnej kopii z wersji 0.2–0.4.4 usuwa obecne zadania**, ponieważ w tych plikach ich nie było. Przed przywróceniem pobierz aktualną kopię.
 
 **Jak zainstalować i aktualizować aplikację? Czy działa offline?**
 

@@ -1,3 +1,4 @@
+import { remember, recoveryPlan, forget } from './relations.js'
 import { icon } from './icon.js'
 import { recordChange, setupJournal } from './journal.js'
 import { setupReading } from './reading.js'
@@ -33,7 +34,12 @@ export function setupGoals(getState, save) {
       selected = next
       return next
     }
-  })
+  },tasks.analysis)
+  el('review-open').onclick = () => {
+    const tab = card.querySelector('[data-panel=analysis]')
+    tab.click()
+    tab.focus({preventScroll:true})
+  }
   const at = id => getState().goals.find(goal => goal.id === id)
   const buttons = document.querySelectorAll('[data-add]')
   for (const [value,name] of Object.entries(groups)) group.add(new Option(name,value))
@@ -125,10 +131,11 @@ export function setupGoals(getState, save) {
     else (el('tools').hidden ? el('empty').querySelector('button') : group).focus()
   }
 
-  function feedback(message, undo) {
+  function feedback(message, undo, label = 'Cofnij') {
     clearTimeout(timer)
     const bar = el('feedback')
     bar.firstElementChild.textContent = message
+    el('undo').textContent = label
     el('undo').hidden = !undo
     el('undo').onclick = undo || null
     bar.hidden = false
@@ -163,7 +170,10 @@ export function setupGoals(getState, save) {
     try {
       const ok = await save(() => {
         const patch = {goals:updated, order:ids}
-        // W koszu powiązanie pozostaje do przywrócenia. Dopiero trwałe usunięcie je zrywa.
+        const data = getState()
+        if (next?.trashed && !previous?.trashed) patch.recovery = [...data.recovery,...remember(data,'goal',next.id)]
+        if (previous?.trashed && next && !next.trashed) Object.assign(patch,recoveryPlan(data,'goal',previous).patch)
+        if (!next) patch.recovery = forget(data,'goal',previous.id)
         if (!next) patch.projects = getState().projects.map(project =>
           project.goalId===previous.id ? {...project,goalId:null,modified:new Date().toISOString()} : project)
         if (!next) patch.tasks = getState().tasks.map(task =>
@@ -177,6 +187,11 @@ export function setupGoals(getState, save) {
 
   function openCard(goal, options) {
     selected = goal
+    card.dataset.goal = goal.id
+    el('goal-link-note').textContent = ''
+    const warning = goal.trashed ? recoveryPlan(getState(),'goal',goal).message : ''
+    el('goal-recovery').hidden = !warning
+    el('goal-recovery').textContent = warning
     const rank = ranks.get(goal.id)
     el('meta').textContent = groups[category(goal)] + (rank ? ' · Pozycja ' + rank + ' z ' + ranks.size : '')
     el('goal-title').textContent = goal.title
@@ -241,7 +256,17 @@ export function setupGoals(getState, save) {
       if (status === 'done') goal.achievements = [...goal.achievements,now]
       if (await change(selected,goal)) {
         card.close()
-        feedback('Przeniesiono do „' + statuses[status] + '”.')
+        const message = 'Przeniesiono do „' + statuses[status] + '”.'
+        const n = tasks.forGoal(goal.id).filter(t=>!t.completed).length
+        if (n && ['done','later'].includes(status)) {
+          feedback(message+' Otwarte zadania ('+n+').',()=>{
+            el('feedback').hidden = true
+            const current = at(goal.id)
+            if (!current || current.trashed) return
+            openCard(current,false)
+            el('review-open').click()
+          },'Przejrzyj')
+        } else feedback(message)
         focusRow(goal.id)
       }
     }
@@ -249,10 +274,11 @@ export function setupGoals(getState, save) {
   }
 
   async function recover(goal) {
+    const warning = recoveryPlan(getState(),'goal',goal).message
     const restored = {...goal, trashed:null, position:null, modified:new Date().toISOString()}
     if (await change(goal,restored,goal.position)) {
       card.close()
-      feedback('Przywrócono do „' + statuses[goal.status] + '”.')
+      feedback('Przywrócono do „' + statuses[goal.status] + '”. ' + warning)
       focusRow(goal.id)
     }
   }

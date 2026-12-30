@@ -180,7 +180,7 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
   const download = p.waitForEvent('download')
   await p.click('#kopia [data-export]')
   const copy = JSON.parse(fs.readFileSync(await (await download).path(),'utf8'))
-  assert.equal(copy.schema,6)
+  assert.equal(copy.schema,7)
   assert.equal(copy.goals.length,5)
   assert.equal(copy.goals.find(g=>g.title===c).achievements.length,1)
   assert.equal(copy.goals.find(g=>g.title===a).description,'Szlak na wrzesień')
@@ -198,7 +198,7 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
     await p.waitForFunction(()=>document.querySelector('#result').textContent.includes('bez zmian'))
   }
 
-  for (const version of [1,2,3,4,5]) {
+  for (const version of [1,2,3,4,5,6]) {
     const other = await context.browser().newContext()
     try {
       const restored = await other.newPage()
@@ -216,9 +216,14 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
               data.tasks=['Bilet','Mapa'].map((title,i)=>({
                 id:'task-'+i, title, created, note:'Opis', goalId:order[0], completed:i ? created : null
               }))
-              if (version===5) data.tasks = data.tasks.map(t=>({...t,
+              if (version>=5) data.tasks = data.tasks.map(t=>({...t,
                 modified:created,list:'next',contexts:['Telefon'],day:'',time:'',due:'2030-03-01',
                 waiting:'',review:'',cancelled:null,trashed:null}))
+              if (version===6) {
+                data.tasks=data.tasks.map(t=>({...t,projectId:null}))
+                data.weekly={current:{started:created,step:1,skipped:[0]},history:[]}
+                data.projects=[{id:'p1',goalId:order[0],title:'Wyprawa',note:'',created,modified:created,closed:null}]
+              }
             }
             req.result.createObjectStore('lists').put(data,'goals')
           }
@@ -236,12 +241,17 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
       await restored.waitForSelector('html[data-theme=oled][data-size=large]')
       assert.equal(await restored.isChecked('#counter'),version<3)
       if (version>=4) {
+        if (version===6) {
+          await restored.goto(url+'#projekty')
+          await restored.waitForSelector('#project-list button')
+          assert.match(await restored.textContent('#project-list'),/Wyprawa/)
+        }
         await restored.goto(url+'#zadania')
         await restored.waitForSelector('#tasks .task-target')
         assert.deepEqual(await restored.locator('#tasks .task-edit').allTextContents(),['Bilet','Mapa'])
         assert.deepEqual(await restored.locator('#tasks .task-target').allTextContents(),[a,a])
         assert(await restored.locator('#tasks input').last().isChecked())
-        if (version===5) assert.match(await restored.locator('#tasks .task-info').first().textContent(),/Termin.*Telefon/)
+        if (version>=5) assert.match(await restored.locator('#tasks .task-info').first().textContent(),/Termin.*Telefon/)
         await restored.selectOption('#task-view','next')
         assert.deepEqual(await restored.locator('#tasks .task-edit').allTextContents(),['Bilet'])
       }
@@ -270,5 +280,5 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
   await navigate('ustawienia')
   await p.check('[value=sage]')
   await theme('sage')
-  console.log('Migracja z baz 1–5, kopie ustawień i wpisów oraz odtworzenie w drugim profilu OK')
+  console.log('Migracja z baz 1–6, kopie ustawień i wpisów oraz odtworzenie w drugim profilu OK')
 }

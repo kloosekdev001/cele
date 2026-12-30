@@ -36,7 +36,7 @@ for (const panel of [menu, el('invitation')]) {
 }
 
 const pages = Array.from(document.querySelectorAll('main section'))
-let current
+let current, searchFrom
 const positions = new Map()
 function renderRoute() {
   const page = pages.find(node => '#' + node.id === location.hash) || el('start')
@@ -59,13 +59,14 @@ function renderRoute() {
     if (link.hash === '#' + page.id) link.setAttribute('aria-current', 'page')
     else link.removeAttribute('aria-current')
   }
+  if (page.id==='szukaj' && from!=='szukaj') searchFrom = from || 'start'
   el('back').hidden = page.id === 'start'
-  el('back').href = page.id === 'czytanie' ? '#marzenia' :
+  el('back').href = page.id === 'szukaj' ? '#'+searchFrom : page.id === 'czytanie' ? '#marzenia' :
     ['projekty','przeglad'].includes(page.id) ? '#zadania' : '#start'
   const title = page.querySelector('h1')
   document.title = page.id === 'start' ? 'Cele' : title.textContent + ' – Cele'
   if (current) title.focus({preventScroll:true})
-  const resume = page.id === 'start' || (page.id==='zadania' && ['projekty','przeglad'].includes(from)) || (page.id === 'marzenia' && current?.id === 'czytanie')
+  const resume = (from==='szukaj' && page.id===searchFrom) || page.id === 'start' || (page.id==='zadania' && ['projekty','przeglad'].includes(from)) || (page.id === 'marzenia' && current?.id === 'czytanie')
   window.scrollTo(0, resume ? positions.get(page) || 0 : 0)
   current = page
   if (page.id === 'czytanie') goals.reading.enter()

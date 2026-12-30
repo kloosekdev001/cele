@@ -1,8 +1,8 @@
 // Zmień wersję przy każdej zmianie plików aplikacji.
 const prefix = 'cele-assets-'
-const cacheName = prefix + '0.6.0'
+const cacheName = prefix + '0.7.0'
 const assets = [
-  'index.html', 'cele.css', 'app.js', 'icon.js', 'share.js', 'goals.js', 'tasks.js', 'planner.js', 'projects.js', 'weekly.js', 'task-form.js', 'journal.js', 'reading.js', 'store.js', 'pwa.js', 'manifest.webmanifest',
+  'index.html', 'cele.css', 'app.js', 'icon.js', 'share.js', 'goals.js', 'tasks.js', 'planner.js', 'projects.js', 'weekly.js', 'relations.js', 'search.js', 'task-form.js', 'journal.js', 'reading.js', 'store.js', 'pwa.js', 'manifest.webmanifest',
   'font/Inter.woff2', 'font/OFL.txt', 'art/gory.webp', 'art/jezioro.webp',
   'art/instalacja.png', 'art/szlak.svg', 'art/rejs.svg', 'art/cele.svg', 'art/cele-180.png', 'art/cele-192.png', 'art/cele-512.png'
 ].map(path => new URL(path, self.registration.scope).href)

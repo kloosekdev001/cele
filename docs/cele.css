@@ -218,7 +218,7 @@ details p { padding:0 8px 18px }
 #group { font-weight:630; cursor:pointer; min-height:48px }
 .search-box { display:flex; overflow:hidden; align-items:center; flex:1 1 13rem; padding:0 10px 0 14px; gap:9px; color:var(--muted) }
 .search-box:focus-within { outline:2px solid var(--accent) }
-#query, #task-query { font:inherit; flex:1 1 0; width:0; overflow:hidden; margin:0; height:auto; min-width:0; background:none; border:none; color:var(--ink); min-height:46px; outline:none }
+#query, #task-query, #global-query { font:inherit; flex:1 1 0; width:0; overflow:hidden; margin:0; height:auto; min-width:0; background:none; border:none; color:var(--ink); min-height:46px; outline:none }
 #query::-webkit-search-cancel-button { display:none }
 #query::placeholder, textarea::placeholder { color:var(--muted); opacity:.93 }
 #clear, #exit-editor, #close-card { padding:9px; min-width:44px }
@@ -556,4 +556,36 @@ dialog .spread { gap:8px }
   #projekty h1, #przeglad h1 { font-size:1.4rem }
   .planning-links a { font-size:.81rem; padding-inline:7px }
   .review-group { padding-inline:12px }
+}
+/* Powiązania i analiza celu */
+#goal-link-note, #goal-recovery, #project-link-preview { font-size:.91rem; color:var(--warm); margin-top:10px }
+#goal-link-note:empty, #linked-projects:empty, #decision-error:empty, #project-link-error:empty { display:none }
+#review-open { width:100%; margin-top:12px; font-size:.88rem }
+#linked-projects { gap:8px; margin-top:10px }
+#linked-projects .project-row { padding:11px 13px; background:var(--page); box-shadow:none }
+#linked-projects strong { font-size:.98rem }
+#linked-projects small { display:none }
+#project-goal { font-size:.91rem; text-align:left }
+#project-manage { border-top:1px solid var(--line); padding-top:10px }
+#trash-project, #erase-project, #decision-error, #project-link-error { color:var(--danger) }
+#project-link-form label { display:grid; grid-template-columns:minmax(0,1fr); font-weight:620 }
+#project-choice { font:inherit; width:100%; min-width:0; color:inherit; background:var(--page); border:1px solid var(--line); padding:11px; border-radius:12px; min-height:46px; font-size:1rem }
+#card:has(#analysis-plan:not([hidden])) #goal-tasks { display:none }
+#analysis-plan > button { width:100%; margin-top:14px }
+.plan-block { margin-top:16px }
+.plan-block h3 { margin:0 0 6px; font-size:1rem; color:var(--warm) }
+.plan-block p { font-size:.91rem }
+.plan-entry { width:100%; text-align:left; justify-content:space-between; padding:10px 12px; background:var(--page); border:1px solid var(--line) }
+.plan-entry + .plan-entry { margin-top:6px }
+.plan-entry strong { font-weight:620 }
+.plan-entry small { display:block; font-size:.86rem; font-weight:500; color:var(--muted); margin-top:4px }
+.plan-entry svg { color:var(--warm) }
+#open-search { display:flex; margin-top:15px; width:100%; color:var(--muted); justify-content:start; background:var(--surface) }
+#szukaj > * + * { margin-top:14px }
+#search-description, #global-count { font-size:.92rem }
+#global-results strong { font-size:1rem; font-weight:650 }
+#global-results small { white-space:pre-wrap }
+#global-results small:first-child { color:var(--warm); font-weight:640 }
+@media (max-width:390px) {
+  #projekty .journal-switch button { flex-basis:44% }
 }

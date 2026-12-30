@@ -30,6 +30,9 @@ const server = http.createServer((req, res) => {
 async function run() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
   const url = 'http://127.0.0.1:' + server.address().port + '/cele/'
+  if (process.argv.includes('--links')) {
+    return require('./links.cjs')(url, online => {version = online ? baseVersion : null})
+  }
   if (process.argv.includes('--projects')) {
     return require('./projects.cjs')(url, online => {version = online ? baseVersion : null})
   }
@@ -81,7 +84,7 @@ async function run() {
       if (width===360 && process.env.PREVIEW) await p.screenshot({path:'/tmp/mobile.png',fullPage:true})
       for (const percent of [100,200]) {
         await p.evaluate(v => document.documentElement.style.fontSize = v+'%', percent)
-        for (const id of ['start','marzenia','czytanie','zadania','projekty','przeglad','ustawienia','kopia','instalacja','samouczek','informacje']) {
+        for (const id of ['start','szukaj','marzenia','czytanie','zadania','projekty','przeglad','ustawienia','kopia','instalacja','samouczek','informacje']) {
           await navigate(id)
           assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), [width,percent,id].join(' '))
         }
@@ -105,6 +108,8 @@ async function run() {
     assert.equal(await p.getAttribute('#theme-choices [aria-pressed=true]','data-choice'),'dark')
     for (let i=0;i<4;i++) await p.keyboard.press('Tab')
     assert.equal(await p.evaluate(()=>document.activeElement.dataset.choice),'system')
+    await p.keyboard.press('Tab')
+    assert.equal(await p.evaluate(()=>document.activeElement.hash),'#szukaj')
     await p.keyboard.press('Tab')
     await p.keyboard.press('Enter')
     await see('#ustawienia')
@@ -130,7 +135,7 @@ async function run() {
     await theme('dark')
     await navigate('kopia')
     const upload = content => p.setInputFiles('#file',{name:'cele.json',mimeType:'application/json',buffer:Buffer.from(content)})
-    for (const invalid of ['{',JSON.stringify({...copy,schema:7}),JSON.stringify({...copy,order:["missing"]}),
+    for (const invalid of ['{',JSON.stringify({...copy,schema:8}),JSON.stringify({...copy,order:["missing"]}),
       JSON.stringify({...copy,settings:{theme:'wrong',size:'normal'}})]) {
       await p.evaluate(()=>document.querySelector('#result').textContent='')
       await upload(invalid)

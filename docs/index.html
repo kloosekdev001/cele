@@ -82,6 +82,7 @@
     <div id="theme-choices"></div>
   </fieldset>
   <div class="menu-group">
+    <a href="#szukaj"><svg aria-hidden="true"><use href="#search"/></svg>Szukaj w Cele</a>
     <a href="#ustawienia"><svg aria-hidden="true"><use href="#palette"/></svg>Wygląd i ustawienia</a>
     <a href="#kopia"><svg aria-hidden="true"><use href="#folder"/></svg>Kopia zapasowa</a>
   </div>
@@ -148,7 +149,23 @@
       </div>
     </div>
     <a href="#przeglad" id="review-nudge" class="study" hidden></a>
+    <a id="open-search" class="secondary" href="#szukaj"><svg aria-hidden="true"><use href="#search"/></svg>Szukaj w Cele</a>
     <a class="guide-link study" href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Jak zacząć? Zobacz samouczek</a>
+  </section>
+  <section id="szukaj" hidden>
+    <h1 tabindex="-1">Szukaj w Cele</h1>
+    <div class="search-box">
+      <svg aria-hidden="true"><use href="#search"/></svg>
+      <input id="global-query" type="search" autocomplete="off" placeholder="Wpisz szukaną frazę" aria-label="Szukaj we wszystkich wpisach">
+    </div>
+    <div class="journal-switch" role="group" aria-label="Zakres wyszukiwania">
+      <button data-scope="current" aria-pressed="true">Bieżące</button>
+      <button data-scope="all" aria-pressed="false">Wszystkie</button>
+      <button data-scope="trash" aria-pressed="false">Kosz</button>
+    </div>
+    <p id="search-description"></p>
+    <p id="global-count" role="status"></p>
+    <div class="project-list" id="global-results"></div>
   </section>
   <section id="marzenia" hidden>
     <div class="spread">
@@ -282,6 +299,7 @@
       <button data-projects="active" aria-pressed="true">Aktywne</button>
       <button data-projects="missing" aria-pressed="false">Brak kroku</button>
       <button data-projects="closed" aria-pressed="false">Zamknięte</button>
+      <button data-projects="trash" aria-pressed="false">Kosz</button>
     </div>
     <p id="project-count" role="status"></p>
     <div id="project-list" class="project-list"></div>
@@ -360,7 +378,7 @@
   <section id="instalacja" hidden>
     <h1 tabindex="-1">Instalacja i aktualizacje</h1>
     <div class="paper stack" id="updates">
-      <h2><span id="version-label">Wersja</span> <span id="app-version">0.6.0</span></h2>
+      <h2><span id="version-label">Wersja</span> <span id="app-version">0.7.0</span></h2>
       <button id="check-update" class="secondary" aria-describedby="update-note">Sprawdź aktualizacje</button>
       <div role="status" id="update-note"></div>
       <p>Aktualizacja zachowuje wpisy. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline” w stopce.</p>
@@ -479,6 +497,16 @@
           <p>Najpierw zaległości, potem plan z kalendarza, dzisiejsze terminy i oczekiwania do sprawdzenia. Wybierz <b>Kalendarz</b> dla czynności zaplanowanej na konkretny dzień. Termin graniczny określa, do kiedy zadanie musi być gotowe. Data sprawdzenia przypomina o kontakcie i nie zmienia terminu.</p>
         </details>
         <details>
+          <summary>Jak zaplanować projekt na karcie celu?</summary>
+          <p>Otwórz cel. W sekcji <b>Zaplanuj krok</b> wybierz <b>Dodaj projekt</b> albo <b>Przypnij projekt</b>. Przed zapisem sprawdź, czy zmieni się cel jego zadań. Aby usunąć powiązanie, otwórz projekt i wybierz <b>Odepnij od celu</b>.</p>
+          <p>Wybierz <b>Analiza</b>, aby zobaczyć otwarte działania, oczekiwania, ostatni wykonany krok i ostatnią notatkę. Możesz tu dopisać refleksję. Gdy odłożysz cel lub oznaczysz go jako osiągnięty, skorzystaj z przycisku <b>Przejrzyj</b>, aby zdecydować o pozostałych zadaniach.</p>
+        </details>
+        <details>
+          <summary>Jak znaleźć wpis lub przywrócić projekt?</summary>
+          <p>Na ekranie startowym lub w menu wybierz <a href="#szukaj">Szukaj w Cele</a>. Wpisz fragment nazwy, komentarza lub notatki. Wybierz <b>Wszystkie</b>, żeby dołączyć zakończone i odłożone wpisy. Wyszukiwanie działa offline.</p>
+          <p>Wybierz <b>Kosz</b> i wyczyść pole wyszukiwania, aby zobaczyć całą zawartość kosza. Po przeniesieniu projektu do kosza zadania pozostają na swoich listach. Gdy przywrócisz projekt lub cel, Cele odtworzą wolne powiązania i poinformują o pominiętych. Nowsze przypisania zostaną zachowane.</p>
+        </details>
+        <details>
           <summary>Jak połączyć zadanie z celem?</summary>
           <p>Otwórz cel i wybierz <b>Dodaj zadanie</b>. Jeśli masz już zadanie na liście, wybierz <b>Przypnij istniejące</b>. Ta opcja pojawi się, gdy masz zadanie do przypięcia. Możesz też otworzyć zadanie w module <a href="#zadania">Moje zadania</a> i wybrać cel. Aby je odpiąć, wybierz <b>Bez celu</b> i zapisz zmiany.</p>
           <p>Zadania w projekcie przejmują jego cel. Zmień cel w edycji projektu lub wybierz „Bez projektu” w zadaniu, aby przypisać mu osobny cel. Wykonanie zadań nie zmienia stanu celu. Tylko Ty decydujesz o jego osiągnięciu. Po usunięciu celu zadania pozostają na liście.</p>
@@ -523,8 +551,8 @@
   <section id="informacje" hidden>
     <h1 tabindex="-1">O aplikacji Cele</h1>
     <div class="paper stack">
-      <h2>Wersja próbna 0.6.0</h2>
-      <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. W „Moich zadaniach” możesz zebrać sprawy w skrzynce, przypisać działania do celów i zaplanować dzień. Plus na górnym pasku dodaje sprawę do skrzynki. W projektach zaplanujesz kolejne kroki, a w przeglądzie tygodnia sprawdzisz postępy.</p>
+      <h2>Wersja próbna 0.7.0</h2>
+      <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. W „Moich zadaniach” możesz zebrać sprawy w skrzynce, przypisać działania do celów i zaplanować dzień. Plus na górnym pasku dodaje sprawę do skrzynki. Na karcie celu zaplanujesz projekt i sprawdzisz postępy. Wyszukiwarka obejmuje oba moduły.</p>
       <a class="secondary" href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Samouczek i pomoc</a>
       <p>Dane pozostają w profilu przeglądarki. Skrypty innych aplikacji w tej samej domenie mogą mieć do nich dostęp. Zachowaj kopię przed zmianą urządzenia lub przeglądarki.</p>
       <p>Autor — Kloosek. Aplikacja jest bezpłatna do prywatnego, niekomercyjnego planowania.</p>
@@ -535,7 +563,7 @@
   <footer class="spread">
     <a href="#instalacja" id="offline"><svg aria-hidden="true" hidden><use href="#check"/></svg><span role="status">Przygotowuję tryb offline…</span></a>
     <a class="install" href="#instalacja"><svg aria-hidden="true"><use href="#download"/></svg>Zainstaluj</a>
-    <a href="#informacje">Cele 0.6.0</a>
+    <a href="#informacje">Cele 0.7.0</a>
   </footer>
 </main>
 <template id="row">
@@ -586,13 +614,22 @@
     </div>
     <button id="trash"><svg aria-hidden="true"><use href="#bin"/></svg>Do kosza</button>
   </div>
+  <p id="goal-recovery" hidden></p>
   <div id="trash-options" class="buttons" hidden>
     <button id="recover" class="primary">Przywróć</button>
     <button id="delete">Usuń trwale</button>
   </div>
   <p id="card-error" role="alert"></p>
   <div id="goal-tasks" hidden>
-    <div class="spread"><h3>Zadania</h3><span class="progress-label" id="goal-task-count" role="status"></span></div>
+    <div class="spread"><h3>Zaplanuj krok</h3><span class="progress-label" id="goal-task-count" role="status"></span></div>
+    <button class="study" id="review-open" hidden></button>
+    <div class="buttons">
+      <button class="explore" id="new-goal-project"><svg aria-hidden="true"><use href="#plus"/></svg>Dodaj projekt</button>
+      <button class="secondary" id="link-project" hidden>Przypnij projekt</button>
+    </div>
+    <p id="goal-link-note" role="status"></p>
+    <div id="linked-projects" class="project-list"></div>
+
     <div class="buttons">
       <button class="explore" id="new-goal-task"><svg aria-hidden="true"><use href="#plus"/></svg>Dodaj zadanie</button>
       <button class="secondary" id="link-task" hidden>Przypnij istniejące</button>
@@ -605,7 +642,29 @@
       <button data-panel="analysis">Analiza</button>
       <button data-panel="history">Historia</button>
     </div>
+    <div id="analysis-plan" hidden></div>
     <div id="journal-content"></div>
+  </div>
+</dialog>
+<dialog id="project-picker" aria-labelledby="picker-heading">
+  <h2 id="picker-heading">Przypnij projekt</h2>
+  <form id="project-link-form">
+    <label>Projekt<select id="project-choice" required autofocus></select></label>
+    <p id="project-link-preview" aria-live="polite"></p>
+    <p id="project-link-error" role="alert"></p>
+    <div class="buttons">
+      <button class="primary" id="save-project-link" type="submit">Przypnij</button>
+      <button class="secondary" id="cancel-project-link" type="button">Anuluj</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="project-decision" aria-labelledby="decision-title">
+  <h2 id="decision-title"></h2>
+  <p id="decision-info"></p>
+  <p id="decision-error" role="alert"></p>
+  <div class="buttons">
+    <button class="secondary" id="decision-cancel" autofocus>Anuluj</button>
+    <button class="primary" id="decision-accept"></button>
   </div>
 </dialog>
 <dialog id="project-card" aria-labelledby="project-title">
@@ -615,10 +674,14 @@
   </div>
   <h2 id="project-title"></h2>
   <p id="project-note"></p>
-  <p id="project-goal"></p>
-  <div class="buttons">
+  <button id="project-goal" class="explore" hidden></button>
+  <div id="project-edit-actions" class="buttons">
     <button id="edit-project" class="secondary"><svg aria-hidden="true"><use href="#pen"/></svg>Edytuj</button>
     <button id="finish-project" class="secondary">Zamknij projekt</button>
+  </div>
+  <div id="project-trash-actions" class="buttons" hidden>
+    <button class="primary" id="recover-project">Przywróć</button>
+    <button id="erase-project">Usuń trwale</button>
   </div>
   <p id="project-error" role="alert"></p>
   <div id="project-actions" class="buttons">
@@ -627,6 +690,10 @@
   </div>
   <p id="project-advice"></p>
   <ul id="project-tasks" class="task-list"></ul>
+  <div class="buttons" id="project-manage">
+    <button id="unlink-project">Odepnij od celu</button>
+    <button id="trash-project"><svg aria-hidden="true"><use href="#bin"/></svg>Do kosza</button>
+  </div>
 </dialog>
 <dialog id="project-close" aria-labelledby="close-title">
   <h2 id="close-title">Zamknąć projekt?</h2>

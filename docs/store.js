@@ -1,3 +1,4 @@
+import { remember, validLinks } from './relations.js'
 import { lists, isAction, isOpen, taskDefaults } from './planner.js'
 
 export const themes = {light:'Jasny', sage:'Szałwia', sepia:'Sepia', dark:'Ciemny', oled:'OLED', system:'Systemowy'}
@@ -9,7 +10,7 @@ export const prompts = {
   obstacle:'Co mi przeszkadza?',
   step:'Jaki krok mogę podjąć?'
 }
-const schema = 6
+const schema = 7
 
 function exactly(value, keys) {
   return value !== null && typeof value === 'object' && !Array.isArray(value) &&
@@ -142,19 +143,26 @@ function migrateList(list) {
   return {order:list.order, goals:list.goals.map(goal => ({...goal, comments:[], history:[]})), sessions:[], tasks:[]}
 }
 
-function validateProjects({projects,weekly,tasks,goals}) {
+function validateProjects({projects,weekly,tasks,goals,recovery},legacy=false) {
+  const fields = ['id','title','note','goalId','created','modified','closed']
+  if (!legacy) fields.push('trashed')
+  const trashed = new Set()
   const ids = new Set()
   const goalIds = new Set(goals.map(g=>g.id))
   const closed = new Set()
   if (!Array.isArray(projects) || !projects.every(p =>
-    exactly(p,['id','title','note','goalId','created','modified','closed']) &&
+    exactly(p,fields) && (legacy || p.trashed===null || timestamp(p.trashed)) &&
     uniqueId(p.id,ids) && typeof p.title==='string' && p.title.trim() && typeof p.note==='string' &&
     (p.goalId===null || goalIds.has(p.goalId)) && timestamp(p.created) && timestamp(p.modified) &&
     (p.closed===null || timestamp(p.closed)))) throw new Error('Nieprawidłowe dane projektu.')
-  for (const project of projects) if (project.closed) closed.add(project.id)
+  for (const project of projects) {
+    if (project.closed) closed.add(project.id)
+    if (project.trashed) trashed.add(project.id)
+  }
+  if (!legacy && !validLinks({goals,projects,tasks,recovery})) throw new Error('Nieprawidłowe powiązania w koszu.')
   for (const task of tasks) {
     if (task.projectId===null) continue
-    if (!ids.has(task.projectId) || !isAction(task) || task.goalId!==null ||
+    if (!ids.has(task.projectId) || trashed.has(task.projectId) || !isAction(task) || task.goalId!==null ||
         (closed.has(task.projectId) && isOpen(task))) throw new Error('Nieprawidłowe powiązanie z projektem.')
   }
   const validSteps = (item,limit) => timestamp(item.started) && Array.isArray(item.skipped) &&
@@ -188,12 +196,17 @@ function upgradeList(data, version) {
     list.weekly = data.weekly
   }
   validateTasks(list.tasks,list.goals)
+  if (version<7) {
+    validateProjects(list,true)
+    list.projects = list.projects.map(p=>({...p,trashed:null}))
+    list.recovery = list.goals.filter(g=>g.trashed).flatMap(g=>remember(list,'goal',g.id))
+  } else list.recovery = data.recovery
   validateProjects(list)
   return list
 }
 
-export function exportText({settings, goals, order, sessions, tasks, projects, weekly}, date) {
-  return JSON.stringify({app:'cele', schema, exportedAt:date, settings, goals, order, sessions, tasks, projects, weekly}, null, 2)
+export function exportText({settings, goals, order, sessions, tasks, projects, weekly, recovery}, date) {
+  return JSON.stringify({app:'cele', schema, exportedAt:date, settings, goals, order, sessions, tasks, projects, weekly, recovery}, null, 2)
 }
 
 export async function readBackup(file) {
@@ -202,12 +215,13 @@ export async function readBackup(file) {
   try { copy = JSON.parse(await file.text()) }
   catch { throw new Error('Nie udało się odczytać pliku JSON.') }
   if (copy?.app !== 'cele') throw new Error('To nie jest kopia Cele.')
-  if (![1,2,3,4,5,schema].includes(copy.schema)) throw new Error('Ta wersja kopii nie jest obsługiwana.')
+  if (![1,2,3,4,5,6,schema].includes(copy.schema)) throw new Error('Ta wersja kopii nie jest obsługiwana.')
   const keys = ['app','schema','exportedAt','settings']
   if (copy.schema >= 2) keys.push('goals','order')
   if (copy.schema >= 3) keys.push('sessions')
   if (copy.schema >= 4) keys.push('tasks')
   if (copy.schema >= 6) keys.push('projects','weekly')
+  if (copy.schema >= 7) keys.push('recovery')
   if (!exactly(copy, keys) || !timestamp(copy.exportedAt)) throw new Error('Nieprawidłowa struktura kopii.')
   const {settings} = copy
   validateSettings(settings, copy.schema < 3)
@@ -269,7 +283,7 @@ export function snapshot(db, patch, revision) {
     let state, reason
     list.onsuccess = () => {
       const defaults = {revision:0, settings:{theme:'light', size:'normal', counter:true}, lastExport:null}
-      state = {...(read.result ?? defaults), ...(list.result ?? {goals:[], order:[], sessions:[], tasks:[], projects:[], weekly:{current:null,history:[]}})}
+      state = {...(read.result ?? defaults), ...(list.result ?? {goals:[], order:[], sessions:[], tasks:[], projects:[], recovery:[], weekly:{current:null,history:[]}})}
       try {
         if (patch) {
           if (state.revision !== revision) throw new Error('conflict')
@@ -281,9 +295,9 @@ export function snapshot(db, patch, revision) {
         validateTasks(state.tasks, state.goals)
         validateProjects(state)
         if (!patch) return
-        const {goals, order, sessions, tasks, projects, weekly, ...metadata} = state
+        const {goals, order, sessions, tasks, projects, weekly, recovery, ...metadata} = state
         prefs.put(metadata, 'current')
-        if (patch.goals || patch.order || patch.sessions || patch.tasks || patch.projects || patch.weekly) lists.put({goals, order, sessions, tasks, projects, weekly}, 'goals')
+        if (patch.goals || patch.order || patch.sessions || patch.tasks || patch.projects || patch.weekly || patch.recovery) lists.put({goals, order, sessions, tasks, projects, weekly, recovery}, 'goals')
       } catch (error) {
         reason = error
         tx.abort()

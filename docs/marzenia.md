@@ -1,6 +1,6 @@
 # Marzenia i cele
 
-W 0.4 działają C01–C05, C07 i część C06 dotycząca refleksji. Od 0.4.5 można łączyć cele z zadaniami. Od 0.6 można wybrać cel w formularzu projektu, a jego zadania dziedziczą ten wybór. Przypinanie projektu z karty celu i rozszerzenie analizy są zaplanowane na 0.7. Makiety z etapu 0 pokazują pierwotny projekt ekranów.
+W 0.4 działają C01–C05, C07 i część C06 dotycząca refleksji. Od 0.4.5 można łączyć cele z zadaniami. Od 0.6 można wybrać cel w formularzu projektu, a jego zadania dziedziczą ten wybór. W 0.7 można też zacząć projekt na karcie celu lub przypiąć istniejący. Makiety z etapu 0 pokazują pierwotny projekt ekranów.
 
 Najkrótsza ścieżka to „Dodaj”, wpisanie treści i „Dodaj do mojej listy”. Użytkownik może też zostawić pomysł na później. Cel, marzenie i pomysł korzystają z jednego formularza. Decyzja o umieszczeniu na liście określa, co pojawi się podczas czytania.
 
@@ -44,9 +44,11 @@ Na górze widać stan, pozycję, treść i „Edytuj”. Poniżej opis i kryteri
 
 W „Analizie” można odczytać ostatnią notatkę i najnowszą odpowiedź na każde pytanie. Refleksja jest komentarzem przypisanym do pytania. Nie tworzy zadania.
 
-Oś czasu pokazuje najpierw najnowsze komentarze i zdarzenia. Zapis edycji zachowuje wcześniejszą treść celu. Usuniętych komentarzy nie przechowujemy w historii. Identyczny zapis ani ruch na liście nie tworzą zdarzenia. W 0.7 planujemy dodać do analizy informacje o projektach i oczekiwaniach.
+Oś czasu pokazuje najpierw najnowsze komentarze i zdarzenia. Zapis edycji zachowuje wcześniejszą treść celu. Usuniętych komentarzy nie przechowujemy w historii. Identyczny zapis ani ruch na liście nie tworzą zdarzenia. W „Analizie” znajdziesz otwarte działania, oczekiwania, ostatni wykonany krok, aktywne projekty i ostatnią notatkę. Wybierz wpis, aby go zaktualizować.
 
-### Zadania na karcie celu
+### Projekty i zadania na karcie celu
+
+W sekcji „Zaplanuj krok” wybierz „Dodaj projekt” lub „Przypnij projekt”. Zmiana celu projektu obejmuje jego zadania. Na karcie projektu możesz otworzyć cel lub wybrać „Odepnij od celu”. Odłożenie celu lub oznaczenie go jako osiągniętego pozostawia otwarte zadania. Przycisk „Przejrzyj” otwiera analizę.
 
 „Dodaj zadanie” otwiera formularz z wybranym celem. „Przypnij istniejące” pozwala wybrać zadanie z listy, także przypisane do innego celu. Obie listy pokazują te same dane. W edycji zadania wybierz „Bez celu”, aby je odpiąć. Przywrócenie celu z kosza zachowuje późniejsze przypisania.
 

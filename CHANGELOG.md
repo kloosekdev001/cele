@@ -1,5 +1,13 @@
 # Historia zmian
 
+## 0.7.0 – Od celu do działania
+
+- W sekcji „Zaplanuj krok” tworzysz projekt lub przypinasz istniejący. Przed zmianą widać poprzedni cel. Z projektu przejdziesz do celu i możesz go odpiąć bez usuwania zadań.
+- „Analiza” pokazuje otwarte działania, oczekiwania, ostatni wykonany krok, aktywne projekty i ostatnią notatkę. Po odłożeniu lub osiągnięciu celu możesz od razu przejrzeć pozostałe zadania.
+- „Szukaj w Cele” przeszukuje lokalnie oba moduły wraz z komentarzami i materiałami. Z wyników można otwierać wpisy, także w osobnym widoku kosza.
+- Projekt przeniesiony do kosza pozostawia zadania na listach. Przywracanie projektu lub celu zachowuje nowe przypisania i zgłasza konflikty. Trwałe usunięcie projektu wymaga potwierdzenia.
+- Baza i kopie JSON w schemacie 7 przechowują powiązania potrzebne do przywracania. Migracja z 0.6 zachowuje projekty, zadania oraz przegląd tygodnia w toku.
+
 ## 0.6.0 – Projekty i przegląd tygodnia
 
 - Projekt można utworzyć bezpośrednio lub ze skrzynki, z pierwszym działaniem, oczekiwaniem lub bez kroku. Karta pokazuje stan, notatkę i powiązane zadania. Przy zamykaniu projektu wybierasz, co zrobić z otwartymi zadaniami.

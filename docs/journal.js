@@ -37,7 +37,7 @@ export function recordChange(previous, next) {
   return event ? {...next, history:[event, ...previous.history]} : next
 }
 
-export function setupJournal(replaceComments) {
+export function setupJournal(replaceComments,showPlan) {
   let goal, panel, editing, original, pending = false
   for (const [value,name] of Object.entries(prompts)) prompt.add(new Option(name,value))
   const dirty = () => editor.open && (body.value !== original.text || prompt.value !== original.prompt)
@@ -175,6 +175,8 @@ export function setupJournal(replaceComments) {
     for (const button of document.querySelectorAll('[data-panel]')) {
       button.setAttribute('aria-pressed',String(panel === button.dataset.panel))
     }
+    el('analysis-plan').hidden = panel!=='analysis' || !!goal.trashed
+    showPlan(goal)
     content.replaceChildren()
     if (panel === 'history') return history()
     if (panel === 'analysis') return analysis()
@@ -187,7 +189,11 @@ export function setupJournal(replaceComments) {
     for (const comment of goal.comments) content.append(note(comment))
   }
   for (const button of document.querySelectorAll('[data-panel]')) {
-    button.onclick = () => { panel = button.dataset.panel; render() }
+    button.onclick = () => {
+      panel = button.dataset.panel
+      render()
+      el('journal').scrollIntoView({block:'start'})
+    }
   }
   function show(entry) {
     goal = entry

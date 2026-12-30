@@ -105,7 +105,7 @@ export function setupTaskForm({getGoals,goalLabel,saveTask,onSaved,isBusy,getSta
     first.value = el('first-review').value = ''
     projectField.replaceChildren(new Option('Bez projektu',''))
     for (const p of getState().projects) {
-      if (!p.closed || p.id===task?.projectId) projectField.add(new Option((p.closed ? 'Zamknięty · ' : '')+p.title,p.id))
+      if (!p.trashed && (!p.closed || p.id===task?.projectId)) projectField.add(new Option((p.closed ? 'Zamknięty · ' : '')+p.title,p.id))
     }
     projectField.value = task?.projectId || projectId || ''
     capture = fast
@@ -230,5 +230,5 @@ export function setupTaskForm({getGoals,goalLabel,saveTask,onSaved,isBusy,getSta
     el('remove-task').close()
     await commit(editing.trashed ? null : {...editing,trashed:new Date().toISOString()})
   }
-  return {open,dirty,project:p=>open(null,p?.goalId,'project','',false,null,p)}
+  return {open,dirty,project:(p,goalId=p?.goalId)=>open(null,goalId,'project','',false,null,p)}
 }

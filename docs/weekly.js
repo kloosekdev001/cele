@@ -83,7 +83,7 @@ export function setupWeekly({getState,save,form,projects,row,openCard}) {
     if (step===0) {
       group('inbox','Skrzynka',arrange(inbox,'inbox',today),null,true)
     } else if (step===1) {
-      const active = all.filter(p=>!p.closed)
+      const active = all.filter(p=>!p.closed && !p.trashed)
       const missing = p=>projects.status(p)==='Brak kroku'
       const dated = tasks.filter(t=>isOpen(t) && (t.day || t.due || t.review))
       const earliest = t=>[t.day,t.due,t.review].filter(Boolean).sort()[0]

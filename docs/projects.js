@@ -1,3 +1,4 @@
+import { forget, remember, recoveryPlan } from './relations.js'
 import { isOpen, taskDefaults } from './planner.js'
 import { icon } from './icon.js'
 
@@ -10,13 +11,14 @@ const node = (tag,text,style) => {
 }
 
 export function projectStatus(project,tasks) {
+  if (project.trashed) return 'W koszu'
   if (project.closed) return 'Zamknięty'
   const open = tasks.filter(isOpen)
   if (!open.length) return 'Brak kroku'
   return open.every(t=>t.list==='waiting') ? 'Czekam' : 'W toku'
 }
 
-export function setupProjects({getState,save,form,row,feedback}) {
+export function setupProjects({getState,save,form,row,feedback,openCard,showPlan}) {
   const card = el('project-card')
   const confirm = el('project-close')
   const method = el('close-method')
@@ -52,15 +54,16 @@ export function setupProjects({getState,save,form,row,feedback}) {
       if (!groups.has(task.projectId)) groups.set(task.projectId,[])
       groups.get(task.projectId).push(task)
     }
-    const active = data.projects.filter(p=>!p.closed)
-    const visible = filter==='closed' ? data.projects.filter(p=>p.closed) :
+    const active = data.projects.filter(p=>!p.closed && !p.trashed)
+    const visible = filter==='trash' ? data.projects.filter(p=>p.trashed) :
+      filter==='closed' ? data.projects.filter(p=>p.closed && !p.trashed) :
       filter==='missing' ? active.filter(p=>status(p)==='Brak kroku') : active
     el('open-projects').textContent = 'Projekty ('+active.length+')'
     el('project-count').textContent = 'Widoczne projekty ('+visible.length+')'
     el('project-list').replaceChildren(...visible.map(button))
     el('project-empty').hidden = !!visible.length
     el('project-empty').textContent = filter==='active' ? 'Zacznij od wyniku, np. „Mam zaplanowany wyjazd w Bieszczady”.' :
-      filter==='closed' ? 'Nie masz zamkniętych projektów.' : 'Nie ma projektów bez kroku.'
+      filter==='trash' ? 'Kosz projektów jest pusty.' : filter==='closed' ? 'Nie masz zamkniętych projektów.' : 'Nie ma projektów bez kroku.'
     for (const tab of document.querySelectorAll('[data-projects]'))
       tab.setAttribute('aria-pressed',String(tab.dataset.projects===filter))
     if (card.open) renderCard()
@@ -80,7 +83,26 @@ export function setupProjects({getState,save,form,row,feedback}) {
     el('project-state').classList.toggle('missing',state==='Brak kroku')
     el('project-note').textContent = p.note
     const goal = getState().goals.find(g=>g.id===p.goalId)
-    el('project-goal').textContent = goal ? (goal.trashed ? 'Cel w koszu · ' : 'Cel · ')+goal.title : ''
+    const link = el('project-goal')
+    link.hidden = !goal || !!p.trashed
+    if (goal) {
+      link.replaceChildren(icon('target'),(goal.trashed ? 'Cel w koszu · ' : 'Cel · ')+goal.title)
+      link.onclick = () => {
+        if (el('card').open && el('card').dataset.goal===goal.id) return card.close()
+        if (el('card').open) el('card').close()
+        openCard(goal,false)
+      }
+    }
+    el('project-trash-actions').hidden = !p.trashed
+    el('project-edit-actions').hidden = el('project-manage').hidden = !!p.trashed
+    el('unlink-project').hidden = !goal
+    if (p.trashed) {
+      const plan = recoveryPlan(getState(),'project',p)
+      el('project-actions').hidden = true
+      el('project-tasks').replaceChildren()
+      el('project-advice').textContent = 'Zadania do ponownego połączenia ('+plan.restored+'). '+plan.message
+      return
+    }
     el('project-actions').hidden = !!p.closed
     el('finish-project').textContent = p.closed ? 'Wznów projekt' : 'Zamknij projekt'
     el('project-advice').textContent = state==='Brak kroku' ?
@@ -102,17 +124,18 @@ export function setupProjects({getState,save,form,row,feedback}) {
   }
   function open(id) {
     if (!find(id)) return
+    if (card.open && el('card').open) el('card').close()
     selected = id
     el('project-error').textContent = ''
     renderCard()
-    card.showModal()
+    if (!card.open) card.showModal()
     card.scrollTop = 0
   }
   el('exit-project').onclick = () => card.close()
   card.onclose = () => {
     if (card.open) return
     el('project-tasks').replaceChildren()
-    const root = document.querySelector('main section:not([hidden])')
+    const root = el('card').open ? el('card') : document.querySelector('main section:not([hidden])')
     const target = Array.from(root.querySelectorAll('[data-project]')).find(btn=>btn.dataset.project===selected)
     if (target && document.activeElement===document.body) target.focus({preventScroll:true})
   }
@@ -145,8 +168,9 @@ export function setupProjects({getState,save,form,row,feedback}) {
       return false
     }
     const now = new Date().toISOString()
-    const p = {...(previous || {id:crypto.randomUUID(),created:now,closed:null}),...fields,modified:now}
+    const p = {...(previous || {id:crypto.randomUUID(),created:now,closed:null,trashed:null}),...fields,modified:now}
     const patch = {projects:previous ? data.projects.map(item=>item.id===p.id ? p : item) : [p,...data.projects]}
+    if (inbox) patch.recovery = forget(data,'task',inbox.id)
     if (inbox || first) {
       patch.tasks = data.tasks.filter(t=>t.id!==inbox?.id)
       if (first) patch.tasks.unshift({...taskDefaults,id:crypto.randomUUID(),created:now,modified:now,
@@ -159,6 +183,113 @@ export function setupProjects({getState,save,form,row,feedback}) {
     }
     return p
   }
+
+  const picker = el('project-picker')
+  const choice = el('project-choice')
+  let destination, candidates
+  const canLink = (p,id) => !p.trashed && p.goalId!==id
+  function showForGoal(goal) {
+    const list = getState().projects
+    const linked = list.filter(p=>!p.trashed && p.goalId===goal.id)
+    el('linked-projects').replaceChildren(...linked.map(button))
+    el('link-project').hidden = !list.some(p=>canLink(p,goal.id))
+    el('new-goal-project').onclick = () => form.project(null,goal.id)
+    el('link-project').onclick = () => {
+      destination = goal
+      candidates = list.filter(p=>canLink(p,goal.id))
+      choice.replaceChildren(new Option('Wybierz projekt',''))
+      for (const p of candidates) choice.add(new Option((p.closed ? 'Zamknięty · ' : '')+p.title,p.id))
+      el('project-link-error').textContent = ''
+      preview()
+      picker.showModal()
+    }
+  }
+  function preview() {
+    const p = candidates.find(p=>p.id===choice.value)
+    const previous = getState().goals.find(g=>g.id===p?.goalId)
+    el('save-project-link').disabled = !p
+    el('project-link-preview').textContent = (previous ? 'Projekt zostanie odpięty od celu „'+previous.title+'”. ' : '')+
+      'Projekt i jego zadania zostaną przypisane do celu „'+destination.title+'”.'
+  }
+  choice.onchange = preview
+  el('cancel-project-link').onclick = () => picker.close()
+  el('project-link-form').onsubmit = async event => {
+    event.preventDefault()
+    const p = candidates.find(p=>p.id===choice.value)
+    if (!p || busy) return
+    const data = getState()
+    const error = el('project-link-error')
+    if (find(p.id)!==p || !data.goals.some(g=>g.id===destination.id && !g.trashed)) {
+      error.textContent = 'Dane uległy zmianie. Otwórz ponownie wybór projektu.'
+      return
+    }
+    const projects = data.projects.map(item=>item===p ? {...p,goalId:destination.id,modified:new Date().toISOString()} : item)
+    if (!await write({projects},error)) return
+    picker.close()
+    const linked = Array.from(el('linked-projects').children).find(btn=>btn.dataset.project===p.id)
+    linked?.focus()
+  }
+
+  const decision = el('project-decision')
+  function ask(action) {
+    const project = getSelected()
+    const labels = {
+      unlink:['Odpiąć projekt od celu?', 'Projekt i jego zadania pozostaną na listach bez celu.', 'Odepnij'],
+      trash:['Przenieść projekt do kosza?', 'Zadania pozostaną na swoich listach. Przywrócenie projektu połączy je ponownie, jeśli nadal będą wolne.', 'Do kosza'],
+      erase:['Usunąć projekt na zawsze?', 'Usuniesz także jego notatkę. Zadania pozostaną na listach. Tej operacji nie można cofnąć.', 'Usuń trwale']
+    }
+    const [title,description,label] = labels[action]
+    el('decision-title').textContent = title
+    el('decision-info').textContent = '„'+project.title+'”. '+description
+    el('decision-accept').textContent = label
+    el('decision-error').textContent = ''
+    el('decision-accept').onclick = () => changeLinks(action,project)
+    decision.showModal()
+  }
+  async function changeLinks(action,project) {
+    if (busy) return
+    const data = getState()
+    const error = decision.open ? el('decision-error') : el('project-error')
+    if (getSelected()!==project) {
+      error.textContent = 'Projekt uległ zmianie. Sprawdź bieżący stan.'
+      return
+    }
+    const modified = new Date().toISOString()
+    const patch = {}
+    const replace = changes=>data.projects.map(p=>p===project ? {...p,...changes,modified} : p)
+    let message
+    if (action==='trash') {
+      patch.projects = replace({trashed:modified})
+      patch.recovery = [...data.recovery,...remember(data,'project',project.id)]
+      patch.tasks = data.tasks.map(t=>t.projectId===project.id ? {...t,projectId:null,modified} : t)
+      message = 'Przeniesiono projekt do kosza.'
+    } else if (action==='restore') {
+      const plan = recoveryPlan(data,'project',project)
+      Object.assign(patch,plan.patch)
+      patch.projects = replace({trashed:null})
+      message = 'Przywrócono projekt. '+plan.message
+    } else if (action==='erase') {
+      patch.projects = data.projects.filter(p=>p!==project)
+      patch.recovery = forget(data,'project',project.id)
+      message = 'Usunięto projekt.'
+    } else {
+      patch.projects = replace({goalId:null})
+      message = 'Odpięto projekt od celu.'
+    }
+    if (!await write(patch,error)) return
+    decision.close()
+    card.close()
+    if (el('card').open) {
+      el('goal-link-note').textContent = message
+      showPlan()
+    } else feedback(message)
+  }
+  el('decision-cancel').onclick = () => decision.close()
+  el('unlink-project').onclick = () => ask('unlink')
+  el('trash-project').onclick = () => ask('trash')
+  el('erase-project').onclick = () => ask('erase')
+  el('recover-project').onclick = () => changeLinks('restore',getSelected())
+  decision.oncancel = picker.oncancel = event => { if (busy) event.preventDefault() }
 
   function explain() {
     const needed = closing.open.length>0
@@ -209,5 +340,5 @@ export function setupProjects({getState,save,form,row,feedback}) {
       feedback('Zamknięto projekt.')
     }
   }
-  return {render,button,open,find,status,goalId,store,busy:()=>busy}
+  return {render,button,open,find,status,goalId,store,showForGoal,busy:()=>busy}
 }

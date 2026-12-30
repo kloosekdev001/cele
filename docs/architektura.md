@@ -26,13 +26,13 @@ Moduł `share.js` pobiera adres z publicznego pola `og:url` w `index.html`. Wiad
 
 Kod w `art/instalacja.png` powstał lokalnie z adresu `https://kloosekdev001.github.io/cele/?instalacja=1` przy użyciu biblioteki Python qrcode. Obraz ma 410 × 410 px, poziom korekcji M i margines czterech modułów. Jest częścią pamięci offline. Po zmianie adresu wygeneruj go ponownie i sprawdź odczyt ze zrzutu ekranu. Sprawdź również adres ikony w `og:image` oraz odnośniki w dokumentacji.
 
-## Zapis w wersji 0.6.0
+## Zapis w wersji 0.7.0
 
 Po nieoczekiwanym zamknięciu połączenia następna operacja otwiera bazę ponownie. Nie powtarzamy automatycznie zapisów. Zmiana wersji bazy w innej karcie blokuje zapis do czasu odświeżenia. Po powrocie z tła odczytujemy aktualną rewizję i odświeżamy widok, jeśli nie trwa zapis, przeciąganie ani edycja. Zmiana w innej karcie podczas edycji nadal wywołuje kontrolę konfliktu.
 
-Baza IndexedDB `cele` w wersji 6 zachowuje magazyn `preferences` z rekordem `current` i magazyn `lists` z rekordem `goals`. Zmiana wersji odbywa się w jednej transakcji. Przy aktualizacji z 0.1 lub 0.2 do ustawień dochodzi widoczny domyślnie licznik. Każdy cel z 0.2 dostaje puste tablice komentarzy i historii. Kolejność, pozycje w koszu i daty osiągnięć z 0.2 pozostają bez zmian. Przy aktualizacji z 0.3–0.4.4 dodajemy do rekordu `goals` pustą tablicę `tasks`, zachowując ustawienia, kolejność, pełną historię, komentarze i sesje. Przy aktualizacji z 0.4.5 sprawdzamy stare zadania i dodajemy do każdego pola planowania. Lista przyjmuje wartość `next`, znacznik zmiany pochodzi z daty wykonania lub utworzenia. Zachowujemy identyfikatory, stan, notatki, powiązania i kolejność. Przy konflikcie między kartami zapis jest odrzucany, a wpisany tekst pozostaje w otwartym edytorze.
+Baza IndexedDB `cele` w wersji 7 zachowuje magazyn `preferences` z rekordem `current` i magazyn `lists` z rekordem `goals`. Zmiana wersji odbywa się w jednej transakcji. Przy aktualizacji z 0.1 lub 0.2 do ustawień dochodzi widoczny domyślnie licznik. Każdy cel z 0.2 dostaje puste tablice komentarzy i historii. Kolejność, pozycje w koszu i daty osiągnięć z 0.2 pozostają bez zmian. Przy aktualizacji z 0.3–0.4.4 dodajemy do rekordu `goals` pustą tablicę `tasks`, zachowując ustawienia, kolejność, pełną historię, komentarze i sesje. Przy aktualizacji z 0.4.5 sprawdzamy stare zadania i dodajemy do każdego pola planowania. Lista przyjmuje wartość `next`, znacznik zmiany pochodzi z daty wykonania lub utworzenia. Zachowujemy identyfikatory, stan, notatki, powiązania i kolejność. Przy konflikcie między kartami zapis jest odrzucany, a wpisany tekst pozostaje w otwartym edytorze.
 
-Kopia JSON w schemacie 6 zawiera `app` o wartości `cele`, numer `schema`, czas `exportedAt` w ISO UTC, ustawienia `settings` z polami `theme`, `size` i `counter`, tablicę `goals`, kolejność `order`, zakończone przeglądy `sessions` oraz zadania `tasks`, projekty `projects` i przeglądy tygodnia `weekly`.
+Kopia JSON w schemacie 7 zawiera `app` o wartości `cele`, numer `schema`, czas `exportedAt` w ISO UTC, ustawienia `settings` z polami `theme`, `size` i `counter`, tablicę `goals`, kolejność `order`, zakończone przeglądy `sessions` oraz zadania `tasks`, projekty `projects`, przeglądy tygodnia `weekly` i powiązania do przywrócenia `recovery`.
 
 - Cel zawiera treść, opis, kryterium, datę docelową, stan, daty utworzenia i zmian, daty osiągnięć, metadane kosza, komentarze i historię. Pozycję w koszu liczymy od zera.
 - `comments` przechowuje identyfikator, treść, wybrany temat oraz daty dodania i edycji. Oś czasu łączy aktualne komentarze z `history`, datą utworzenia i dawnymi osiągnięciami. W historii zapisujemy poprzednie pola celu, zmiany stanu, przeniesienie do kosza i przywrócenie. Nie kopiujemy komentarzy ani nie zapisujemy przesunięć na liście.
@@ -47,9 +47,19 @@ Kopia JSON w schemacie 6 zawiera `app` o wartości `cele`, numer `schema`, czas 
 
 Aktualizacja z 0.5 oraz odtwarzanie kopii w schemacie 5 zachowują dotychczasowe listy i powiązania. Każde zadanie otrzymuje `projectId: null`. Nowe zbiory projektów i przeglądów tygodnia są puste. Migracja bazy, zamiana sprawy w projekt z pierwszym krokiem i zamknięcie projektu z decyzją o zadaniach odbywają się każdorazowo w jednej transakcji.
 
-- Projekt ma `id`, wynik `title`, notatkę `note`, opcjonalny `goalId`, daty `created`, `modified` oraz `closed` albo `null`. Wskaźniki „Brak kroku”, „Czekam” i „W toku” są obliczane na podstawie otwartych działań i oczekiwań poza koszem.
+- Projekt ma `id`, wynik `title`, notatkę `note`, opcjonalny `goalId`, daty `created`, `modified` oraz daty zamknięcia `closed` i przeniesienia do kosza `trashed`. Brak daty oznacza `null`. Wskaźniki „Brak kroku”, „Czekam” i „W toku” są obliczane na podstawie otwartych działań i oczekiwań poza koszem.
 - Tylko działanie lub oczekiwanie może mieć `projectId`. Zadanie powiązane z projektem ma `goalId: null` i dziedziczy cel przez projekt. Zamknięty projekt nie może zawierać otwartych zadań. Odłączenie zadania przy zamykaniu projektu przenosi cel projektu na zadanie.
 - `weekly.current` to `null` albo rozpoczęty przegląd z datą `started`, numerem etapu `step` od 0 do 2 i listą pominiętych etapów `skipped`. Powrót do etapu usuwa informację o jego pominięciu. Po potwierdzeniu do `weekly.history` trafiają `started`, `finished`, lokalny dzień `day` i `skipped`. Po siedmiu dniach kalendarzowych od ostatniego zakończenia pojawia się skrót na ekranie głównym. Przeglądy tygodnia są niezależne od sesji czytania celów.
+
+### Powiązania i wyszukiwanie
+
+Przy migracji z wersji 6 projekty otrzymują `trashed: null`. Dla celów już w koszu odtwarzamy wykaz istniejących powiązań. Zapisujemy go w tym samym rekordzie co pozostałe dane. Każdy element `recovery` wskazuje rodzica w koszu (`kind`, `id`) i zależny wpis (`child`, `childId`). Dopuszczalne pary to cel i projekt, cel i zadanie oraz projekt i zadanie. Odrzucamy duplikaty oraz brakujące identyfikatory.
+
+Cel w koszu pozostaje widoczny jako odnośnik przy zadaniu i projekcie. Przeniesienie projektu do kosza zeruje `projectId` jego zadań. Przywrócenie odtwarza tylko wolne, nadal dozwolone powiązania. Otwarte działanie nie wróci do zamkniętego projektu. Po przywróceniu usuwamy wykaz dla danego rodzica. Trwałe usunięcie wpisu usuwa wszystkie jego odwołania w obu kierunkach. Każda z tych operacji odbywa się w jednej transakcji.
+
+Analiza korzysta z tej samej listy działań co karta celu. Do ostatniego kroku używamy daty wykonania. Wyszukiwanie obejmuje lokalny stan bez dodatkowej bazy. Tekst zapytania pozostaje w polu formularza i nie trafia do adresu ani kopii.
+
+### Odtwarzanie danych
 
 Przed importem sprawdzamy strukturę, typy, daty, unikalność identyfikatorów, zgodność kolejności i istnienie powiązanych celów i projektów. Pełny import po potwierdzeniu zastępuje cele, zadania, projekty, kosz, dziennik, przeglądy i ustawienia. Import schematu 4 używa tej samej migracji co aktualizacja z 0.4.5. Schematy 2 i 3 dają pustą listę zadań. Przed zastąpieniem obecnych zadań pustą listą wyświetlamy ostrzeżenie. Schemat 2 przechodzi tę samą migrację co dane aplikacji 0.2. Import schematu 1 zmienia tylko motyw i rozmiar tekstu. Data ostatnio wygenerowanej kopii dotyczy danego urządzenia.
 
