@@ -12,10 +12,11 @@ Bezpłatna aplikacja do prywatnego planowania. Działa bez konta i po pobraniu z
 
 Pomysł na prywatną listę marzeń i regularne czytanie pochodzi z „It Works!” R.H.J. Metoda Getting Things Done Davida Allena podpowiada, jak wybrać następne działanie. Na karcie celu możesz zapisać refleksję w **Analizie** albo od razu dodać zadanie. To samo zadanie znajdziesz na liście **Moje zadania**.
 
-W menu wybierz **Samouczek i pomoc**. Na przykładzie wyprawy w Bieszczady przećwiczysz pięć kroków bez zmiany własnych wpisów ani licznika. Przyciski **Dalej** i **Wstecz** prowadzą między krokami. W ostatnim kroku wybierz **Zakończ samouczek**. Ćwiczenie działa też offline.
+W menu wybierz **Samouczek i pomoc**. U góry możesz od razu wybrać **Cele i zadania** lub **Notatki i zakupy**. Każdy temat ma pięć kroków i działa offline po pobraniu aplikacji. Przyciski **Dalej** i **Wstecz** prowadzą między krokami. W ostatnim kroku wybierz **Zakończ samouczek**.
 
-## Nowości w wersji próbnej 0.10.1
+## Nowości w wersji próbnej 0.10.2
 
+- W [samouczku](https://kloosekdev001.github.io/cele/#samouczek) wybierz **Notatki i zakupy**. Na przykładzie ogrodu na balkonie poznasz różnice między notatką, zadaniem i komentarzem, przećwiczysz odhaczanie produktów i dowiesz się, jak dyktować tekst. Na końcu możesz [otworzyć ćwiczenie na fikcyjnych danych](https://kloosekdev001.github.io/cele/proba.html?practice=notes&lang=pl).
 - W [Notatkach](https://kloosekdev001.github.io/cele/#notatki) zapisz pomysł lub informację, do której chcesz wrócić. Notatkę możesz zostawić osobno albo przypiąć do celu lub zadania.
 - W [Zakupach](https://kloosekdev001.github.io/cele/#zakupy) utwórz listę na najbliższe zakupy lub odłóż większy wydatek na później. Odhaczaj produkty w sklepie. Jeśli chcesz zaplanować dzień zakupów, dodaj zadanie w kalendarzu.
 - Do dyktowania na telefonie użyj mikrofonu klawiatury. Na urządzeniach z obsługą lokalnego rozpoznawania mowy i odpowiednim pakietem językowym działa też przycisk **Dyktuj**.
@@ -161,7 +162,7 @@ Test motywu systemowego uruchom poleceniem `node tests/cele.cjs --theme` lub dod
 
 Uruchom `node tests/cele.cjs --share` lub dodaj `--webkit`. Test symuluje systemowe udostępnianie i schowek bez wysyłania wiadomości. Sprawdza treść zaproszenia, sam adres, anulowanie, brak uprawnień, uruchomienie z linku i dostęp do kodu QR offline.
 
-Uruchom `node tests/cele.cjs --guide` w Chromium lub dodaj `--webkit` dla WebKit. Test obejmuje skróty w nagłówku, trzy wejścia do samouczka, pięć kroków bez serwera, pytania i odpowiedzi oraz pracę na własnej liście w profilu testowym. Porównuje dane przed ćwiczeniem i po nim.
+Uruchom `node tests/cele.cjs --guide` w Chromium lub dodaj `--webkit` dla WebKit. Test obejmuje skróty w nagłówku, trzy wejścia do samouczka, oba tematy bez serwera, zmianę języka, ćwiczenie z zakupami, pytania i odpowiedzi oraz pracę na własnej liście w profilu testowym. Porównuje dane przed ćwiczeniem i po nim.
 
 Uruchom `node tests/cele.cjs --mobile` w Chromium albo `node tests/cele.cjs --mobile --webkit` w WebKit. Test obejmuje C01–C07, trzy symulowane dni ze zmianą czasu w Polsce, przerwę w dostępie do IndexedDB i odtworzenie kopii w osobnym profilu. Próby na telefonach są opisane [oddzielnie](docs/proba-0.4.md).
 

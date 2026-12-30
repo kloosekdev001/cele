@@ -97,37 +97,62 @@ window.addEventListener('hashchange', renderRoute)
 // Samouczek zmienia wyłącznie widok przykładu. Nie korzysta z magazynu wpisów.
 function setupLesson() {
   const lesson = el('samouczek').querySelector('.lesson')
-  const steps = lesson.querySelectorAll('article')
-  const last = steps.length - 1
+  const topics = [el('topic-goals'),el('topic-notes')]
+  const chapters = [lesson.querySelectorAll('article:not([data-notebook])'),lesson.querySelectorAll('article[data-notebook]')]
+  const positions = [0,0]
+  let topic = 0
   const next = el('lesson-next')
   const prev = el('lesson-prev')
   const reset = el('lesson-reset')
   const count = el('lesson-count')
   const progress = el('lesson-progress')
-  let index = 0
+  const basket = el('lesson-basket')
+  function countItems() {
+    el('basket-count').textContent = basket.querySelectorAll(':checked').length+' / '+basket.querySelectorAll('input').length
+  }
+  basket.onchange = countItems
+  countItems()
 
   function translateLesson() {
+    const index = positions[topic]
+    const last = chapters[topic].length - 1
     count.textContent = index === last ? msg('Gotowe') : msg('Krok ') + (index + 1) + msg(' z ') + last
     next.querySelector('span').textContent = index === last - 1 ? msg('Zakończ samouczek') : msg('Dalej')
   }
-  function show(step) {
+  function show(step, chapter = topic) {
+    const last = chapters[chapter].length - 1
     if (step < 0 || step > last) return
-    steps[index].hidden = true
-    index = step
-    const current = steps[index]
+    chapters[topic][positions[topic]].hidden = true
+    topic = chapter
+    positions[topic] = step
+    topics.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===topic)))
+    const current = chapters[topic][step]
     current.hidden = false
-    const done = index === last
+    const done = step === last
     translateLesson()
-    progress.value = Math.min(index + 1, last)
+    progress.max = last
+    progress.value = Math.min(step + 1, last)
     next.hidden = done
-    prev.hidden = !index
-    reset.hidden = el('lesson-list').hidden = !done
+    prev.hidden = !step
+    reset.hidden = !done
+    el('lesson-list').hidden = el('lesson-more').hidden = !done || topic!==0
+    el('lesson-practice').hidden = !done || topic!==1
     current.querySelector('h3').focus({preventScroll:true})
     if (lesson.getBoundingClientRect().top < 0) lesson.scrollIntoView({block:'start'})
+    if (current.getBoundingClientRect().top > innerHeight/2) current.scrollIntoView({block:'start'})
   }
-  prev.onclick = () => show(index - 1)
-  next.onclick = () => show(index + 1)
-  reset.onclick = () => show(0)
+  topics.forEach((button,i)=>{ button.onclick = ()=>show(positions[i],i) })
+  el('lesson-more').onclick = topics[1].onclick
+  prev.onclick = () => show(positions[topic] - 1)
+  next.onclick = () => show(positions[topic] + 1)
+  reset.onclick = () => {
+    if (topic===1) {
+      for (const box of basket.querySelectorAll('input')) box.checked = false
+      for (const details of lesson.querySelectorAll('details')) details.open = false
+      countItems()
+    }
+    show(0)
+  }
   return translateLesson
 }
 const translateLesson = setupLesson()

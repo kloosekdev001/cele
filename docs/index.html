@@ -431,7 +431,7 @@
   <section id="instalacja" hidden>
     <h1 tabindex="-1">Instalacja i aktualizacje</h1>
     <div class="paper stack" id="updates">
-      <h2><span id="version-label">Wersja</span> <span id="app-version">0.10.1</span></h2>
+      <h2><span id="version-label">Wersja</span> <span id="app-version">0.10.2</span></h2>
       <button id="check-update" class="secondary" aria-describedby="update-note">Sprawdź aktualizacje</button>
       <div role="status" id="update-note"></div>
       <p>Aktualizacja zachowuje wpisy. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline” w stopce.</p>
@@ -462,6 +462,10 @@
       <div class="spread">
         <h2 id="lesson-title">Samouczek</h2>
         <span id="lesson-count">Krok 1 z 5</span>
+      </div>
+      <div class="journal-switch" id="lesson-topics" role="group" aria-label="Wybierz temat samouczka">
+        <button aria-pressed="true" id="topic-goals">Cele i zadania</button>
+        <button aria-pressed="false" id="topic-notes">Notatki i zakupy</button>
       </div>
       <progress id="lesson-progress" max="5" value="1" aria-label="Krok samouczka"></progress>
       <p class="lesson-note">To przykład. Przechodzenie między krokami nie zmienia Twojej listy ani licznika.</p>
@@ -513,11 +517,97 @@
         <div class="example demo-result"><svg aria-hidden="true"><use href="#check"/></svg><strong>Przejść z plecakiem przez Bieszczady</strong></div>
         <p>Teraz pomyśl o jednej rzeczy, do której chcesz wrócić jutro.</p>
       </article>
+      <article data-notebook hidden>
+        <h3 tabindex="-1">Co chcesz zapisać?</h3>
+        <p>Chcesz założyć ogród na balkonie. To Twój cel. Gdzie zapisać pozostałe pomysły?</p>
+        <dl class="example">
+          <dt><svg aria-hidden="true"><use href="#memo"/></svg>Notatki</dt>
+          <dd>Zachowaj informację na później. „Na balkonie jest słońce dopiero po południu”.</dd>
+          <dt><svg aria-hidden="true"><use href="#list"/></svg>Moje zadania</dt>
+          <dd>Zaplanuj czynność, którą oznaczysz jako wykonaną. „Zmierzyć parapet przed zakupem doniczek”.</dd>
+          <dt><svg aria-hidden="true"><use href="#basket"/></svg>Zakupy</dt>
+          <dd>Zbierz produkty na jednej liście i odhaczaj je w sklepie. Tak sprawdzisz, czy masz już ziemię i doniczki.</dd>
+        </dl>
+      </article>
+      <article data-notebook hidden>
+        <h3 tabindex="-1">Zapisz myśl i przypnij ją później</h3>
+        <p>Na ekranie głównym stuknij plus przy „Notatkach”. Plus na górnym pasku dodaje sprawę do skrzynki zadań.</p>
+        <div class="example">
+          <small>Treść notatki</small>
+          <strong>Słońce po południu</strong>
+        </div>
+        <p>Wpisz lub podyktuj tekst. Zostaw „Bez powiązania” i stuknij „Zapisz notatkę”. W „Notatkach” wyszukaj fragment tekstu i otwórz wpis, aby go poprawić lub przypiąć.</p>
+        <p>W polu „Powiązanie” wybierz „Cel”, jeśli informacja dotyczy całego ogrodu. Jeśli przyda się przy wyborze roślin, wybierz „Zadanie”, wskaż „Wybrać nasiona ziół” i zapisz notatkę.</p>
+        <details>
+          <summary>Jak odpiąć lub usunąć notatkę?</summary>
+          <p>Wybierz „Bez powiązania” i zapisz. Możesz też wskazać inny cel lub zadanie. Przeniesienie powiązanego wpisu do kosza zachowuje powiązanie. Po trwałym usunięciu wpisu lub zmianie sprawy ze skrzynki w projekt notatka pozostanie osobno.</p>
+          <p>Jeśli chcesz usunąć samą notatkę, wybierz „Usuń notatkę” i potwierdź. Tej operacji nie można cofnąć.</p>
+        </details>
+      </article>
+      <article data-notebook hidden>
+        <h3 tabindex="-1">Notatka czy komentarz?</h3>
+        <p>Postęp opisz w zakładce „Komentarze” na karcie celu. Komentarz trafi do historii celu.</p>
+        <div class="example">
+          <small>Komentarze</small>
+          <strong>Dziś pojawiły się pierwsze listki bazylii.</strong>
+        </div>
+        <p>Informację, którą chcesz znaleźć także w „Notatkach”, zapisz przez „Dodaj notatkę” na karcie celu lub w edycji zapisanego zadania. Aplikacja sama wybierze powiązanie.</p>
+        <p>Pole „Notatka (opcjonalnie)” w zadaniu służy do zapisania szczegółów tylko w tym zadaniu, np. wymiarów parapetu.</p>
+      </article>
+      <article data-notebook hidden>
+        <h3 tabindex="-1">Zrób listę zakupów</h3>
+        <p>Stuknij plus przy „Zakupach”. Możesz nadać liście nazwę. Wybierz „Na teraz” na najbliższe zakupy lub „Na później” na większy wydatek, np. meble balkonowe.</p>
+        <p>Wpisz produkt i naciśnij „Dodaj” lub Enter. Wypróbuj listę poniżej. Stuknij „Ziemia”, a potem stuknij ponownie, żeby cofnąć zaznaczenie.</p>
+        <div class="example" id="lesson-basket" role="group" aria-labelledby="basket-title">
+          <div class="spread">
+            <strong id="basket-title">Balkon</strong>
+            <span role="status" aria-atomic="true"><span>Kupione</span> · <span id="basket-count"></span></span>
+          </div>
+          <label><input type="checkbox">Ziemia</label>
+          <label><input type="checkbox">Doniczki</label>
+        </div>
+        <p>Jeśli chcesz zaplanować wyjście do sklepu na sobotę, dodaj zadanie w „Kalendarzu”. Odhaczenie produktów zmienia licznik zakupów. Wykonanie zadania zaznaczasz osobno.</p>
+        <details>
+          <summary>Jak dodać kilka produktów lub zmienić listę?</summary>
+          <p>Wklej produkty po jednym w wierszu. Na komputerze Shift+Enter zaczyna nowy wiersz. „Dodaj” zapisuje pozycje. Ołówek otwiera edycję, a kosz usuwa produkt po potwierdzeniu.</p>
+          <p>Rozwiń wiersz z nazwą i terminem, aby przenieść całą listę między „Na teraz” i „Na później”. „Gotowe” zapisuje też nazwę i ostatni wpisany produkt.</p>
+          <p>Wróć do listy przez „Zakupy”. W „Szukaj w Cele” wybierz „Wszystkie”, aby znaleźć również odłożone listy po nazwie lub produkcie.</p>
+        </details>
+      </article>
+      <article data-notebook hidden>
+        <h3 tabindex="-1">Podyktuj notatkę lub produkt</h3>
+        <p>Dyktowanie zamienia mowę na tekst. Stuknij w pole tekstowe i wybierz mikrofon na klawiaturze telefonu.</p>
+        <div class="example">
+          <small>Dodaj produkt</small>
+          <strong>Nasiona bazylii</strong>
+        </div>
+        <p>Sprawdź tekst. Po każdym produkcie stuknij „Dodaj”. W notatce wybierz „Zapisz notatkę”.</p>
+        <details>
+          <summary>Gdzie jest mikrofon na telefonie?</summary>
+          <p>Na iPhonie sprawdź Ustawienia → Ogólne → Klawiatura → Włącz dyktowanie. Na Androidzie sprawdź ustawienia pisania głosowego w klawiaturze. „Jak dyktować?” ustawia kursor w polu i pokazuje wskazówkę.</p>
+        </details>
+        <details>
+          <summary>Jak działa „Dyktuj” i co dzieje się z głosem?</summary>
+          <p>Jeśli przeglądarka obsługuje lokalne rozpoznawanie mowy, wybierz „Dyktuj” i zezwól na dostęp do mikrofonu. Potrzebujesz pakietu języka interfejsu na urządzeniu. Jeśli go brakuje, użyj mikrofonu klawiatury.</p>
+          <p>Cele nie zapisują nagrań. Zależnie od ustawień telefonu i dostawcy klawiatury dyktowanie systemowe może wymagać internetu lub przetwarzać mowę poza urządzeniem.</p>
+        </details>
+      </article>
+      <article data-notebook hidden>
+        <h3 tabindex="-1">Przećwicz na fikcyjnych danych</h3>
+        <p>W trybie próbnym możesz wykonać te kroki bez zmieniania własnych wpisów. Odświeżenie karty próbnej usuwa wyniki ćwiczenia.</p>
+        <ol class="example" id="notebook-exercise">
+          <li>Stuknij plus przy „Notatkach”. Wpisz „Słońce po południu”. Wybierz „Powiązanie” → „Zadanie” → „Wybrać nasiona ziół”. Zapisz notatkę i sprawdź w „Notatkach”, czy widzisz pod nią nazwę zadania.</li>
+          <li>Wróć na ekran główny. Stuknij plus przy „Zakupach”. Nazwij listę „Balkon”. Wpisz „Ziemia” i stuknij „Dodaj”. Tak samo dodaj „Doniczki”.</li>
+          <li>Zaznacz „Ziemia”. Gdy zobaczysz „Kupione · 1 / 2”, stuknij „Gotowe”. Otwórz „Zakupy” → „Balkon”. Co zostało do kupienia?</li>
+        </ol>
+      </article>
       <div class="lesson-controls">
         <button class="secondary" id="lesson-prev" hidden><svg aria-hidden="true"><use href="#arrow"/></svg>Wstecz</button>
         <button id="lesson-next" class="primary"><span>Dalej</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
         <a id="lesson-list" class="primary" href="#marzenia" hidden>Otwórz moją listę <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a id="lesson-practice" class="primary" href="proba.html?practice=notes" target="_blank" rel="noopener" hidden>Otwórz ćwiczenie w nowej karcie</a>
       </div>
+      <button class="explore" id="lesson-more" hidden>Przejdź do notatek i zakupów <svg aria-hidden="true"><use href="#arrow"/></svg></button>
       <button id="lesson-reset" hidden>Powtórz samouczek</button>
     </div>
 
@@ -586,8 +676,8 @@
           <p>Wybierz <b>Na liście</b> i wyczyść wyszukiwanie. Do czytania wystarczy jeden aktywny cel. Do zmiany kolejności potrzeba co najmniej dwóch.</p>
         </details>
         <details>
-          <summary>Jak poprawić cel lub dodać notatkę?</summary>
-          <p>Otwórz cel i wybierz <b>Edytuj</b>. W „Więcej szczegółów” możesz dodać opis, kryterium osiągnięcia i datę. W zakładce <b>Historia</b> sprawdzisz poprzednie brzmienie. W zakładce <b>Komentarze</b> możesz dodać, poprawić lub usunąć notatkę. Usunięta notatka znika też z historii i wyszukiwania.</p>
+          <summary>Jak poprawić cel lub komentarz?</summary>
+          <p>Otwórz cel i wybierz <b>Edytuj</b>. W „Więcej szczegółów” możesz dodać opis, kryterium osiągnięcia i datę. W zakładce <b>Historia</b> sprawdzisz poprzednie brzmienie. W zakładce <b>Komentarze</b> możesz dodać, poprawić lub usunąć komentarz. Usunięty komentarz znika też z historii i wyszukiwania.</p>
         </details>
         <details>
           <summary>Jak odzyskać usunięty cel?</summary>
@@ -630,7 +720,7 @@
   <section id="informacje" hidden>
     <h1 tabindex="-1">O aplikacji Cele</h1>
     <div class="paper stack">
-      <h2><span>Wersja próbna</span> 0.10.1</h2>
+      <h2><span>Wersja próbna</span> 0.10.2</h2>
       <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. W „Moich zadaniach” możesz zebrać sprawy w skrzynce, przypisać działania do celów i zaplanować dzień. Plus na górnym pasku dodaje sprawę do skrzynki. Na karcie celu zaplanujesz projekt i sprawdzisz postępy. Wyszukiwarka obejmuje też notatki i listy zakupów. Na długich listach możesz wybrać zakres wpisów, a w opcjach celu wpisać jego nową pozycję.</p>
       <a class="secondary" href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Samouczek i pomoc</a>
       <a id="open-trial" class="study" href="proba.html" target="_blank" rel="noopener">Wypróbuj na fikcyjnych danych (nowa karta)</a>
@@ -643,7 +733,7 @@
   <footer class="spread">
     <a href="#instalacja" id="offline"><svg aria-hidden="true" hidden><use href="#check"/></svg><span role="status">Przygotowuję tryb offline…</span></a>
     <a class="install" href="#instalacja"><svg aria-hidden="true"><use href="#download"/></svg>Zainstaluj</a>
-    <a href="#informacje">Cele 0.10.1</a>
+    <a href="#informacje">Cele 0.10.2</a>
   </footer>
 </main>
 <template id="row">

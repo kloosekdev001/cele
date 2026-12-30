@@ -4,9 +4,9 @@
 
 Cele pomagają wracać do planów, które łatwo odłożyć na później. Możesz zapisać marzenie, ustalić jego miejsce wśród innych planów i zastanowić się, jaki krok jest możliwy dzisiaj. Wystarczy jedno zdanie. Nie potrzebujesz konta.
 
-**W aplikacji** otwórz menu i wybierz **Samouczek i pomoc**. Możesz też skorzystać ze skrótu pod kartami na ekranie głównym. Pięć kroków przećwiczysz na fikcyjnej wyprawie w Bieszczady. Samouczek nie zmienia Twoich wpisów, komentarzy ani licznika. Po przygotowaniu aplikacji do pracy offline możesz go przejść również bez internetu.
+**W aplikacji** otwórz menu i wybierz **Samouczek i pomoc**. Możesz też skorzystać ze skrótu pod kartami na ekranie głównym. U góry wybierz **Cele i zadania**, aby zaplanować wyprawę w Bieszczady, lub **Notatki i zakupy**, aby założyć ogród na balkonie. Każdy temat ma pięć kroków. Możesz przełączać tematy bez utraty miejsca do czasu odświeżenia strony. Samouczek nie zmienia Twoich wpisów, komentarzy ani licznika. Po przygotowaniu aplikacji do pracy offline możesz go przejść również bez internetu.
 
-Wybierz **Dalej**, aby zobaczyć kolejny krok, lub **Wstecz**, aby wrócić do poprzedniego. W piątym kroku wybierz **Zakończ samouczek**. Na ekranie podsumowania możesz otworzyć własną listę lub powtórzyć samouczek. Nazwy takie jak „Dodaj do mojej listy” w treści instrukcji wskazują przyciski, których użyjesz na własnej liście.
+Wybierz **Dalej**, aby zobaczyć kolejny krok, lub **Wstecz**, aby wrócić do poprzedniego. W piątym kroku wybierz **Zakończ samouczek**. Po pierwszym temacie możesz otworzyć własną listę lub przejść do notatek i zakupów. Po drugim możesz otworzyć ćwiczenie w nowej karcie. Przycisk **Powtórz samouczek** rozpoczyna wybrany temat od początku. Nazwy takie jak „Dodaj do mojej listy” w treści instrukcji wskazują przyciski, których użyjesz na własnej liście.
 
 ## Notatki, zakupy i dyktowanie
 
@@ -63,7 +63,7 @@ Cele nie przechowują dźwięku. Dyktowanie systemowe może wymagać internetu l
 
 ### Ćwiczenie na fikcyjnych danych
 
-Otwórz [tryb próbny](https://kloosekdev001.github.io/cele/proba.html?lang=pl). Możesz tu przećwiczyć oba moduły bez zmieniania własnych wpisów.
+Na końcu tematu **Notatki i zakupy** wybierz **Otwórz ćwiczenie w nowej karcie** lub [przejdź do ćwiczenia](https://kloosekdev001.github.io/cele/proba.html?practice=notes&lang=pl). Rozwiń **Tryb próbny · zobacz ćwiczenie**, aby mieć instrukcję pod ręką. Możesz tu przećwiczyć oba moduły bez zmieniania własnych wpisów.
 
 1. Stuknij **+** przy **Notatkach**. Zapisz „Słońce po południu”, wybierając **Powiązanie → Zadanie → Wybrać nasiona ziół**. Otwórz **Notatki** i sprawdź, czy pod tekstem widzisz nazwę zadania.
 2. Wróć na ekran główny. Stuknij **+** przy **Zakupach** i nazwij listę „Balkon”. Dodaj kolejno „Ziemia” i „Doniczki”. Po każdym produkcie stuknij **Dodaj**.

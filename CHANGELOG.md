@@ -1,5 +1,11 @@
 # Historia zmian
 
+## 0.10.2 – Notatki i zakupy w samouczku
+
+- W **Samouczku i pomocy** można od razu wybrać jeden z dwóch tematów. Nowy temat **Notatki i zakupy** wyjaśnia zastosowania notatek, komentarzy, zadań i list zakupów. Zawiera też instrukcje dyktowania na iPhonie i Androidzie.
+- Na przykładowej liście można zaznaczać i odznaczać produkty. Na końcu tematu przycisk otwiera w nowej karcie ćwiczenie z fikcyjnymi wpisami. Odświeżenie karty próbnej resetuje ćwiczenie.
+- Oba tematy działają po polsku i angielsku, również offline po pobraniu aplikacji. Przełączanie tematu lub języka zachowuje krok w bieżącej sesji. Schemat danych i kopii pozostaje w wersji 8.
+
 ## 0.10.1 – Formularze i układ na małych ekranach
 
 - Przy błędnej dacie w szczegółach celu aplikacja rozwija formularz i wskazuje pole. Po zmianie listy zadania ukryte pola daty i godziny nie blokują zapisu. Komunikaty formularzy i kalendarza są dostępne po polsku i angielsku.

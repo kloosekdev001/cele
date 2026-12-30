@@ -64,6 +64,7 @@ export function setupLanguage(trial, refresh) {
     if (manifest) manifest.href = code==='en' ? 'manifest-en.webmanifest' : 'manifest.webmanifest'
     const practice = document.getElementById('open-trial')
     if (practice) practice.href = code==='en' ? 'proba.html?lang=en' : 'proba.html'
+    document.getElementById('lesson-practice').href = 'proba.html?practice=notes&lang='+code
   }
   apply(preferredLanguage())
   if (!trial && language==='en') {

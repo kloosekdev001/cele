@@ -17,7 +17,9 @@ Numery wersji oznaczają planowane wydania. Faktycznie opublikowane zmiany opisu
 | 9 · 0.9 | Pełny odbiór P0 | Sprawdzamy wszystkie 27 wymagań, aktualizację ze starszej wersji, import oraz próbę z pięcioma użytkownikami. |
 | 10 · 1.0 | Pierwsze stabilne wydanie | Działa instalacja na iPhonie i Androidzie, instrukcja, link i kod QR. Udostępnianie aplikacji nie ujawnia wpisów. |
 
-## Stan wersji 0.10.1
+## Stan wersji 0.10.2
+
+Samouczek w aplikacji zawiera osobny temat **Notatki i zakupy** z interaktywną listą, opisem dyktowania i ćwiczeniem na fikcyjnych danych.
 
 Przed pierwszym wydaniem stabilnym dodaliśmy [szybkie notatki, zakupy i dyktowanie](docs/przewodnik.md#notatki-zakupy-i-dyktowanie). Pozostaje sprawdzenie mikrofonu i wprowadzania głosowego z klawiatury na fizycznych urządzeniach.
 

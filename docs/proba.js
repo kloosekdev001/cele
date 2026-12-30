@@ -11,6 +11,10 @@ try {
   const shell = new DOMParser().parseFromString(await response.text(),'text/html')
   if (!shell.getElementById('open-trial')) throw new Error()
   const trial = document.getElementById('trial-template').content
+  if (new URLSearchParams(location.search).get('practice')==='notes') {
+    const steps = shell.getElementById('notebook-exercise')
+    trial.querySelector('ol').replaceChildren(...Array.from(steps.children,step=>step.cloneNode(true)))
+  }
   shell.getElementById('back').before(trial)
   for (const selector of ['#open-trial','[data-share]','a[href="#instalacja"]','a[href="#kopia"]',
     '#settings-backup','[data-export]','#choose','#file']) {
@@ -19,7 +23,7 @@ try {
   shell.getElementById('settings-privacy').textContent = 'W tej próbie ustawienia i wpisy są tymczasowe.'
   shell.getElementById('capture-hint').textContent = 'Wpis zniknie po odświeżeniu próby.'
   shell.getElementById('open-trial').nextElementSibling.textContent = 'Wpisy próbne znikają po odświeżeniu.'
-  for (const link of shell.querySelectorAll('#samouczek a[hidden]')) link.replaceWith(link.textContent)
+  for (const link of shell.querySelectorAll('#guide-faq a[hidden]')) link.replaceWith(link.textContent)
   document.body.replaceChildren(...shell.body.childNodes)
   await import('./app.js?trial')
 } catch {
