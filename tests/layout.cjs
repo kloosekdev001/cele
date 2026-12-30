@@ -12,6 +12,9 @@ module.exports = async function layout(url) {
     p.setDefaultTimeout(9000)
     await p.goto(url)
     await p.waitForSelector('#capture:enabled')
+    await p.evaluate(()=>document.fonts.ready)
+    await safeArea(p,safari)
+    await installedHeader(browser,url)
     await p.evaluate(async()=>{
       const store = await import('./store.js')
       const trial = await import('./trial-store.js')
@@ -172,4 +175,67 @@ module.exports = async function layout(url) {
     assert.deepEqual([...problems],[])
     console.log('Układ stron, okien i dostęp do kontrolek, polski i angielski, 320–1280 px OK')
   } finally { await browser.close() }
+}
+
+async function safeArea(p,safari) {
+  // Chromium pozwala zmieniać env(). WebKit na Linuksie dostaje te same
+  // wymiary przez zmienne CSS, bo nie ma systemowego paska iPhone'a.
+  const cdp = safari ? null : await p.context().newCDPSession(p)
+  const setInsets = async insets=>{
+    if (cdp) return cdp.send('Emulation.setSafeAreaInsetsOverride',{insets})
+    await p.evaluate(({top,topMax,left,right,bottom})=>{
+      const style = document.documentElement.style
+      for (const [edge,value] of Object.entries({top:Math.max(top,topMax),left,right,bottom}))
+        style.setProperty('--safe-'+edge,value+'px')
+    },insets)
+  }
+  for (const [width,height,top,topMax,left,right,bottom,gap] of [
+    [360,740,0,0,0,0,0,12],
+    [393,852,59,59,0,0,34,12],
+    [393,852,0,59,0,0,34,12],
+    [852,393,0,0,59,59,21,12],
+    [375,812,44,0,0,0,34,12],
+    [1280,800,0,0,0,0,0,0]
+  ]) {
+    await p.setViewportSize({width,height})
+    await setInsets({top,topMax,left,right,bottom})
+    await p.evaluate(()=>window.scrollTo(0,0))
+    const offset = Math.max(top,topMax)+gap
+    const bar = await p.locator('.bar').boundingBox()
+    assert.equal(bar.y,offset,'Pozycja paska '+[width,height,top,topMax])
+    for (const control of await p.locator('header a,header button').all()) {
+      const r = await control.boundingBox()
+      assert(r.y>=offset+8 && r.x>=left && r.x+r.width<=width-right, 'Skrót pod paskiem lub wycięciem')
+    }
+    await p.tap('#open-menu')
+    const menu = await p.locator('#menu').boundingBox()
+    assert(menu.y>=offset && menu.y+menu.height<=height-bottom && menu.x>=left && menu.x+menu.width<=width-right,
+      'Menu poza bezpiecznym obszarem '+[width,height,JSON.stringify(menu)])
+    await p.tap('#close-menu')
+  }
+  if (cdp) await cdp.detach()
+  console.log('Pasek i menu, wycięcie, zmienny odstęp, obrót telefonu i komputer OK')
+}
+
+async function installedHeader(browser,url) {
+  const size = {width:393,height:852}
+  const p = await browser.newPage({viewport:size,screen:size,isMobile:true,hasTouch:true})
+  await p.addInitScript(height=>{
+    Object.defineProperty(navigator,'standalone',{value:true})
+    // Playwright domyślnie zmienia również screen.height przy zmianie okna.
+    Object.defineProperty(screen,'height',{value:height})
+  },size.height)
+  await p.goto(url)
+  await p.waitForSelector('#capture:enabled')
+  // Symulacja zerowego odczytu. Gdy system już wydzielił pasek,
+  // zostawiamy tylko dodatkowe 12 px.
+  for (const [height,expected] of [[852,64],[793,12],[852,64]]) {
+    await p.setViewportSize({width:393,height})
+    await p.waitForFunction(y=>document.querySelector('.bar').getBoundingClientRect().top===y,expected,{timeout:3000})
+    await p.tap('#open-menu')
+    assert((await p.locator('#menu').boundingBox()).y>=expected)
+    await p.tap('#close-menu')
+  }
+  await p.close()
+  console.log('Praca z ikony, zerowy odstęp i miejsce wydzielone przez system OK')
 }

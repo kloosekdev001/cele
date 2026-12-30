@@ -10,6 +10,13 @@ export function setupPwa(dirty) {
     install.hidden = true
   }
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) installed()
+  // Gdy iOS sam rezerwuje miejsce nad aplikacją, nie dodawaj go drugi raz.
+  if (navigator.standalone) {
+    const measure = ()=>document.documentElement.classList.toggle('ios-full-height',innerHeight>=screen.height)
+    measure()
+    window.addEventListener('resize',measure)
+    window.addEventListener('pageshow',measure)
+  }
   window.addEventListener('appinstalled', installed)
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault()

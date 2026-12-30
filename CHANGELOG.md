@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 0.11.1 – Górny pasek na iPhonie
+
+- Nazwa aplikacji, skróty i rozwijane menu na telefonie mają dodatkowe 12 px odstępu od obszaru systemowego. Aplikacja uwzględnia większy z bieżącego i maksymalnego odstępu podawanego przez przeglądarkę.
+- Gdy aplikacja z ikony zajmuje całą wysokość ekranu na wysokim iPhonie, rezerwuje na górze co najmniej 64 px, nawet przy zerowym odczycie odstępu.
+- W poziomie pasek i menu uwzględniają boczne wycięcie ekranu. Wysokość menu dostosowuje się do dostępnego miejsca.
+- Aktualizacja zachowuje wpisy i ustawienia. Schemat danych pozostaje w wersji 9.
+
 ## 0.11.0 – Od notatki do zadań i zakupów
 
 - Po edycji notatki można z niej utworzyć jedno zadanie, podzielić ją na kilka zadań albo przenieść produkty na nową lub istniejącą listę zakupów. Domyślnie notatka zostaje. Można ją usunąć w ramach tego samego zapisu.
