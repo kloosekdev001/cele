@@ -150,3 +150,85 @@ details p { padding:0 8px 18px }
   .module, .go svg { transition:none }
   .module:hover, .module:hover .go svg { transform:none }
 }
+/* Moja lista */
+.personal { position:relative }
+.shortcuts { margin-top:auto; width:100%; gap:4px 14px }
+.shortcuts a { text-decoration:none; min-height:44px; margin:0 }
+.shortcuts .go::after { content:""; position:absolute; inset:0; border-radius:26px }
+#quick-read { position:relative; display:inline-flex; align-items:center; gap:7px; color:var(--warm); font-weight:650; padding:0 12px; background:var(--peach); border-radius:12px }
+.personal .copy p { margin-bottom:13px }
+#tools { display:flex; flex-wrap:wrap; gap:12px; margin:22px 0 16px }
+#group, .search-box, #goal-form textarea, #goal-form input {
+  font:inherit; font-size:1rem; letter-spacing:inherit; min-width:0; max-width:100%;
+  color:var(--ink); background:var(--surface); border-radius:13px; border:1px solid var(--line); padding:11px 14px;
+}
+#group { font-weight:630; cursor:pointer; min-height:48px }
+.search-box { display:flex; overflow:hidden; align-items:center; flex:1 1 13rem; padding:0 10px 0 14px; gap:9px; color:var(--muted) }
+.search-box:focus-within { outline:2px solid var(--accent) }
+#query { font:inherit; flex:1 1 0; width:0; overflow:hidden; margin:0; height:auto; min-width:0; background:none; border:none; color:var(--ink); min-height:46px; outline:none }
+#query::-webkit-search-cancel-button { display:none }
+#query::placeholder, textarea::placeholder { color:var(--muted); opacity:.93 }
+#clear, #exit-editor, #close-card { padding:9px; min-width:44px }
+#search-hint { margin-bottom:12px; font-size:.92rem }
+#empty { padding:12px 12px 30px; text-align:center; margin-top:23px }
+#empty img { width:100%; aspect-ratio:3.7; object-fit:cover; object-position:50% 43%; display:block; border-radius:16px; margin:0 0 26px }
+#empty p { margin:9px auto 20px; max-width:40ch; text-wrap:balance }
+#goals { margin:0; padding:5px 16px; list-style:none; overflow-anchor:none }
+#goals li { display:flex; gap:2px; align-items:center; min-height:76px; background:var(--surface) }
+#goals li + li { border-top:1px solid var(--line) }
+.title-button { text-align:left; justify-content:start; flex:1; min-width:0; font-size:1.04rem; padding:16px 5px; gap:15px; line-height:1.4 }
+.rank { display:grid; place-items:center; min-width:2.24em; min-height:2.24em; padding:3px; border-radius:11px; background:var(--peach); color:var(--warm); font-weight:700; font-size:.94rem }
+.row-copy { min-width:0; white-space:pre-wrap }
+.row-copy small:not(:empty) { display:block; margin-top:4px; color:var(--muted); font-weight:500; font-size:.86rem }
+#goals .actions, #goals .handle { width:44px; height:44px; padding:0; font-size:1.08rem; color:var(--muted) }
+.handle { touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none }
+#goals .dragging { position:relative; z-index:1; box-shadow:0 5px 22px #14130e26; border-radius:12px; outline:2px solid var(--accent) }
+.dragging .handle { cursor:grabbing }
+.list-footer { margin-top:20px; gap:15px }
+.list-footer a:not(.primary) { font-size:.92rem; display:flex; min-height:44px; align-items:center }
+#feedback {
+  display:flex; align-items:center; gap:6px; min-height:46px; padding:6px 16px; border:1px solid var(--line);
+  position:fixed; z-index:2; bottom:calc(14px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
+  background:var(--ink); color:var(--surface); width:max-content; max-width:94%; border-radius:15px; box-shadow:0 5px 18px #211d1820;
+}
+#undo { text-decoration:underline; text-underline-offset:.2em }
+#undo:focus-visible { outline-color:currentColor }
+body:has(dialog[open]) { overflow:hidden }
+dialog { max-width:94%; max-height:91dvh; overscroll-behavior:contain; overflow-wrap:anywhere; width:min(94%,510px) }
+dialog .spread { gap:8px }
+#goal-form { margin-top:14px }
+#goal-form label { display:grid; grid-template-columns:minmax(0,1fr); font-size:.96rem; font-weight:610; margin:0 0 8px; cursor:auto }
+#goal-form textarea, #goal-form input { width:100%; height:auto; resize:vertical; background:var(--page); margin:0; font-weight:490 }
+#extras summary { font-size:.98rem; color:var(--warm) }
+#privacy { font-size:.86rem; margin-block:8px 17px }
+.buttons { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px }
+.buttons > button { flex:1 1 auto }
+#goal-form .buttons, #choices { display:grid; grid-template-columns:minmax(0,1fr) }
+#meta { color:var(--warm) }
+#choices, #moves { width:100%; border-block:1px solid var(--line); padding-block:8px }
+#choices button { justify-content:start; text-align:left }
+#moves { display:flex; flex-wrap:wrap; justify-content:space-between }
+#moves button { padding:8px }
+#moves button:disabled { cursor:default; opacity:.42 }
+#goal-info p, #goal-title, #reading p { white-space:pre-wrap }
+#goal-info b { display:block; margin-top:14px; font-size:.91rem }
+#goal-info p { margin-top:4px }
+#card-error, #form-error, #delete, #trash, #erase, #drop-edit { color:var(--warm) }
+#card-error:empty, #form-error:empty { display:none }
+@media (hover:hover) {
+  #goals button:hover, dialog button:not(.primary):not(:disabled):hover, #quick-read:hover { background:var(--soft) }
+}
+@media (max-width:560px) {
+  #goals { padding-inline:8px; border-radius:19px }
+  .title-button { padding:14px 0; gap:9px; font-size:.98rem }
+  .rank { min-width:1.96em; min-height:2.1em }
+  #goals .actions, #goals .handle { width:38px; font-size:17px; min-height:48px }
+  #tools { gap:9px; margin:16px 0 12px }
+  #group, .search-box { flex:1 1 100% }
+  #empty img { aspect-ratio:2.4 }
+  #empty { padding:9px 9px 24px }
+  #marzenia h1 { font-size:1.45rem }
+  #add { padding:10px 13px }
+  .list-footer .primary { width:100% }
+  #quick-read { padding:0 8px }
+}

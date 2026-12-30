@@ -1,5 +1,7 @@
 # Marzenia i cele
 
+W wersji 0.2 działają C01–C03 i C07 oraz czytanie listy bez zapisu sesji. Komentarze, pełna historia, analiza i licznik przeglądów są w planie na 0.3. Poniższe makiety i opis obejmują również te rozszerzenia.
+
 Najkrótsza ścieżka to „Dodaj”, wpisanie treści i „Dodaj do mojej listy”. Użytkownik może też zostawić pomysł na później. Cel, marzenie i pomysł korzystają z jednego formularza. Decyzja o umieszczeniu na liście określa, co pojawi się podczas czytania.
 
 ![Lista, karta celu i czytanie w proponowanym jasnym motywie](makiety.png)

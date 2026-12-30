@@ -1,4 +1,4 @@
-export function setupPwa() {
+export function setupPwa(dirty) {
   const el = id => document.getElementById(id)
   const install = el('install-now')
   let promptEvent
@@ -45,7 +45,10 @@ export function setupPwa() {
   }
   let controlled = !!navigator.serviceWorker.controller
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (controlled) location.reload()
+    if (controlled && dirty()) {
+      // Aktualizacja w innej karcie nie może usunąć otwartego szkicu.
+      offerUpdate()
+    } else if (controlled) location.reload()
     controlled = true
   })
   function watch(worker) {

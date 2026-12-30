@@ -1,24 +1,32 @@
 # Cele
 
-Bezpłatna aplikacja do prywatnego planowania. W **Marzeniach i celach** układasz własną listę według ważności. W **Zadaniach i projektach** wybierasz najbliższy krok. Możesz korzystać z obu modułów osobno.
+[Otwórz Cele](https://kloosekdev001.github.io/cele/) · [Przejdź do listy](https://kloosekdev001.github.io/cele/#marzenia)
 
-## Wersja próbna 0.1
+Bezpłatna aplikacja do prywatnego planowania. Działa bez konta i po pobraniu zasobów również offline.
 
-Obejrzyj przykładową listę marzeń, rozwiń cel albo przejdź do czytania. W drugim module możesz filtrować i odznaczać przykładowe zadania. Te przykłady resetują się po odświeżeniu. Dodawanie własnych celów zaplanowano na wersję 0.2.
+## Marzenia i cele w wersji 0.2
 
-![Widok główny Cele w wersji 0.1](docs/ekran.webp)
+1. Wybierz **Marzenia i cele** i dodaj pierwszy cel. Wystarczy treść. Opis, kryterium osiągnięcia i planowana data są opcjonalne.
+2. Dodaj wpis na koniec listy albo zachowaj go w pomysłach. Przeciągnij za uchwyt lub użyj opcji „W górę”, „W dół” i „Na początek”.
+3. Wybierz treść, aby otworzyć szczegóły. W menu wpisu możesz go edytować, odłożyć, oznaczyć jako osiągnięty lub przenieść do kosza.
+4. Użyj przełącznika list, aby znaleźć pomysły, odłożone i osiągnięte cele albo przywrócić usunięty wpis. „Wszystkie” przeszukuje wpisy spoza kosza. Po wyczyszczeniu wyszukiwania możesz ponownie układać aktywną listę.
+5. Wybierz **Przeczytaj listę**, aby zobaczyć wszystkie aktywne cele w ustalonej kolejności.
 
-W menu znajdziesz pięć motywów, zmianę rozmiaru tekstu, kopię zapasową ustawień i instrukcję instalacji. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline”. Do działania aplikacji potrzebna jest przeglądarka z obsługą JavaScript.
+„Zadania i projekty” to nadal przykładowe dane, które resetują się po odświeżeniu.
+
+![Widok główny Cele w wersji 0.2](docs/ekran.webp)
+
+W menu znajdziesz pięć motywów, zmianę rozmiaru tekstu, kopię zapasową wpisów i ustawień i instrukcję instalacji. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline”. Do działania aplikacji potrzebna jest przeglądarka z obsługą JavaScript.
 
 ### Instalacja i uruchomienie
 
-Po aktywacji GitHub Pages w ustawieniach repozytorium (gałąź `main`, katalog `/docs`) aplikacja będzie dostępna pod adresem `https://kloosekdev001.github.io/cele/`. Otwórz ją w Chrome na Androidzie lub Safari na iPhonie i wybierz „Zainstaluj”, aby zobaczyć instrukcję dla swojego telefonu.
+Otwórz [aplikację](https://kloosekdev001.github.io/cele/) w Chrome na Androidzie lub Safari na iPhonie i wybierz „Zainstaluj”, aby zobaczyć instrukcję dla swojego telefonu.
 
 Do sprawdzenia lokalnego można użyć `python3 -m http.server 8080 --bind 127.0.0.1 --directory docs` z katalogu repozytorium i otworzyć `http://127.0.0.1:8080/`. Bezpośrednie otwarcie pliku HTML z dysku nie obsługuje instalacji PWA.
 
 [Plan wydań](ROADMAP.md) · [Historia zmian](CHANGELOG.md) · [Makiety z etapu 0](docs/makiety.png)
 
-## Od marzenia do działania
+## Od marzenia do działania w planowanej wersji 0.7
 
 „Chcę swobodnie mówić po włosku” może pozostać na liście tak długo, jak chcesz. Gdy zechcesz zacząć, utworzysz projekt „Umówić pierwszą rozmowę” i dodasz czynność „Napisz do lektorki”. Tylko Ty zdecydujesz, kiedy uznać cel za osiągnięty.
 
@@ -31,11 +39,13 @@ Do sprawdzenia lokalnego można użyć `python3 -m http.server 8080 --bind 127.0
 
 ## Testy
 
-Uruchom `node tests/cele.cjs` z katalogu głównego w środowisku z Node.js, pakietem `playwright` oraz Chromium. Domyślna ścieżka to `/usr/bin/chromium`. Można ją zmienić zmienną `CHROMIUM`. Test korzysta z tymczasowego profilu i lokalnego serwera pod ścieżką `/cele/`. Obejmuje kryteria instalowalności w Chromium, ustawienia, kopie, awarie, przykładowe widoki, odłączenie sieci i aktualizacje. Faktyczna instalacja i uruchomienie z ikony wymagają oddzielnej próby na urządzeniach.
+Uruchom `node tests/cele.cjs` z katalogu głównego w środowisku z Node.js, pakietem `playwright` oraz Chromium. Domyślna ścieżka to `/usr/bin/chromium`. Można ją zmienić zmienną `CHROMIUM`. Test korzysta z tymczasowego profilu i lokalnego serwera pod ścieżką `/cele/`. Obejmuje kryteria instalowalności w Chromium, migrację z 0.1, kopie, awarie, edycję, wyszukiwanie, kosz, przeciąganie dotykiem i myszą, obsługę klawiaturą, odłączenie sieci i aktualizacje. Faktyczna instalacja i uruchomienie z ikony wymagają oddzielnej próby na urządzeniach.
 
 ## Prywatność i warunki korzystania
 
-Aplikacja działa bez konta. Ustawienia są zapisywane lokalnie w profilu przeglądarki. Plik JSON do przenoszenia ustawień między urządzeniami nie jest szyfrowany. Nigdy nie załączaj prywatnych wpisów ani kopii danych do publicznych zgłoszeń.
+Aplikacja działa bez konta. Cele i ustawienia pozostają w profilu przeglądarki, bez synchronizacji z serwerem. Osoby używające tego samego profilu oraz skrypty pod tą samą domeną mogą mieć do nich dostęp.
+
+Pobieraj kopię z menu **Kopia zapasowa**, szczególnie przed czyszczeniem danych lub zmianą urządzenia. Plik JSON zawiera również kosz i nie jest szyfrowany. Przywrócenie kopii z 0.2 zastępuje wszystkie wpisy i ustawienia. Plik z 0.1 zmienia tylko ustawienia. Nigdy nie załączaj prywatnych wpisów ani kopii danych do publicznych zgłoszeń.
 
 [Licencja](LICENSE) przewiduje bezpłatne korzystanie do prywatnego, niekomercyjnego planowania. Zachowujesz prawa do swoich wpisów. Krój [Inter](https://github.com/rsms/inter) pochodzi z dystrybucji [Fiszki](https://github.com/kloosekdev001/fiszka/blob/main/telefon/index.html) i podlega [SIL OFL 1.1](docs/font/OFL.txt).
 

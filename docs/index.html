@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f4f0">
-  <meta name="description" content="Cele – prywatny plan na marzenia, projekty i zadania. Wersja próbna z przykładowymi listami.">
+  <meta name="description" content="Cele – prywatny plan na marzenia, projekty i zadania. Twoja lista marzeń i celów dostępna również offline.">
   <title>Cele</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="art/cele.svg">
@@ -29,6 +29,11 @@
     <symbol id="palette" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20c4 0 1-4 3-6s7 1 7-4A10 10 0 0 0 12 2Z"/><path stroke-width="3" d="M7 10v.1M7 15v.1M12 7v.1M17 9v.1"/></symbol>
     <symbol id="folder" viewBox="0 0 24 24"><path d="M2 7V5q0-2 2-2h6l3 4h7q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM2 9h20"/></symbol>
     <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-4v.3"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="grip" viewBox="0 0 24 24"><path stroke-width="3.5" d="M9 6v.1M15 6v.1M9 12v.1M15 12v.1M9 18v.1M15 18v.1"/></symbol>
+    <symbol id="more" viewBox="0 0 24 24"><path stroke-width="3.5" d="M12 5v.1M12 12v.1M12 19v.1"/></symbol>
   </defs>
 </svg>
 <header>
@@ -57,14 +62,16 @@
       <span class="date"><svg aria-hidden="true"><use href="#calendar"/></svg><time id="today"></time></span>
     </div>
     <div class="modules">
-      <a class="module paper" href="#marzenia">
+      <div class="module paper personal">
         <img src="art/gory.webp" width="800" height="400" alt="">
         <div class="copy">
           <h2>Marzenia i cele</h2>
           <p>Ułóż marzenia według ważności i wracaj do swojej listy każdego dnia.</p>
-          <span class="go">Zobacz przykładową listę <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          <div class="spread shortcuts"><a class="go" href="#marzenia"><span id="open-list">Moja lista</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#czytanie" id="quick-read" hidden><svg aria-hidden="true"><use href="#book"/></svg>Czytaj</a>
+          </div>
         </div>
-      </a>
+      </div>
       <a class="module paper tasks" href="#zadania">
         <img src="art/jezioro.webp" width="800" height="400" alt="">
         <div class="copy">
@@ -76,15 +83,37 @@
     </div>
   </section>
   <section id="marzenia" hidden>
-    <h1 tabindex="-1">Marzenia i cele</h1>
-    <p>Przykładowa lista. Własne cele dodasz w wersji 0.2.</p>
-    <div id="goals" class="paper stack"></div>
-    <a href="#czytanie" class="primary"><svg aria-hidden="true"><use href="#book"/></svg>Przeczytaj listę</a>
+    <div class="spread">
+      <h1 tabindex="-1">Marzenia i cele</h1>
+      <button id="add" class="primary" data-add disabled><svg aria-hidden="true"><use href="#plus"/></svg>Dodaj</button>
+    </div>
+    <div id="tools" hidden>
+      <select id="group" aria-label="Wybierz listę"></select>
+      <div class="search-box">
+        <svg aria-hidden="true"><use href="#search"/></svg>
+        <input id="query" type="search" autocomplete="off" placeholder="Szukaj na liście" aria-label="Szukaj na liście">
+        <button id="clear" aria-label="Wyczyść wyszukiwanie" hidden><svg aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+    </div>
+    <p id="search-hint" hidden>Wyczyść wyszukiwanie, aby zmienić kolejność.</p>
+    <div id="empty" class="paper" hidden>
+      <img src="art/gory.webp" alt="">
+      <h2>Co chcesz osiągnąć?</h2>
+      <p>Dodaj marzenie do listy lub zapisz luźny pomysł na później.</p>
+      <button class="primary" data-add disabled>Dodaj pierwszy cel</button>
+    </div>
+    <ol id="goals" class="paper" hidden></ol>
+    <p id="nothing" class="paper stack" hidden></p>
+    <div class="spread list-footer">
+      <a href="#czytanie" id="read-list" class="primary" hidden><svg aria-hidden="true"><use href="#book"/></svg>Przeczytaj listę</a>
+      <a href="#kopia">Kopia zapasowa</a>
+    </div>
+    <div id="feedback" role="status" hidden><span></span><button id="undo">Cofnij</button></div>
   </section>
   <section id="czytanie" hidden>
     <h1 tabindex="-1">Czytanie listy</h1>
-    <div id="reading" class="paper stack reading"><svg aria-hidden="true"><use href="#sun"/></svg></div>
-    <a href="#marzenia" class="primary">Wróć do przykładu</a>
+    <div class="paper stack reading"><svg aria-hidden="true"><use href="#sun"/></svg><div id="reading"></div></div>
+    <a href="#marzenia" class="primary">Wróć do mojej listy</a>
   </section>
   <section id="zadania" hidden>
     <h1 tabindex="-1">Zadania i projekty</h1>
@@ -118,14 +147,14 @@
   <section id="kopia" hidden>
     <h1 tabindex="-1">Kopia zapasowa</h1>
     <div class="paper stack">
-      <h2>Pobierz ustawienia</h2>
-      <p>Wersja 0.1 zapisuje motyw i rozmiar tekstu. Przykładowe wpisy nie trafiają do kopii. Plik JSON jest niezaszyfrowany.</p>
+      <h2>Pobierz kopię danych</h2>
+      <p>Plik JSON zawiera wszystkie wpisy, także kosz, kolejność i ustawienia. Jest niezaszyfrowany. Przechowuj go w bezpiecznym miejscu.</p>
       <button class="primary" data-export>Pobierz kopię</button>
       <p id="last" aria-live="polite"></p>
     </div>
     <div class="paper stack">
       <h2>Przywróć z pliku</h2>
-      <p>Wyczyszczenie danych przeglądarki usuwa ustawienia. Plik kopii pozwala je odzyskać lub przenieść na inne urządzenie.</p>
+      <p>Wyczyszczenie danych przeglądarki usuwa wpisy i ustawienia. Plik kopii pozwala je odzyskać lub przenieść na inne urządzenie.</p>
       <button class="secondary" id="choose">Wybierz plik JSON</button>
       <input type="file" id="file" accept=".json,application/json" hidden>
       <div role="status" id="result"></div>
@@ -141,8 +170,8 @@
       <p><b>Komputer</b> — w Chrome lub Edge użyj ikony instalacji w pasku adresu, jeśli jest dostępna.</p>
     </div>
     <div class="paper stack">
-      <h2>Wersja 0.1</h2>
-      <p>Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline” na dole ekranu. Aktualizacje zachowują ustawienia.</p>
+      <h2>Wersja 0.2</h2>
+      <p>Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline” na dole ekranu. Aktualizacje zachowują dane.</p>
       <button id="check-update" class="secondary">Sprawdź aktualizacje</button>
       <div role="status" id="update-note"></div>
     </div>
@@ -150,8 +179,8 @@
   <section id="informacje" hidden>
     <h1 tabindex="-1">O aplikacji Cele</h1>
     <div class="paper stack">
-      <h2>Wersja próbna 0.1</h2>
-      <p>Możesz zainstalować aplikację, zmienić wygląd, przenosić ustawienia i przeglądać przykłady offline. Dodawanie własnych wpisów pojawi się w kolejnych wersjach.</p>
+      <h2>Wersja próbna 0.2</h2>
+      <p>Zapisuj własne marzenia i cele, układaj je według ważności i czytaj offline. Moduł „Zadania i projekty” zawiera na razie przykłady.</p>
       <p>Dane pozostają w profilu przeglądarki. Skrypty innych aplikacji w tej samej domenie mogą mieć do nich dostęp. Zachowaj kopię przed zmianą urządzenia lub przeglądarki.</p>
       <p>Autor — Kloosek. Aplikacja jest bezpłatna do prywatnego, niekomercyjnego planowania.</p>
       <a href="https://github.com/kloosekdev001/cele">Dokumentacja i licencja na GitHubie ↗</a>
@@ -160,9 +189,68 @@
   </section>
   <footer class="spread">
     <a href="#instalacja" id="offline"><svg aria-hidden="true" hidden><use href="#check"/></svg><span role="status">Przygotowuję tryb offline…</span></a>
-    <a href="#informacje">Cele 0.1</a>
+    <a href="#informacje">Cele 0.2</a>
   </footer>
 </main>
+<template id="row">
+  <li>
+    <button class="title-button"><span class="rank"></span><span class="row-copy"><span></span><small></small></span></button>
+    <button class="handle"><svg aria-hidden="true"><use href="#grip"/></svg></button>
+    <button class="actions"><svg aria-hidden="true"><use href="#more"/></svg></button>
+  </li>
+</template>
+<dialog id="editor" aria-labelledby="editor-title">
+  <div class="spread">
+    <h2 id="editor-title">Nowy cel</h2>
+    <button id="exit-editor" aria-label="Zamknij"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <form id="goal-form" autocomplete="off">
+    <label>Co chcesz osiągnąć?<textarea name="title" rows="2" required autofocus placeholder="Np. przejść z plecakiem przez Bieszczady"></textarea></label>
+    <details id="extras">
+      <summary>Więcej szczegółów</summary>
+      <label>Opis<textarea name="description" rows="3"></textarea></label>
+      <label>Po czym poznasz, że to się udało?<textarea name="criterion" rows="2"></textarea></label>
+      <label>Kiedy chcesz to osiągnąć?<input type="date" name="target" min="0001-01-01" max="9999-12-31"></label>
+    </details>
+    <p id="privacy">Wpisy zostają w tej przeglądarce. Inni użytkownicy profilu i aplikacje w tej samej domenie mogą mieć do nich dostęp. Regularnie pobieraj kopię danych.</p>
+    <p id="form-error" role="alert"></p>
+    <div class="buttons">
+      <button type="submit" class="primary" id="save-goal" value="active">Dodaj do mojej listy</button>
+      <button type="submit" class="secondary" id="save-idea" value="idea">Zapisz jako pomysł</button>
+      <button type="button" id="cancel-edit">Anuluj</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="discard" aria-labelledby="discard-title">
+  <h2 id="discard-title">Odrzucić niezapisane zmiany?</h2>
+  <div class="buttons"><button class="primary" id="continue-edit" autofocus>Wróć do edycji</button><button id="drop-edit">Odrzuć zmiany</button></div>
+</dialog>
+<dialog id="card" aria-labelledby="goal-title">
+  <div class="spread"><b id="meta"></b><button id="close-card" aria-label="Zamknij"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <h2 id="goal-title"></h2>
+  <div id="goal-info"></div>
+  <div id="options" class="buttons">
+    <button class="primary" id="edit">Edytuj</button>
+    <button class="secondary" id="status" aria-controls="choices">Zmień stan</button>
+    <div id="choices" hidden></div>
+    <div id="moves">
+      <button data-move="up">W górę</button>
+      <button data-move="down">W dół</button>
+      <button data-move="first">Na początek</button>
+    </div>
+    <button id="trash">Do kosza</button>
+  </div>
+  <div id="trash-options" class="buttons" hidden>
+    <button id="recover" class="primary">Przywróć</button>
+    <button id="delete">Usuń trwale</button>
+  </div>
+  <p id="card-error" role="alert"></p>
+</dialog>
+<dialog id="permanent" aria-labelledby="permanent-title">
+  <h2 id="permanent-title">Usunąć wpis na zawsze?</h2>
+  <p id="delete-summary"></p>
+  <div class="buttons"><button id="keep" class="secondary" autofocus>Anuluj</button><button id="erase">Usuń na zawsze</button></div>
+</dialog>
 <dialog id="confirm" aria-labelledby="confirm-title">
   <h2 id="confirm-title">Zastąpić bieżące ustawienia?</h2>
   <p id="summary"></p>

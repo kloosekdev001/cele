@@ -91,7 +91,7 @@ async function run() {
     await theme('dark')
     await navigate('kopia')
     const upload = content => p.setInputFiles('#file',{name:'cele.json',mimeType:'application/json',buffer:Buffer.from(content)})
-    for (const invalid of ['{',JSON.stringify({...copy,schema:2}),JSON.stringify({...copy,goals:[]}),
+    for (const invalid of ['{',JSON.stringify({...copy,schema:3}),JSON.stringify({...copy,order:["missing"]}),
       JSON.stringify({...copy,settings:{theme:'wrong',size:'normal'}})]) {
       await p.evaluate(()=>document.querySelector('#result').textContent='')
       await upload(invalid)
@@ -145,14 +145,10 @@ async function run() {
     await theme('sage')
     console.log('Konflikt kart, brak bazy i brak miejsca OK')
     console.log('Eksport, walidacja, anulowanie i przywrócenie ustawień OK')
-    await navigate('marzenia')
-    await p.click('summary')
-    await p.click('[href="#czytanie"]')
-    await p.click('#czytanie a')
-    assert.equal(await p.locator('details[open]').count(),1)
+    await require('./goals.cjs')({p, context, url, navigate, theme, upload, ready})
     await navigate('zadania')
     await p.check('#samples input >> nth=0')
-    await p.check('[value=all]')
+    await p.check('input[value=all]')
     assert.equal(await p.textContent('#count'),'Wykonano 1 z 4')
     await p.evaluate(async () => {
       localStorage.setItem('fiszka-theme','dark')

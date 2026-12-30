@@ -16,14 +16,14 @@ Numery wersji oznaczają planowane wydania. Faktycznie opublikowane zmiany opisu
 | 9 · 0.9 | Pełny odbiór P0 | Sprawdzamy wszystkie 27 wymagań, aktualizację ze starszej wersji, import oraz próbę z pięcioma użytkownikami. |
 | 10 · 1.0 | Pierwsze stabilne wydanie | Działa instalacja na iPhonie i Androidzie, instrukcja, link i kod QR. Udostępnianie aplikacji nie ujawnia wpisów. |
 
-## Stan wersji 0.1
+## Stan wersji 0.2
 
-Gotowe są ekran główny, interaktywne przykłady, motywy, lokalna baza ustawień, kopia, manifest i tryb offline. Makiety z etapu 0 są dostępne w [osobnym pliku](docs/makiety.html). Do weryfikacji pozostają publikacja na GitHub Pages i instalacja z ikony na telefonach.
+Wersja 0.2 wprowadza własne cele, pomysły, kolejność i kosz zgodnie z C01–C03 i C07. Dane zapisują się w IndexedDB na dotychczasowej domenie GitHub Pages. Pliki z 0.1 przywracają wyłącznie ustawienia. Aplikacja zawiera też prosty widok czytania. Zadania pozostają przykładowe. Makiety z etapu 0 są dostępne w [osobnym pliku](docs/makiety.html).
 
-## Najbliższa kolejność prac w 0.2
+## Najbliższa kolejność prac w 0.3
 
-1. Ustalić docelową domenę przed pierwszym zapisem prywatnych wpisów. Rozszerzyć schemat bazy i odczyt kopii w wersji 1 o migrację ustawień.
-2. Zastąpić przykład w module marzeń własnymi wpisami, dodawaniem i edycją. Zachować przykłady poza danymi użytkownika.
-3. Dodać stany, kolejność, wyszukiwanie i kosz. Sprawdzić scenariusze C01–C03 i C07 po odłączeniu sieci i odtworzeniu z pliku.
+1. Rozszerzyć czytanie o dobrowolny licznik sesji i zasady zakończenia przeglądu.
+2. Dodać komentarze i historię zmian oraz rozszerzyć schemat kopii z zachowaniem starszych wersji.
+3. Dodać podpowiedzi do refleksji i sprawdzić C04–C06. Podczas kilkudniowej próby na telefonach zweryfikować instalację, powrót z edycji i pracę offline.
 
 Po 1.0 rozważymy funkcje P1, zaczynając od przypomnień i cykliczności. Decyzję podejmiemy na podstawie prób użytkowych.

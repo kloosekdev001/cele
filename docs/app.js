@@ -1,13 +1,8 @@
-import { themes, sizes, preferences, openDatabase, readBackup, exportText } from './store.js'
+import { setupGoals } from './goals.js'
+import { themes, sizes, snapshot, openDatabase, readBackup, exportText } from './store.js'
 import { setupPwa } from './pwa.js'
 
 const el = id => document.getElementById(id)
-const textElement = (tag, text) => {
-  const node = document.createElement(tag)
-  node.textContent = text
-  return node
-}
-
 function showDate() {
   const date = new Date()
   el('today').textContent = date.toLocaleDateString('pl-PL', {weekday:'long', day:'numeric', month:'long'})
@@ -42,7 +37,13 @@ const positions = new Map()
 function renderRoute() {
   const page = pages.find(node => '#' + node.id === location.hash) || el('start')
   if (current) positions.set(current, window.scrollY)
-  if (document.querySelector('dialog[open]')) el('confirm').close()
+  if (el('editor').open) {
+    history.replaceState(null, '', '#' + current.id)
+    if (!el('discard').open) el('cancel-edit').click()
+    return
+  }
+  for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close()
+  el('feedback').hidden = true
   for (const node of pages) node.hidden = node !== page
   el('back').hidden = page.id === 'start'
   el('back').href = page.id === 'czytanie' ? '#marzenia' : '#start'
@@ -58,19 +59,6 @@ window.addEventListener('hashchange', renderRoute)
 renderRoute()
 
 // Przykłady nie trafiają do bazy ani do kopii zapasowej.
-const goals = [
-  ['Przejść z plecakiem przez Bieszczady', 'Przejdę z Cisnej do Wołosatego w cztery dni.'],
-  ['Swobodnie rozmawiać po włosku', 'Porozmawiam przez kwadrans bez przechodzenia na polski.'],
-  ['Nauczyć się piec chleb na zakwasie', 'Upiekę pierwszy bochenek na własnym zakwasie.'],
-  ['Założyć ogród na balkonie', 'Zbiorę pierwsze pomidory i zioła.'],
-  ['Nagrać opowieści babci', 'Przygotuję album z nagraniami dla rodziny.']
-]
-goals.forEach(([title, note], i) => {
-  const entry = document.createElement('details')
-  entry.append(textElement('summary', (i+1) + '. ' + title), textElement('p', note))
-  el('goals').append(entry)
-  el('reading').append(textElement('p', title))
-})
 const tasks = [
   ['today','Sprawdź połączenia do Cisnej'],
   ['today','Zaznacz schroniska na mapie'],
@@ -114,13 +102,14 @@ for (const [value, name] of Object.entries(themes)) {
 
 let db, state, pending
 const dialog = el('confirm')
-const controls = document.querySelectorAll('#ustawienia input, [data-export], #choose, #restore')
+const controls = document.querySelectorAll('[data-add], #group, #query, #ustawienia input, [data-export], #choose, #restore')
 const lock = locked => controls.forEach(node => { node.disabled = locked })
 function showError(message) {
   el('error').hidden = !message
   el('error').textContent = message
 }
 function paint() {
+  goals.render()
   const { theme, size } = state.settings
   document.documentElement.dataset.theme = theme
   document.documentElement.dataset.size = size
@@ -147,16 +136,16 @@ function save(getPatch) {
 
 async function commit(patch) {
   try {
-    state = await preferences(db, patch, state.revision)
+    state = await snapshot(db, patch, state.revision)
     showError('')
     paint()
     return true
   } catch (error) {
     if (error?.message === 'conflict') {
-      try { state = await preferences(db) } catch { unavailable(); return false }
-      showError('Ustawienia zmieniono w innej karcie. Sprawdź bieżący stan i ponów zmianę.')
+      try { state = await snapshot(db) } catch { unavailable(); return false }
+      showError('Dane zmieniono w innej karcie. Sprawdź bieżący stan i ponów zmianę.')
     } else {
-      showError('Nie udało się zapisać ustawień. Sprawdź wolne miejsce i spróbuj ponownie.')
+      showError('Nie udało się zapisać danych. Sprawdź wolne miejsce i spróbuj ponownie.')
     }
     paint()
     return false
@@ -169,11 +158,26 @@ el('ustawienia').onchange = event => {
 }
 for (const button of document.querySelectorAll('[data-export]')) {
   button.onclick = async () => {
+    // Nie eksportuj nieaktualnej listy po edycji w drugiej karcie.
+    await queue
+    let current
+    try { current = await snapshot(db) } catch {
+      dialog.close()
+      showError('Nie można odczytać bieżących danych. Spróbuj ponownie utworzyć kopię.')
+      return
+    }
+    if (current.revision !== state.revision) {
+      dialog.close()
+      state = current
+      paint()
+      showError('Dane zmieniono w innej karcie. Sprawdź bieżący stan i ponów pobieranie kopii.')
+      return
+    }
     const date = new Date().toISOString()
-    const file = new Blob([exportText(state.settings, date)], {type:'application/json'})
+    const file = new Blob([exportText(current, date)], {type:'application/json'})
     const link = document.createElement('a')
     link.href = URL.createObjectURL(file)
-    link.download = 'cele-' + date.slice(0,10) + '.json'
+    link.download = 'cele-' + date.slice(0,19).replaceAll(':','-') + '.json'
     document.body.append(link)
     link.click()
     link.remove()
@@ -189,25 +193,37 @@ el('file').onchange = async event => {
   el('result').textContent = ''
   try {
     pending = await readBackup(file)
-    el('summary').textContent = 'Plik zawiera dwa ustawienia. Motyw „' + themes[pending.theme] +
-      '”, rozmiar tekstu „' + sizes[pending.size] + '”.'
+    const {settings,goals} = pending
+    el('confirm-title').textContent = goals ? 'Zastąpić wszystkie dane?' : 'Zastąpić ustawienia?'
+    const counts = goals
+      ? 'Obecnie masz ' + state.goals.length + ' wpisów. Kopia zastąpi je w całości. Wpisy w kopii — ' +
+        goals.length + ', w tym w koszu — ' + goals.filter(g => g.trashed).length + '. '
+      : 'Kopia z wersji 0.1. Twoje wpisy pozostaną bez zmian. '
+    el('summary').textContent = counts + 'Motyw „' + themes[settings.theme] + '”, rozmiar tekstu „' + sizes[settings.size] + '”.'
     dialog.showModal()
   } catch (error) {
-    el('result').textContent = error.message + ' Ustawienia pozostały bez zmian.'
+    el('result').textContent = error.message + ' Dane pozostały bez zmian.'
   }
 }
 el('cancel').onclick = () => dialog.close()
 el('restore').onclick = async () => {
   dialog.close()
-  const settings = pending
-  if (await save(() => ({settings}))) el('result').textContent = 'Przywrócono ustawienia z pliku.'
+  const copy = pending
+  if (await save(() => copy)) {
+    if (copy.goals) {
+      el('group').value = 'active'
+      el('group').onchange()
+    }
+    el('result').textContent = 'Przywrócono dane z pliku.'
+  }
 }
 
-setupPwa()
+const goals = setupGoals(() => state, save)
+setupPwa(goals.dirty)
 lock(true)
 try {
   db = await openDatabase(unavailable)
-  state = await preferences(db)
+  state = await snapshot(db)
   paint()
   lock(false)
 } catch { unavailable() }

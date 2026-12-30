@@ -1,5 +1,13 @@
 # Historia zmian
 
+## 0.2 – Marzenia i cele
+
+- Zastąpiono przykłady celów własnymi wpisami. Dodano kartę, edycję, opcjonalne kryterium i datę.
+- Dodano pomysły, listę aktywną, cele odłożone i osiągnięte oraz kosz z możliwością cofnięcia.
+- Dodano wyszukiwanie oraz zmianę kolejności dotykiem, myszą i klawiaturą.
+- Połączono widok czytania i licznik na ekranie głównym z aktualną listą.
+- Rozszerzono zapis lokalny i kopie JSON o wpisy, kolejność i daty osiągnięć. Zachowano obsługę kopii ustawień z 0.1.
+
 ## 0.1 – wersja próbna
 
 - Dodano dwa interaktywne podglądy modułów, lokalne ilustracje i nawigację.
