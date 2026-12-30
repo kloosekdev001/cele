@@ -16,11 +16,14 @@ Numery wersji oznaczają planowane wydania. Faktycznie opublikowane zmiany opisu
 | 9 · 0.9 | Pełny odbiór P0 | Sprawdzamy wszystkie 27 wymagań, aktualizację ze starszej wersji, import oraz próbę z pięcioma użytkownikami. |
 | 10 · 1.0 | Pierwsze stabilne wydanie | Działa instalacja na iPhonie i Androidzie, instrukcja, link i kod QR. Udostępnianie aplikacji nie ujawnia wpisów. |
 
-## Najbliższa kolejność prac w 0.1
+## Stan wersji 0.1
 
-1. Zbudować nagłówek, nawigację, wspólne kontrolki i motywy Fiszki. Sprawdzić 360 px, klawiaturę i powiększenie.
-2. Dodać zapis ustawień, otwieranie bazy, wersjonowanie oraz próbę eksportu i odtworzenia fikcyjnych danych.
-3. Dodać manifest, ikony, działanie offline i bezpieczną aktualizację. Sprawdzić połączenie z niezależną instalacją Fiszki na tym samym urządzeniu.
-4. Zastąpić stronę makiet wersją próbną dopiero po sprawdzeniu instalacji i ponownego otwarcia offline. Zachować makiety w dokumentacji.
+Gotowe są ekran główny, interaktywne przykłady, motywy, lokalna baza ustawień, kopia, manifest i tryb offline. Makiety z etapu 0 są dostępne w [osobnym pliku](docs/makiety.html). Do weryfikacji pozostają publikacja na GitHub Pages i instalacja z ikony na telefonach.
+
+## Najbliższa kolejność prac w 0.2
+
+1. Ustalić docelową domenę przed pierwszym zapisem prywatnych wpisów. Rozszerzyć schemat bazy i odczyt kopii w wersji 1 o migrację ustawień.
+2. Zastąpić przykład w module marzeń własnymi wpisami, dodawaniem i edycją. Zachować przykłady poza danymi użytkownika.
+3. Dodać stany, kolejność, wyszukiwanie i kosz. Sprawdzić scenariusze C01–C03 i C07 po odłączeniu sieci i odtworzeniu z pliku.
 
 Po 1.0 rozważymy funkcje P1, zaczynając od przypomnień i cykliczności. Decyzję podejmiemy na podstawie prób użytkowych.

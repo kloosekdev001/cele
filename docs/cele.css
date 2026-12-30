@@ -1,0 +1,152 @@
+@font-face {
+  font-family: Inter;
+  src: url("font/Inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --page:#eeede9; --surface:#f9f8f5; --header:#f5f4f0; --soft:#e6e5e0; --line:#d3d1ca;
+  --ink:#343531; --muted:#60615b; --accent:#895b46; --contrast:#fcf8f4;
+  --warm:#784e3c; --peach:#eee3da; --green:#385f4d; --mint:#e1ebe4;
+}
+[data-theme="sage"] {
+  --page:#e1e7df; --surface:#f1f4ee; --header:#eaeee7; --soft:#d9e1d7; --line:#bdc9be;
+  --ink:#303d35; --muted:#505f55; --accent:#4b6a5d; --contrast:#f6f9f4;
+  --warm:#385647; --peach:#dce6da; --green:#315c45; --mint:#dce8df;
+}
+[data-theme="sepia"] {
+  --page:#eae2d4; --surface:#f6f0e5; --header:#f1ebde; --soft:#e5dccd; --line:#cec1ae;
+  --ink:#403932; --muted:#61574c; --accent:#795d45; --contrast:#fbf6ee;
+  --warm:#684c36; --peach:#e9dac7; --green:#465c3f; --mint:#e3e7d8;
+}
+[data-theme="dark"], [data-theme="oled"] {
+  color-scheme:dark;
+  --page:#1c1e21; --surface:#26292d; --header:#222529; --soft:#33373c; --line:#494e54;
+  --ink:#dededa; --muted:#b3b6b9; --accent:#c29e8a; --contrast:#261f1b;
+  --warm:#d1ad98; --peach:#40342f; --green:#a2c6af; --mint:#283a31;
+}
+[data-theme="oled"] {
+  --page:#000; --surface:#000; --header:#000; --soft:#161818; --line:#393e3d;
+  --ink:#c9cdcb; --muted:#9da6a3; --accent:#82a59e; --contrast:#101c1a;
+  --warm:#96b9b1; --peach:#182623; --green:#95b9a2; --mint:#17271e;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+:root[data-size="large"] { font-size:115% }
+:root[data-size="larger"] { font-size:135% }
+body {
+  margin:0; color:var(--ink); background:var(--page); font:500 .96875rem/1.53 Inter,Arial,sans-serif;
+  letter-spacing:-.02em; overflow-wrap:anywhere; padding-bottom:env(safe-area-inset-bottom);
+}
+svg { flex:none; width:1.28em; height:1.28em; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+svg[aria-hidden] { pointer-events:none }
+a { color:var(--warm); text-underline-offset:.2em }
+button, .primary, .secondary, nav a {
+  font:inherit; font-weight:630; letter-spacing:inherit; cursor:pointer; padding:10px 16px;
+  min-height:44px; border:0; border-radius:12px; color:inherit; background:none; text-decoration:none;
+  display:inline-flex; align-items:center; justify-content:center; gap:9px; max-width:100%;
+}
+button:disabled { opacity:.55; cursor:wait }
+:focus-visible { outline:3px solid var(--warm); outline-offset:4px }
+h1:focus { outline:none }
+h1, h2, p { margin:0 }
+h1, h2 { font-weight:735; line-height:1.18; letter-spacing:-.045em; text-wrap:balance }
+h1 { font-size:clamp(1.75rem,3vw,2.25rem) }
+h2 { font-size:1.35rem }
+p { color:var(--muted); text-wrap:pretty }
+header { background:var(--header); border-bottom:1px solid var(--line); padding-top:env(safe-area-inset-top) }
+.bar, .spread, nav, .brand, .date, .go, footer a, .back { display:flex; align-items:center; gap:10px }
+.bar, .spread { justify-content:space-between; flex-wrap:wrap }
+.bar { width:min(1144px,92%); margin:auto; min-height:82px; padding:10px 0 }
+.brand { color:inherit; font-size:1.84rem; letter-spacing:-.06em; font-weight:830; gap:8px; text-decoration:none }
+.brand svg { color:var(--accent); width:1.35em; height:1.35em }
+nav { position:relative; flex-wrap:wrap; gap:14px }
+.install { background:var(--soft); font-size:.9375rem }
+#open-menu { padding:8px; min-width:44px; font-size:1.18rem }
+#menu {
+  position:absolute; z-index:2; right:0; top:calc(100% + 10px); width:min(315px,91vw);
+  background:var(--surface); padding:8px; border:1px solid var(--line); border-radius:19px;
+  box-shadow:0 12px 40px #27201422;
+}
+#menu a { display:flex; padding:13px 10px; justify-content:start; gap:12px }
+#menu svg { color:var(--warm) }
+main { width:min(1010px,92%); margin:clamp(30px,6.6vh,78px) auto 24px }
+.heading { margin:0 0 25px }
+.date { font-size:.94rem; color:var(--muted); gap:8px }
+.modules { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr)); gap:26px }
+.paper, dialog { color:inherit; background:var(--surface); border-radius:26px; border:1px solid var(--line); box-shadow:0 6px 24px #43301a08,0 2px 4px #43301a05 }
+.module { display:flex; flex-direction:column; padding:12px; text-decoration:none; transition:transform .18s, box-shadow .18s }
+.module img { display:block; width:100%; height:auto; border-radius:16px }
+.copy { padding:23px 15px 13px; flex:1; display:flex; flex-direction:column; align-items:start }
+.copy h2 { font-size:1.65rem; margin-bottom:9px }
+.copy p { margin-bottom:23px; max-width:38ch; font-size:1rem }
+.go { margin-top:auto; font-size:.94rem; font-weight:680; color:var(--warm); gap:9px }
+.go svg { transition:transform .18s }
+.tasks .go { color:var(--green) }
+footer { margin-top:32px; border-top:1px solid var(--line); padding-top:8px; font-size:.875rem }
+footer a, .back { min-height:44px; text-decoration:none; color:var(--muted); gap:7px }
+#offline svg { color:var(--green) }
+.back { width:fit-content; margin-bottom:10px }
+.back svg { transform:rotate(180deg) }
+main:has(#start[hidden]) { max-width:705px; margin-top:26px }
+h1+p { margin-top:12px }
+.stack, dialog { padding:clamp(17px,3.8vw,30px); margin:22px 0 }
+.stack > * + *, dialog > * + * { margin-top:18px }
+.primary { background:var(--accent); color:var(--contrast); padding:12px 18px }
+.secondary, .notice { color:var(--warm); background:var(--peach) }
+.notice { padding:16px; border-radius:16px; margin-bottom:18px }
+.notice button { text-decoration:underline }
+dialog { width:min(92%,460px); margin:auto }
+dialog::backdrop { background:#15151277 }
+fieldset { border:0; min-width:0; padding:0; margin-inline:0 }
+legend { font-size:1.15rem; font-weight:680; margin-bottom:12px; padding:0 }
+label { cursor:pointer; display:flex; align-items:center; gap:9px; min-height:44px }
+input { accent-color:var(--accent); flex:none; width:1.12rem; height:1.12rem; margin:0 }
+.switch, .themes { display:flex; flex-wrap:wrap; gap:8px }
+.switch label, .themes label { padding:10px 14px; border:1px solid var(--line); border-radius:12px; font-weight:610 }
+label:has(input:checked) { background:var(--peach); border-color:var(--warm); color:var(--warm) }
+.themes i { background:linear-gradient(125deg,var(--page) 50%,var(--accent) 50%); width:24px; height:24px; border:1px solid var(--line); border-radius:50% }
+#samples label, summary { padding:15px 0; gap:12px; font-size:1.04rem; font-weight:600 }
+#samples label:has(:checked) { color:var(--muted); text-decoration:line-through; background:none }
+#samples label+label, details+details { border-top:1px solid var(--line) }
+#goals { padding-block:8px }
+details { margin:0 }
+summary { cursor:pointer }
+summary::marker { color:var(--warm) }
+details p { padding:0 8px 18px }
+.reading { text-align:center }
+.reading svg { color:var(--accent); width:40px; height:40px }
+.reading p { color:var(--ink); font-size:1.22rem; font-weight:560; text-wrap:balance }
+.reading p+p:before { content:""; display:block; width:38px; border-top:1px solid var(--line); margin:21px auto }
+@media (hover:hover) {
+  nav a:hover, #open-menu:hover, .secondary:hover, #cancel:hover { background:var(--soft); color:var(--warm) }
+  .module:hover { box-shadow:0 8px 28px #43301a16; transform:translateY(-3px) }
+  .module:hover .go svg { transform:translateX(4px) }
+  .primary:hover { filter:brightness(1.12) }
+  footer a:hover, .back:hover { text-decoration:underline }
+}
+@media (max-width:760px) {
+  .bar { min-height:66px }
+  .brand { font-size:1.56rem }
+  nav { gap:3px }
+  .install { padding:8px 10px; font-size:.86rem }
+  .modules { gap:18px }
+  .module { padding:9px; border-radius:22px }
+  .copy { padding:16px 10px 10px }
+  .copy h2 { font-size:1.38rem }
+  .copy p { font-size:.95rem; margin-bottom:14px }
+  .heading { margin-bottom:18px; gap:5px }
+  .date { font-size:.86rem }
+  main { margin-top:24px }
+  .module img { aspect-ratio:2.55; object-fit:cover; border-radius:14px }
+  footer { margin-top:23px }
+}
+@media (max-width:520px) {
+  .heading { flex-direction:column; align-items:start }
+  nav { margin-left:auto }
+}
+@media (prefers-reduced-motion:reduce) {
+  .module, .go svg { transition:none }
+  .module:hover, .module:hover .go svg { transform:none }
+}
