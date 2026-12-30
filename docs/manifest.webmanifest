@@ -1,7 +1,7 @@
 {
   "name": "Cele",
   "short_name": "Cele",
-  "description": "Marzenia i cele oraz zadania i projekty.",
+  "description": "Marzenia, cele i powiązane z nimi zadania.",
   "lang": "pl",
   "id": "./",
   "start_url": "./",

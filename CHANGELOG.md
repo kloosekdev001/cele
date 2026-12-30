@@ -1,5 +1,11 @@
 # Historia zmian
 
+## 0.4.5 – Zadania powiązane z celami
+
+- Na karcie celu możesz dodać nowe zadanie lub przypiąć istniejące. Widzisz też, ile zadań udało się wykonać. O osiągnięciu celu decydujesz samodzielnie.
+- W **Moich zadaniach** możesz wyszukiwać, filtrować, edytować i zaznaczać wykonane kroki. Stuknij nazwę celu, aby otworzyć jego kartę. Wybierz **Bez celu** w edycji, aby odpiąć zadanie. Usunięcie celu zachowuje zadania.
+- Zadania działają offline. Aktualizacja zachowuje dotychczasowe wpisy. Kopia w nowym formacie zawiera też zadania i ich powiązania. Do jej odtworzenia potrzebujesz wersji co najmniej 0.4.5. Przed przywróceniem starszej pełnej kopii aplikacja ostrzega o utracie obecnych zadań.
+
 ## 0.4.4 – Czytelna nawigacja w samouczku
 
 - Między krokami prowadzą przyciski „Dalej” i „Wstecz” ze strzałkami. W piątym kroku „Zakończ samouczek” otwiera podsumowanie.

@@ -1,18 +1,18 @@
 # Cele
 
-[Otwórz Cele](https://kloosekdev001.github.io/cele/) · [Przejdź do listy](https://kloosekdev001.github.io/cele/#marzenia)
+[Otwórz Cele](https://kloosekdev001.github.io/cele/) · [Marzenia i cele](https://kloosekdev001.github.io/cele/#marzenia) · [Moje zadania](https://kloosekdev001.github.io/cele/#zadania)
 
 Bezpłatna aplikacja do prywatnego planowania. Działa bez konta i po pobraniu zasobów również offline.
 
 [Samouczek w aplikacji](https://kloosekdev001.github.io/cele/#samouczek) · [Ilustrowany przewodnik i częste pytania](docs/przewodnik.md)
 
-Pomysł na prywatną listę marzeń i regularne czytanie pochodzi z „It Works!” R.H.J. Metoda Getting Things Done Davida Allena podpowiada, jak wybrać następne działanie. W **Analizie** możesz zapisać ten krok przy celu. Moduł **Zadania i projekty** zawiera na razie przykłady, które resetują się po odświeżeniu.
+Pomysł na prywatną listę marzeń i regularne czytanie pochodzi z „It Works!” R.H.J. Metoda Getting Things Done Davida Allena podpowiada, jak wybrać następne działanie. Na karcie celu możesz zapisać refleksję w **Analizie** albo od razu dodać zadanie. To samo zadanie znajdziesz na liście **Moje zadania**.
 
 W menu wybierz **Samouczek i pomoc**. Na przykładzie wyprawy w Bieszczady przećwiczysz pięć kroków bez zmiany własnych wpisów ani licznika. Przyciski **Dalej** i **Wstecz** prowadzą między krokami. W ostatnim kroku wybierz **Zakończ samouczek**. Ćwiczenie działa też offline.
 
 ## Marzenia i cele w wersji 0.4
 
-**Wersja próbna 0.4.4** ułatwia czytanie listy na telefonie i wznawianie pracy po przerwie. [Trzydniowa próba na iPhonie i Androidzie](docs/proba-0.4.md) obejmuje siedem scenariuszy, również bez połączenia z siecią.
+**Wersja próbna 0.4.5** pozwala przypisywać zadania do celów i śledzić wykonane kroki, również offline. [Trzydniowa próba na iPhonie i Androidzie](docs/proba-0.4.md) obejmuje siedem scenariuszy, również bez połączenia z siecią.
 
 1. Wybierz **Marzenia i cele** i dodaj pierwszy cel. Wystarczy treść. Opis, kryterium osiągnięcia i planowana data są opcjonalne.
 2. Dodaj wpis na koniec listy albo zachowaj go w pomysłach. Przeciągnij za uchwyt lub użyj opcji „W górę”, „W dół” i „Na początek”.
@@ -51,9 +51,11 @@ Do sprawdzenia lokalnego można użyć `python3 -m http.server 8080 --bind 127.0
 
 [Plan wydań](ROADMAP.md) · [Historia zmian](CHANGELOG.md) · [Makiety z etapu 0](docs/makiety.png)
 
-## Od marzenia do działania w planowanej wersji 0.7
+## Jak połączyć cel z zadaniem?
 
-„Chcę swobodnie mówić po włosku” może pozostać na liście tak długo, jak chcesz. Gdy zechcesz zacząć, utworzysz projekt „Umówić pierwszą rozmowę” i dodasz czynność „Napisz do lektorki”. Tylko Ty zdecydujesz, kiedy uznać cel za osiągnięty.
+Otwórz cel „Chcę swobodnie mówić po włosku”. Wybierz **Dodaj zadanie**, wpisz „Napisz do lektorki” i zapisz. Jeśli ten krok jest już na Twojej liście, wybierz **Przypnij istniejące**. Pod zadaniem widać nazwę celu. Stuknij ją, aby wrócić do jego karty.
+
+Jeden cel może mieć wiele zadań. W edycji zadania możesz zmienić cel lub wybrać **Bez celu**. Zaznaczenie wszystkich zadań jako wykonanych pozostawia Tobie decyzję o osiągnięciu celu. [Zobacz przykład ze zrzutami ekranu](docs/przewodnik.md#jak-połączyć-zadania-z-celem).
 
 ## Dokumentacja
 
@@ -64,7 +66,9 @@ Do sprawdzenia lokalnego można użyć `python3 -m http.server 8080 --bind 127.0
 
 ## Testy
 
-Uruchom `node tests/cele.cjs` z katalogu głównego w środowisku z Node.js, pakietem `playwright` oraz Chromium. Domyślna ścieżka to `/usr/bin/chromium`. Można ją zmienić zmienną `CHROMIUM`. Test korzysta z tymczasowego profilu i lokalnego serwera pod ścieżką `/cele/`. Obejmuje kryteria instalowalności w Chromium, migrację z 0.1 i 0.2, import kopii z 0.1–0.3, awarie, edycję, wyszukiwanie, kosz, komentarze, historię, analizę i przegląd przez północ w strefie Europe/Warsaw. Sprawdza też przeciąganie symulowanym dotykiem i myszą, obsługę klawiaturą, odłączenie sieci i aktualizacje. Faktyczna instalacja i uruchomienie z ikony wymagają oddzielnej próby na urządzeniach.
+Uruchom `node tests/cele.cjs` z katalogu głównego w środowisku z Node.js, pakietem `playwright` oraz Chromium. Domyślna ścieżka to `/usr/bin/chromium`. Można ją zmienić zmienną `CHROMIUM`. Test korzysta z tymczasowego profilu i lokalnego serwera pod ścieżką `/cele/`. Obejmuje kryteria instalowalności w Chromium, migrację z wersji bazy 1–3, import kopii, awarie, edycję, wyszukiwanie, kosz, komentarze, historię, analizę i przegląd przez północ w strefie Europe/Warsaw. Sprawdza też przeciąganie symulowanym dotykiem i myszą, obsługę klawiaturą, odłączenie sieci i aktualizacje. Faktyczna instalacja i uruchomienie z ikony wymagają oddzielnej próby na urządzeniach.
+
+Uruchom `node tests/cele.cjs --tasks` w Chromium lub dodaj `--webkit` dla WebKit. Test obejmuje dodawanie i przepinanie zadań, filtry, obsługę klawiaturą, kosz, pracę offline, błąd zapisu, wadliwe powiązania i odtwarzanie kopii w drugim profilu.
 
 Test motywu systemowego uruchom poleceniem `node tests/cele.cjs --theme` lub dodaj `--webkit`. Obejmuje zmianę wyglądu w trakcie edycji, stały motyw, kopię zapasową i start offline.
 
@@ -78,11 +82,11 @@ Test aktualizacji w symulowanym trybie samodzielnym uruchom poleceniem `node tes
 
 ## Prywatność i warunki korzystania
 
-Aplikacja działa bez konta. Cele i ustawienia pozostają w profilu przeglądarki, bez synchronizacji z serwerem. Osoby używające tego samego profilu oraz skrypty pod tą samą domeną mogą mieć do nich dostęp.
+Aplikacja działa bez konta. Cele, zadania i ustawienia pozostają w profilu przeglądarki, bez synchronizacji z serwerem. Osoby używające tego samego profilu oraz skrypty pod tą samą domeną mogą mieć do nich dostęp.
 
-Pobieraj kopię z menu **Kopia zapasowa**, szczególnie przed czyszczeniem danych lub zmianą urządzenia. Plik JSON zawiera również kosz, komentarze, historię celu i daty przeglądów. Nie jest szyfrowany. Usunięcie komentarza nie zmienia wcześniej pobranych kopii.
+Pobieraj kopię z menu **Kopia zapasowa**, szczególnie przed czyszczeniem danych lub zmianą urządzenia. Plik JSON zawiera również zadania i ich powiązania, kosz, komentarze, historię celu i daty przeglądów. Nie jest szyfrowany. Usunięcie komentarza nie zmienia wcześniej pobranych kopii.
 
-Przywrócenie kopii z 0.4, 0.3 lub 0.2 zastępuje wszystkie wpisy i ustawienia. **Kopia z 0.2 nie zawiera komentarzy, historii zmian ani sesji**, więc jej przywrócenie usuwa te dane z aplikacji. Plik z 0.1 zmienia tylko motyw i rozmiar tekstu. Nigdy nie załączaj prywatnych wpisów ani kopii danych do publicznych zgłoszeń.
+Kopie zawierające zadania wymagają wersji 0.4.5 lub nowszej. Przywrócenie pełnej kopii zastępuje wszystkie wpisy i ustawienia. **Kopie z wersji 0.2–0.4.4 nie zawierają zadań. Przywrócenie takiego pliku usuwa obecne zadania i ich powiązania.** **Kopia z 0.2 nie zawiera komentarzy, historii zmian ani sesji**, więc jej przywrócenie usuwa te dane z aplikacji. Plik z 0.1 zmienia tylko motyw i rozmiar tekstu. Nigdy nie załączaj prywatnych wpisów ani kopii danych do publicznych zgłoszeń.
 
 [Licencja](LICENSE) przewiduje bezpłatne korzystanie do prywatnego, niekomercyjnego planowania. Zachowujesz prawa do swoich wpisów. Krój [Inter](https://github.com/rsms/inter) pochodzi z dystrybucji [Fiszki](https://github.com/kloosekdev001/fiszka/blob/main/telefon/index.html) i podlega [SIL OFL 1.1](docs/font/OFL.txt).
 

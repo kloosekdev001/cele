@@ -66,7 +66,7 @@
     <nav aria-label="Główne">
       <a href="#start" aria-label="Moja przestrzeń" title="Moja przestrzeń"><svg aria-hidden="true"><use href="#grid"/></svg></a>
       <a href="#marzenia" aria-label="Marzenia i cele" title="Marzenia i cele"><svg aria-hidden="true"><use href="#target"/></svg></a>
-      <a href="#zadania" aria-label="Zadania i projekty" title="Zadania i projekty"><svg aria-hidden="true"><use href="#list"/></svg></a>
+      <a href="#zadania" aria-label="Moje zadania" title="Moje zadania"><svg aria-hidden="true"><use href="#list"/></svg></a>
     </nav>
     <button id="open-menu" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true"><use href="#hamburger"/></svg></button>
   </div>
@@ -113,6 +113,7 @@
 </dialog>
 <main>
   <noscript>Włącz JavaScript, aby korzystać z aplikacji Cele.</noscript>
+  <div id="feedback" role="status" hidden><span></span><button id="undo">Cofnij</button></div>
   <div id="error" class="notice" role="alert" hidden></div>
   <div id="update" class="notice" hidden>Nowa wersja jest gotowa. <button id="refresh">Zaktualizuj teraz</button></div>
   <a id="back" class="back" href="#start" hidden><svg aria-hidden="true"><use href="#arrow"/></svg>Wróć</a>
@@ -136,10 +137,10 @@
       <a class="module paper tasks" href="#zadania">
         <img src="art/rejs.svg" width="100" height="82" alt="">
         <div class="copy">
-          <h2>Zadania i projekty</h2>
-          <p>Uporządkuj sprawy i wybierz następny krok w każdym projekcie.</p>
+          <h2>Moje zadania</h2>
+          <p>Zaplanuj konkretne kroki, połącz je z celami i zaznaczaj wykonane zadania.</p>
         </div>
-        <span class="go explore"><svg aria-hidden="true"><use href="#list"/></svg>Zobacz przykładowe zadania</span>
+        <span class="go explore"><svg aria-hidden="true"><use href="#list"/></svg><span id="open-tasks">Moje zadania</span></span>
       </a>
     </div>
     <a class="guide-link study" href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Jak zacząć? Zobacz samouczek</a>
@@ -173,7 +174,6 @@
     <div class="list-footer">
       <a href="#kopia">Kopia zapasowa</a>
     </div>
-    <div id="feedback" role="status" hidden><span></span><button id="undo">Cofnij</button></div>
   </section>
   <section id="czytanie" hidden>
     <div class="spread">
@@ -200,20 +200,47 @@
     </div>
   </section>
   <section id="zadania" hidden>
-    <h1 tabindex="-1">Zadania i projekty</h1>
-    <p>Wypróbuj listę na przykładzie wyjazdu w Bieszczady. Zaznaczenia znikną po odświeżeniu strony.</p>
-    <div class="paper stack">
-      <img class="trip" src="art/jezioro.webp" alt="" width="800" height="400">
-      <h2>Wyjazd w Bieszczady</h2>
-      <fieldset class="switch">
-        <legend>Widok zadań</legend>
-        <label><input type="radio" name="filter" value="today" checked>Dzisiaj</label>
-        <label><input type="radio" name="filter" value="waiting">Czekam</label>
-        <label><input type="radio" name="filter" value="all">Wszystkie</label>
-      </fieldset>
-      <div id="samples"></div>
-      <p id="count" aria-live="polite"></p>
+    <div class="spread">
+      <h1 tabindex="-1">Moje zadania</h1>
+      <button class="primary" id="add-task" disabled><svg aria-hidden="true"><use href="#plus"/></svg>Dodaj</button>
     </div>
+    <div id="task-tools" hidden>
+      <div class="journal-switch" role="group" aria-label="Stan zadania">
+        <button data-tasks="all" aria-pressed="true">Wszystkie</button>
+        <button data-tasks="open" aria-pressed="false">Do zrobienia</button>
+        <button data-tasks="done" aria-pressed="false">Wykonane</button>
+      </div>
+      <div class="search-box">
+        <svg aria-hidden="true"><use href="#search"/></svg>
+        <input id="task-query" type="search" autocomplete="off" placeholder="Szukaj zadania lub celu" aria-label="Szukaj zadania lub celu">
+      </div>
+      <p id="task-count" role="status"></p>
+    </div>
+    <div id="task-empty" class="paper stack" hidden>
+      <img class="trip" src="art/jezioro.webp" alt="" width="800" height="400">
+      <h2>Jaki będzie pierwszy krok?</h2>
+      <p>Zapisz zadanie samodzielnie lub przypnij je do celu. Możesz to też zrobić później na karcie celu.</p>
+      <button class="primary" id="first-task" disabled><svg aria-hidden="true"><use href="#plus"/></svg>Dodaj pierwsze zadanie</button>
+    </div>
+    <ul class="paper task-list" id="tasks" hidden></ul>
+    <p class="paper stack" id="task-none" hidden>Brak zadań w tym widoku.</p>
+    <details id="task-demo">
+      <summary>Przykład planowania wyjazdu</summary>
+      <p>To osobne ćwiczenie. Zaznaczenia znikną po odświeżeniu strony.</p>
+      <div class="paper stack">
+        <img class="trip" src="art/jezioro.webp" alt="" width="800" height="400">
+        <h2>Wyjazd w Bieszczady</h2>
+        <fieldset class="switch">
+          <legend>Widok zadań</legend>
+          <label><input type="radio" name="filter" value="today" checked>Dzisiaj</label>
+          <label><input type="radio" name="filter" value="waiting">Czekam</label>
+          <label><input type="radio" name="filter" value="all">Wszystkie</label>
+        </fieldset>
+        <div id="samples"></div>
+        <p id="count" aria-live="polite"></p>
+      </div>
+    </details>
+    <div class="list-footer"><a href="#kopia">Kopia zapasowa</a></div>
   </section>
   <section id="ustawienia" hidden>
     <h1 tabindex="-1">Wygląd i ustawienia</h1>
@@ -241,7 +268,7 @@
     <h1 tabindex="-1">Kopia zapasowa</h1>
     <div class="paper stack">
       <h2>Pobierz kopię danych</h2>
-      <p>Plik JSON zawiera wszystkie wpisy, kosz, kolejność, komentarze, historię zmian, zakończone przeglądy i ustawienia. Jest niezaszyfrowany. Przechowuj go w bezpiecznym miejscu.</p>
+      <p>Plik JSON zawiera cele, zadania i ich powiązania, kosz, kolejność, komentarze, historię zmian, zakończone przeglądy i ustawienia. Jest niezaszyfrowany. Przechowuj go w bezpiecznym miejscu.</p>
       <button class="primary" data-export><svg aria-hidden="true"><use href="#download"/></svg>Pobierz kopię</button>
       <p id="last" aria-live="polite"></p>
     </div>
@@ -256,7 +283,7 @@
   <section id="instalacja" hidden>
     <h1 tabindex="-1">Instalacja i aktualizacje</h1>
     <div class="paper stack" id="updates">
-      <h2><span id="version-label">Wersja</span> <span id="app-version">0.4.4</span></h2>
+      <h2><span id="version-label">Wersja</span> <span id="app-version">0.4.5</span></h2>
       <button id="check-update" class="secondary" aria-describedby="update-note">Sprawdź aktualizacje</button>
       <div role="status" id="update-note"></div>
       <p>Aktualizacja zachowuje wpisy. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline” w stopce.</p>
@@ -349,12 +376,17 @@
       <h2>Skąd ten pomysł?</h2>
       <p>W książce <cite>It Works!</cite> R.H.J. proponuje spisać to, czego naprawdę chcesz, w kolejności od najważniejszego. Zachowaj listę dla siebie, regularnie ją czytaj i poprawiaj, gdy zmienią się Twoje priorytety.</p>
       <p>Czytanie pomaga przypomnieć sobie, co jest ważne. W Cele możesz też zapisać, co się zmieniło, co Ci przeszkadza i jaki krok chcesz podjąć.</p>
-      <p><cite>Getting Things Done</cite> (GTD) Davida Allena pomaga uporządkować sprawy i wybrać konkretne działanie. Wyprawa to cel, a sprawdzenie dojazdu to jedno z działań. Moduł <a href="#zadania">Zadania i projekty</a> zawiera na razie tylko przykładowy wyjazd. Zaznaczenia znikną po odświeżeniu.</p>
+      <p><cite>Getting Things Done</cite> (GTD) Davida Allena pomaga uporządkować sprawy i wybrać konkretne działanie. Wyprawa to cel, a sprawdzenie dojazdu to jedno z działań. Na karcie celu wybierz <b>Dodaj zadanie</b> lub <b>Przypnij istniejące</b>. Wszystkie zadania znajdziesz w module <a href="#zadania">Moje zadania</a>.</p>
     </div>
 
     <div class="paper stack">
       <h2>Częste pytania</h2>
       <div id="guide-faq">
+        <details>
+          <summary>Jak połączyć zadanie z celem?</summary>
+          <p>Otwórz cel i wybierz <b>Dodaj zadanie</b>. Jeśli masz już zadanie na liście, wybierz <b>Przypnij istniejące</b>. Ta opcja pojawi się, gdy masz zadanie do przypięcia. Możesz też otworzyć zadanie w module <a href="#zadania">Moje zadania</a> i wybrać cel. Aby je odpiąć, wybierz <b>Bez celu</b> i zapisz zmiany.</p>
+          <p>Wykonanie zadań nie zmienia stanu celu. Tylko Ty decydujesz o jego osiągnięciu. Po usunięciu celu zadania pozostają na liście.</p>
+        </details>
         <details>
           <summary>Jak polecić Cele bez udostępniania moich wpisów?</summary>
           <p>W menu wybierz <b>Udostępnij aplikację</b>. Możesz wysłać gotową wiadomość z instrukcją instalacji lub odznaczyć pole nad przyciskami i skopiować sam link. Jeśli jesteście obok siebie, wybierz <b>Kod QR i link</b>. Druga osoba może zeskanować kod aparatem telefonu. Zaproszenie nie zawiera Twoich wpisów ani ustawień.</p>
@@ -395,8 +427,8 @@
   <section id="informacje" hidden>
     <h1 tabindex="-1">O aplikacji Cele</h1>
     <div class="paper stack">
-      <h2>Wersja próbna 0.4.4</h2>
-      <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. Moduł „Zadania i projekty” zawiera na razie przykłady.</p>
+      <h2>Wersja próbna 0.4.5</h2>
+      <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. W „Moich zadaniach” możesz planować działania, przypinać je do celów i zaznaczać wykonane kroki.</p>
       <a class="secondary" href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Samouczek i pomoc</a>
       <p>Dane pozostają w profilu przeglądarki. Skrypty innych aplikacji w tej samej domenie mogą mieć do nich dostęp. Zachowaj kopię przed zmianą urządzenia lub przeglądarki.</p>
       <p>Autor — Kloosek. Aplikacja jest bezpłatna do prywatnego, niekomercyjnego planowania.</p>
@@ -407,7 +439,7 @@
   <footer class="spread">
     <a href="#instalacja" id="offline"><svg aria-hidden="true" hidden><use href="#check"/></svg><span role="status">Przygotowuję tryb offline…</span></a>
     <a class="install" href="#instalacja"><svg aria-hidden="true"><use href="#download"/></svg>Zainstaluj</a>
-    <a href="#informacje">Cele 0.4.4</a>
+    <a href="#informacje">Cele 0.4.5</a>
   </footer>
 </main>
 <template id="row">
@@ -463,6 +495,14 @@
     <button id="delete">Usuń trwale</button>
   </div>
   <p id="card-error" role="alert"></p>
+  <div id="goal-tasks" hidden>
+    <div class="spread"><h3>Zadania</h3><span class="progress-label" id="goal-task-count" role="status"></span></div>
+    <div class="buttons">
+      <button class="explore" id="new-goal-task"><svg aria-hidden="true"><use href="#plus"/></svg>Dodaj zadanie</button>
+      <button class="secondary" id="link-task" hidden>Przypnij istniejące</button>
+    </div>
+    <ul class="task-list" id="linked-tasks"></ul>
+  </div>
   <div id="journal" hidden>
     <div class="journal-switch" role="group" aria-label="Widok karty celu">
       <button data-panel="comments">Komentarze</button>
@@ -470,6 +510,42 @@
       <button data-panel="history">Historia</button>
     </div>
     <div id="journal-content"></div>
+  </div>
+</dialog>
+<dialog id="task-editor" aria-labelledby="task-editor-title">
+  <h2 id="task-editor-title">Nowe zadanie</h2>
+  <form id="task-form" autocomplete="off">
+    <label>Co chcesz zrobić?<textarea id="task-title" rows="2" required autofocus placeholder="Np. sprawdzić dojazd do Cisnej"></textarea></label>
+    <label>Cel<select id="task-goal"></select></label>
+    <p id="task-link-hint"></p>
+    <label>Notatka (opcjonalnie)<textarea id="task-note" rows="2"></textarea></label>
+    <p id="task-error" role="alert"></p>
+    <div class="buttons">
+      <button type="submit" class="primary" id="save-task">Dodaj zadanie</button>
+      <button type="button" class="secondary" id="cancel-task">Anuluj</button>
+    </div>
+    <button id="delete-task" type="button" hidden><svg aria-hidden="true"><use href="#bin"/></svg>Usuń zadanie</button>
+  </form>
+</dialog>
+<dialog id="task-picker" aria-labelledby="task-picker-title">
+  <h2 id="task-picker-title">Przypnij istniejące zadanie</h2>
+  <form id="link-form">
+    <label>Zadanie<select id="task-choice" required autofocus></select></label>
+    <p id="link-preview" aria-live="polite"></p>
+    <p id="link-error" role="alert"></p>
+    <div class="buttons">
+      <button class="primary" id="confirm-link" type="submit">Przypnij</button>
+      <button class="secondary" id="cancel-link" type="button">Anuluj</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="remove-task" aria-labelledby="remove-task-title">
+  <h2 id="remove-task-title">Usunąć zadanie na zawsze?</h2>
+  <p id="task-removal"></p>
+  <p>Cel pozostanie bez zmian. Tej operacji nie można cofnąć.</p>
+  <div class="buttons">
+    <button class="secondary" id="keep-task" autofocus>Anuluj</button>
+    <button id="erase-task">Usuń zadanie</button>
   </div>
 </dialog>
 <dialog id="comment" aria-labelledby="comment-title">

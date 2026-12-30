@@ -26,19 +26,21 @@ Moduł `share.js` pobiera adres z publicznego pola `og:url` w `index.html`. Wiad
 
 Kod w `art/instalacja.png` powstał lokalnie z adresu `https://kloosekdev001.github.io/cele/?instalacja=1` przy użyciu biblioteki Python qrcode. Obraz ma 410 × 410 px, poziom korekcji M i margines czterech modułów. Jest częścią pamięci offline. Po zmianie adresu wygeneruj go ponownie i sprawdź odczyt ze zrzutu ekranu. Sprawdź również adres ikony w `og:image` oraz odnośniki w dokumentacji.
 
-## Zapis w wersji 0.4
+## Zapis w wersji 0.4.5
 
-Wersja 0.4.3 używa tego samego schematu bazy i kopii co 0.3. Po nieoczekiwanym zamknięciu połączenia następna operacja otwiera bazę ponownie. Nie powtarzamy automatycznie zapisów. Zmiana wersji bazy w innej karcie blokuje zapis do czasu odświeżenia. Po powrocie z tła odczytujemy aktualną rewizję i odświeżamy widok, jeśli nie trwa zapis, przeciąganie ani edycja. Zmiana w innej karcie podczas edycji nadal wywołuje kontrolę konfliktu.
+Po nieoczekiwanym zamknięciu połączenia następna operacja otwiera bazę ponownie. Nie powtarzamy automatycznie zapisów. Zmiana wersji bazy w innej karcie blokuje zapis do czasu odświeżenia. Po powrocie z tła odczytujemy aktualną rewizję i odświeżamy widok, jeśli nie trwa zapis, przeciąganie ani edycja. Zmiana w innej karcie podczas edycji nadal wywołuje kontrolę konfliktu.
 
-Baza IndexedDB `cele` w wersji 3 zachowuje magazyn `preferences` z rekordem `current` i magazyn `lists` z rekordem `goals`. Zmiana wersji odbywa się w jednej transakcji. Przy aktualizacji z 0.1 lub 0.2 do ustawień dochodzi widoczny domyślnie licznik. Każdy dotychczasowy cel dostaje puste tablice komentarzy i historii. Kolejność, pozycje w koszu i daty osiągnięć z 0.2 pozostają bez zmian. Przy konflikcie między kartami zapis jest odrzucany, a wpisany tekst pozostaje w otwartym edytorze.
+Baza IndexedDB `cele` w wersji 4 zachowuje magazyn `preferences` z rekordem `current` i magazyn `lists` z rekordem `goals`. Zmiana wersji odbywa się w jednej transakcji. Przy aktualizacji z 0.1 lub 0.2 do ustawień dochodzi widoczny domyślnie licznik. Każdy cel z 0.2 dostaje puste tablice komentarzy i historii. Kolejność, pozycje w koszu i daty osiągnięć z 0.2 pozostają bez zmian. Przy aktualizacji z 0.3–0.4.4 dodajemy do rekordu `goals` pustą tablicę `tasks`, zachowując ustawienia, kolejność, pełną historię, komentarze i sesje. Przy konflikcie między kartami zapis jest odrzucany, a wpisany tekst pozostaje w otwartym edytorze.
 
-Kopia JSON w schemacie 3 zawiera `app` o wartości `cele`, numer `schema`, czas `exportedAt` w ISO UTC, ustawienia `settings` z polami `theme`, `size` i `counter`, tablicę `goals`, kolejność `order` i zakończone przeglądy `sessions`.
+Kopia JSON w schemacie 4 zawiera `app` o wartości `cele`, numer `schema`, czas `exportedAt` w ISO UTC, ustawienia `settings` z polami `theme`, `size` i `counter`, tablicę `goals`, kolejność `order`, zakończone przeglądy `sessions` i zadania `tasks`.
 
 - Cel zawiera treść, opis, kryterium, datę docelową, stan, daty utworzenia i zmian, daty osiągnięć, metadane kosza, komentarze i historię. Pozycję w koszu liczymy od zera.
 - `comments` przechowuje identyfikator, treść, wybrany temat oraz daty dodania i edycji. Oś czasu łączy aktualne komentarze z `history`, datą utworzenia i dawnymi osiągnięciami. W historii zapisujemy poprzednie pola celu, zmiany stanu, przeniesienie do kosza i przywrócenie. Nie kopiujemy komentarzy ani nie zapisujemy przesunięć na liście.
 - Każda sesja ma identyfikator, czas rozpoczęcia i zakończenia w UTC oraz lokalny dzień zakończenia. Ukrycie licznika zmienia tylko widok. Ponowne potwierdzenie tego samego identyfikatora nie dopisuje sesji.
+- Zadanie ma unikalny identyfikator `id`, treść `title`, notatkę `note`, czas utworzenia `created`, czas wykonania `completed` lub `null` oraz `goalId` wskazujące istniejący cel lub `null`. Oba widoki korzystają z jednego rekordu zadania. Liczniki wynikają z listy zadań.
+- W koszu zachowujemy identyfikator celu w zadaniu. Przypisanie zadania do innego celu zastępuje ten identyfikator. Trwałe usunięcie celu zeruje pozostałe odwołania do niego w tej samej transakcji.
 
-Przed importem sprawdzamy strukturę, typy, daty, unikalność identyfikatorów i zgodność kolejności. Pełny import po potwierdzeniu zastępuje wpisy, kosz, dziennik, przeglądy i ustawienia. Schemat 2 przechodzi tę samą migrację co dane aplikacji 0.2. Import schematu 1 zmienia tylko motyw i rozmiar tekstu. Data ostatnio wygenerowanej kopii dotyczy danego urządzenia.
+Przed importem sprawdzamy strukturę, typy, daty, unikalność identyfikatorów, zgodność kolejności i istnienie powiązanych celów. Pełny import po potwierdzeniu zastępuje cele, zadania, kosz, dziennik, przeglądy i ustawienia. Schematy 2 i 3 dają pustą listę zadań. Przed zastąpieniem obecnych zadań pustą listą wyświetlamy ostrzeżenie. Schemat 2 przechodzi tę samą migrację co dane aplikacji 0.2. Import schematu 1 zmienia tylko motyw i rozmiar tekstu. Data ostatnio wygenerowanej kopii dotyczy danego urządzenia.
 
 Przy każdej zmianie zasobów należy podnieść identyfikator pamięci podręcznej w `sw.js` i sprawdzić kompletność listy plików. Publiczne makiety i zrzut dla README nie są częścią pakietu offline.
 
@@ -61,7 +63,7 @@ IndexedDB `cele` przechowuje treść i relacje. Identyfikatory są trwałe i nie
 
 - Jeden cel może mieć wiele projektów i zadań. Zadanie należące do projektu dziedziczy cel przez projekt. Nie zapisujemy drugiego łącza.
 - Samodzielne zadanie może wskazywać jeden cel. Przy przeniesieniu do projektu pokazujemy wynik zmiany powiązania przed zapisem.
-- Po przeniesieniu rodzica do kosza dzieci pozostają aktywne. Dawne relacje zapisujemy przy pozycji w koszu. Przywracamy tylko wolne powiązania po sprawdzeniu istnienia obu stron. Konflikty pokazujemy użytkownikowi.
+- Po przeniesieniu celu do kosza zadania pozostają aktywne. Przywrócenie celu nie nadpisuje późniejszych zmian przypisania.
 - Widoki „Dzisiaj”, „Brak kroku” i statystyki wynikają z danych źródłowych. Nie zapisujemy duplikatów. Zamknięcie projektu nie oznacza osiągnięcia celu.
 
 ## Kopia, migracja i awarie

@@ -1,6 +1,7 @@
 import { icon } from './icon.js'
 import { recordChange, setupJournal } from './journal.js'
 import { setupReading } from './reading.js'
+import { setupTasks } from './tasks.js'
 import { statuses } from './store.js'
 
 const el = id => document.getElementById(id)
@@ -25,6 +26,7 @@ export function setupGoals(getState, save) {
   let selected, editing, timer, busy = false
   let ranks = new Map()
   const reading = setupReading(getState, save, openCard)
+  const tasks = setupTasks(getState, save, openCard)
   const journal = setupJournal(async (previous, comments) => {
     const next = {...previous, comments, modified:new Date().toISOString()}
     if (await change(previous,next)) {
@@ -62,6 +64,7 @@ export function setupGoals(getState, save) {
     el('open-list').textContent = 'Moja lista (' + order.length + ')'
     el('quick-read').hidden = !order.length
     reading.render(byId)
+    tasks.render(byId)
     renderList()
   }
 
@@ -98,6 +101,8 @@ export function setupGoals(getState, save) {
       else if (goal.status === 'done') sub.push('Osiągnięto ' + date(goal.statusAt))
       else if (goal.target) sub.push('Cel na ' + date(goal.target + 'T12:00'))
       if (goal.comments.length) sub.push('Komentarze (' + goal.comments.length + ')')
+      const linked = tasks.forGoal(goal.id)
+      if (linked.length) sub.push('Zadania do zrobienia (' + linked.filter(t=>!t.completed).length + ')')
       row.querySelector('small').textContent = sub.join(' · ')
       const handle = row.querySelector('.handle')
       handle.hidden = !canMove() || rows.length < 2
@@ -114,6 +119,7 @@ export function setupGoals(getState, save) {
   }
 
   function focusRow(id, selector = '.title-button') {
+    if (el('marzenia').hidden) return
     const row = Array.from(list.children).find(node => node.dataset.id === id)
     if (row) row.querySelector(selector).focus()
     else (el('tools').hidden ? el('empty').querySelector('button') : group).focus()
@@ -155,7 +161,13 @@ export function setupGoals(getState, save) {
     }
     busy = true
     try {
-      const ok = await save(() => ({goals:updated, order:ids}))
+      const ok = await save(() => {
+        const patch = {goals:updated, order:ids}
+        // W koszu powiązanie pozostaje do przywrócenia. Dopiero trwałe usunięcie je zrywa.
+        if (!next) patch.tasks = getState().tasks.map(task =>
+          task.goalId === previous.id ? {...task, goalId:null} : task)
+        return patch
+      })
       if (!ok) error.textContent = el('error').textContent
       return ok
     } finally { busy = false }
@@ -180,6 +192,7 @@ export function setupGoals(getState, save) {
       if (goal.achievements.length) add('Osiągnięto', goal.achievements.map(date).join(', '))
     }
     info.hidden = options
+    tasks.show(options ? null : goal.id)
     el('journal').hidden = options
     if (!options) journal.show(goal)
     el('trash').hidden = !options
@@ -198,10 +211,14 @@ export function setupGoals(getState, save) {
   card.onclose = () => {
     if (editor.open || card.open) return
     reading.resume()
+    tasks.resume()
     const active = document.activeElement
     if (!el('marzenia').hidden && (active === document.body || card.contains(active))) focusRow(selected.id)
   }
-  editor.onclose = () => reading.resume()
+  editor.onclose = () => {
+    reading.resume()
+    tasks.resume()
+  }
   el('close-card').onclick = () => card.close()
   el('edit').onclick = () => {
     card.close()
@@ -251,6 +268,7 @@ export function setupGoals(getState, save) {
   el('recover').onclick = () => recover(selected)
   el('delete').onclick = () => {
     el('delete-summary').textContent = '„' + selected.title + '”. Liczba usuwanych komentarzy — ' + selected.comments.length + '. Usuniesz również historię celu. Tej operacji nie można cofnąć.'
+    if (tasks.forGoal(selected.id).length) el('delete-summary').textContent += ' Powiązane zadania pozostaną na liście bez celu.'
     el('permanent').showModal()
   }
   el('keep').onclick = () => el('permanent').close()
@@ -265,7 +283,7 @@ export function setupGoals(getState, save) {
 
   let original
   const values = () => Object.fromEntries(new FormData(form))
-  const dirty = () => journal.dirty() || (editor.open && JSON.stringify(values()) !== original)
+  const dirty = () => tasks.dirty() || journal.dirty() || (editor.open && JSON.stringify(values()) !== original)
   function edit(goal) {
     editing = goal
     form.reset()
@@ -291,7 +309,8 @@ export function setupGoals(getState, save) {
   el('continue-edit').onclick = () => el('discard').close()
   el('drop-edit').onclick = () => {
     el('discard').close()
-    if (el('comment').open) el('comment').close()
+    if (el('task-editor').open) el('task-editor').close()
+    else if (el('comment').open) el('comment').close()
     else editor.close()
   }
   window.addEventListener('beforeunload', event => {

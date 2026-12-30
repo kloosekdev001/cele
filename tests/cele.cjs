@@ -30,6 +30,9 @@ const server = http.createServer((req, res) => {
 async function run() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
   const url = 'http://127.0.0.1:' + server.address().port + '/cele/'
+  if (process.argv.includes('--tasks')) {
+    return require('./tasks.cjs')(url, online => {version = online ? baseVersion : null})
+  }
   if (process.argv.includes('--theme')) {
     return require('./theme.cjs')(url, online => {version = online ? baseVersion : null})
   }
@@ -121,7 +124,7 @@ async function run() {
     await theme('dark')
     await navigate('kopia')
     const upload = content => p.setInputFiles('#file',{name:'cele.json',mimeType:'application/json',buffer:Buffer.from(content)})
-    for (const invalid of ['{',JSON.stringify({...copy,schema:4}),JSON.stringify({...copy,order:["missing"]}),
+    for (const invalid of ['{',JSON.stringify({...copy,schema:5}),JSON.stringify({...copy,order:["missing"]}),
       JSON.stringify({...copy,settings:{theme:'wrong',size:'normal'}})]) {
       await p.evaluate(()=>document.querySelector('#result').textContent='')
       await upload(invalid)
@@ -186,6 +189,7 @@ async function run() {
     await require('./goals.cjs')({p, context, url, navigate, theme, upload, ready})
     await require('./journal.cjs')(context.browser(),url)
     await navigate('zadania')
+    await p.click('#task-demo summary')
     await p.check('#samples input >> nth=0')
     await p.check('input[value=all]')
     assert.equal(await p.textContent('#count'),'Wykonano 1 z 4')

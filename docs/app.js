@@ -40,9 +40,13 @@ const positions = new Map()
 function renderRoute() {
   const page = pages.find(node => '#' + node.id === location.hash) || el('start')
   if (current) positions.set(current, window.scrollY)
-  if (el('editor').open || el('comment').open) {
+  if (el('editor').open || el('comment').open || el('task-editor').open) {
     history.replaceState(null, '', '#' + current.id)
-    if (!el('discard').open) el(el('comment').open ? 'cancel-comment' : 'cancel-edit').click()
+    if (el('remove-task').open) el('remove-task').close()
+    else if (!el('discard').open) {
+      const cancel = el('task-editor').open ? 'cancel-task' : el('comment').open ? 'cancel-comment' : 'cancel-edit'
+      el(cancel).click()
+    }
     return
   }
   for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close()
@@ -100,13 +104,13 @@ function setupLesson() {
 setupLesson()
 
 // Przykłady nie trafiają do bazy ani do kopii zapasowej.
-const tasks = [
+const sampleTasks = [
   ['today','Sprawdź połączenia do Cisnej'],
   ['today','Zaznacz schroniska na mapie'],
   ['waiting','Potwierdzenie rezerwacji noclegu'],
   ['next','Przygotuj listę rzeczy do spakowania']
 ]
-for (const [group, title] of tasks) {
+for (const [group, title] of sampleTasks) {
   const label = document.createElement('label')
   const box = document.createElement('input')
   box.type = 'checkbox'
@@ -126,7 +130,7 @@ function filterTasks() {
   }
   el('count').textContent = 'Wykonano ' + done + ' z ' + total
 }
-el('zadania').onchange = filterTasks
+el('task-demo').onchange = filterTasks
 filterTasks()
 
 const systemDark = matchMedia('(prefers-color-scheme: dark)')
@@ -162,7 +166,7 @@ for (const [value, symbol] of Object.entries(themeIcons)) {
 
 let db, opening, state, pending, outdated = false
 const dialog = el('confirm')
-const controls = document.querySelectorAll('[data-add], #group, #query, #ustawienia input, [data-choice], [data-export], #choose, #restore')
+const controls = document.querySelectorAll('[data-add], #add-task, #first-task, #group, #query, #ustawienia input, [data-choice], [data-export], #choose, #restore')
 const lock = locked => controls.forEach(node => { node.disabled = locked })
 function showError(message) {
   if (message && menu.open) menu.close()
@@ -295,8 +299,10 @@ el('file').onchange = async event => {
     const {settings,goals} = pending
     el('confirm-title').textContent = goals ? 'Zastąpić wszystkie dane?' : 'Zastąpić ustawienia?'
     const counts = goals
-      ? 'Obecnie masz ' + state.goals.length + ' wpisów. Kopia zastąpi je w całości. Wpisy w kopii — ' +
-        goals.length + ', w tym w koszu — ' + goals.filter(g => g.trashed).length + '. '
+      ? 'Kopia zastąpi wszystkie obecne cele (' + state.goals.length + ') i zadania (' + state.tasks.length +
+        '). Cele w kopii — ' + goals.length + ', w tym w koszu — ' + goals.filter(g => g.trashed).length +
+        '. Zadania w kopii — ' + pending.tasks.length + '. ' +
+        (state.tasks.length && !pending.tasks.length ? 'Ta kopia usunie wszystkie obecne zadania i ich powiązania. ' : '')
       : 'Kopia z wersji 0.1. Twoje wpisy pozostaną bez zmian. '
     const details = goals ? 'Komentarze — ' + goals.reduce((n,g) => n + g.comments.length,0) +
       '. Przeglądy — ' + pending.sessions.length + '. Obecne komentarze, historia i przeglądy zostaną zastąpione. ' : ''

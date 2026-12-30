@@ -7,7 +7,7 @@ export const prompts = {
   obstacle:'Co mi przeszkadza?',
   step:'Jaki krok mogę podjąć?'
 }
-const schema = 3
+const schema = 4
 
 function exactly(value, keys) {
   return value !== null && typeof value === 'object' && !Array.isArray(value) &&
@@ -73,6 +73,18 @@ function validateSessions(sessions) {
   }
 }
 
+function validateTasks(tasks, goals) {
+  const ids = new Set()
+  const goalIds = new Set(goals.map(goal => goal.id))
+  if (!Array.isArray(tasks) || !tasks.every(task =>
+    exactly(task, ['id','title','note','goalId','created','completed']) &&
+    uniqueId(task.id, ids) && typeof task.title === 'string' && task.title.trim() &&
+    typeof task.note === 'string' && (task.goalId === null || goalIds.has(task.goalId)) &&
+    timestamp(task.created) && (task.completed === null || timestamp(task.completed)))) {
+    throw new Error('Nieprawidłowe zadanie lub powiązanie z celem.')
+  }
+}
+
 const oldFields = ['id','title','description','criterion','target','status','created','modified',
   'statusAt','achievements','trashed','position']
 
@@ -103,11 +115,11 @@ function validateList({goals, order}, legacy = false) {
 
 function migrateList(list) {
   validateList(list, true)
-  return {order:list.order, goals:list.goals.map(goal => ({...goal, comments:[], history:[]})), sessions:[]}
+  return {order:list.order, goals:list.goals.map(goal => ({...goal, comments:[], history:[]})), sessions:[], tasks:[]}
 }
 
-export function exportText({settings, goals, order, sessions}, date) {
-  return JSON.stringify({app:'cele', schema, exportedAt:date, settings, goals, order, sessions}, null, 2)
+export function exportText({settings, goals, order, sessions, tasks}, date) {
+  return JSON.stringify({app:'cele', schema, exportedAt:date, settings, goals, order, sessions, tasks}, null, 2)
 }
 
 export async function readBackup(file) {
@@ -116,29 +128,32 @@ export async function readBackup(file) {
   try { copy = JSON.parse(await file.text()) }
   catch { throw new Error('Nie udało się odczytać pliku JSON.') }
   if (copy?.app !== 'cele') throw new Error('To nie jest kopia Cele.')
-  if (![1,2,schema].includes(copy.schema)) throw new Error('Ta wersja kopii nie jest obsługiwana.')
+  if (![1,2,3,schema].includes(copy.schema)) throw new Error('Ta wersja kopii nie jest obsługiwana.')
   const keys = ['app','schema','exportedAt','settings']
   if (copy.schema >= 2) keys.push('goals','order')
-  if (copy.schema === schema) keys.push('sessions')
+  if (copy.schema >= 3) keys.push('sessions')
+  if (copy.schema >= 4) keys.push('tasks')
   if (!exactly(copy, keys) || !timestamp(copy.exportedAt)) throw new Error('Nieprawidłowa struktura kopii.')
   const {settings, goals, order, sessions} = copy
-  validateSettings(settings, copy.schema < schema)
+  validateSettings(settings, copy.schema < 3)
   // Stara kopia nie zawierała wpisów. Jej przywrócenie nigdy nie kasuje istniejących celów.
   if (copy.schema === 1) return {settings}
   if (copy.schema === 2) return {settings:{...settings, counter:true}, ...migrateList(copy)}
   validateList(copy)
   validateSessions(sessions)
-  return {settings, goals, order, sessions}
+  const tasks = copy.schema === 3 ? [] : copy.tasks
+  validateTasks(tasks, goals)
+  return {settings, goals, order, sessions, tasks}
 }
 
 export function openDatabase(onUpgrade, onDisconnect) {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open('cele', 3)
+    const req = indexedDB.open('cele', 4)
     req.onupgradeneeded = event => {
       if (event.oldVersion < 1) req.result.createObjectStore('preferences')
       if (event.oldVersion < 2) req.result.createObjectStore('lists')
       // Cała migracja odbywa się w transakcji zmiany wersji, także przy skoku z 0.1.
-      if (event.oldVersion >= 1) {
+      if (event.oldVersion >= 1 && event.oldVersion < 3) {
         const prefs = req.transaction.objectStore('preferences')
         const read = prefs.get('current')
         read.onsuccess = () => {
@@ -148,11 +163,13 @@ export function openDatabase(onUpgrade, onDisconnect) {
           prefs.put(read.result, 'current')
         }
       }
-      if (event.oldVersion === 2) {
+      if (event.oldVersion === 2 || event.oldVersion === 3) {
         const lists = req.transaction.objectStore('lists')
         const read = lists.get('goals')
         read.onsuccess = () => {
-          if (read.result) lists.put(migrateList(read.result), 'goals')
+          if (!read.result) return
+          const upgraded = event.oldVersion === 2 ? migrateList(read.result) : {...read.result, tasks:[]}
+          lists.put(upgraded, 'goals')
         }
       }
     }
@@ -182,7 +199,7 @@ export function snapshot(db, patch, revision) {
     let state, reason
     list.onsuccess = () => {
       const defaults = {revision:0, settings:{theme:'light', size:'normal', counter:true}, lastExport:null}
-      state = {...(read.result ?? defaults), ...(list.result ?? {goals:[], order:[], sessions:[]})}
+      state = {...(read.result ?? defaults), ...(list.result ?? {goals:[], order:[], sessions:[], tasks:[]})}
       try {
         if (patch) {
           if (state.revision !== revision) throw new Error('conflict')
@@ -191,10 +208,11 @@ export function snapshot(db, patch, revision) {
         validateSettings(state.settings)
         validateList(state)
         validateSessions(state.sessions)
+        validateTasks(state.tasks, state.goals)
         if (!patch) return
-        const {goals, order, sessions, ...metadata} = state
+        const {goals, order, sessions, tasks, ...metadata} = state
         prefs.put(metadata, 'current')
-        if (patch.goals || patch.order || patch.sessions) lists.put({goals, order, sessions}, 'goals')
+        if (patch.goals || patch.order || patch.sessions || patch.tasks) lists.put({goals, order, sessions, tasks}, 'goals')
       } catch (error) {
         reason = error
         tx.abort()

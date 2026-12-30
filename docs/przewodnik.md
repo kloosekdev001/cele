@@ -10,7 +10,7 @@ Wybierz **Dalej**, aby zobaczyć kolejny krok, lub **Wstecz**, aby wrócić do p
 
 ## Jak poruszać się po aplikacji?
 
-Na górnym pasku siatka otwiera **Moją przestrzeń**, tarcza prowadzi do **Marzeń i celów**, a lista z zaznaczeniami do **Zadań i projektów**. Podświetlenie wskazuje bieżący ekran. Trzy kreski po prawej otwierają menu. Stuknij jedną z pięciu miniaturek, żeby wybrać stały motyw. Rozmiar tekstu zmienisz w **Wygląd i ustawienia**.
+Na górnym pasku siatka otwiera **Moją przestrzeń**, tarcza prowadzi do **Marzeń i celów**, a lista z zaznaczeniami do modułu **Moje zadania**. Podświetlenie wskazuje bieżący ekran. Trzy kreski po prawej otwierają menu. Stuknij jedną z pięciu miniaturek, żeby wybrać stały motyw. Rozmiar tekstu zmienisz w **Wygląd i ustawienia**.
 
 | Ekran główny | Menu i motywy |
 | --- | --- |
@@ -40,7 +40,7 @@ W metodzie [Getting Things Done](https://gettingthingsdone.com/what-is-gtd/) Dav
 | Jaki wynik wymaga kilku działań? | Mieć zaplanowany dojazd, trasę i noclegi. |
 | Co mogę zrobić teraz? | Sprawdzić piątkowe połączenia do Cisnej. |
 
-W wersji 0.4.4 możesz zapisać następny krok jako komentarz w **Analizie**. [Zadania i projekty](https://kloosekdev001.github.io/cele/#zadania) pokazują na razie przykład wyjazdu. Możesz zmienić widok i zaznaczyć wykonane czynności. Zaznaczenia znikną po odświeżeniu. Własne zadania, projekty i powiązania z celami są w [planie rozwoju](../ROADMAP.md).
+W **Analizie** możesz zapisać następny krok jako komentarz. Gdy zechcesz śledzić jego wykonanie, [dodaj zadanie](#jak-połączyć-zadania-z-celem). Projekty i przegląd tygodnia są w [planie rozwoju](../ROADMAP.md).
 
 ## Pierwszy cel w pięciu krokach
 
@@ -81,6 +81,23 @@ Wybierz **Zapisz komentarz**. Odpowiedź znajdziesz też w **Komentarzach** i **
 ### 5. Zdecyduj, kiedy cel jest osiągnięty
 
 Po powrocie z wyprawy otwórz cel i wybierz **Zmień stan → Oznacz jako osiągnięte**. W przełączniku list wybierz **Osiągnięte**. Wpis zachowa datę osiągnięcia, komentarze i historię. Możesz go później ponownie dodać do aktywnej listy.
+
+## Jak połączyć zadania z celem?
+
+1. Otwórz **Marzenia i cele** i stuknij w treść celu „Przejść z plecakiem przez Bieszczady”.
+2. Wybierz **Dodaj zadanie**. Cel jest już wybrany. Wpisz „Sprawdzić dojazd do Cisnej”, opcjonalnie dodaj notatkę i zatwierdź przyciskiem **Dodaj zadanie**.
+3. Jeśli „Kupić mapę szlaków” masz już na liście, wybierz **Przypnij istniejące**, wskaż zadanie i stuknij **Przypnij**. Przycisk pojawia się, gdy masz choć jedno zadanie do przypięcia. Jeśli zadanie było przypisane do innego celu, przed zapisem zobaczysz, które powiązanie się zmieni.
+4. Zaznacz kwadrat obok sprawdzonego dojazdu. Na karcie zobaczysz „Wykonano 1 z 2”. Możesz cofnąć zaznaczenie. Nawet po wykonaniu wszystkich kroków to Ty decydujesz o osiągnięciu celu.
+
+| Karta celu | Ta sama para zadań na liście |
+| --- | --- |
+| ![Dwa zadania na karcie wyprawy, jedno wykonane](poradnik/powiazania.png) | ![Lista zadań z odnośnikami do wyprawy](poradnik/zadania.png) |
+
+**Możesz też zacząć od zadania.** W module [Moje zadania](https://kloosekdev001.github.io/cele/#zadania) wybierz **Dodaj** albo stuknij w treść istniejącego zadania. W polu **Cel** wybierz jeden wpis lub **Bez celu** i zapisz. Odpięcie zachowuje zadanie. Nazwa celu pod zadaniem otwiera jego kartę.
+
+Wyszukiwarka obejmuje treść zadania, notatkę i nazwę celu. Przełączaj widoki **Wszystkie**, **Do zrobienia** i **Wykonane**. Osobne ćwiczenie **Przykład planowania wyjazdu** resetuje się po odświeżeniu. Własne zadania są zapisywane na urządzeniu.
+
+**Co z zadaniami po usunięciu celu?** Zadania pozostają na liście. Jeśli cel jest w koszu, możesz go przywrócić lub przypisać zadanie do innego celu. Przywrócenie starego celu zachowa nowe przypisanie. Trwałe usunięcie celu odpina jego zadania.
 
 ## Jak polecić Cele innej osobie?
 
@@ -124,9 +141,11 @@ Tuż po przeniesieniu do kosza wybierz **Cofnij**. Później otwórz **Kosz**, w
 Wpisy zostają w profilu przeglądarki. Aplikacja nie wysyła ich na serwer. Dostęp mogą mieć osoby korzystające z tego samego profilu i skrypty innych aplikacji w tej samej domenie. Nie zakładaj, że osobna instalacja pokaże dane otwarte wcześniej w przeglądarce.
 
 1. W miejscu, w którym widzisz swoje wpisy, wybierz **Kopia zapasowa → Pobierz kopię**.
-2. Przenieś plik JSON bezpiecznie. Jest niezaszyfrowany i zawiera też kosz, historię, komentarze oraz przeglądy. Nie publikuj go w repozytorium.
+2. Przenieś plik JSON bezpiecznie. Jest niezaszyfrowany i zawiera też zadania i ich powiązania, kosz, historię, komentarze oraz przeglądy. Nie publikuj go w repozytorium.
 3. Na nowym urządzeniu wybierz **Kopia zapasowa → Wybierz plik JSON**. Przeczytaj podsumowanie przed potwierdzeniem. **Przywrócenie pełnej kopii zastępuje dotychczasowe dane na urządzeniu docelowym.**
-4. Sprawdź kolejność i komentarze, zanim usuniesz dane ze starego urządzenia.
+4. Sprawdź kolejność, komentarze i przypisania zadań, zanim usuniesz dane ze starego urządzenia.
+
+Do przeniesienia zadań potrzebujesz Cele 0.4.5 lub nowszej wersji. **Przywrócenie pełnej kopii z wersji 0.2–0.4.4 usuwa obecne zadania**, ponieważ w tych plikach ich nie było. Przed przywróceniem pobierz aktualną kopię.
 
 **Jak zainstalować i aktualizować aplikację? Czy działa offline?**
 

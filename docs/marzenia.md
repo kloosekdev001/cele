@@ -1,6 +1,6 @@
 # Marzenia i cele
 
-W 0.4 działają C01–C05, C07 i część C06 dotycząca refleksji. Powiązania z zadaniami i projektami są zaplanowane na 0.7. Makiety z etapu 0 pokazują pierwotny projekt ekranów.
+W 0.4 działają C01–C05, C07 i część C06 dotycząca refleksji. Od 0.4.5 można łączyć cele z zadaniami. Powiązania z projektami są zaplanowane na 0.7. Makiety z etapu 0 pokazują pierwotny projekt ekranów.
 
 Najkrótsza ścieżka to „Dodaj”, wpisanie treści i „Dodaj do mojej listy”. Użytkownik może też zostawić pomysł na później. Cel, marzenie i pomysł korzystają z jednego formularza. Decyzja o umieszczeniu na liście określa, co pojawi się podczas czytania.
 
@@ -36,7 +36,7 @@ Ze wszystkich czterech stanów można przejść do każdego z pozostałych. Zmia
 | Odłożone | Wpis znika z czytania i trafia do archiwum według daty odłożenia. |
 | Osiągnięte | Zapisujemy datę osiągnięcia. Po ponownej aktywacji data pozostaje w historii. |
 
-Kosz jest osobnym oznaczeniem. Po przeniesieniu można wybrać „Cofnij”. Przywrócenie aktywnego celu wstawia go na dawną pozycję lub na koniec krótszej listy. Trwałe usunięcie następuje dopiero po osobnym potwierdzeniu z nazwą celu i liczbą komentarzy. Od 0.7 otwarte zadania mają pozostać w module GTD.
+Kosz jest osobnym oznaczeniem. Po przeniesieniu można wybrać „Cofnij”. Przywrócenie aktywnego celu wstawia go na dawną pozycję lub na koniec krótszej listy. Trwałe usunięcie następuje dopiero po osobnym potwierdzeniu z nazwą celu i liczbą komentarzy. Zadania, również wykonane, pozostają w module „Moje zadania”. Trwałe usunięcie celu odpina jego zadania.
 
 ## 2. Karta celu
 
@@ -44,7 +44,13 @@ Na górze widać stan, pozycję, treść i „Edytuj”. Poniżej opis i kryteri
 
 W „Analizie” można odczytać ostatnią notatkę i najnowszą odpowiedź na każde pytanie. Refleksja jest komentarzem przypisanym do pytania. Nie tworzy zadania.
 
-Oś czasu pokazuje najpierw najnowsze komentarze i zdarzenia. Zapis edycji zachowuje wcześniejszą treść celu. Usuniętych komentarzy nie przechowujemy w historii. Identyczny zapis ani ruch na liście nie tworzą zdarzenia. Od 0.7 pojawią się „Zaplanuj krok”, ostatnie ukończone działanie, lista spraw otwartych i oczekiwania. Nie wyliczamy stopnia realizacji marzenia z liczby zadań.
+Oś czasu pokazuje najpierw najnowsze komentarze i zdarzenia. Zapis edycji zachowuje wcześniejszą treść celu. Usuniętych komentarzy nie przechowujemy w historii. Identyczny zapis ani ruch na liście nie tworzą zdarzenia. W 0.7 planujemy dodać do analizy informacje o projektach i oczekiwaniach.
+
+### Zadania na karcie celu
+
+„Dodaj zadanie” otwiera formularz z wybranym celem. „Przypnij istniejące” pozwala wybrać zadanie z listy, także przypisane do innego celu. Obie listy pokazują te same dane. W edycji zadania wybierz „Bez celu”, aby je odpiąć. Przywrócenie celu z kosza zachowuje późniejsze przypisania.
+
+Licznik na karcie pokazuje liczbę wykonanych zadań. Stan celu zmieniasz samodzielnie. [Przykład w przewodniku](przewodnik.md#jak-połączyć-zadania-z-celem).
 
 ## 3. Przeczytaj listę
 

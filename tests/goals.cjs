@@ -180,7 +180,7 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
   const download = p.waitForEvent('download')
   await p.click('#kopia [data-export]')
   const copy = JSON.parse(fs.readFileSync(await (await download).path(),'utf8'))
-  assert.equal(copy.schema,3)
+  assert.equal(copy.schema,4)
   assert.equal(copy.goals.length,5)
   assert.equal(copy.goals.find(g=>g.title===c).achievements.length,1)
   assert.equal(copy.goals.find(g=>g.title===a).description,'Szlak na wrzesień')
@@ -198,7 +198,7 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
     await p.waitForFunction(()=>document.querySelector('#result').textContent.includes('bez zmian'))
   }
 
-  for (const version of [1,2]) {
+  for (const version of [1,2,3]) {
     const other = await context.browser().newContext()
     try {
       const restored = await other.newPage()
@@ -208,23 +208,28 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
         const req=indexedDB.open('cele',version)
         req.onupgradeneeded=()=>{
           req.result.createObjectStore('preferences')
-          if (version===2) req.result.createObjectStore('lists').put({goals,order},'goals')
+          if (version>=2) req.result.createObjectStore('lists').put(version===3 ? {goals,order,sessions:[]} : {goals,order},'goals')
         }
         req.onsuccess=()=>{
           const tx=req.result.transaction('preferences','readwrite')
-          tx.objectStore('preferences').put({settings:{theme:'oled',size:'large'},revision:7,lastExport:null},'current')
+          const settings={theme:'oled',size:'large'}
+          if (version===3) settings.counter=false
+          tx.objectStore('preferences').put({settings,revision:7,lastExport:null},'current')
           tx.oncomplete=()=>{req.result.close();resolve()}
           tx.onabort=reject
         }
-      }),{version,goals:copy.goals.map(({comments,history,...rest})=>rest),order:copy.order})
+      }),{version,goals:version===3 ? copy.goals : copy.goals.map(({comments,history,...rest})=>rest),order:copy.order})
       await restored.goto(url+'#kopia')
       await restored.waitForSelector('html[data-theme=oled][data-size=large]')
-      if (version===2) {
+      assert.equal(await restored.isChecked('#counter'),version!==3)
+      if (version>=2) {
         await restored.goto(url+'#marzenia')
         assert.deepEqual(await titles(restored),[a,c,'Założyć ogród na balkonie'])
         await restored.locator('.title-button').nth(1).click()
         await restored.click('[data-panel=history]')
-        assert.match(await restored.textContent('#journal-content'),/Osiągnięto cel/)
+        const history = await restored.textContent('#journal-content')
+        if (version===2) assert.match(history,/Osiągnięto cel/)
+        else assert.match(history,/Odłożone → Na liście.*Osiągnięte → Odłożone.*Na liście → Osiągnięte/)
         await restored.click('#close-card')
         await restored.goto(url+'#kopia')
       }
@@ -242,5 +247,5 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
   await navigate('ustawienia')
   await p.check('[value=sage]')
   await theme('sage')
-  console.log('Migracja z 0.1 i 0.2, kopie ustawień i wpisów i odtworzenie w drugim profilu OK')
+  console.log('Migracja z baz 1–3, kopie ustawień i wpisów oraz odtworzenie w drugim profilu OK')
 }
