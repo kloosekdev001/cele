@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 0.9.0 – Próba na fikcyjnych danych i odbiór techniczny
+
+- W menu „O aplikacji” można otworzyć osobną kartę z fikcyjnymi celami i zadaniami. Zmiany pozostają w pamięci karty do odświeżenia. Po przygotowaniu Cele do pracy offline ćwiczenie działa również bez sieci.
+- „Wróć” z ekranów pomocniczych przywraca poprzedni widok listy. W ustawieniach widać datę ostatniej kopii utworzonej w danym profilu.
+- Po wykonaniu ostatniego kroku na liście zadań można od razu otworzyć projekt. Projekt i cel pozostają otwarte do decyzji użytkownika.
+- Baza i kopia JSON zachowują schemat 7. Dodaliśmy [raport dla 27 wymagań](docs/odbior-0.9.md), test pełnej kopii w drugim profilu i [scenariusz próby z pięcioma osobami](docs/proba-0.9.md).
+
 ## 0.8.0 – Długie listy, klawiatura i odzyskiwanie pracy
 
 - Cele, zadania, projekty, wyniki wyszukiwania i grupy przeglądu tygodnia pokazują do 50 wpisów na stronie. Aplikacja tworzy treść zwiniętej grupy po jej otwarciu, a pełną listę do czytania po wejściu w tryb czytania.

@@ -32,9 +32,15 @@ Moduł `pages.js` dzieli przefiltrowane i posortowane wpisy na strony po 50. Zac
 
 Numery stron i zapytania pozostają w pamięci widoku. Baza nadal przechowuje całą kolekcję w jednym rekordzie. Podział na strony ogranicza liczbę elementów interfejsu. Odczyt, walidacja i zapis nadal zależą od rozmiaru danych.
 
-## Zapis w wersji 0.8.0
+## Tryb próbny w wersji 0.9
 
-Wersja 0.8 korzysta ze schematu 7 wprowadzonego w 0.7. Po błędzie pierwszego odczytu można ponowić otwarcie i walidację bazy. Zapis pozostaje zablokowany do udanego odczytu. Błąd limitu pamięci ma osobny komunikat. Szkic pozostaje w otwartym formularzu do ponowienia lub anulowania. Odświeżenie aplikacji może usunąć niezapisany tekst.
+Strona `proba.html` ładuje interfejs z `index.html`. Gdy w pamięci podręcznej jest starsza wersja bez obsługi ćwiczenia, pokazuje komunikat o aktualizacji i przerywa start. Moduł `proba.js` dołącza instrukcję przed uruchomieniem aplikacji. Obecność panelu próby wyznacza wybór magazynu w `app.js`. Zmiana fragmentu adresu nie przełącza magazynu.
+
+Moduł `trial-store.js` udostępnia ten sam odczyt i zapis z kontrolą rewizji i walidacją co zwykły magazyn. Trzyma fikcyjne dane tylko w pamięci dokumentu. Nie otwiera IndexedDB, nie importuje ani nie eksportuje plików. Próba nie rejestruje własnego service workera i nie zbiera odpowiedzi. Zwykła aplikacja buforuje pliki próby w ramach własnej instalacji offline. Oddzielenie widoków nie zmienia granicy prywatności wspólnej domeny.
+
+## Zapis w wersji 0.9.0
+
+Wersje 0.8 i 0.9 korzystają ze schematu 7 wprowadzonego w 0.7. Po błędzie pierwszego odczytu można ponowić otwarcie i walidację bazy. Zapis pozostaje zablokowany do udanego odczytu. Błąd limitu pamięci ma osobny komunikat. Szkic pozostaje w otwartym formularzu do ponowienia lub anulowania. Odświeżenie aplikacji może usunąć niezapisany tekst.
 
 Po nieoczekiwanym zamknięciu połączenia następna operacja otwiera bazę ponownie. Nie powtarzamy automatycznie zapisów. Zmiana wersji bazy w innej karcie blokuje zapis do czasu odświeżenia. Po powrocie z tła odczytujemy aktualną rewizję i odświeżamy widok, jeśli nie trwa zapis, przeciąganie ani edycja. Zmiana w innej karcie podczas edycji nadal wywołuje kontrolę konfliktu.
 

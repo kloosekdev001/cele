@@ -1,10 +1,12 @@
 import { icon } from './icon.js'
 import { setupGoals } from './goals.js'
-import { themes, sizes, snapshot, openDatabase, readBackup, exportText } from './store.js'
+import { themes, sizes, readBackup, exportText } from './store.js'
 import { setupSharing } from './share.js'
 import { setupPwa } from './pwa.js'
 
 const el = id => document.getElementById(id)
+const trial = !!el('trial')
+const {openDatabase,snapshot} = await import(trial ? './trial-store.js' : './store.js')
 let dateTimer
 function showDate() {
   clearTimeout(dateTimer)
@@ -36,11 +38,15 @@ for (const panel of [menu, el('invitation')]) {
 }
 
 const pages = Array.from(document.querySelectorAll('main section'))
-let current, searchFrom
+let current
+const auxiliary = new Set(['szukaj','ustawienia','kopia','instalacja','samouczek','informacje'])
+const trail = []
 el('skip-content').onclick = () => current.querySelector('h1').focus()
 const positions = new Map()
 function renderRoute() {
-  const page = pages.find(node => '#' + node.id === location.hash) || el('start')
+  const destination = pages.find(node => '#' + node.id === location.hash)
+  const blocked = trial && ['kopia','instalacja'].includes(destination?.id)
+  const page = blocked || !destination ? el('start') : destination
   const from = current?.id
   if (current) positions.set(current, window.scrollY)
   if (el('editor').open || el('comment').open || el('task-editor').open) {
@@ -60,17 +66,23 @@ function renderRoute() {
     if (link.hash === '#' + page.id) link.setAttribute('aria-current', 'page')
     else link.removeAttribute('aria-current')
   }
-  if (page.id==='szukaj' && from!=='szukaj') searchFrom = from || 'start'
+  // Powrót przez ekrany pomocnicze zachowuje moduł i pozycję przewijania.
+  const previous = trail.indexOf(page.id)
+  if (previous>=0) trail.splice(previous)
+  else if (!auxiliary.has(page.id)) trail.length = 0
+  else if (from && from!==page.id) trail.push(from)
+  if (trial && current) el('trial').querySelector('details').open = false
   el('back').hidden = page.id === 'start'
-  el('back').href = page.id === 'szukaj' ? '#'+searchFrom : page.id === 'czytanie' ? '#marzenia' :
+  el('back').href = trail.length ? '#'+trail.at(-1) : page.id === 'czytanie' ? '#marzenia' :
     ['projekty','przeglad'].includes(page.id) ? '#zadania' : '#start'
   const title = page.querySelector('h1')
   document.title = page.id === 'start' ? 'Cele' : title.textContent + ' – Cele'
   if (current) title.focus({preventScroll:true})
-  const resume = (from==='szukaj' && page.id===searchFrom) || page.id === 'start' || (page.id==='zadania' && ['projekty','przeglad'].includes(from)) || (page.id === 'marzenia' && current?.id === 'czytanie')
-  window.scrollTo(0, resume ? positions.get(page) || 0 : 0)
+  if (trial) document.title = 'Próba · '+document.title
+  const resume = previous>=0 || page.id === 'start' || (page.id==='zadania' && ['projekty','przeglad'].includes(from)) || (page.id === 'marzenia' && current?.id === 'czytanie')
   current = page
   if (page.id === 'czytanie') goals.reading.enter()
+  window.scrollTo(0, resume ? positions.get(page) || 0 : 0)
 }
 history.scrollRestoration = 'manual'
 window.addEventListener('hashchange', renderRoute)
@@ -220,7 +232,8 @@ function paint() {
   }
   el('last').textContent = state.lastExport
     ? 'Ostatnio utworzona kopia — ' + new Date(state.lastExport).toLocaleString('pl-PL')
-    : 'Na tym urządzeniu nie utworzono jeszcze kopii.'
+    : 'W tym profilu nie utworzono jeszcze kopii.'
+  el('settings-last').textContent = el('last').textContent
 }
 // Po uśpieniu telefonu przeglądarka może zamknąć połączenie z IndexedDB.
 // Otwieramy je raz dla wszystkich oczekujących operacji. Rewizja pozostaje
@@ -286,6 +299,7 @@ el('ustawienia').onchange = event => {
 }
 for (const button of document.querySelectorAll('[data-export]')) {
   button.onclick = async () => {
+    if (trial) return
     // Nie eksportuj nieaktualnej listy po edycji w drugiej karcie.
     await queue
     let current
@@ -315,6 +329,7 @@ for (const button of document.querySelectorAll('[data-export]')) {
 }
 el('choose').onclick = () => el('file').click()
 el('file').onchange = async event => {
+  if (trial) return
   const file = event.target.files[0]
   event.target.value = ''
   if (!file) return
@@ -344,6 +359,7 @@ el('file').onchange = async event => {
 }
 el('cancel').onclick = () => dialog.close()
 el('restore').onclick = async () => {
+  if (trial) return
   dialog.close()
   const copy = pending
   if (await save(() => copy.goals ? copy : {settings:{...state.settings, ...copy.settings}})) {
@@ -359,7 +375,7 @@ el('restore').onclick = async () => {
 }
 
 const goals = setupGoals(() => state, save)
-setupSharing()
+if (!trial) setupSharing()
 renderRoute()
 showDate()
 async function resume() {
@@ -383,7 +399,7 @@ async function resume() {
 }
 document.addEventListener('visibilitychange', resume)
 window.addEventListener('pageshow', event => { if (event.persisted) resume() })
-setupPwa(goals.dirty)
+if (!trial) setupPwa(goals.dirty)
 lock(true)
 async function loadData() {
   const retry = el('retry-storage')

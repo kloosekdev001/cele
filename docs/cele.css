@@ -631,3 +631,11 @@ input::placeholder, textarea::placeholder, #query::placeholder { color:var(--mut
 @media (prefers-reduced-motion:reduce) {
   *, *::before, *::after { transition:none !important; scroll-behavior:auto !important }
 }
+/* Próba z przykładowymi danymi i informacja o kopii */
+#trial { margin-bottom:18px; padding:4px 16px 14px; background:var(--mint); border-radius:16px; color:var(--green) }
+#trial summary { padding-block:11px 6px; min-height:44px; font-size:1rem }
+#trial ol { color:var(--ink); margin:4px 0 14px; padding-left:1.45em }
+#trial li + li { margin-top:10px }
+#trial p { color:var(--ink); font-size:.9rem }
+#settings-backup { border-top:1px solid var(--line); padding-top:18px }
+#settings-last { margin:8px 0 14px }

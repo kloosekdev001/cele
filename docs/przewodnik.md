@@ -8,7 +8,17 @@ Cele pomagają wracać do planów, które łatwo odłożyć na później. Możes
 
 Wybierz **Dalej**, aby zobaczyć kolejny krok, lub **Wstecz**, aby wrócić do poprzedniego. W piątym kroku wybierz **Zakończ samouczek**. Na ekranie podsumowania możesz otworzyć własną listę lub powtórzyć samouczek. Nazwy takie jak „Dodaj do mojej listy” w treści instrukcji wskazują przyciski, których użyjesz na własnej liście.
 
+## Jak wypróbować Cele na fikcyjnych danych?
+
+Wybierz **Menu → O aplikacji → Wypróbuj na fikcyjnych danych** lub [otwórz tryb próbny](https://kloosekdev001.github.io/cele/proba.html). Rozwiń **Tryb próbny · zobacz ćwiczenie**. W tej karcie możesz używać formularzy, zmieniać kolejność i łączyć zadania z celami. Odświeżenie strony przywraca dwa przykładowe cele i cztery sprawy. Po ćwiczeniu zamknij kartę.
+
+![Polecenia i przykładowa lista w trybie próbnym](poradnik/proba.png)
+
+Tryb próbny działa w pamięci karty. Nie otwiera Twojej bazy. Pobieranie i odtwarzanie kopii, udostępnianie i instalacja są dostępne w zwykłej aplikacji. Jeśli chcesz poćwiczyć offline, najpierw otwórz Cele w tej samej przeglądarce i poczekaj na „Gotowa do pracy offline”.
+
 ## Jak poruszać się po aplikacji?
+
+Gdy otworzysz ustawienia z listy zadań, a następnie kopie, wybierz **Wróć** dwa razy. Zobaczysz poprzednią listę z ustawionymi filtrami.
 
 Na górnym pasku siatka otwiera **Moją przestrzeń**, tarcza prowadzi do **Marzeń i celów**, a lista z zaznaczeniami do modułu **Moje zadania**. Podświetlenie wskazuje bieżący ekran. Plus dodaje sprawę do skrzynki z dowolnego ekranu. Trzy kreski po prawej otwierają menu. Stuknij jedną z pięciu miniaturek, żeby wybrać stały motyw. Rozmiar tekstu zmienisz w **Wygląd i ustawienia**.
 
@@ -132,6 +142,8 @@ Rozwiń pole wyboru listy pod skrótami **Skrzynka**, **Dzisiaj**, **Następne**
 Stuknij kwadrat, aby zakończyć zadanie. Odznacz go w **Wykonanych**, aby przywrócić zadanie na poprzednią listę z jego datami i celem. Żeby zrezygnować z zadania, otwórz je i zmień **Stan** na **Anulowane**. Możesz je wznowić z listy **Anulowane**. Wpisy w koszu można przywrócić lub usunąć trwale po potwierdzeniu.
 
 ## Jak prowadzić projekt?
+
+Po zaznaczeniu ostatniego kroku na liście zadań możesz wybrać **Otwórz projekt**. Jeśli wynik jest osiągnięty, zamknij projekt. W przeciwnym razie dopisz działanie lub oczekiwanie. Osiągnięcie celu potwierdzasz osobno.
 
 Cel „Przejść z plecakiem przez Bieszczady” może wymagać kilku przygotowań. Jednym z nich jest projekt „Mam gotowy plan wyprawy”.
 
@@ -258,7 +270,9 @@ Wpisy zostają w profilu przeglądarki. Aplikacja nie wysyła ich na serwer. Dos
 3. Na nowym urządzeniu wybierz **Kopia zapasowa → Wybierz plik JSON**. Przeczytaj podsumowanie przed potwierdzeniem. **Przywrócenie pełnej kopii zastępuje dotychczasowe dane na urządzeniu docelowym.**
 4. Sprawdź kolejność, komentarze i przypisania zadań, zanim usuniesz dane ze starego urządzenia.
 
-Kopię z wersji 0.7 lub 0.8 otworzysz w Cele 0.7.0 lub nowszej wersji. Zawiera ona także kosz projektów i powiązania potrzebne do przywracania. Cele 0.8 przyjmują kopie z 0.6 i 0.7. Przywrócenie pełnej kopii sprzed 0.6 usunie obecne projekty i historię przeglądów tygodnia. Najpierw pobierz aktualną kopię. Przy aktualizacji z 0.4.5 otwarte zadania trafią do **Następnych**, a ukończone znajdziesz w **Wykonanych**. **Przywrócenie pełnej kopii z wersji 0.2–0.4.4 usuwa obecne zadania**, ponieważ w tych plikach ich nie było. Przed przywróceniem pobierz aktualną kopię.
+W **Wygląd i ustawienia** znajdziesz datę ostatniego utworzenia pliku w tym profilu. Sprawdź też, czy masz plik w bezpiecznym miejscu. Import na innym urządzeniu nie przenosi tej daty.
+
+Kopię z wersji 0.7, 0.8 lub 0.9 otworzysz w Cele 0.7.0 lub nowszej wersji. Zawiera ona także kosz projektów i powiązania potrzebne do przywracania. Cele 0.9 przyjmują także kopie z 0.6. Przywrócenie pełnej kopii sprzed 0.6 usunie obecne projekty i historię przeglądów tygodnia. Najpierw pobierz aktualną kopię. Przy aktualizacji z 0.4.5 otwarte zadania trafią do **Następnych**, a ukończone znajdziesz w **Wykonanych**. **Przywrócenie pełnej kopii z wersji 0.2–0.4.4 usuwa obecne zadania**, ponieważ w tych plikach ich nie było. Przed przywróceniem pobierz aktualną kopię.
 
 **Jak zainstalować i aktualizować aplikację? Czy działa offline?**
 

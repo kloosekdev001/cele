@@ -320,6 +320,16 @@ export function setupTasks(getState, save, openCard, feedback) {
       const ok = await save(() => next ? {tasks:updated} :
         {tasks:updated,recovery:forget(getState(),'task',previous.id)})
       if (error !== el('error')) error.textContent = ok ? '' : el('error').textContent
+      if (ok && previous && isOpen(previous) && next?.completed && next.projectId &&
+          !el('card').open && !el('project-card').open) {
+        const project = projects.find(next.projectId)
+        if (project && projects.status(project)==='Brak kroku') {
+          feedback('Ostatni krok wykonany. Możesz zamknąć projekt lub dodać kolejny krok.',()=>{
+            el('feedback').hidden = true
+            projects.open(project.id)
+          },'Otwórz projekt')
+        }
+      }
       return ok
     } finally { busy = false }
   }

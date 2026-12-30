@@ -272,6 +272,14 @@ export function openDatabase(onUpgrade, onDisconnect) {
   })
 }
 
+export function validateState(state) {
+  validateSettings(state.settings)
+  validateList(state)
+  validateSessions(state.sessions)
+  validateTasks(state.tasks, state.goals)
+  validateProjects(state)
+}
+
 // Numer rewizji, ustawienia oraz wpisy z kolejnością zmieniają się w jednej transakcji.
 export function snapshot(db, patch, revision) {
   return new Promise((resolve, reject) => {
@@ -289,11 +297,7 @@ export function snapshot(db, patch, revision) {
           if (state.revision !== revision) throw new Error('conflict')
           state = {...state, ...patch, revision:revision + 1}
         }
-        validateSettings(state.settings)
-        validateList(state)
-        validateSessions(state.sessions)
-        validateTasks(state.tasks, state.goals)
-        validateProjects(state)
+        validateState(state)
         if (!patch) return
         const {goals, order, sessions, tasks, projects, weekly, recovery, ...metadata} = state
         prefs.put(metadata, 'current')
