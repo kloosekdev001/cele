@@ -33,11 +33,37 @@ W edytorze zadania pole **Notatka (opcjonalnie)** służy do dopisania szczegó�
 ### Jak szybko zapisać myśl?
 
 1. Na ekranie głównym stuknij **+** przy **Notatkach**. Plus na górnym pasku nadal prowadzi do skrzynki zadań.
-2. Wpisz lub podyktuj tekst. W polu **Powiązanie** zostaw **Bez powiązania** albo wybierz **Cel** lub **Zadanie** i wskaż pozycję z listy.
-3. Stuknij **Zapisz notatkę**. Jeśli zaczniesz od przycisku **Dodaj notatkę** na karcie celu lub w edycji istniejącego zadania, aplikacja sama wybierze powiązanie.
+2. Wpisz lub podyktuj tekst. W polu **Powiązanie** zostaw **Bez powiązania** albo wybierz **Cel**, **Zadanie** lub **Lista zakupów** i wskaż pozycję z listy.
+3. Stuknij **Zapisz notatkę**. Jeśli zaczniesz od przycisku **Dodaj notatkę** na karcie celu, w edycji istniejącego zadania lub pod produktami na zapisanej liście, aplikacja sama wybierze powiązanie.
 4. W [Notatkach](https://kloosekdev001.github.io/cele/#notatki) wyszukaj fragment tekstu. Otwórz wpis, aby go poprawić, przypiąć w innym miejscu lub wybrać **Bez powiązania**.
 
 Notatka zachowuje powiązanie z wpisem przeniesionym do kosza. Po trwałym usunięciu wpisu lub zamianie sprawy ze skrzynki w projekt notatka pozostanie osobno. Samodzielne usunięcie notatki wymaga potwierdzenia i jest trwałe.
+
+### Jak zamienić notatkę w zadania lub zakupy?
+
+W [Notatkach](https://kloosekdev001.github.io/cele/#notatki) otwórz zapisany tekst. Popraw go lub uzupełnij. W polu **Co chcesz zrobić?** wybierz działanie.
+
+| Działanie | Co powstanie |
+| --- | --- |
+| **Zapisz jako notatkę** | Zostaje tekst. W polu **Powiązanie** możesz przypiąć go do istniejącego wpisu. |
+| **Utwórz jedno zadanie** | Cały tekst, także wielowierszowy, staje się treścią jednego zadania. |
+| **Podziel na zadania** | Z każdego niepustego wiersza powstaje osobne zadanie. Wybierz **Następne** lub **Skrzynka** i opcjonalnie cel. |
+| **Utwórz listę zakupów** | Każdy niepusty wiersz to produkt. Możesz nadać liście nazwę, wybrać **Na teraz** albo **Na później** i wskazać cel lub zadanie. |
+| **Dopisz do listy zakupów** | Wskaż istniejącą listę. Nowe produkty pojawią się na końcu. Kupione pozostaną zaznaczone. |
+
+Przykładowo, po podyktowaniu „ziemia, doniczki” wstaw podział wiersza zamiast przecinka. Wybierz **Utwórz listę zakupów**, wpisz nazwę „Balkon” i sprawdź, czy licznik pokazuje dwa produkty. Stuknij **Utwórz listę**. W potwierdzeniu możesz wybrać **Otwórz listę**.
+
+**Zachowaj notatkę** jest domyślnie zaznaczone. Notatka zachowuje dotychczasowe powiązanie. Jeśli go nie miała, zostanie przypięta do jednego utworzonego zadania lub listy zakupów, a przy kilku zadaniach pozostanie osobno. Po zapisaniu możesz niezależnie edytować notatkę i wynik. Kolejne użycie polecenia tworzy kolejne pozycje.
+
+Jeśli wystarczy Ci wynik, odznacz **Zachowaj notatkę**. Aplikacja usunie oryginał dopiero przy udanym zapisie. W razie błędu popraw wpis lub rozwiąż problem wskazany w komunikacie i ponów zapis bez zamykania okna.
+
+### Jak połączyć zakupy z planem?
+
+1. Otwórz listę „Balkon” i rozwiń wiersz z nazwą i terminem. W polu **Powiązanie** wskaż cel lub zadanie. Możesz też wybrać **Utwórz nowe zadanie** i wpisać „Odwiedzić sklep ogrodniczy”. Zapis listy utworzy zadanie w **Następnych**.
+2. Stuknij **Gotowe**. Listę otworzysz również z edycji powiązanego zadania lub karty celu. Przy celu widać też listy przypięte przez jego zadania. Przyciskiem **Dodaj listę zakupów** utworzysz kolejną listę.
+3. Aby zapisać godziny otwarcia sklepu, stuknij **Dodaj notatkę** pod produktami. Aby dołączyć istniejącą notatkę, otwórz ją, wybierz **Powiązanie → Lista zakupów → Balkon** i zapisz.
+
+Każda notatka i lista ma najwyżej jedno bezpośrednie powiązanie. Możesz je zmienić lub wybrać **Bez powiązania**. Usunięcie listy pozostawia przypięte notatki. Trwałe usunięcie zadania lub celu pozostawia listy i stan zakupów.
 
 ### Jak przygotować zakupy?
 
@@ -360,7 +386,7 @@ Wpisy zostają w profilu przeglądarki. Aplikacja nie wysyła ich na serwer. Dos
 
 W **Wygląd i ustawienia** znajdziesz datę ostatniego utworzenia pliku w tym profilu. Sprawdź też, czy masz plik w bezpiecznym miejscu. Import na innym urządzeniu nie przenosi tej daty.
 
-Kopia z wersji 0.10 wymaga Cele 0.10.0 lub nowszej wersji. **Przywrócenie pełnej kopii sprzed 0.10 usuwa z aplikacji bieżące notatki i listy zakupów.** Zanim potwierdzisz, pobierz aktualną kopię.
+Kopię z wersji 0.11 odtworzysz w Cele 0.11.0 lub nowszych. Kopia z wersji 0.10 wymaga Cele 0.10.0 lub nowszej wersji. **Przywrócenie pełnej kopii sprzed 0.10 usuwa z aplikacji bieżące notatki i listy zakupów.** Zanim potwierdzisz, pobierz aktualną kopię.
 
 Kopię z wersji 0.7, 0.8 lub 0.9 otworzysz w Cele 0.7.0 lub nowszej wersji. Zawiera ona także kosz projektów i powiązania potrzebne do przywracania. Cele 0.9 przyjmują także kopie z 0.6. Przywrócenie pełnej kopii sprzed 0.6 usunie obecne projekty i historię przeglądów tygodnia. Najpierw pobierz aktualną kopię. Przy aktualizacji z 0.4.5 otwarte zadania trafią do **Następnych**, a ukończone znajdziesz w **Wykonanych**. **Przywrócenie pełnej kopii z wersji 0.2–0.4.4 usuwa obecne zadania**, ponieważ w tych plikach ich nie było. Przed przywróceniem pobierz aktualną kopię.
 

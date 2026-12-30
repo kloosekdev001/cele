@@ -8,7 +8,7 @@ import { setupWeekly } from './weekly.js'
 import { arrange, details, heading, isAction, isOpen, lists, localDay, todayGroup, visibleIn } from './planner.js'
 import { setupTaskForm } from './task-form.js'
 import { icon } from './icon.js'
-import { statuses, detachNotes } from './store.js'
+import { statuses, detachNotebook } from './store.js'
 
 const el = id => document.getElementById(id)
 const node = (tag, text, style) => {
@@ -327,7 +327,7 @@ export function setupTasks(getState, save, openCard, notebook) {
     busy = true
     try {
       const ok = await save(() => next ? {tasks:updated} :
-        {tasks:updated,notes:detachNotes(getState().notes,'taskId',previous.id),recovery:forget(getState(),'task',previous.id)})
+        {tasks:updated,...detachNotebook(getState(),'taskId',previous.id),recovery:forget(getState(),'task',previous.id)})
       if (error !== el('error')) error.textContent = ok ? '' : el('error').textContent
       if (ok && previous && isOpen(previous) && next?.completed && next.projectId &&
           !el('card').open && !el('project-card').open) {

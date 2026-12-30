@@ -171,7 +171,7 @@ module.exports = async function links(url, serverOnline) {
     const downloaded = p.waitForEvent('download')
     await tap('#kopia [data-export]')
     const copy = JSON.parse(fs.readFileSync(await (await downloaded).path(),'utf8'))
-    assert.equal(copy.schema,8)
+    assert.equal(copy.schema,9)
     assert.deepEqual(copy.recovery,removed.recovery)
     const other=await page()
     await other.goto(url+'#kopia')

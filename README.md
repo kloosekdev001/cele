@@ -14,10 +14,12 @@ Pomysł na prywatną listę marzeń i regularne czytanie pochodzi z „It Works!
 
 W menu wybierz **Samouczek i pomoc**. U góry możesz od razu wybrać **Cele i zadania** lub **Notatki i zakupy**. Każdy temat ma pięć kroków i działa offline po pobraniu aplikacji. Przyciski **Dalej** i **Wstecz** prowadzą między krokami. W ostatnim kroku wybierz **Zakończ samouczek**.
 
-## Nowości w wersji próbnej 0.10.2
+## Nowości w wersji próbnej 0.11.0
+
+- W [Notatkach](https://kloosekdev001.github.io/cele/#notatki) otwórz zapisany wpis, uzupełnij go i wybierz **Co chcesz zrobić?** Możesz [utworzyć jedno zadanie, podzielić tekst na kilka zadań albo zamienić go w zakupy](docs/przewodnik.md#jak-zamienić-notatkę-w-zadania-lub-zakupy). Domyślnie zachowasz też notatkę.
+- Notatkę przypniesz do celu, zadania lub listy zakupów. Listę możesz połączyć z celem lub zadaniem. Z poziomu zakupów możesz też utworzyć nowe zadanie.
 
 - W [samouczku](https://kloosekdev001.github.io/cele/#samouczek) wybierz **Notatki i zakupy**. Na przykładzie ogrodu na balkonie poznasz różnice między notatką, zadaniem i komentarzem, przećwiczysz odhaczanie produktów i dowiesz się, jak dyktować tekst. Na końcu możesz [otworzyć ćwiczenie na fikcyjnych danych](https://kloosekdev001.github.io/cele/proba.html?practice=notes&lang=pl).
-- W [Notatkach](https://kloosekdev001.github.io/cele/#notatki) zapisz pomysł lub informację, do której chcesz wrócić. Notatkę możesz zostawić osobno albo przypiąć do celu lub zadania.
 - W [Zakupach](https://kloosekdev001.github.io/cele/#zakupy) utwórz listę na najbliższe zakupy lub odłóż większy wydatek na później. Odhaczaj produkty w sklepie. Jeśli chcesz zaplanować dzień zakupów, dodaj zadanie w kalendarzu.
 - Do dyktowania na telefonie użyj mikrofonu klawiatury. Na urządzeniach z obsługą lokalnego rozpoznawania mowy i odpowiednim pakietem językowym działa też przycisk **Dyktuj**.
 
@@ -134,11 +136,13 @@ Jeden cel może mieć wiele zadań. W edycji zadania możesz zmienić cel lub wy
 
 ## Testy
 
-Uruchom `node tests/cele.cjs` z katalogu głównego w środowisku z Node.js, pakietem `playwright` oraz Chromium. Domyślna ścieżka to `/usr/bin/chromium`. Można ją zmienić zmienną `CHROMIUM`. Test korzysta z tymczasowego profilu i lokalnego serwera pod ścieżką `/cele/`. Obejmuje kryteria instalowalności w Chromium, migrację z wersji bazy 1–7, import kopii, awarie, edycję, wyszukiwanie, kosz, komentarze, historię, analizę i przegląd przez północ w strefie Europe/Warsaw. Sprawdza też przeciąganie symulowanym dotykiem i myszą, obsługę klawiaturą, odłączenie sieci i aktualizacje. Faktyczna instalacja i uruchomienie z ikony wymagają oddzielnej próby na urządzeniach.
+Uruchom `node tests/cele.cjs` z katalogu głównego w środowisku z Node.js, pakietem `playwright` oraz Chromium. Domyślna ścieżka to `/usr/bin/chromium`. Można ją zmienić zmienną `CHROMIUM`. Test korzysta z tymczasowego profilu i lokalnego serwera pod ścieżką `/cele/`. Obejmuje kryteria instalowalności w Chromium, migrację z wersji bazy 1–8, import kopii, awarie, edycję, wyszukiwanie, kosz, komentarze, historię, analizę i przegląd przez północ w strefie Europe/Warsaw. Sprawdza też przeciąganie symulowanym dotykiem i myszą, obsługę klawiaturą, odłączenie sieci i aktualizacje. Faktyczna instalacja i uruchomienie z ikony wymagają oddzielnej próby na urządzeniach.
 
-Do pełnego odbioru technicznego użyj `node tests/p0.cjs`. Potrzebny jest także WebKit z Playwright (`npx playwright install webkit`). Skrypt sprawdza listę wymagań w raporcie i uruchamia 31 zestawów testów. Próby na prawdziwych telefonach oraz badanie z uczestnikami prowadzi się osobno.
+Do pełnego odbioru technicznego użyj `node tests/p0.cjs`. Potrzebny jest także WebKit z Playwright (`npx playwright install webkit`). Skrypt sprawdza listę wymagań w raporcie i uruchamia 33 zestawy testów. Próby na prawdziwych telefonach oraz badanie z uczestnikami prowadzi się osobno.
 
 Układ ekranów sprawdzisz przez `node tests/cele.cjs --layout` oraz `node tests/cele.cjs --layout --webkit`. Test przechodzi przez 14 sekcji i okna dialogowe w obu językach. Sprawdza wymiary, nakładanie się kontrolek i dostęp do przycisków po przewinięciu okna. Używa długich nazw, szerokości od 320 do 1280 px i tekstu do 200%.
+
+Uruchom `node tests/cele.cjs --organize` w Chromium lub dodaj `--webkit`. Test obejmuje zamianę notatki w zadania i zakupy, powiązania w obu kierunkach, awarie zapisu, zachowanie odhaczonych produktów, migrację i odtworzenie kopii.
 
 Uruchom `node tests/cele.cjs --notebook` w Chromium lub dodaj `--webkit`. Test obejmuje notatki, powiązania, zakupy, tryb offline, ochronę szkicu, awarie zapisu, odtworzenie i odrzucanie kopii oraz symulację rozpoznawania mowy. Do sprawdzenia mikrofonu i klawiatury potrzebny jest prawdziwy telefon.
 
@@ -174,7 +178,7 @@ Aplikacja działa bez konta. Cele, zadania i ustawienia pozostają w profilu prz
 
 Pobieraj kopię z menu **Kopia zapasowa**, szczególnie przed czyszczeniem danych lub zmianą urządzenia. Plik JSON zawiera również notatki, listy zakupów, zadania i ich powiązania, kosz, komentarze, historię celu i daty przeglądów. Nie jest szyfrowany. Usunięcie komentarza nie zmienia wcześniej pobranych kopii.
 
-Plik z wersji 0.10 wymaga Cele 0.10.0 lub nowszej wersji. **Przywrócenie pełnej kopii sprzed 0.10 usuwa obecne notatki i listy zakupów.** Przed zastąpieniem danych pobierz aktualną kopię.
+Plik z wersji 0.11 wymaga Cele 0.11.0 lub nowszej wersji. Plik z wersji 0.10 wymaga Cele 0.10.0 lub nowszej wersji. **Przywrócenie pełnej kopii sprzed 0.10 usuwa obecne notatki i listy zakupów.** Przed zastąpieniem danych pobierz aktualną kopię.
 
 Wersje 0.7, 0.8 i 0.9 używają tego samego formatu kopii. Takie kopie wymagają co najmniej wersji 0.7.0. Aplikacja przyjmuje też kopie z 0.6. **Przywrócenie pełnej kopii sprzed 0.6 usuwa bieżące projekty i przeglądy tygodnia.** Sama aktualizacja zachowuje wcześniejsze zadania, ich daty i cele. Możesz przywrócić kopię z 0.4.5, ale nie zawiera ona późniejszych spraw ani przypisanych im dat. Przywrócenie pełnej kopii zastępuje wszystkie wpisy i ustawienia. **Kopie z wersji 0.2–0.4.4 nie zawierają zadań. Przywrócenie takiego pliku usuwa obecne zadania i ich powiązania.** **Kopia z 0.2 nie zawiera komentarzy, historii zmian ani sesji**, więc jej przywrócenie usuwa te dane z aplikacji. Plik z 0.1 zmienia tylko motyw i rozmiar tekstu. Nigdy nie załączaj prywatnych wpisów ani kopii danych do publicznych zgłoszeń.
 

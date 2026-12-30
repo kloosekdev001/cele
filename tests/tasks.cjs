@@ -143,7 +143,7 @@ module.exports = async function tasks(url, serverOnline) {
     const download=p.waitForEvent('download')
     await tap('#kopia [data-export]')
     const copy=JSON.parse(fs.readFileSync(await (await download).path(),'utf8'))
-    assert.equal(copy.schema,8)
+    assert.equal(copy.schema,9)
     assert.equal(copy.tasks.length,2)
     assert(copy.tasks[0].completed && !copy.tasks[1].completed)
     assert(copy.tasks.every(t=>t.goalId===copy.order[0]))

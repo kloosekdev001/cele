@@ -686,6 +686,12 @@ input::placeholder, textarea::placeholder, #query::placeholder { color:var(--mut
 .linked-notes .project-row { padding:10px 12px; margin-top:8px; box-shadow:none }
 .linked-notes .project-row strong { font-weight:500; font-size:.94rem }
 .linked-notes .spread button { font-size:.875rem; padding:6px 10px }
+#note-form #keep-source { display:flex; gap:9px; padding:6px 9px; border-radius:12px }
+#note-form #keep-note { width:21px; height:21px; min-height:0; padding:0; margin:0 }
+.conversion-info { margin-top:10px; font-size:.88rem }
+#convert-count { color:var(--green); font-weight:620 }
+#convert-hint { margin-top:4px }
+#shopping-meta .conversion-info { padding:0 }
 #note-privacy, #shopping-privacy { font-size:.86rem; margin-block:10px }
 #note-error:empty, #shopping-error:empty, .dictation-status:empty, #shopping-items:empty { display:none }
 #delete-note, #delete-shopping, #notebook-erase { color:var(--danger) }
@@ -698,14 +704,14 @@ input::placeholder, textarea::placeholder, #query::placeholder { color:var(--mut
 #shopping-form .buttons, #note-error:not(:empty) { margin-top:12px }
 #shopping-editor .spread { gap:8px }
 #shopping-form { margin-top:10px }
-#shopping-meta summary { font-size:.94rem; padding:10px 0; color:var(--warm) }
+#shopping-meta summary { overflow-wrap:anywhere; font-size:.94rem; padding:10px 0; color:var(--warm) }
 #shopping-meta[open] { padding-bottom:6px; border-bottom:1px solid var(--line) }
 #shopping-meta label:first-of-type { margin-top:2px }
 #shopping-editor .buttons { margin-top:10px }
 #shopping-editor .shopping-progress { margin-top:14px }
 #shopping-items span { min-width:0 }
 @media (min-height:600px) {
-  #shopping-editor .spread { position:sticky; top:-1px; background:var(--surface); z-index:1; padding-block:4px }
+  #shopping-editor > .spread { position:sticky; top:-1px; background:var(--surface); z-index:1; padding-block:4px }
 }
 #shopping-heading { flex:1 1 9rem; font-size:1.12rem }
 #shopping-editor .primary { padding:8px 14px }

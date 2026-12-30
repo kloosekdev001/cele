@@ -1,7 +1,8 @@
 import { msg, locale } from './i18n.js'
 import { icon } from './icon.js'
 import { pages } from './pages.js'
-import { feedback } from './feedback.js'
+import { feedback, clearFeedback, activePanel } from './feedback.js'
+import { parent, goalOf, newTask, linesOf, products, organize } from './organize.js'
 
 const el = id => document.getElementById(id)
 const node = (tag,text)=>{
@@ -27,7 +28,7 @@ function row(entry,title,detail,open) {
   return button
 }
 
-export function setupNotebook(getState,save) {
+export function setupNotebook(getState,save,showTasks) {
   const note = el('note-editor')
   const shop = el('shopping-editor')
   const text = el('note-text')
@@ -41,23 +42,28 @@ export function setupNotebook(getState,save) {
   const notes = pages(el('notes'),'Notatki')
   const current = pages(el('current-lists'),'Na teraz')
   const later = pages(el('later-lists'),'Na później')
-  let previous, original, editing, busy = false
+  let noteEntry, listEntry, noteOriginal, listOriginal, editing, busy = false
   const panel = ()=>note.open ? note : shop
   const active = ()=>note.open || shop.open
-  const draft = ()=>JSON.stringify(note.open ? [text.value,type.value,link.value] :
-    [name.value,schedule.value,input.value])
-  const dirty = ()=>active() && (busy || !!(shop.open && editing) || draft()!==original)
+  const noteDraft = ()=>JSON.stringify(Array.from(el('note-form').querySelectorAll('input,textarea,select'),
+    field=>field.type==='checkbox' ? field.checked : field.value))
+  const listDraft = (pending=input.value)=>JSON.stringify([name.value,schedule.value,pending,
+    el('shopping-type').value,el('shopping-link').value,el('shopping-task-title').value])
+  const listDirty = ()=>!!editing || listDraft()!==listOriginal
+  const currentDirty = ()=>note.open ? noteDraft()!==noteOriginal : listDirty()
+  const dirty = ()=>busy || (note.open && currentDirty()) || (shop.open && listDirty())
   const error = ()=>el(note.open ? 'note-error' : 'shopping-error')
   const cancel = ()=>{
     if (busy || el('discard').open) return
     if (remove.open) remove.close()
-    else if (dirty()) el('discard').showModal()
+    else if (currentDirty()) el('discard').showModal()
     else panel().close()
   }
   for (const dialog of [note,shop]) {
     dialog.oncancel = event=>{ event.preventDefault(); cancel() }
     dialog.onclose = ()=>{
       if (active()) return
+      const previous = dialog===note ? noteEntry : listEntry
       const section = dialog===note ? el('notatki') : el('zakupy')
       if (!section.hidden && document.activeElement===document.body) {
         const match = Array.from(section.querySelectorAll('[data-entry]')).find(b=>b.dataset.entry===previous?.id)
@@ -77,9 +83,10 @@ export function setupNotebook(getState,save) {
 
   // Zmiana jednego wpisu zachowuje kolejność pozostałych. Po konflikcie
   // nie nadpisuj nowszej wersji ani nie usuwaj tekstu z edytora.
-  async function write(next,message,finish) {
+  async function write(next,message,finish,extra={}) {
     if (busy) return false
     const key = note.open ? 'notes' : 'shopping'
+    const previous = note.open ? noteEntry : listEntry
     const entries = getState()[key]
     const before = entries.find(item=>item.id===previous?.id)
     const alert = error()
@@ -89,6 +96,9 @@ export function setupNotebook(getState,save) {
     }
     const now = new Date().toISOString()
     const updated = entries.filter(entry=>entry!==before)
+    if (key==='shopping' && !next) {
+      extra.notes = getState().notes.map(n=>n.shoppingId===previous.id ? {...n,shoppingId:null} : n)
+    }
     if (next) updated.unshift({...next,id:before?.id || crypto.randomUUID(),created:before?.created || now,modified:now})
     alert.textContent = ''
     busy = true
@@ -99,13 +109,32 @@ export function setupNotebook(getState,save) {
       else control.disabled = true
     }
     try {
-      if (!await save(()=>({[key]:updated}))) {
+      if (!await save(()=>({...extra,[key]:updated}))) {
         alert.textContent = el('error').textContent
         return false
       }
-      previous = next ? updated[0] : undefined
+      if (key==='notes') {
+        noteEntry = next ? updated[0] : undefined
+        if (shop.open && listEntry && extra.shopping?.[0].id===listEntry.id) {
+          listEntry = extra.shopping[0]
+          renderItems()
+        }
+      } else listEntry = next ? updated[0] : undefined
       if (finish) editor.close()
-      feedback(msg(message))
+      if (key==='notes' && !activePanel() && extra.shopping) {
+        const id = extra.shopping[0].id
+        feedback(msg(message),()=>{
+          clearFeedback()
+          const list = getState().shopping.find(item=>item.id===id)
+          if (list) openList(list)
+          else feedback(msg('Wpis zmienił się. Sprawdź aktualną listę.'))
+        },msg('Otwórz listę'))
+      } else if (key==='notes' && !activePanel() && extra.tasks) {
+        feedback(msg(message),()=>{
+          clearFeedback()
+          showTasks(extra.tasks[0].list)
+        },msg('Pokaż zadania'))
+      } else feedback(msg(message))
       return true
     } finally {
       input.readOnly = false
@@ -114,24 +143,115 @@ export function setupNotebook(getState,save) {
     }
   }
 
-  function linkOptions(id) {
-    const kind = type.value
-    el('note-link-field').hidden = !kind
-    link.required = !!kind
-    link.replaceChildren()
-    if (!kind) return
-    const goal = kind==='goal'
-    el('note-link-label').textContent = goal ? msg('Cel') : msg('Zadanie')
-    const options = [new Option(goal ? msg('Wybierz cel') : msg('Wybierz zadanie'),'')]
-    for (const item of goal ? getState().goals : getState().tasks) {
-      if (!item.trashed || item.id===id) options.push(new Option((item.trashed ? msg('W koszu')+' · ' : '')+item.title,item.id))
+  const mode = el('note-action')
+  const keep = el('keep-note')
+  const existing = el('convert-list')
+  const shopType = el('shopping-type')
+  const taskTitle = el('shopping-task-title')
+  let selectedList, listOrigin
+  const getKind = entry=>entry?.goalId ? 'goal' : entry?.taskId ? 'task' : entry?.shoppingId ? 'shopping' : ''
+  const targetId = entry=>entry?.goalId || entry?.taskId || entry?.shoppingId
+  const collection = kind=>kind==='goal' ? getState().goals : kind==='task' ? getState().tasks : getState().shopping
+  const choiceName = item=>item.items ? listName(item) : item.title
+  const available = (kind,id,source)=>!kind || collection(kind).some(item=>
+    item.id===id && (!item.trashed || (getKind(source)===kind && targetId(source)===id)))
+
+  function choices(select,kind,id,placeholder) {
+    const options = [new Option(placeholder,'')]
+    for (const item of collection(kind)) {
+      if (!item.trashed || item.id===id) options.push(new Option((item.trashed ? msg('W koszu')+' · ' : '')+
+        choiceName(item)+(item.later ? msg(' · Na później') : ''),item.id))
     }
-    link.replaceChildren(...options)
-    link.value = id || ''
-    if (options.length===1) el('note-error').textContent = goal ? msg('Najpierw dodaj cel lub wybierz „Bez powiązania”.') :
-      msg('Najpierw dodaj zadanie lub wybierz „Bez powiązania”.')
+    select.replaceChildren(...options)
+    select.value = id || ''
+    if (select.selectedIndex<0) select.value = ''
   }
-  type.onchange = ()=>{ error().textContent = ''; linkOptions() }
+  function linkOptions(prefix,id) {
+    const kind = el(prefix+'-type').value
+    const select = el(prefix+'-link')
+    const visible = !!kind && kind!=='new'
+    el(prefix+'-link-field').hidden = !visible
+    select.replaceChildren()
+    if (!visible) return
+    const goal = kind==='goal'
+    const list = kind==='shopping'
+    el(prefix+'-link-label').textContent = goal ? msg('Cel') : list ? msg('Lista zakupów') : msg('Zadanie')
+    choices(select,kind,id,goal ? msg('Wybierz cel') : list ? msg('Wybierz listę zakupów') : msg('Wybierz zadanie'))
+    if (select.options.length===1) error().textContent = goal ? msg('Najpierw dodaj cel lub wybierz „Bez powiązania”.') :
+      list ? msg('Najpierw utwórz listę zakupów.') : msg('Najpierw dodaj zadanie lub wybierz „Bez powiązania”.')
+  }
+  function setParent(prefix,kind,id) {
+    el(prefix+'-type').value = kind
+    linkOptions(prefix,id)
+  }
+  function readParent(prefix,source) {
+    const kind = el(prefix+'-type').value
+    const id = el(prefix+'-link').value
+    if (!available(kind,id,source)) {
+      if (prefix==='shopping') el('shopping-meta').open = true
+      error().textContent = msg('Wybierz dostępny wpis lub usuń powiązanie.')
+      return null
+    }
+    const result = parent(kind,id)
+    if (prefix==='note') result.shoppingId = kind==='shopping' ? id : null
+    return result
+  }
+  for (const prefix of ['note','convert','shopping']) {
+    el(prefix+'-type').onchange = ()=>{
+      error().textContent = ''
+      linkOptions(prefix)
+      if (prefix==='shopping') describeList()
+    }
+    el(prefix+'-link').onchange = ()=>{
+      error().textContent = ''
+      if (prefix==='shopping') describeList()
+    }
+  }
+  function updatePreview() {
+    if (mode.value==='note') return
+    const n = linesOf(text.value).length
+    const single = mode.value==='task'
+    const shopping = ['list','append'].includes(mode.value)
+    el('convert-count').textContent = single ? msg('Cała treść stanie się jednym zadaniem.') :
+      (shopping ? msg('Jeden produkt na wiersz. Liczba produktów — ') : msg('Jedno zadanie na wiersz. Liczba zadań — '))+n
+    el('convert-hint').textContent = !keep.checked ? msg('Po udanym zapisie oryginalna notatka zostanie usunięta.') :
+      type.value ? msg('Notatka zachowa wybrane powiązanie.') :
+      shopping ? msg('Notatka zostanie przypięta do listy zakupów.') :
+      single || n===1 ? msg('Notatka zostanie przypięta do zadania.') : msg('Notatka pozostanie osobno.')
+  }
+  function updateMode() {
+    const value = mode.value
+    const normal = value==='note'
+    const tasks = value==='task' || value==='tasks'
+    el('note-parent').hidden = !normal
+    el('convert-note').hidden = normal
+    el('convert-tasks').hidden = !tasks
+    el('convert-shopping').hidden = value!=='list'
+    el('convert-existing').hidden = value!=='append'
+    el('delete-note').hidden = !normal || !noteEntry
+    el('save-note').textContent = normal ? msg('Zapisz notatkę') : value==='task' ? msg('Utwórz zadanie') :
+      tasks ? msg('Utwórz zadania') : value==='list' ? msg('Utwórz listę') : msg('Dopisz produkty')
+    error().textContent = ''
+    const source = {...parent(type.value,link.value),shoppingId:type.value==='shopping' ? link.value : null}
+    if (tasks) choices(el('convert-goal'),'goal',goalOf(getState(),source),msg('Bez celu'))
+    if (value==='list') {
+      const kind = type.value
+      const inherit = kind!=='shopping' && available(kind,link.value)
+      setParent('convert',inherit ? kind : '',inherit ? link.value : '')
+    }
+    if (value==='append') {
+      choices(existing,'shopping',source.shoppingId,msg('Wybierz listę zakupów'))
+      existing.onchange()
+      if (existing.options.length===1) error().textContent = msg('Nie masz jeszcze listy. Wybierz „Utwórz listę zakupów”.')
+    }
+    updatePreview()
+  }
+  mode.onchange = updateMode
+  keep.onchange = updatePreview
+  existing.onchange = ()=>{
+    selectedList = getState().shopping.find(list=>list.id===existing.value)
+    error().textContent = ''
+  }
   function privacy(id) {
     const data = getState()
     const hint = el(id)
@@ -141,31 +261,70 @@ export function setupNotebook(getState,save) {
   }
   function openNote(entry,kind='',id) {
     privacy('note-privacy')
-    previous = entry
+    noteEntry = entry
     text.value = entry?.text || ''
     text.setCustomValidity('')
-    el('note-error').textContent = ''
     el('note-heading').textContent = entry ? msg('Edytuj notatkę') : msg('Nowa notatka')
-    el('delete-note').hidden = !entry
-    type.value = entry?.goalId ? 'goal' : entry?.taskId ? 'task' : kind
-    linkOptions(entry?.goalId || entry?.taskId || id)
+    mode.value = 'note'
+    keep.checked = true
+    el('convert-name').value = ''
+    el('convert-when').value = 'now'
+    el('convert-destination').value = 'next'
     note.showModal()
-    original = draft()
+    setParent('note',getKind(entry) || kind,targetId(entry) || id)
+    updateMode()
+    noteOriginal = noteDraft()
     note.scrollTop = 0
     text.focus()
   }
   for (const button of document.querySelectorAll('[data-new-note]')) button.onclick = ()=>openNote()
-  text.oninput = ()=>text.setCustomValidity('')
+  text.oninput = ()=>{ text.setCustomValidity(''); updatePreview() }
   el('note-form').onsubmit = async event=>{
     event.preventDefault()
-    if (!text.value.trim()) {
+    if (busy) return
+    const content = text.value.trim()
+    if (!content) {
       text.setCustomValidity(msg('Wpisz treść notatki.'))
       text.reportValidity()
       return
     }
-    const next = {text:text.value.trim(),goalId:type.value==='goal' ? link.value : null,
-      taskId:type.value==='task' ? link.value : null}
-    if (await write(next,'Zapisano notatkę.',true) && !el('notatki').hidden) {
+    const normal = mode.value==='note'
+    const relation = normal || keep.checked ? readParent('note',noteEntry) : parent('',null)
+    if (!relation) {
+      el('note-parent').hidden = false
+      return
+    }
+    const source = {text:content,...relation}
+    let result = {note:source,patch:{}}
+    let message = 'Zapisano notatkę.'
+    if (!normal) {
+      const options = {mode:mode.value,keep:keep.checked}
+      if (mode.value==='list') {
+        const binding = readParent('convert')
+        if (!binding) return
+        options.list = {...binding,title:el('convert-name').value.trim(),later:el('convert-when').value==='later'}
+        message = 'Utworzono listę zakupów.'
+      } else if (mode.value==='append') {
+        const current = getState().shopping.find(list=>list.id===existing.value)
+        if (!current || JSON.stringify(current)!==JSON.stringify(selectedList) ||
+            (shop.open && listEntry?.id===current.id && JSON.stringify(current)!==JSON.stringify(listEntry))) {
+          error().textContent = msg('Wybierz aktualną listę zakupów. Jeśli lista się zmieniła, otwórz ją ponownie.')
+          return
+        }
+        options.existing = current
+        message = 'Dopisano produkty do listy zakupów.'
+      } else {
+        options.goalId = el('convert-goal').value || null
+        if (options.goalId && !available('goal',options.goalId)) {
+          error().textContent = msg('Cel jest niedostępny. Wybierz inny cel.')
+          return
+        }
+        options.destination = el('convert-destination').value
+        message = options.destination==='next' ? 'Zapisano w zadaniach na liście „Następne”.' : 'Dodano do skrzynki.'
+      }
+      result = organize(getState(),source,options)
+    }
+    if (await write(result.note,message,true,result.patch) && !el('notatki').hidden) {
       query.value = ''
       renderNotes()
     }
@@ -175,12 +334,13 @@ export function setupNotebook(getState,save) {
   function renderNotes() {
     const data = getState()
     const term = normalize(query.value.trim())
+    const targets = new Map(data.shopping.map(list=>[list.id,list]))
     const matches = data.notes.filter(n=>normalize(n.text).includes(term))
     el('notes-empty').textContent = matches.length ? '' : term ? msg('Brak wyników w tym widoku.') :
-      msg('Zapisz myśl od razu. Możesz ją później przypiąć do celu lub zadania.')
+      msg('Zapisz myśl od razu. Później możesz ją przypiąć do innego wpisu lub zamienić w zadania albo zakupy.')
     notes.render(matches,n=>{
-      const target = n.goalId ? data.goals.find(g=>g.id===n.goalId) : n.taskId ? data.tasks.find(t=>t.id===n.taskId) : null
-      const title = target ? (n.goalId ? msg('Cel') : msg('Zadanie'))+' · '+short(target.title) : msg('Bez powiązania')
+      const target = n.goalId ? data.goals.find(g=>g.id===n.goalId) : n.taskId ? data.tasks.find(t=>t.id===n.taskId) : targets.get(n.shoppingId)
+      const title = target ? (n.goalId ? msg('Cel') : n.shoppingId ? msg('Zakupy') : msg('Zadanie'))+' · '+short(choiceName(target)) : msg('Bez powiązania')
       return row(n,short(n.text),new Date(n.modified).toLocaleDateString(locale)+' · '+title,openNote)
     },term)
   }
@@ -188,6 +348,7 @@ export function setupNotebook(getState,save) {
   function showLinks(kind,id) {
     const box = el(kind+'-notes')
     box.dataset.parent = id || ''
+    if (kind!=='shopping') showShopping(kind,id)
     box.hidden = !id
     box.replaceChildren()
     if (!id) return
@@ -203,19 +364,51 @@ export function setupNotebook(getState,save) {
     for (const n of entries) box.append(row(n,short(n.text),'',openNote))
   }
 
-  function openList(entry) {
+  function showShopping(kind,id) {
+    const box = el(kind+'-shopping')
+    box.hidden = !id
+    box.replaceChildren()
+    if (!id) return
+    const data = getState()
+    const viaTask = new Map()
+    if (kind==='goal') {
+      const projects = new Set(data.projects.filter(p=>!p.trashed && p.goalId===id).map(p=>p.id))
+      for (const task of data.tasks) {
+        if (!task.trashed && (task.goalId===id || projects.has(task.projectId))) viaTask.set(task.id,task.title)
+      }
+    }
+    const entries = data.shopping.filter(list=>list[kind+'Id']===id || viaTask.has(list.taskId))
+    const header = node('div','')
+    header.className = 'spread'
+    const add = node('button',msg('Dodaj listę zakupów'))
+    add.type = 'button'
+    add.className = 'explore'
+    add.onclick = ()=>openList(undefined,kind,id)
+    header.append(node('b',msg('Zakupy')+' ('+entries.length+')'),add)
+    box.append(header)
+    for (const list of entries) {
+      const task = viaTask.get(list.taskId)
+      const detail = task ? progress(list)+' · '+msg('Zadanie')+' · '+short(task) : progress(list)
+      box.append(row(list,listName(list),detail,openList))
+    }
+  }
+
+  function openList(entry,kind='',id) {
     privacy('shopping-privacy')
-    previous = entry
+    listEntry = entry
+    listOrigin = parent(kind,id)
     name.value = entry?.title || ''
     schedule.value = entry?.later ? 'later' : 'now'
     input.autofocus = !entry
     el('shopping-meta').open = !entry
+    taskTitle.value = ''
+    setParent('shopping',getKind(entry) || kind,targetId(entry) || id)
     describeList()
     el('shopping-error').textContent = ''
     resetItem()
     renderItems()
     shop.showModal()
-    original = draft()
+    listOriginal = listDraft()
     shop.scrollTop = 0
     if (entry) el('finish-shopping').focus()
     else input.focus()
@@ -223,8 +416,12 @@ export function setupNotebook(getState,save) {
   for (const button of document.querySelectorAll('[data-new-list]')) button.onclick = ()=>openList()
   function describeList() {
     const title = name.value.trim()
-    el('shopping-summary').textContent = (title ? short(title) : msg('Nazwa i termin'))+' · '+
-      (schedule.value==='later' ? msg('Na później') : msg('Na teraz'))
+    const creating = shopType.value==='new'
+    el('shopping-new').hidden = el('shopping-task-hint').hidden = !creating
+    const target = el('shopping-link').selectedOptions[0]
+    const linked = target?.value ? ' · '+short(target.textContent) : ''
+    el('shopping-summary').textContent = (title ? short(title) : msg('Nazwa, termin i powiązanie'))+' · '+
+      (schedule.value==='later' ? msg('Na później') : msg('Na teraz'))+linked
   }
   name.oninput = schedule.onchange = describeList
   function resetItem() {
@@ -256,37 +453,55 @@ export function setupNotebook(getState,save) {
   }
   async function saveList(items,message,finish=false,consume=false) {
     const title = name.value.trim()
-    if (!previous && !title && !items.length) {
+    if (!listEntry && !title && !items.length) {
       error().textContent = msg('Podaj nazwę listy lub dodaj produkt.')
       return false
     }
-    const firstSave = !previous
-    if (!await write({title,later:schedule.value==='later',items},message,finish)) return false
+    const firstSave = !listEntry
+    const extra = {}
+    let relation
+    if (shopType.value==='new') {
+      if (!taskTitle.value.trim()) {
+        el('shopping-meta').open = true
+        error().textContent = msg('Wpisz nazwę zadania lub wybierz inne powiązanie.')
+        return false
+      }
+      const task = newTask(taskTitle.value.trim(),goalOf(getState(),listEntry || listOrigin))
+      extra.tasks = [task,...getState().tasks]
+      relation = parent('task',task.id)
+      message = 'Zapisano listę i utworzono zadanie w „Następnych”.'
+    } else relation = readParent('shopping',listEntry)
+    if (!relation || !await write({title,later:schedule.value==='later',items,...relation},message,finish,extra)) return false
+    if (extra.tasks) {
+      setParent('shopping','task',relation.taskId)
+      taskTitle.value = ''
+      describeList()
+    }
     if (!finish) {
       if (firstSave) {
         el('shopping-meta').open = false
         el('shopping-privacy').hidden = true
       }
       if (consume) resetItem()
-      original = JSON.stringify([name.value,schedule.value,''])
+      listOriginal = listDraft('')
       renderItems()
     }
     return true
   }
   async function submit(finish) {
     if (busy) return
-    if (finish && !dirty() && previous) return shop.close()
-    const lines = input.value.split(/\r?\n/).map(line=>line.trim()).filter(Boolean)
+    if (finish && !dirty() && listEntry) return shop.close()
+    const lines = linesOf(input.value)
     if ((!finish || editing) && !lines.length) {
       error().textContent = msg('Wpisz nazwę produktu.')
       return
     }
-    const items = [...(previous?.items || [])]
+    const items = [...(listEntry?.items || [])]
     if (editing) {
       const index = items.findIndex(item=>item.id===editing)
       items[index] = {...items[index],text:lines.shift()}
     }
-    for (const line of lines) items.push({id:crypto.randomUUID(),text:line,bought:false})
+    for (const product of products(lines)) items.push(product)
     if (await saveList(items,finish ? 'Zapisano listę zakupów.' : editing ? 'Zapisano produkt.' : 'Dodano do listy.',finish,true) && !finish) input.focus()
   }
   el('shopping-form').onsubmit = event=>{ event.preventDefault(); submit(false) }
@@ -296,16 +511,17 @@ export function setupNotebook(getState,save) {
       submit(false)
     }
   }
-  name.onkeydown = event=>{
+  taskTitle.onkeydown = name.onkeydown = event=>{
     if (event.key==='Enter' && !event.isComposing) { event.preventDefault(); input.focus() }
   }
   el('finish-shopping').onclick = ()=>submit(true)
   el('delete-shopping').onclick = ()=>confirmRemoval(msg('Usunąć listę ze wszystkimi produktami?'),()=>write(null,'Usunięto listę.',true))
 
   function renderItems() {
-    const items = previous?.items || []
-    el('shopping-heading').textContent = previous ? msg('Lista zakupów') : msg('Nowa lista zakupów')
-    el('delete-shopping').hidden = !previous
+    const items = listEntry?.items || []
+    showLinks('shopping',listEntry?.id)
+    el('shopping-heading').textContent = listEntry ? msg('Lista zakupów') : msg('Nowa lista zakupów')
+    el('delete-shopping').hidden = !listEntry
     el('shopping-count').textContent = progress({items})
     el('shopping-progress').max = items.length || 1
     el('shopping-progress').value = items.filter(item=>item.bought).length
@@ -343,16 +559,23 @@ export function setupNotebook(getState,save) {
   }
   function render() {
     renderNotes()
-    for (const kind of ['goal','task']) {
+    for (const kind of ['goal','task','shopping']) {
       const box = el(kind+'-notes')
       if (box.closest('dialog').open && box.dataset.parent) showLinks(kind,box.dataset.parent)
     }
-    const lists = getState().shopping
+    const data = getState()
+    const lists = data.shopping
+    const goals = new Map(data.goals.map(g=>[g.id,g.title]))
+    const tasks = new Map(data.tasks.map(t=>[t.id,t.title]))
     el('shopping-empty').hidden = !!lists.length
     for (const [pager,mode] of [[current,false],[later,true]]) {
       const entries = lists.filter(list=>list.later===mode)
       el(mode ? 'shopping-later' : 'shopping-now').hidden = !entries.length
-      pager.render(entries,list=>row(list,listName(list),progress(list),openList))
+      pager.render(entries,list=>{
+        const linked = list.goalId ? msg('Cel')+' · '+short(goals.get(list.goalId)) :
+          list.taskId ? msg('Zadanie')+' · '+short(tasks.get(list.taskId)) : ''
+        return row(list,listName(list),progress(list)+(linked ? ' · '+linked : ''),openList)
+      })
     }
   }
   return {render,active,cancel,dirty,discard:()=>panel().close(),showLinks,openList,openNote}

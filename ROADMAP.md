@@ -17,7 +17,9 @@ Numery wersji oznaczają planowane wydania. Faktycznie opublikowane zmiany opisu
 | 9 · 0.9 | Pełny odbiór P0 | Sprawdzamy wszystkie 27 wymagań, aktualizację ze starszej wersji, import oraz próbę z pięcioma użytkownikami. |
 | 10 · 1.0 | Pierwsze stabilne wydanie | Działa instalacja na iPhonie i Androidzie, instrukcja, link i kod QR. Udostępnianie aplikacji nie ujawnia wpisów. |
 
-## Stan wersji 0.10.2
+## Stan wersji 0.11.0
+
+[Szybka notatka](docs/przewodnik.md#jak-zamienić-notatkę-w-zadania-lub-zakupy) może stać się zadaniem, kilkoma zadaniami lub produktami na nowej albo istniejącej liście. Zakupy można powiązać z celem lub zadaniem, a notatkę także z listą zakupów.
 
 Samouczek w aplikacji zawiera osobny temat **Notatki i zakupy** z interaktywną listą, opisem dyktowania i ćwiczeniem na fikcyjnych danych.
 

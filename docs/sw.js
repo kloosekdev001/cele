@@ -1,8 +1,8 @@
 // Zmień wersję przy każdej zmianie plików aplikacji.
 const prefix = 'cele-assets-'
-const cacheName = prefix + '0.10.2'
+const cacheName = prefix + '0.11.0'
 const assets = [
-  'index.html', 'i18n.js', 'en.js', 'manifest-en.webmanifest', 'art/instalacja-en.png', 'proba.html', 'proba.js', 'trial-store.js', 'cele.css', 'app.js', 'feedback.js', 'notebook.js', 'dictation.js', 'icon.js', 'share.js', 'goals.js', 'tasks.js', 'planner.js', 'projects.js', 'weekly.js', 'relations.js', 'search.js', 'pages.js', 'task-form.js', 'journal.js', 'reading.js', 'store.js', 'pwa.js', 'manifest.webmanifest',
+  'index.html', 'i18n.js', 'en.js', 'manifest-en.webmanifest', 'art/instalacja-en.png', 'proba.html', 'proba.js', 'trial-store.js', 'cele.css', 'app.js', 'feedback.js', 'notebook.js', 'organize.js', 'dictation.js', 'icon.js', 'share.js', 'goals.js', 'tasks.js', 'planner.js', 'projects.js', 'weekly.js', 'relations.js', 'search.js', 'pages.js', 'task-form.js', 'journal.js', 'reading.js', 'store.js', 'pwa.js', 'manifest.webmanifest',
   'font/Inter.woff2', 'font/OFL.txt', 'art/gory.webp', 'art/jezioro.webp',
   'art/instalacja.png', 'art/szlak.svg', 'art/rejs.svg', 'art/cele.svg', 'art/cele-180.png', 'art/cele-192.png', 'art/cele-512.png'
 ].map(path => new URL(path, self.registration.scope).href)

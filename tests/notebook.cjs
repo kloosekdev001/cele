@@ -30,6 +30,11 @@ module.exports = async function notebook(url, serverOnline) {
     }
   })
   try {
+    if (process.argv.includes('--organize')) {
+      await require('./organize.cjs')({url,page,read,failWrite,serverOnline})
+      assert.deepEqual(errors,[])
+      return
+    }
     const p = await page()
     const go = async route=>{
       await p.goto(url+'#'+route)

@@ -95,7 +95,7 @@ export function setupSearch({getState,notebook,projects,openCard,openTask}) {
     if (scope!=='trash') {
       for (const note of data.notes) {
         add({id:note.id,title:note.text.slice(0,120)},msg('Notatka'),
-          note.goalId ? msg('Cel') : note.taskId ? msg('Zadanie') : msg('Bez powiązania'),
+          note.goalId ? msg('Cel') : note.taskId ? msg('Zadanie') : note.shoppingId ? msg('Zakupy') : msg('Bez powiązania'),
           [note.text],()=>notebook.openNote(note))
       }
       for (const list of data.shopping) {

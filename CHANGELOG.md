@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 0.11.0 – Od notatki do zadań i zakupów
+
+- Po edycji notatki można z niej utworzyć jedno zadanie, podzielić ją na kilka zadań albo przenieść produkty na nową lub istniejącą listę zakupów. Domyślnie notatka zostaje. Można ją usunąć w ramach tego samego zapisu.
+- Notatkę można przypiąć do listy zakupów, a listę do celu lub zadania. Z listy można utworzyć zadanie. Z karty celu i edytora zadania można otwierać i dodawać listy.
+- Samouczek i pomoc opisują nowe działania po polsku i angielsku. Funkcje działają offline po pobraniu aktualizacji.
+- Schemat bazy i kopii zmienia się z 8 na 9. Migracja zachowuje wcześniejsze notatki, powiązania, listy i stan zakupów. Do odtworzenia nowej kopii potrzebna jest wersja 0.11.0 lub nowsza.
+
 ## 0.10.2 – Notatki i zakupy w samouczku
 
 - W **Samouczku i pomocy** można od razu wybrać jeden z dwóch tematów. Nowy temat **Notatki i zakupy** wyjaśnia zastosowania notatek, komentarzy, zadań i list zakupów. Zawiera też instrukcje dyktowania na iPhonie i Androidzie.

@@ -14,7 +14,7 @@ export const prompts = {
   obstacle:'Co mi przeszkadza?',
   step:'Jaki krok mogę podjąć?'
 }
-const schema = 8
+const schema = 9
 
 function exactly(value, keys) {
   return value !== null && typeof value === 'object' && !Array.isArray(value) &&
@@ -181,29 +181,39 @@ function validateProjects({projects,weekly,tasks,goals,recovery},legacy=false) {
   }
 }
 
-function validateNotebook({goals,tasks,notes,shopping}) {
+function validateNotebook({goals,tasks,notes,shopping},legacy=false) {
   const goalIds = new Set(goals.map(g=>g.id))
   const taskIds = new Set(tasks.map(t=>t.id))
   const ids = new Set()
   const valid = entry => uniqueId(entry.id,ids) && timestamp(entry.created) && timestamp(entry.modified)
   const text = value => typeof value==='string' && value.trim()
-  if (!Array.isArray(notes) || !notes.every(n=>
-    exactly(n,['id','created','modified','text','goalId','taskId']) && valid(n) && text(n.text) &&
-    (n.goalId===null || goalIds.has(n.goalId)) && (n.taskId===null || taskIds.has(n.taskId)) &&
-    !(n.goalId && n.taskId))) throw new DataError(msg('Nieprawidłowa notatka lub jej powiązanie.'))
+  const validParent = entry => (entry.goalId===null || goalIds.has(entry.goalId)) &&
+    (entry.taskId===null || taskIds.has(entry.taskId)) && !(entry.goalId && entry.taskId)
+  const listKeys = ['id','created','modified','title','later','items']
+  const noteKeys = ['id','created','modified','text','goalId','taskId']
+  if (!legacy) {
+    listKeys.push('goalId','taskId')
+    noteKeys.push('shoppingId')
+  }
   if (!Array.isArray(shopping) || !shopping.every(list=>{
     const items = new Set()
-    return exactly(list,['id','created','modified','title','later','items']) && valid(list) &&
+    return exactly(list,listKeys) && valid(list) && (legacy || validParent(list)) &&
       typeof list.title==='string' && typeof list.later==='boolean' && Array.isArray(list.items) &&
       list.items.every(item=>
         exactly(item,['id','text','bought']) && uniqueId(item.id,items) &&
         text(item.text) && typeof item.bought==='boolean')
   })) throw new DataError(msg('Nieprawidłowa lista zakupów.'))
+  const listIds = new Set(shopping.map(list=>list.id))
+  if (!Array.isArray(notes) || !notes.every(n=>
+    exactly(n,noteKeys) && valid(n) && text(n.text) && validParent(n) &&
+    (legacy || n.shoppingId===null || (!n.taskId && !n.goalId && listIds.has(n.shoppingId)))))
+    throw new DataError(msg('Nieprawidłowa notatka lub jej powiązanie.'))
 }
 
-// Usunięcie celu lub zadania zachowuje treść przypiętych notatek.
-export function detachNotes(notes,key,id) {
-  return notes.map(note=>note[key]===id ? {...note,[key]:null} : note)
+// Usuwamy tylko powiązanie. Treść oraz stan zakupów pozostają na urządzeniu.
+export function detachNotebook(data,key,id) {
+  const detach = entries=>entries.map(entry=>entry[key]===id ? {...entry,[key]:null} : entry)
+  return {notes:detach(data.notes),shopping:detach(data.shopping)}
 }
 
 function upgradeList(data, version) {
@@ -233,6 +243,11 @@ function upgradeList(data, version) {
   validateProjects(list)
   list.notes = version<8 ? [] : data.notes
   list.shopping = version<8 ? [] : data.shopping
+  if (version===8) {
+    validateNotebook(list,true)
+    list.notes = list.notes.map(n=>({...n,shoppingId:null}))
+    list.shopping = list.shopping.map(l=>({...l,goalId:null,taskId:null}))
+  }
   validateNotebook(list)
   return list
 }
@@ -247,7 +262,7 @@ export async function readBackup(file) {
   try { copy = JSON.parse(await file.text()) }
   catch { throw new DataError(msg('Nie udało się odczytać pliku JSON.')) }
   if (copy?.app !== 'cele') throw new DataError(msg('To nie jest kopia Cele.'))
-  if (![1,2,3,4,5,6,7,schema].includes(copy.schema)) throw new DataError(msg('Ta wersja kopii nie jest obsługiwana.'))
+  if (![1,2,3,4,5,6,7,8,schema].includes(copy.schema)) throw new DataError(msg('Ta wersja kopii nie jest obsługiwana.'))
   const keys = ['app','schema','exportedAt','settings']
   if (copy.schema >= 2) keys.push('goals','order')
   if (copy.schema >= 3) keys.push('sessions')

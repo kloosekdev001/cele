@@ -22,8 +22,8 @@ module.exports = async function layout(url) {
       state.tasks[0].title = title
       state.projects = [{id:'p1',goalId:null,title,note:title,created:now,modified:now,closed:null,trashed:null}]
       state.tasks[0].projectId = 'p1'
-      state.notes = [{id:'n1',text:title,goalId:'g1',taskId:null,created:now,modified:now}]
-      state.shopping = [{id:'s1',title,later:false,created:now,modified:now,items:[{id:'one',text:title,bought:false}]}]
+      state.notes = [{id:'n1',text:title,goalId:'g1',taskId:null,shoppingId:null,created:now,modified:now}]
+      state.shopping = [{id:'s1',title,goalId:null,taskId:null,later:false,created:now,modified:now,items:[{id:'one',text:title,bought:false}]}]
       const db = await store.openDatabase(()=>{},()=>{})
       try { await store.snapshot(db,state,0) } finally {db.close()}
     })
@@ -105,9 +105,20 @@ module.exports = async function layout(url) {
             }
             for (const details of section.querySelectorAll('details')) details.open = true
             check(section,section.id)
-            if (section.id==='notatki') show('#notes button','note-editor')
+            if (section.id==='notatki') {
+              for (const mode of ['note','task','tasks','list','append']) show('#notes button','note-editor',()=>{
+                q('#note-action').value = mode
+                q('#note-action').onchange()
+                if (mode==='list') {
+                  q('#convert-type').value = 'task'
+                  q('#convert-type').onchange()
+                }
+              })
+            }
             if (section.id==='zakupy') show('#current-lists button','shopping-editor',()=>{
               q('#shopping-meta').open = true
+              q('#shopping-type').value = 'new'
+              q('#shopping-type').onchange()
               show('#delete-shopping','notebook-remove')
             })
             if (section.id==='marzenia') {
