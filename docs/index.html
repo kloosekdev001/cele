@@ -147,6 +147,7 @@
         </div>
       </div>
     </div>
+    <a href="#przeglad" id="review-nudge" class="study" hidden></a>
     <a class="guide-link study" href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Jak zacząć? Zobacz samouczek</a>
   </section>
   <section id="marzenia" hidden>
@@ -208,6 +209,10 @@
       <h1 tabindex="-1">Moje zadania</h1>
       <button class="primary" id="add-task" disabled><svg aria-hidden="true"><use href="#plus"/></svg><span id="add-task-label">Dodaj</span></button>
     </div>
+    <div class="planning-links">
+      <a href="#projekty" class="explore"><svg aria-hidden="true"><use href="#folder"/></svg><span id="open-projects">Projekty</span></a>
+      <a href="#przeglad" class="study"><svg aria-hidden="true"><use href="#calendar"/></svg><span id="open-review">Przegląd tygodnia</span></a>
+    </div>
     <div id="task-tools">
       <div class="journal-switch" role="group" aria-label="Najczęściej używane listy">
         <button data-view="inbox" id="inbox-tab">Skrzynka</button>
@@ -231,6 +236,7 @@
       </div>
       <div id="context-tools" class="spread" hidden>
         <select id="context-filter" aria-label="Kontekst"></select>
+        <select id="project-filter" aria-label="Filtr projektów"></select>
         <button class="secondary" id="clear-tasks">Wyczyść filtry</button>
       </div>
       <div class="search-box" id="task-search">
@@ -266,6 +272,53 @@
     </details>
     <div class="list-footer"><a href="#kopia">Kopia zapasowa</a></div>
   </section>
+  <section id="projekty" hidden>
+    <div class="spread">
+      <h1 tabindex="-1">Projekty</h1>
+      <button id="new-project" class="primary" data-planning disabled><svg aria-hidden="true"><use href="#plus"/></svg>Dodaj projekt</button>
+    </div>
+    <p class="project-intro">Projekt to wynik, który wymaga kilku działań. Sprawdź, co możesz zrobić dalej.</p>
+    <div class="journal-switch" role="group" aria-label="Stan projektu">
+      <button data-projects="active" aria-pressed="true">Aktywne</button>
+      <button data-projects="missing" aria-pressed="false">Brak kroku</button>
+      <button data-projects="closed" aria-pressed="false">Zamknięte</button>
+    </div>
+    <p id="project-count" role="status"></p>
+    <div id="project-list" class="project-list"></div>
+    <p id="project-empty" class="paper stack" hidden></p>
+    <a class="study review-link" href="#przeglad"><svg aria-hidden="true"><use href="#calendar"/></svg>Przegląd tygodnia</a>
+  </section>
+  <section id="przeglad" hidden>
+    <h1 tabindex="-1">Przegląd tygodnia</h1>
+    <div id="review-intro" class="paper stack">
+      <h2>Chwila na uporządkowanie spraw</h2>
+      <p>Zbierz nowe sprawy, sprawdź projekty i wybierz, do czego chcesz wrócić. Możesz przerwać w dowolnej chwili. Cele zapamiętają etap.</p>
+      <button id="start-review" class="primary" data-planning disabled>Rozpocznij przegląd<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <div id="review-work" hidden>
+      <div class="spread">
+        <h2 id="review-title" tabindex="-1"></h2>
+        <span class="progress-label" id="review-step"></span>
+      </div>
+      <progress id="review-progress" max="3" aria-label="Etap przeglądu"></progress>
+      <p id="review-description"></p>
+      <div class="buttons" id="review-actions">
+        <button id="review-add" class="explore" data-planning disabled></button>
+        <button id="review-project" class="secondary" data-planning disabled>Dodaj projekt</button>
+      </div>
+      <div id="review-content"></div>
+      <p id="inbox-remains" hidden>W skrzynce pozostały sprawy. Uporządkuj je lub wybierz „Pomiń etap”.</p>
+      <div class="buttons">
+        <button id="review-prev" class="secondary"><svg aria-hidden="true"><use href="#arrow"/></svg>Wstecz</button>
+        <button id="review-next" class="primary"></button>
+      </div>
+      <div class="spread">
+        <button id="review-skip">Pomiń etap</button>
+        <a href="#zadania" class="secondary">Wrócę później</a>
+      </div>
+    </div>
+    <div id="review-history" class="paper stack" hidden></div>
+  </section>
   <section id="ustawienia" hidden>
     <h1 tabindex="-1">Wygląd i ustawienia</h1>
     <div class="paper stack">
@@ -292,7 +345,7 @@
     <h1 tabindex="-1">Kopia zapasowa</h1>
     <div class="paper stack">
       <h2>Pobierz kopię danych</h2>
-      <p>Plik JSON zawiera cele, skrzynkę, zadania i ich powiązania, materiały, konteksty, daty, kosz, kolejność, komentarze, historię zmian, zakończone przeglądy i ustawienia. Jest niezaszyfrowany. Przechowuj go w bezpiecznym miejscu.</p>
+      <p>Plik JSON zawiera cele, skrzynkę, projekty, przeglądy tygodnia, zadania i ich powiązania, materiały, konteksty, daty, kosz, kolejność, komentarze, historię zmian, zakończone przeglądy i ustawienia. Jest niezaszyfrowany. Przechowuj go w bezpiecznym miejscu.</p>
       <button class="primary" data-export><svg aria-hidden="true"><use href="#download"/></svg>Pobierz kopię</button>
       <p id="last" aria-live="polite"></p>
     </div>
@@ -307,7 +360,7 @@
   <section id="instalacja" hidden>
     <h1 tabindex="-1">Instalacja i aktualizacje</h1>
     <div class="paper stack" id="updates">
-      <h2><span id="version-label">Wersja</span> <span id="app-version">0.5.0</span></h2>
+      <h2><span id="version-label">Wersja</span> <span id="app-version">0.6.0</span></h2>
       <button id="check-update" class="secondary" aria-describedby="update-note">Sprawdź aktualizacje</button>
       <div role="status" id="update-note"></div>
       <p>Aktualizacja zachowuje wpisy. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline” w stopce.</p>
@@ -412,13 +465,23 @@
           <p>Jeśli wystarczą dwie minuty, zrób to od razu i potwierdź wykonanie. Inne czynności zapisz w <b>Następnych</b>, dodając np. kontekst „Telefon”. W <b>Czekam</b> wpisz, kto ma odpowiedzieć. Informacje zachowaj w <b>Materiałach</b>, pomysły w <b>Kiedyś / może</b>. Z <b>Kosza</b> możesz przywrócić wpis.</p>
         </details>
         <details>
+          <summary>Jak utworzyć projekt i dodać pierwszy krok?</summary>
+          <p>W <b>Moich zadaniach</b> otwórz <a href="#projekty">Projekty</a> i wybierz <b>Dodaj projekt</b>. Możesz też wybrać <b>Projekt · kilka działań</b> w skrzynce. Opisz wynik, np. „Mam zaplanowany wyjazd”. Dodaj pierwszą czynność, np. „Sprawdzić trasę”, albo wskaż, na co czekasz.</p>
+          <p>Wybierz <b>Dodam później</b>, aby zachować sam wynik. Znajdziesz go w filtrze <b>Brak kroku</b>. Istniejące zadanie dodasz do projektu w edycji zadania. Na liście <b>Następne</b> możesz łączyć filtry projektu i kontekstu.</p>
+        </details>
+        <details>
+          <summary>Jak działa przegląd tygodnia?</summary>
+          <p>W <b>Moich zadaniach</b> wybierz <a href="#przeglad">Przegląd tygodnia</a>. Zbierz sprawy w skrzynce, zaktualizuj zadania i projekty, a na koniec wybierz pomysły na najbliższy tydzień. Rozwiń grupę i stuknij wpis, aby go zmienić.</p>
+          <p><b>Wrócę później</b> zachowuje bieżący etap. <b>Pomiń etap</b> uwzględnia pominięcie w podsumowaniu. Potwierdź zakończenie, aby zapisać datę. Po siedmiu dniach na ekranie głównym pojawi się propozycja kolejnego przeglądu.</p>
+        </details>
+        <details>
           <summary>Co zobaczę w widoku „Dzisiaj”?</summary>
           <p>Najpierw zaległości, potem plan z kalendarza, dzisiejsze terminy i oczekiwania do sprawdzenia. Wybierz <b>Kalendarz</b> dla czynności zaplanowanej na konkretny dzień. Termin graniczny określa, do kiedy zadanie musi być gotowe. Data sprawdzenia przypomina o kontakcie i nie zmienia terminu.</p>
         </details>
         <details>
           <summary>Jak połączyć zadanie z celem?</summary>
           <p>Otwórz cel i wybierz <b>Dodaj zadanie</b>. Jeśli masz już zadanie na liście, wybierz <b>Przypnij istniejące</b>. Ta opcja pojawi się, gdy masz zadanie do przypięcia. Możesz też otworzyć zadanie w module <a href="#zadania">Moje zadania</a> i wybrać cel. Aby je odpiąć, wybierz <b>Bez celu</b> i zapisz zmiany.</p>
-          <p>Wykonanie zadań nie zmienia stanu celu. Tylko Ty decydujesz o jego osiągnięciu. Po usunięciu celu zadania pozostają na liście.</p>
+          <p>Zadania w projekcie przejmują jego cel. Zmień cel w edycji projektu lub wybierz „Bez projektu” w zadaniu, aby przypisać mu osobny cel. Wykonanie zadań nie zmienia stanu celu. Tylko Ty decydujesz o jego osiągnięciu. Po usunięciu celu zadania pozostają na liście.</p>
         </details>
         <details>
           <summary>Jak polecić Cele bez udostępniania moich wpisów?</summary>
@@ -460,8 +523,8 @@
   <section id="informacje" hidden>
     <h1 tabindex="-1">O aplikacji Cele</h1>
     <div class="paper stack">
-      <h2>Wersja próbna 0.5.0</h2>
-      <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. W „Moich zadaniach” możesz zebrać sprawy w skrzynce, przypisać działania do celów i zaplanować dzień. Plus na górnym pasku dodaje sprawę do skrzynki.</p>
+      <h2>Wersja próbna 0.6.0</h2>
+      <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. W „Moich zadaniach” możesz zebrać sprawy w skrzynce, przypisać działania do celów i zaplanować dzień. Plus na górnym pasku dodaje sprawę do skrzynki. W projektach zaplanujesz kolejne kroki, a w przeglądzie tygodnia sprawdzisz postępy.</p>
       <a class="secondary" href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Samouczek i pomoc</a>
       <p>Dane pozostają w profilu przeglądarki. Skrypty innych aplikacji w tej samej domenie mogą mieć do nich dostęp. Zachowaj kopię przed zmianą urządzenia lub przeglądarki.</p>
       <p>Autor — Kloosek. Aplikacja jest bezpłatna do prywatnego, niekomercyjnego planowania.</p>
@@ -472,7 +535,7 @@
   <footer class="spread">
     <a href="#instalacja" id="offline"><svg aria-hidden="true" hidden><use href="#check"/></svg><span role="status">Przygotowuję tryb offline…</span></a>
     <a class="install" href="#instalacja"><svg aria-hidden="true"><use href="#download"/></svg>Zainstaluj</a>
-    <a href="#informacje">Cele 0.5.0</a>
+    <a href="#informacje">Cele 0.6.0</a>
   </footer>
 </main>
 <template id="row">
@@ -545,18 +608,66 @@
     <div id="journal-content"></div>
   </div>
 </dialog>
+<dialog id="project-card" aria-labelledby="project-title">
+  <div class="spread">
+    <span id="project-state" class="progress-label"></span>
+    <button id="exit-project" aria-label="Zamknij kartę projektu" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <h2 id="project-title"></h2>
+  <p id="project-note"></p>
+  <p id="project-goal"></p>
+  <div class="buttons">
+    <button id="edit-project" class="secondary"><svg aria-hidden="true"><use href="#pen"/></svg>Edytuj</button>
+    <button id="finish-project" class="secondary">Zamknij projekt</button>
+  </div>
+  <p id="project-error" role="alert"></p>
+  <div id="project-actions" class="buttons">
+    <button class="explore" id="project-add"><svg aria-hidden="true"><use href="#plus"/></svg>Dodaj krok</button>
+    <button class="study" id="project-wait">Dodaj oczekiwanie</button>
+  </div>
+  <p id="project-advice"></p>
+  <ul id="project-tasks" class="task-list"></ul>
+</dialog>
+<dialog id="project-close" aria-labelledby="close-title">
+  <h2 id="close-title">Zamknąć projekt?</h2>
+  <p id="close-summary"></p>
+  <label id="close-choices">Co zrobić z otwartymi zadaniami?
+    <select id="close-method">
+      <option value="">Wybierz działanie</option>
+      <option value="detach">Odłącz od projektu</option>
+      <option value="done">Oznacz jako wykonane</option>
+      <option value="cancel">Anuluj zadania</option>
+    </select>
+  </label>
+  <p id="close-explanation"></p>
+  <p id="close-error" role="alert"></p>
+  <div class="buttons">
+    <button id="keep-project" class="secondary" autofocus>Wróć</button>
+    <button id="confirm-project" class="primary">Zamknij projekt</button>
+  </div>
+</dialog>
+<dialog id="review-confirm" aria-labelledby="review-question">
+  <h2 id="review-question">Zakończyć przegląd tygodnia?</h2>
+  <p id="review-summary"></p>
+  <p id="review-error" role="alert"></p>
+  <div class="buttons">
+    <button id="review-return" class="secondary" autofocus>Wróć</button>
+    <button id="review-finish" class="primary">Potwierdź zakończenie</button>
+  </div>
+</dialog>
 <dialog id="task-editor" aria-labelledby="task-editor-title">
   <h2 id="task-editor-title">Nowe zadanie</h2>
   <form id="task-form" autocomplete="off">
     <label id="capture-line" hidden>Co chcesz zapamiętać?<input id="capture-text" type="text" placeholder="Wpisz jedną sprawę"></label>
     <p id="capture-hint" hidden>Decyzję podejmiesz później w skrzynce. Wpisy pozostają w tym profilu przeglądarki. Inni użytkownicy profilu i aplikacje w tej domenie mogą mieć do nich dostęp.</p>
     <div id="task-fields">
-      <label>Treść<textarea id="task-title" rows="2" required placeholder="Np. sprawdzić dojazd do Cisnej"></textarea></label>
-      <label><span id="decision-label">Lista</span>
+      <label><span id="task-content-label">Treść</span><textarea id="task-title" rows="2" required placeholder="Np. sprawdzić dojazd do Cisnej"></textarea></label>
+      <label id="list-field"><span id="decision-label">Lista</span>
         <select id="task-list">
           <option value="inbox">Skrzynka · zdecyduję później</option>
           <optgroup label="Tak, wymaga działania">
             <option value="next">Następne</option>
+            <option value="project">Projekt · kilka działań</option>
             <option value="calendar">Kalendarz</option>
             <option value="waiting">Czekam</option>
             <option value="now">Zrobię od razu</option>
@@ -570,6 +681,15 @@
       </label>
       <p id="decision-hint"></p>
       <p id="decision-warning" role="status"></p>
+      <div id="first-fields" hidden>
+        <label>Pierwszy krok<select id="first-type">
+          <option value="next">Następne działanie</option>
+          <option value="waiting">Czekam na odpowiedź</option>
+          <option value="none">Dodam później</option>
+        </select></label>
+        <label id="first-label"><span id="first-prompt">Co zrobisz najpierw?</span><input id="first-title" type="text"></label>
+        <label id="first-check" hidden>Sprawdź ponownie (opcjonalnie)<input type="date" id="first-review" min="0001-01-01" max="9999-12-31"></label>
+      </div>
       <div id="schedule-fields" hidden>
         <label>Dzień wykonania<input id="task-day" type="date" min="0001-01-01" max="9999-12-31"></label>
         <label>Godzina (opcjonalnie)<input id="task-time" type="time"></label>
@@ -586,7 +706,8 @@
         <option value="done">Wykonane</option>
         <option value="cancelled">Anulowane</option>
       </select></label>
-      <label>Cel<select id="task-goal"></select></label>
+      <label id="task-project-field">Projekt<select id="task-project"></select></label>
+      <label id="task-goal-field">Cel<select id="task-goal"></select></label>
       <p id="task-link-hint"></p>
       <label>Notatka (opcjonalnie)<textarea id="task-note" rows="2"></textarea></label>
     </div>

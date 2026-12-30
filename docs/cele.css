@@ -509,3 +509,51 @@ dialog .spread { gap:8px }
 @media (max-width:348px) {
   .brand svg { display:none }
 }
+/* Projekty i przegląd tygodnia */
+.planning-links { display:flex; flex-wrap:wrap; margin-top:16px; gap:8px }
+.planning-links a { flex:1 1 auto; font-size:.86rem; padding:9px 10px; gap:6px }
+#task-tools #project-filter { flex:1 1 152px }
+#review-nudge, .review-link { width:100%; margin-top:16px; text-align:center }
+#review-nudge { border:1px solid var(--green) }
+.project-intro, #project-count { margin:16px 0 }
+#project-count { font-size:.9rem }
+.project-list, .review-links { display:grid; grid-template-columns:minmax(0,1fr); gap:10px }
+.project-row { width:100%; text-align:left; justify-content:space-between; padding:16px 18px }
+.project-row > span { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; min-width:0 }
+.project-row strong { font-size:1.04rem; letter-spacing:-.02em; line-height:1.35 }
+.project-row svg { color:var(--warm) }
+.project-row small { color:var(--muted); font-weight:500; font-size:.87rem }
+.project-badge { width:fit-content; color:var(--blue); background:var(--sky); padding:4px 10px; border-radius:10px; font-size:.84rem }
+[data-status=missing] .project-badge, #project-state.missing { color:var(--warm); background:var(--peach) }
+#project-card p:empty, #close-error:empty, #review-error:empty { display:none }
+#project-note { white-space:pre-wrap }
+#project-error, #close-error, #review-error { color:var(--danger) }
+#project-card .buttons button, #review-work .buttons button { padding:9px 12px; font-size:.88rem }
+#project-card .spread { margin-top:0; position:sticky; top:-1px; background:var(--surface); z-index:1 }
+#exit-project { width:44px; padding:0 }
+#close-choices { display:grid; grid-template-columns:minmax(0,1fr); font-weight:620 }
+#close-method { font:inherit; font-size:1rem; width:100%; min-width:0; color:inherit; background:var(--page); border:1px solid var(--line); padding:11px; border-radius:12px }
+#review-work { margin-top:20px }
+#review-progress { width:100%; height:9px; accent-color:var(--accent); margin:14px 0 }
+#review-title:focus { outline:none }
+#review-content { margin:18px 0; display:grid; grid-template-columns:minmax(0,1fr); gap:10px }
+.review-group { padding-inline:16px }
+.review-group > summary::-webkit-details-marker { display:none }
+.review-group > summary svg { width:1.12rem; height:1.12rem }
+.review-group[open] > summary svg { transform:rotate(90deg) }
+.review-group > summary { list-style:none; display:flex; align-items:center; justify-content:space-between; color:var(--warm); font-size:.98rem; line-height:1.4 }
+.review-group[open] > summary { border-bottom:1px solid var(--line) }
+.review-group > :is(ul,div) { padding-block:8px }
+.review-group .task-list { margin-inline:-6px }
+.review-links button { justify-content:start; text-align:left }
+.review-links .project-row { box-shadow:none; background:var(--page); justify-content:space-between }
+#review-prev svg { transform:rotate(180deg) }
+#review-skip { text-decoration:underline; color:var(--muted); padding-inline:5px }
+#review-work > .spread:last-child { margin-top:12px }
+#inbox-remains { color:var(--warm) }
+#task-form #first-fields { margin-top:14px; padding:1px 12px; background:var(--soft); border-radius:12px }
+@media (max-width:380px) {
+  #projekty h1, #przeglad h1 { font-size:1.4rem }
+  .planning-links a { font-size:.81rem; padding-inline:7px }
+  .review-group { padding-inline:12px }
+}

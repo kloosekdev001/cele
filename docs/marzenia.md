@@ -1,6 +1,6 @@
 # Marzenia i cele
 
-W 0.4 działają C01–C05, C07 i część C06 dotycząca refleksji. Od 0.4.5 można łączyć cele z zadaniami. Powiązania z projektami są zaplanowane na 0.7. Makiety z etapu 0 pokazują pierwotny projekt ekranów.
+W 0.4 działają C01–C05, C07 i część C06 dotycząca refleksji. Od 0.4.5 można łączyć cele z zadaniami. Od 0.6 można wybrać cel w formularzu projektu, a jego zadania dziedziczą ten wybór. Przypinanie projektu z karty celu i rozszerzenie analizy są zaplanowane na 0.7. Makiety z etapu 0 pokazują pierwotny projekt ekranów.
 
 Najkrótsza ścieżka to „Dodaj”, wpisanie treści i „Dodaj do mojej listy”. Użytkownik może też zostawić pomysł na później. Cel, marzenie i pomysł korzystają z jednego formularza. Decyzja o umieszczeniu na liście określa, co pojawi się podczas czytania.
 

@@ -1,4 +1,6 @@
-import { arrange, details, heading, isAction, lists, localDay, todayGroup, visibleIn } from './planner.js'
+import { setupProjects } from './projects.js'
+import { setupWeekly } from './weekly.js'
+import { arrange, details, heading, isAction, isOpen, lists, localDay, todayGroup, visibleIn } from './planner.js'
 import { setupTaskForm } from './task-form.js'
 import { icon } from './icon.js'
 import { statuses } from './store.js'
@@ -21,6 +23,7 @@ export function setupTasks(getState, save, openCard, feedback) {
   const filters = document.querySelectorAll('#task-tools button[data-view], [data-tasks]')
   const view = el('task-view')
   const context = el('context-filter')
+  const projectFilter = el('project-filter')
   const calendar = el('calendar-day')
   const views = {all:'Wszystkie sprawy', ...lists, today:'Dzisiaj', open:'Do zrobienia', done:'Wykonane', cancelled:'Anulowane', trash:'Kosz'}
   for (const [value,name] of Object.entries(views)) view.add(new Option(name,value))
@@ -34,14 +37,22 @@ export function setupTasks(getState, save, openCard, feedback) {
     byGoal = new Map()
     const {tasks} = getState()
     today = localDay()
+    projects.render()
+    weekly.render()
+    const previousFilter = projectFilter.value
+    projectFilter.replaceChildren(new Option('Każdy projekt',''),new Option('Bez projektu','-'))
+    for (const p of getState().projects) if (!p.closed) projectFilter.add(new Option(p.title,'@'+p.id))
+    projectFilter.value = previousFilter
+    if (projectFilter.selectedIndex<0) projectFilter.value = ''
     const contexts = new Map()
     for (const task of tasks) {
       if (!task.trashed) {
         for (const name of task.contexts) contexts.set(normalize(name),name)
       }
-      if (!task.goalId || !linkable(task)) continue
-      if (!byGoal.has(task.goalId)) byGoal.set(task.goalId, [])
-      byGoal.get(task.goalId).push(task)
+      const goalId = projects.goalId(task)
+      if (!goalId || !linkable(task)) continue
+      if (!byGoal.has(goalId)) byGoal.set(goalId, [])
+      byGoal.get(goalId).push(task)
     }
     const selected = context.value
     context.replaceChildren(new Option('Każdy kontekst',''),new Option('Bez kontekstu','-'))
@@ -75,7 +86,7 @@ export function setupTasks(getState, save, openCard, feedback) {
     const linked = forGoal(id)
     el('goal-task-count').textContent = linked.length
       ? 'Wykonano ' + linked.filter(t=>t.completed).length + ' z ' + linked.length : 'Brak zadań'
-    el('link-task').hidden = !getState().tasks.some(t=>linkable(t) && t.goalId!==id)
+    el('link-task').hidden = !getState().tasks.some(t=>linkable(t) && !t.projectId && t.goalId!==id)
     el('linked-tasks').replaceChildren(...linked.map(task => row(task,true)))
   }
 
@@ -87,10 +98,11 @@ export function setupTasks(getState, save, openCard, feedback) {
     const matches = tasks.filter(task => {
       if (!visibleIn(task,filter,today)) return false
       if (filter === 'calendar' && calendar.value && task.day !== calendar.value) return false
+      if (filter==='next' && projectFilter.value && projectFilter.value!==(task.projectId ? '@'+task.projectId : '-')) return false
       if (filter === 'next' && context.value) {
         if (context.value === '-' ? task.contexts.length : !task.contexts.some(c=>'@'+normalize(c)===context.value)) return false
       }
-      return !term || [task.title, task.note, task.waiting, ...task.contexts, goals.get(task.goalId)?.title || ''].some(v=>normalize(v).includes(term))
+      return !term || [task.title, task.note, task.waiting, ...task.contexts, projects.find(task.projectId)?.title || '', goals.get(projects.goalId(task))?.title || ''].some(v=>normalize(v).includes(term))
     })
     for (const button of filters) button.setAttribute('aria-pressed',String((button.dataset.tasks || button.dataset.view) === filter))
     const empty = !tasks.length && filter==='all'
@@ -100,13 +112,13 @@ export function setupTasks(getState, save, openCard, feedback) {
     el('calendar-tools').hidden = filter!=='calendar'
     el('add-task-label').textContent = filter==='inbox' ? 'Do skrzynki' : 'Dodaj'
     el('task-search').hidden = !tasks.length
-    const narrowed = term || (filter==='next' && context.value) || (filter==='calendar' && calendar.value)
+    const narrowed = term || (filter==='next' && (context.value || projectFilter.value)) || (filter==='calendar' && calendar.value)
     el('task-count').hidden = !narrowed && (filter!=='inbox' || !matches.length)
     el('task-count').textContent = narrowed ? 'Widoczne wpisy (' + matches.length + ')' :
       'Od najstarszej sprawy. Otwórz wpis, aby wybrać, co z nim zrobić.'
     el('tasks').hidden = !matches.length
     el('task-none').hidden = empty || !!matches.length
-    el('task-none').textContent = term || (filter==='next' && context.value) ? 'Brak wyników dla tych filtrów.' :
+    el('task-none').textContent = term || (filter==='next' && (context.value || projectFilter.value)) ? 'Brak wyników dla tych filtrów.' :
       ({today:'Na dziś nie ma zaplanowanych spraw. Zajrzyj do „Następnych”.', inbox:'Skrzynka jest pusta. Dodaj sprawę plusem na górnym pasku.',
         calendar:'Brak zaplanowanych działań. Wybierz inny dzień lub dodaj zadanie.'})[filter] || 'Brak wpisów w tym widoku.'
     let last = ''
@@ -122,14 +134,14 @@ export function setupTasks(getState, save, openCard, feedback) {
   }
   function selectView(value) {
     view.value = value
-    query.value = context.value = calendar.value = ''
+    query.value = context.value = projectFilter.value = calendar.value = ''
     el('task-result').textContent = ''
     renderList()
   }
   for (const button of document.querySelectorAll('[data-tasks], [data-view]'))
     button.onclick = () => selectView(button.dataset.view || button.dataset.tasks)
   view.onchange = () => selectView(view.value)
-  query.oninput = context.onchange = calendar.onchange = renderList
+  query.oninput = context.onchange = projectFilter.onchange = calendar.onchange = renderList
   el('clear-tasks').onclick = () => selectView('next')
   function shiftDay(by) {
     const date = new Date((calendar.value || today)+'T12:00')
@@ -153,7 +165,7 @@ export function setupTasks(getState, save, openCard, feedback) {
     box.onchange = async () => {
       const completed = box.checked ? new Date().toISOString() : null
       if (busy) { box.checked = !!task.completed; return }
-      const ok = await change(task,{...task, completed},linked ? el('card-error') : el('error'))
+      const ok = await change(task,{...task, completed},linked==='project' ? el('project-error') : linked===true ? el('card-error') : el('error'))
       if (!ok) box.checked = !!task.completed
       focusTask(task.id, 'input')
     }
@@ -162,12 +174,21 @@ export function setupTasks(getState, save, openCard, feedback) {
     const edit = node('button',task.title,'task-edit')
     edit.append(icon('pen'))
     edit.setAttribute('aria-label','Edytuj zadanie „' + task.title + '”')
-    edit.onclick = () => form.open(task,task.goalId)
+    edit.onclick = () => form.open(task,projects.goalId(task))
     if (task.list==='inbox' && !task.trashed) edit.setAttribute('aria-label','Uporządkuj „'+task.title+'”')
     if (task.trashed) edit.setAttribute('aria-label','Otwórz wpis w koszu „'+task.title+'”')
     body.append(edit)
     if (task.note) body.append(node('p',task.note,'task-note'))
-    const goal = goals.get(task.goalId)
+    const project = projects.find(task.projectId)
+    if (project && linked!=='project' && linked!==true) {
+      const link = node('button',project.title,'task-target task-project-link')
+      link.dataset.project = project.id
+      link.setAttribute('aria-label','Otwórz projekt „'+project.title+'”')
+      link.prepend(icon('folder'))
+      link.onclick = () => projects.open(project.id)
+      body.append(link)
+    }
+    const goal = goals.get(projects.goalId(task))
     if (!linked && goal) {
       const link = node('button',goalLabel(goal),'task-target')
       link.prepend(icon('target'))
@@ -189,9 +210,11 @@ export function setupTasks(getState, save, openCard, feedback) {
 
   function focusTask(id, selector = '.task-edit') {
     const linked = el('card').open
-    const list = el(linked ? 'linked-tasks' : 'tasks')
-    const item = Array.from(list.children).find(row=>row.dataset.task===id)
-    const fallback = linked ? el('new-goal-task') : el('add-task')
+    const inProject = el('project-card').open && !linked
+    const inReview = !el('przeglad').hidden && !linked && !inProject
+    const list = el(linked ? 'linked-tasks' : inProject ? 'project-tasks' : inReview ? 'review-content' : 'tasks')
+    const item = Array.from(list.querySelectorAll('[data-task]')).find(row=>row.dataset.task===id && row.getClientRects().length)
+    const fallback = linked ? el('new-goal-task') : inProject ? el('exit-project') : inReview ? el('review-add') : el('add-task')
     const target = item?.querySelector(selector) || item?.querySelector('.task-edit') || fallback
     target.focus({preventScroll:true})
     if (item) target.scrollIntoView({block:'nearest'})
@@ -211,7 +234,13 @@ export function setupTasks(getState, save, openCard, feedback) {
       error.textContent = 'Zadanie zmieniono w innej karcie. Sprawdź bieżący wpis przed ponowną edycją.'
       return false
     }
-    if (next?.goalId && next.goalId !== previous?.goalId &&
+    if (next?.projectId && (!projects.find(next.projectId) || (projects.find(next.projectId).closed && isOpen(next)))) {
+      error.hidden = false
+      error.textContent = 'Wznów projekt przed przywróceniem zadania lub wybierz aktywny projekt.'
+      if (error===el('error')) feedback('Najpierw wznów zamknięty projekt.')
+      return false
+    }
+    if (next?.goalId && next.goalId !== (previous && projects.goalId(previous)) &&
         (!goals.has(next.goalId) || goals.get(next.goalId).trashed)) {
       error.textContent = 'Cel jest niedostępny. Wybierz inny cel.'
       return false
@@ -230,13 +259,16 @@ export function setupTasks(getState, save, openCard, feedback) {
   }
 
   const form = setupTaskForm({
-    getGoals:()=>goals, goalLabel, saveTask:change, isBusy:()=>busy, onSaved
+    getGoals:()=>goals, getState, getProjects:()=>projects, goalLabel, saveTask:change, isBusy:()=>busy, onSaved
   })
+  const projects = setupProjects({getState,save,form,row,feedback})
+  const weekly = setupWeekly({getState,save,form,projects,row,openCard})
   el('add-task').onclick = el('first-task').onclick = () => {
     if (view.value==='inbox') return form.open(null,null,'inbox','',true)
     const initial = ['calendar','waiting','someday','reference'].includes(view.value) ? view.value :
       view.value==='today' ? 'calendar' : 'next'
-    form.open(null,null,initial,initial==='calendar' ? calendar.value || today : '')
+    const projectId = view.value==='next' ? projectFilter.value.slice(1) : ''
+    form.open(null,projects.find(projectId)?.goalId,initial,initial==='calendar' ? calendar.value || today : '',false,projectId)
   }
   el('new-goal-task').onclick = () => form.open(null,linkedGoalId)
   let notice
@@ -245,7 +277,7 @@ export function setupTasks(getState, save, openCard, feedback) {
       feedback('Dodano do skrzynki.')
       return
     }
-    if (!el('card').open) {
+    if (!el('card').open && !el('project-card').open && el('przeglad').hidden) {
       const result = el('task-result')
       if (!previous) {
         const destination = next.completed ? 'done' : visibleIn(next,view.value,today) ? view.value : next.list
@@ -265,7 +297,7 @@ export function setupTasks(getState, save, openCard, feedback) {
 
   let candidates
   el('link-task').onclick = () => {
-    candidates = getState().tasks.filter(task=>linkable(task) && task.goalId!==linkedGoalId)
+    candidates = getState().tasks.filter(task=>linkable(task) && !task.projectId && task.goalId!==linkedGoalId)
     choice.replaceChildren(new Option('Wybierz zadanie',''))
     for (const task of candidates) {
       choice.add(new Option((task.completed ? 'Wykonane · ' : '') + task.title,task.id))

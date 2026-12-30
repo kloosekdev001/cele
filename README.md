@@ -10,7 +10,15 @@ Pomysł na prywatną listę marzeń i regularne czytanie pochodzi z „It Works!
 
 W menu wybierz **Samouczek i pomoc**. Na przykładzie wyprawy w Bieszczady przećwiczysz pięć kroków bez zmiany własnych wpisów ani licznika. Przyciski **Dalej** i **Wstecz** prowadzą między krokami. W ostatnim kroku wybierz **Zakończ samouczek**. Ćwiczenie działa też offline.
 
-## Nowości w wersji próbnej 0.5.0
+## Nowości w wersji próbnej 0.6.0
+
+- **[Projekty](https://kloosekdev001.github.io/cele/#projekty)**. Opisz wynik, dodaj pierwsze działanie albo zapisz, na co czekasz. Sprawę ze skrzynki możesz od razu przekształcić w projekt. Filtr **Brak kroku** pokazuje, gdzie warto ustalić następne działanie.
+- **[Przegląd tygodnia](https://kloosekdev001.github.io/cele/#przeglad)**. W trzech etapach porządkujesz skrzynkę, aktualizujesz zadania i projekty, a potem wybierasz pomysły na najbliższe dni. Przegląd możesz wznowić offline. Po siedmiu dniach od zakończenia na ekranie głównym pojawi się przypomnienie.
+- **Następne**. Połącz filtr projektu z kontekstem, np. „Mam gotowy plan wyprawy” i „Dom”. Do istniejącego zadania możesz wybrać projekt w jego edycji. Zadanie dziedziczy cel tego projektu.
+
+[Jak prowadzić projekt i zamykać go bez utraty zadań](docs/przewodnik.md#jak-prowadzić-projekt) · [Przegląd krok po kroku](docs/przewodnik.md#jak-zrobić-przegląd-tygodnia)
+
+## Skrzynka i plan dnia
 
 - **Zbierz sprawy.** Stuknij plus na górnym pasku. Wpisz jedno zdanie i wybierz **Do skrzynki**. Możesz od razu wrócić do czytania celów.
 - **Zdecyduj, co dalej.** W skrzynce otwórz sprawę. Wybierz **Następne**, **Kalendarz** lub **Czekam**. Krótką czynność możesz wykonać od razu. Informacje zachowasz w **Materiałach**, pomysły na liście **Kiedyś / może**, a zbędne wpisy przeniesiesz do kosza.
@@ -18,7 +26,7 @@ W menu wybierz **Samouczek i pomoc**. Na przykładzie wyprawy w Bieszczady prze�
 
 [Jak korzystać ze skrzynki i kalendarza](docs/przewodnik.md#jak-uporządkować-skrzynkę) · [Otwórz Moje zadania](https://kloosekdev001.github.io/cele/#zadania)
 
-Po aktualizacji z 0.4.5 otwarte zadania znajdziesz w **Następnych**, zakończone w **Wykonanych**. Zachowują kolejność, notatki i powiązania z celami. Projekty i przegląd tygodnia są zaplanowane na wersję 0.6.
+Po aktualizacji z 0.4.5 otwarte zadania znajdziesz w **Następnych**, zakończone w **Wykonanych**. Zachowują kolejność, notatki i powiązania z celami.
 
 ## Marzenia i cele
 
@@ -49,7 +57,7 @@ W menu wybierz **Instalacja i aktualizacje**. Od wersji 0.3.1 po wybraniu **Spra
 
 **Jeśli masz jeszcze 0.3 lub starszą wersję**, po sprawdzeniu aktualizacji przewiń na samą górę ekranu i tam wybierz **Zaktualizuj teraz**. Nie usuwaj aplikacji ani danych przeglądarki.
 
-![Widok główny Cele w wersji 0.5](docs/ekran.webp)
+![Widok główny Cele w wersji 0.6](docs/ekran.webp)
 
 Na górnym pasku ikona siatki otwiera ekran główny, tarcza prowadzi do marzeń, a lista z zaznaczeniami do zadań. W menu znajdziesz wybór motywu, zmianę rozmiaru tekstu, kopię zapasową danych oraz instrukcję instalacji. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline”. Do działania aplikacji potrzebna jest przeglądarka z obsługą JavaScript.
 
@@ -76,7 +84,9 @@ Jeden cel może mieć wiele zadań. W edycji zadania możesz zmienić cel lub wy
 
 ## Testy
 
-Uruchom `node tests/cele.cjs` z katalogu głównego w środowisku z Node.js, pakietem `playwright` oraz Chromium. Domyślna ścieżka to `/usr/bin/chromium`. Można ją zmienić zmienną `CHROMIUM`. Test korzysta z tymczasowego profilu i lokalnego serwera pod ścieżką `/cele/`. Obejmuje kryteria instalowalności w Chromium, migrację z wersji bazy 1–4, import kopii, awarie, edycję, wyszukiwanie, kosz, komentarze, historię, analizę i przegląd przez północ w strefie Europe/Warsaw. Sprawdza też przeciąganie symulowanym dotykiem i myszą, obsługę klawiaturą, odłączenie sieci i aktualizacje. Faktyczna instalacja i uruchomienie z ikony wymagają oddzielnej próby na urządzeniach.
+Uruchom `node tests/cele.cjs` z katalogu głównego w środowisku z Node.js, pakietem `playwright` oraz Chromium. Domyślna ścieżka to `/usr/bin/chromium`. Można ją zmienić zmienną `CHROMIUM`. Test korzysta z tymczasowego profilu i lokalnego serwera pod ścieżką `/cele/`. Obejmuje kryteria instalowalności w Chromium, migrację z wersji bazy 1–5, import kopii, awarie, edycję, wyszukiwanie, kosz, komentarze, historię, analizę i przegląd przez północ w strefie Europe/Warsaw. Sprawdza też przeciąganie symulowanym dotykiem i myszą, obsługę klawiaturą, odłączenie sieci i aktualizacje. Faktyczna instalacja i uruchomienie z ikony wymagają oddzielnej próby na urządzeniach.
+
+Uruchom `node tests/cele.cjs --projects` w Chromium lub dodaj `--webkit` dla WebKit. Test obejmuje utworzenie projektu ze skrzynki, awarię zapisu, przypisania i filtry, zamknięcie projektu, trzy etapy przeglądu, wznowienie offline, zmianę czasu, odtworzenie w drugim profilu i odrzucanie niepoprawnych kopii.
 
 Uruchom `node tests/cele.cjs --planner` w Chromium lub dodaj `--webkit` dla WebKit. Test obejmuje decyzje w skrzynce, zmianę stanu, konteksty, wyszukiwanie, kosz, daty i przejście przez zmianę czasu w Polsce, zapis offline, import starszych zadań i odrzucanie niepoprawnych kopii.
 
@@ -98,7 +108,7 @@ Aplikacja działa bez konta. Cele, zadania i ustawienia pozostają w profilu prz
 
 Pobieraj kopię z menu **Kopia zapasowa**, szczególnie przed czyszczeniem danych lub zmianą urządzenia. Plik JSON zawiera również zadania i ich powiązania, kosz, komentarze, historię celu i daty przeglądów. Nie jest szyfrowany. Usunięcie komentarza nie zmienia wcześniej pobranych kopii.
 
-Kopie z 0.5 wymagają wersji co najmniej 0.5.0. Możesz przywrócić kopię z 0.4.5, ale nie zawiera ona późniejszych spraw ani przypisanych im dat. Przywrócenie pełnej kopii zastępuje wszystkie wpisy i ustawienia. **Kopie z wersji 0.2–0.4.4 nie zawierają zadań. Przywrócenie takiego pliku usuwa obecne zadania i ich powiązania.** **Kopia z 0.2 nie zawiera komentarzy, historii zmian ani sesji**, więc jej przywrócenie usuwa te dane z aplikacji. Plik z 0.1 zmienia tylko motyw i rozmiar tekstu. Nigdy nie załączaj prywatnych wpisów ani kopii danych do publicznych zgłoszeń.
+Kopie z 0.6 wymagają wersji co najmniej 0.6.0. **Przywrócenie pełnej kopii sprzed 0.6 usuwa bieżące projekty i przeglądy tygodnia.** Sama aktualizacja zachowuje wcześniejsze zadania, ich daty i cele. Możesz przywrócić kopię z 0.4.5, ale nie zawiera ona późniejszych spraw ani przypisanych im dat. Przywrócenie pełnej kopii zastępuje wszystkie wpisy i ustawienia. **Kopie z wersji 0.2–0.4.4 nie zawierają zadań. Przywrócenie takiego pliku usuwa obecne zadania i ich powiązania.** **Kopia z 0.2 nie zawiera komentarzy, historii zmian ani sesji**, więc jej przywrócenie usuwa te dane z aplikacji. Plik z 0.1 zmienia tylko motyw i rozmiar tekstu. Nigdy nie załączaj prywatnych wpisów ani kopii danych do publicznych zgłoszeń.
 
 [Licencja](LICENSE) przewiduje bezpłatne korzystanie do prywatnego, niekomercyjnego planowania. Zachowujesz prawa do swoich wpisów. Krój [Inter](https://github.com/rsms/inter) pochodzi z dystrybucji [Fiszki](https://github.com/kloosekdev001/fiszka/blob/main/telefon/index.html) i podlega [SIL OFL 1.1](docs/font/OFL.txt).
 

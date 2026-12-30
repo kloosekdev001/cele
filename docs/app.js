@@ -40,6 +40,7 @@ let current
 const positions = new Map()
 function renderRoute() {
   const page = pages.find(node => '#' + node.id === location.hash) || el('start')
+  const from = current?.id
   if (current) positions.set(current, window.scrollY)
   if (el('editor').open || el('comment').open || el('task-editor').open) {
     history.replaceState(null, '', '#' + current.id)
@@ -59,11 +60,12 @@ function renderRoute() {
     else link.removeAttribute('aria-current')
   }
   el('back').hidden = page.id === 'start'
-  el('back').href = page.id === 'czytanie' ? '#marzenia' : '#start'
+  el('back').href = page.id === 'czytanie' ? '#marzenia' :
+    ['projekty','przeglad'].includes(page.id) ? '#zadania' : '#start'
   const title = page.querySelector('h1')
   document.title = page.id === 'start' ? 'Cele' : title.textContent + ' – Cele'
   if (current) title.focus({preventScroll:true})
-  const resume = page.id === 'start' || (page.id === 'marzenia' && current?.id === 'czytanie')
+  const resume = page.id === 'start' || (page.id==='zadania' && ['projekty','przeglad'].includes(from)) || (page.id === 'marzenia' && current?.id === 'czytanie')
   window.scrollTo(0, resume ? positions.get(page) || 0 : 0)
   current = page
   if (page.id === 'czytanie') goals.reading.enter()
@@ -168,7 +170,7 @@ for (const [value, symbol] of Object.entries(themeIcons)) {
 
 let db, opening, state, pending, outdated = false
 const dialog = el('confirm')
-const controls = document.querySelectorAll('[data-add], #add-task, #first-task, #capture, #group, #query, #ustawienia input, [data-choice], [data-export], #choose, #restore')
+const controls = document.querySelectorAll('[data-add], [data-planning], #add-task, #first-task, #capture, #group, #query, #ustawienia input, [data-choice], [data-export], #choose, #restore')
 const lock = locked => controls.forEach(node => { node.disabled = locked })
 function showError(message) {
   if (message && menu.open) menu.close()
@@ -304,6 +306,11 @@ el('file').onchange = async event => {
       ? 'Kopia zastąpi wszystkie obecne cele (' + state.goals.length + ') i sprawy (' + state.tasks.length +
         '). Cele w kopii — ' + goals.length + ', w tym w koszu — ' + goals.filter(g => g.trashed).length +
         '. Sprawy w kopii (w tym skrzynka, materiały i kosz) — ' + pending.tasks.length + '. ' +
+        'Projekty — '+pending.projects.length+'. Przeglądy tygodnia — '+pending.weekly.history.length+
+        (pending.weekly.current ? ' i jeden w toku. ' : '. ') +
+        (state.projects.length && !pending.projects.length ? 'Kopia usunie wszystkie obecne projekty. ' : '') +
+        ((state.weekly.current || state.weekly.history.length) && !pending.weekly.current && !pending.weekly.history.length ?
+          'Kopia usunie dotychczasowe przeglądy tygodnia. ' : '') +
         (state.tasks.length && !pending.tasks.length ? 'Ta kopia usunie wszystkie obecne zadania i ich powiązania. ' : '')
       : 'Kopia z wersji 0.1. Twoje wpisy pozostaną bez zmian. '
     const details = goals ? 'Komentarze — ' + goals.reduce((n,g) => n + g.comments.length,0) +

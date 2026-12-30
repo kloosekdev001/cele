@@ -1,4 +1,4 @@
-import { lists, isAction, taskDefaults } from './planner.js'
+import { lists, isAction, isOpen, taskDefaults } from './planner.js'
 
 export const themes = {light:'Jasny', sage:'Szałwia', sepia:'Sepia', dark:'Ciemny', oled:'OLED', system:'Systemowy'}
 export const sizes = {normal:'Zwykły', large:'Duży', larger:'Bardzo duży'}
@@ -9,7 +9,7 @@ export const prompts = {
   obstacle:'Co mi przeszkadza?',
   step:'Jaki krok mogę podjąć?'
 }
-const schema = 5
+const schema = 6
 
 function exactly(value, keys) {
   return value !== null && typeof value === 'object' && !Array.isArray(value) &&
@@ -89,22 +89,23 @@ function validPlan(task) {
   return task.list === 'waiting' ? !!waiting.trim() : !waiting && !review
 }
 
-function validateTasks(tasks, goals, legacy = false) {
+function validateTasks(tasks, goals, version = schema) {
   const ids = new Set()
   const goalIds = new Set(goals.map(goal => goal.id))
   const keys = ['id','title','note','goalId','created','completed']
-  if (!legacy) keys.push('modified',...Object.keys(taskDefaults))
+  if (version>=5) keys.push('modified',...Object.keys(taskDefaults))
+  if (version>=6) keys.push('projectId')
   if (!Array.isArray(tasks) || !tasks.every(task =>
     exactly(task, keys) && uniqueId(task.id, ids) && typeof task.title === 'string' && task.title.trim() &&
     typeof task.note === 'string' && (task.goalId === null || goalIds.has(task.goalId)) &&
     timestamp(task.created) && (task.completed === null || timestamp(task.completed)) &&
-    (legacy || validPlan(task)))) {
+    (version<5 || validPlan(task)))) {
     throw new Error('Nieprawidłowe zadanie lub powiązanie z celem.')
   }
 }
 
 function migrateTasks({tasks,goals}) {
-  validateTasks(tasks,goals,true)
+  validateTasks(tasks,goals,4)
   return tasks.map(task=>({...task,...taskDefaults,modified:task.completed || task.created}))
 }
 
@@ -141,8 +142,58 @@ function migrateList(list) {
   return {order:list.order, goals:list.goals.map(goal => ({...goal, comments:[], history:[]})), sessions:[], tasks:[]}
 }
 
-export function exportText({settings, goals, order, sessions, tasks}, date) {
-  return JSON.stringify({app:'cele', schema, exportedAt:date, settings, goals, order, sessions, tasks}, null, 2)
+function validateProjects({projects,weekly,tasks,goals}) {
+  const ids = new Set()
+  const goalIds = new Set(goals.map(g=>g.id))
+  const closed = new Set()
+  if (!Array.isArray(projects) || !projects.every(p =>
+    exactly(p,['id','title','note','goalId','created','modified','closed']) &&
+    uniqueId(p.id,ids) && typeof p.title==='string' && p.title.trim() && typeof p.note==='string' &&
+    (p.goalId===null || goalIds.has(p.goalId)) && timestamp(p.created) && timestamp(p.modified) &&
+    (p.closed===null || timestamp(p.closed)))) throw new Error('Nieprawidłowe dane projektu.')
+  for (const project of projects) if (project.closed) closed.add(project.id)
+  for (const task of tasks) {
+    if (task.projectId===null) continue
+    if (!ids.has(task.projectId) || !isAction(task) || task.goalId!==null ||
+        (closed.has(task.projectId) && isOpen(task))) throw new Error('Nieprawidłowe powiązanie z projektem.')
+  }
+  const validSteps = (item,limit) => timestamp(item.started) && Array.isArray(item.skipped) &&
+    item.skipped.every((n,i)=>Number.isInteger(n) && n>=0 && n<limit && (!i || item.skipped[i-1]<n))
+  if (!exactly(weekly,['current','history']) || !(weekly.current===null ||
+      (exactly(weekly.current,['started','step','skipped']) && [0,1,2].includes(weekly.current.step) &&
+        validSteps(weekly.current,weekly.current.step))) ||
+      !Array.isArray(weekly.history) || !weekly.history.every(entry =>
+        exactly(entry,['started','finished','day','skipped']) && timestamp(entry.finished) &&
+        entry.day && date(entry.day) && validSteps(entry,3))) {
+    throw new Error('Nieprawidłowy przegląd tygodnia.')
+  }
+}
+
+function upgradeList(data, version) {
+  let list
+  if (version===2) list = migrateList(data)
+  else {
+    validateList(data)
+    validateSessions(data.sessions)
+    const tasks = version===3 ? [] : version===4 ? migrateTasks(data) : data.tasks
+    if (version===5) validateTasks(tasks,data.goals,5)
+    list = {goals:data.goals,order:data.order,sessions:data.sessions,tasks}
+  }
+  if (version<6) {
+    list.tasks = list.tasks.map(task=>({...task,projectId:null}))
+    list.projects = []
+    list.weekly = {current:null, history:[]}
+  } else {
+    list.projects = data.projects
+    list.weekly = data.weekly
+  }
+  validateTasks(list.tasks,list.goals)
+  validateProjects(list)
+  return list
+}
+
+export function exportText({settings, goals, order, sessions, tasks, projects, weekly}, date) {
+  return JSON.stringify({app:'cele', schema, exportedAt:date, settings, goals, order, sessions, tasks, projects, weekly}, null, 2)
 }
 
 export async function readBackup(file) {
@@ -151,22 +202,18 @@ export async function readBackup(file) {
   try { copy = JSON.parse(await file.text()) }
   catch { throw new Error('Nie udało się odczytać pliku JSON.') }
   if (copy?.app !== 'cele') throw new Error('To nie jest kopia Cele.')
-  if (![1,2,3,4,schema].includes(copy.schema)) throw new Error('Ta wersja kopii nie jest obsługiwana.')
+  if (![1,2,3,4,5,schema].includes(copy.schema)) throw new Error('Ta wersja kopii nie jest obsługiwana.')
   const keys = ['app','schema','exportedAt','settings']
   if (copy.schema >= 2) keys.push('goals','order')
   if (copy.schema >= 3) keys.push('sessions')
   if (copy.schema >= 4) keys.push('tasks')
+  if (copy.schema >= 6) keys.push('projects','weekly')
   if (!exactly(copy, keys) || !timestamp(copy.exportedAt)) throw new Error('Nieprawidłowa struktura kopii.')
-  const {settings, goals, order, sessions} = copy
+  const {settings} = copy
   validateSettings(settings, copy.schema < 3)
   // Stara kopia nie zawierała wpisów. Jej przywrócenie nigdy nie kasuje istniejących celów.
   if (copy.schema === 1) return {settings}
-  if (copy.schema === 2) return {settings:{...settings, counter:true}, ...migrateList(copy)}
-  validateList(copy)
-  validateSessions(sessions)
-  const tasks = copy.schema === 3 ? [] : copy.schema === 4 ? migrateTasks(copy) : copy.tasks
-  validateTasks(tasks, goals)
-  return {settings, goals, order, sessions, tasks}
+  return {settings:copy.schema===2 ? {...settings,counter:true} : settings, ...upgradeList(copy,copy.schema)}
 }
 
 export function openDatabase(onUpgrade, onDisconnect) {
@@ -191,11 +238,7 @@ export function openDatabase(onUpgrade, onDisconnect) {
         const read = lists.get('goals')
         read.onsuccess = () => {
           if (!read.result) return
-          const upgraded = event.oldVersion === 2 ? migrateList(read.result) :
-            {...read.result, tasks:event.oldVersion === 4 ? migrateTasks(read.result) : []}
-          validateList(upgraded)
-          validateSessions(upgraded.sessions)
-          validateTasks(upgraded.tasks,upgraded.goals)
+          const upgraded = upgradeList(read.result,event.oldVersion)
           lists.put(upgraded, 'goals')
         }
       }
@@ -226,7 +269,7 @@ export function snapshot(db, patch, revision) {
     let state, reason
     list.onsuccess = () => {
       const defaults = {revision:0, settings:{theme:'light', size:'normal', counter:true}, lastExport:null}
-      state = {...(read.result ?? defaults), ...(list.result ?? {goals:[], order:[], sessions:[], tasks:[]})}
+      state = {...(read.result ?? defaults), ...(list.result ?? {goals:[], order:[], sessions:[], tasks:[], projects:[], weekly:{current:null,history:[]}})}
       try {
         if (patch) {
           if (state.revision !== revision) throw new Error('conflict')
@@ -236,10 +279,11 @@ export function snapshot(db, patch, revision) {
         validateList(state)
         validateSessions(state.sessions)
         validateTasks(state.tasks, state.goals)
+        validateProjects(state)
         if (!patch) return
-        const {goals, order, sessions, tasks, ...metadata} = state
+        const {goals, order, sessions, tasks, projects, weekly, ...metadata} = state
         prefs.put(metadata, 'current')
-        if (patch.goals || patch.order || patch.sessions || patch.tasks) lists.put({goals, order, sessions, tasks}, 'goals')
+        if (patch.goals || patch.order || patch.sessions || patch.tasks || patch.projects || patch.weekly) lists.put({goals, order, sessions, tasks, projects, weekly}, 'goals')
       } catch (error) {
         reason = error
         tx.abort()

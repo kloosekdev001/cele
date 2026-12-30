@@ -40,7 +40,7 @@ W metodzie [Getting Things Done](https://gettingthingsdone.com/what-is-gtd/) Dav
 | Jaki wynik wymaga kilku działań? | Mieć zaplanowany dojazd, trasę i noclegi. |
 | Co mogę zrobić teraz? | Sprawdzić piątkowe połączenia do Cisnej. |
 
-W **Analizie** możesz zapisać następny krok jako komentarz. Gdy zechcesz śledzić jego wykonanie, [dodaj zadanie](#jak-połączyć-zadania-z-celem). Projekty i przegląd tygodnia są w [planie rozwoju](../ROADMAP.md).
+W **Analizie** możesz zapisać następny krok jako komentarz. Gdy zechcesz śledzić jego wykonanie, [dodaj zadanie](#jak-połączyć-zadania-z-celem). Jeśli wynik wymaga kilku działań, [utwórz projekt](#jak-prowadzić-projekt).
 
 ## Pierwszy cel w pięciu krokach
 
@@ -96,6 +96,7 @@ Otwórz **Skrzynkę**. Najstarsze sprawy są na początku. Stuknij treść wpisu
 | Spakowanie kompasu zajmie mniej niż dwie minuty | **Zrobię od razu**. Po wykonaniu wybierz **Potwierdzam wykonanie**. |
 | Przyda mi się numer do przewodnika | **Materiały**. Treść i notatkę znajdziesz później przez wyszukiwarkę. |
 | Może wrócę tu jesienią | **Kiedyś / może**. Gdy zechcesz zacząć, zmień listę na **Następne**. |
+| Chcę zaplanować całą wyprawę | **Projekt · kilka działań**. Zapisz oczekiwany wynik i pierwszy krok lub oczekiwanie. |
 | Mam nieaktualny rozkład | **Niepotrzebne · do kosza**. Możesz później wybrać **Kosz**, otworzyć wpis i go przywrócić. |
 
 Zatwierdź decyzję przyciskiem u dołu formularza. Możesz też zacząć bezpośrednio od **Następnych** i wybrać **Dodaj**.
@@ -117,6 +118,37 @@ Widok **Dzisiaj** działa według lokalnej daty urządzenia. Po północy otwart
 Rozwiń pole wyboru listy pod skrótami **Skrzynka**, **Dzisiaj**, **Następne**. Wybierz **Wszystkie sprawy**, by przeszukać wpisy poza koszem. W **Następnych** możesz wskazać kontekst, np. „Dom”, lub wybrać **Bez kontekstu**. Własne konteksty wpisz w zadaniu, oddzielając je przecinkami. **Wyczyść filtry** usuwa kontekst i szukaną frazę z widoku.
 
 Stuknij kwadrat, aby zakończyć zadanie. Odznacz go w **Wykonanych**, aby przywrócić zadanie na poprzednią listę z jego datami i celem. Żeby zrezygnować z zadania, otwórz je i zmień **Stan** na **Anulowane**. Możesz je wznowić z listy **Anulowane**. Wpisy w koszu można przywrócić lub usunąć trwale po potwierdzeniu.
+
+## Jak prowadzić projekt?
+
+Cel „Przejść z plecakiem przez Bieszczady” może wymagać kilku przygotowań. Jednym z nich jest projekt „Mam gotowy plan wyprawy”.
+
+1. W **Moich zadaniach** otwórz [Projekty](https://kloosekdev001.github.io/cele/#projekty) i wybierz **Dodaj projekt**. Jeśli masz już sprawę w skrzynce, otwórz ją i wybierz **Projekt · kilka działań**. Dopiero zapis projektu usunie ją ze skrzynki.
+2. Opisz oczekiwany wynik. W polu **Pierwszy krok** wybierz **Następne działanie** i wpisz „Sprawdzić trasę na mapie”. Jeśli czekasz na kogoś, wybierz **Czekam na odpowiedź** i podaj szczegóły. Możesz też wybrać **Dodam później**.
+3. Opcjonalnie wskaż cel i dodaj notatkę. Wybierz **Utwórz projekt**. Na karcie projektu możesz dopisywać kolejne kroki i oczekiwania, edytować zadania i zaznaczać wykonanie.
+4. Aby przypisać istniejące zadanie, otwórz je i wybierz **Projekt**. Zadanie przejmie cel projektu. Jeśli projekt nie ma celu, aplikacja poinformuje, że wcześniejsze przypisanie zostanie zastąpione. Wybierz **Bez projektu**, aby znów móc wskazać cel samodzielnie.
+
+| Lista projektów | Karta projektu |
+| --- | --- |
+| ![Trzy projekty z różnymi stanami](poradnik/projekty.png) | ![Plan wyprawy z działaniem i oczekiwaniem](poradnik/projekt.png) |
+
+**Brak kroku** oznacza, że aktywny projekt nie ma otwartego działania, wpisu w kalendarzu ani oczekiwania. **Czekam** oznacza, że zostały tylko oczekiwania. **W toku** oznacza, że przynajmniej jedno działanie jest na liście „Następne” lub w kalendarzu.
+
+W **Następnych** wybierz projekt i kontekst, np. „Dom”. Filtr **Bez projektu** pokaże samodzielne zadania. **Wyczyść filtry** przywróci całą listę.
+
+**Jak zamknąć projekt?** Wybierz **Zamknij projekt**. Jeśli pozostały otwarte zadania, wybierz, czy chcesz je odłączyć, oznaczyć jako wykonane czy anulować. Wybór obejmuje wszystkie otwarte działania i oczekiwania tego projektu. **Wróć** pozostawia wszystko bez zmian. Odłączone zadania zachowają dotychczasowy cel. Zamknięcie projektu nie oznacza osiągnięcia celu. W zakładce **Zamknięte** możesz wybrać **Wznów projekt**. Wznowienie nie cofa wcześniejszych decyzji dotyczących zadań.
+
+## Jak zrobić przegląd tygodnia?
+
+W **Moich zadaniach** otwórz [Przegląd tygodnia](https://kloosekdev001.github.io/cele/#przeglad) i wybierz **Rozpocznij przegląd**. Rozwiń grupę spraw i stuknij wpis, aby go zmienić.
+
+1. **Zbierz.** Dodaj do skrzynki sprawy, o których pamiętasz. Uporządkuj je. Licznik pokaże, ile zostało. Gdy skrzynka będzie pusta, wybierz **Dalej**. Jeśli chcesz zostawić część spraw na później, wybierz **Pomiń etap**.
+2. **Zaktualizuj.** Otwórz projekty bez kroku i dopisz działania. Zajrzyj do pozostałych projektów, następnych działań, minionych i nadchodzących dat, oczekiwań i materiałów. Możesz tu edytować również własne listy kontrolne zapisane w notatkach materiałów.
+3. **Wybierz.** Przejrzyj **Kiedyś / może** i dodaj pomysł lub przenieś go do **Następnych**. Opcjonalnie zajrzyj do celów. Wybierz **Zakończ przegląd** i sprawdź podsumowanie przed potwierdzeniem.
+
+![Drugi etap przeglądu z otwartą grupą projektów bez kroku](poradnik/przeglad.png)
+
+**Wrócę później** pozwala przerwać pracę. Wybierz **Wznów przegląd** na ekranie głównym lub w zadaniach. Aplikacja zapamięta etap także po zamknięciu i bez internetu. **Wstecz** pozwala powtórzyć poprzedni etap. Pominięte etapy widać w podsumowaniu razem z datą zakończenia. Po siedmiu dniach na ekranie głównym pojawi się propozycja kolejnego przeglądu. To przypomnienie działa wyłącznie w aplikacji.
 
 ## Jak połączyć zadania z celem?
 
@@ -181,7 +213,7 @@ Wpisy zostają w profilu przeglądarki. Aplikacja nie wysyła ich na serwer. Dos
 3. Na nowym urządzeniu wybierz **Kopia zapasowa → Wybierz plik JSON**. Przeczytaj podsumowanie przed potwierdzeniem. **Przywrócenie pełnej kopii zastępuje dotychczasowe dane na urządzeniu docelowym.**
 4. Sprawdź kolejność, komentarze i przypisania zadań, zanim usuniesz dane ze starego urządzenia.
 
-Do przeniesienia spraw z wersji 0.5 potrzebujesz Cele 0.5.0 lub nowszej wersji. Przy aktualizacji z 0.4.5 otwarte zadania trafią do **Następnych**, a ukończone znajdziesz w **Wykonanych**. **Przywrócenie pełnej kopii z wersji 0.2–0.4.4 usuwa obecne zadania**, ponieważ w tych plikach ich nie było. Przed przywróceniem pobierz aktualną kopię.
+Kopię zawierającą projekty i przeglądy tygodniowe otworzysz w Cele 0.6.0 lub nowszej wersji. Przywrócenie starszej pełnej kopii zastąpi też projekty i historię przeglądów tygodnia. Najpierw pobierz aktualną kopię. Przy aktualizacji z 0.4.5 otwarte zadania trafią do **Następnych**, a ukończone znajdziesz w **Wykonanych**. **Przywrócenie pełnej kopii z wersji 0.2–0.4.4 usuwa obecne zadania**, ponieważ w tych plikach ich nie było. Przed przywróceniem pobierz aktualną kopię.
 
 **Jak zainstalować i aktualizować aplikację? Czy działa offline?**
 

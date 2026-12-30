@@ -164,6 +164,8 @@ export function setupGoals(getState, save) {
       const ok = await save(() => {
         const patch = {goals:updated, order:ids}
         // W koszu powiązanie pozostaje do przywrócenia. Dopiero trwałe usunięcie je zrywa.
+        if (!next) patch.projects = getState().projects.map(project =>
+          project.goalId===previous.id ? {...project,goalId:null,modified:new Date().toISOString()} : project)
         if (!next) patch.tasks = getState().tasks.map(task =>
           task.goalId === previous.id ? {...task, goalId:null, modified:new Date().toISOString()} : task)
         return patch
@@ -269,6 +271,7 @@ export function setupGoals(getState, save) {
   el('delete').onclick = () => {
     el('delete-summary').textContent = '„' + selected.title + '”. Liczba usuwanych komentarzy — ' + selected.comments.length + '. Usuniesz również historię celu. Tej operacji nie można cofnąć.'
     if (getState().tasks.some(task=>task.goalId===selected.id)) el('delete-summary').textContent += ' Powiązane zadania pozostaną na liście bez celu.'
+    if (getState().projects.some(p=>p.goalId===selected.id)) el('delete-summary').textContent += ' Projekty i ich kroki pozostaną bez celu.'
     el('permanent').showModal()
   }
   el('keep').onclick = () => el('permanent').close()

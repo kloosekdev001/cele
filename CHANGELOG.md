@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 0.6.0 – Projekty i przegląd tygodnia
+
+- Projekt można utworzyć bezpośrednio lub ze skrzynki, z pierwszym działaniem, oczekiwaniem lub bez kroku. Karta pokazuje stan, notatkę i powiązane zadania. Przy zamykaniu projektu wybierasz, co zrobić z otwartymi zadaniami.
+- W „Następnych” możesz jednocześnie wybrać projekt i kontekst. Zadanie dziedziczy cel projektu. Zamknięcie projektu pozostawia decyzję o osiągnięciu celu użytkownikowi.
+- Przegląd tygodnia prowadzi przez etapy „Zbierz”, „Zaktualizuj” i „Wybierz”. Aplikacja zapamiętuje bieżący etap, datę zakończenia i pominięcia. Po siedmiu dniach proponuje następny przegląd.
+- Baza i kopia w schemacie 6 zawierają projekty i przeglądy tygodnia. Aktualizacja z 0.5 zachowuje zadania. Przywrócenie starszej pełnej kopii zastępuje także projekty i przeglądy tygodnia.
+
 ## 0.5.0 – Skrzynka i plan dnia
 
 - Plus na górnym pasku dodaje sprawę do skrzynki z dowolnego ekranu. W skrzynce najstarsze sprawy są na początku. Każdą możesz wykonać od razu, zaplanować, przekazać do „Czekam”, zachować na później, zapisać jako materiał lub przenieść do kosza.
