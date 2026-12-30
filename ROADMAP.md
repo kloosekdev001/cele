@@ -17,7 +17,9 @@ Numery wersji oznaczają planowane wydania. Faktycznie opublikowane zmiany opisu
 | 9 · 0.9 | Pełny odbiór P0 | Sprawdzamy wszystkie 27 wymagań, aktualizację ze starszej wersji, import oraz próbę z pięcioma użytkownikami. |
 | 10 · 1.0 | Pierwsze stabilne wydanie | Działa instalacja na iPhonie i Androidzie, instrukcja, link i kod QR. Udostępnianie aplikacji nie ujawnia wpisów. |
 
-## Stan wersji 0.11.2
+## Stan wersji 0.11.3
+
+Wszystkie ekrany oferują [powrót na górę](docs/przewodnik.md#jak-poruszać-się-po-aplikacji). Dzwonek w stopce sygnalizuje gotową aktualizację.
 
 [Ćwiczenie z szybką notatką](docs/przewodnik.md#od-szybkiej-notatki-do-celu) pozwala przejść od zapisu myśli do zadań lub zakupów widocznych na karcie celu. Z każdej próby można wrócić do zwykłej aplikacji.
 

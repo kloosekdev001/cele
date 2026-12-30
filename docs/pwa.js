@@ -39,6 +39,20 @@ export function setupPwa(dirty) {
   const note = el('update-note')
   const offline = el('offline')
   const check = el('check-update')
+  const bell = el('update-bell')
+  function showUpdateButton() {
+    check.focus({preventScroll:true})
+    check.scrollIntoView({block:'center'})
+  }
+  bell.onclick = event=>{
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    if (location.hash===bell.hash) showUpdateButton()
+    else {
+      window.addEventListener('hashchange',showUpdateButton,{once:true})
+      location.hash = bell.hash
+    }
+  }
   const network = el('network')
   const offlineNote = () => msg('Brak sieci. Połącz się z internetem i ponownie sprawdź aktualizacje.')
   function connectivity() {
@@ -60,6 +74,19 @@ export function setupPwa(dirty) {
     return
   }
   let registration
+  let lastCheck = Date.now()
+  // Po powrocie do zainstalowanej aplikacji sprawdź wersję bez przerywania pracy.
+  function checkOnReturn() {
+    if (document.hidden || !navigator.onLine || !registration?.active || !bell.hidden) return
+    if (registration.waiting) return offerUpdate()
+    if (registration.installing || check.hasAttribute('aria-disabled') || Date.now()-lastCheck<15*60*1000) return
+    lastCheck = Date.now()
+    registration.update().catch(()=>{
+      note.textContent = msg('Nie udało się sprawdzić aktualizacji. Połącz się z siecią i spróbuj ponownie.')
+    })
+  }
+  document.addEventListener('visibilitychange',checkOnReturn)
+  window.addEventListener('online',checkOnReturn)
   function activateUpdate() {
     try {
       if (registration.waiting) registration.waiting.postMessage('activate')
@@ -71,6 +98,7 @@ export function setupPwa(dirty) {
   function offerUpdate() {
     el('update-message').textContent = msg('Nowa wersja jest gotowa.')
     el('update').hidden = false
+    bell.hidden = false
     el('refresh').onclick = activateUpdate
     // Na ekranie aktualizacji zachowaj położenie i fokus tego samego przycisku.
     check.textContent = msg('Zaktualizuj teraz')
@@ -122,6 +150,7 @@ export function setupPwa(dirty) {
       note.textContent = offlineNote()
       return
     }
+    lastCheck = Date.now()
     check.setAttribute('aria-disabled','true')
     note.textContent = msg('Sprawdzam…')
     try {

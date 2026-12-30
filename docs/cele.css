@@ -150,9 +150,33 @@ main { width:min(1010px,92%); margin:clamp(34px,6.6vh,78px) auto 24px }
 .study { background:var(--mint); color:var(--green) }
 .explore { background:var(--sky); color:var(--blue) }
 .trip { width:100%; height:clamp(78px,17vw,144px); object-fit:cover; display:block; border-radius:13px }
+.to-top {
+  display:flex; margin:14px 0 0 auto; background:var(--peach); color:var(--warm);
+  font-size:.875rem; padding:8px 14px;
+}
+.to-top svg { transform:rotate(-90deg) }
+main > .to-top {
+  position:sticky; bottom:0; z-index:1; width:100%; min-height:48px;
+  padding:10px 0 calc(10px + var(--safe-bottom)); border-radius:0;
+  color:var(--warm); background:var(--header); border-top:1px solid var(--line);
+}
+main > .to-top:focus-visible { outline-offset:-4px }
+html { scroll-padding-bottom:calc(48px + var(--safe-bottom) + 1rem) }
+body:has(dialog[open],.dragging) main > .to-top,
+main:has(> #feedback:not([hidden])) > .to-top { visibility:hidden }
 footer { margin-top:32px; border-top:1px solid var(--line); padding-top:8px; font-size:.875rem }
 footer a, .back { min-height:44px; text-decoration:none; color:var(--muted); gap:7px }
 #offline svg { color:var(--green) }
+.footer-version { display:flex; align-items:center; gap:5px; max-width:100% }
+#update-bell {
+  position:relative; flex:none; width:44px; height:44px; justify-content:center;
+  border-radius:50%; background:var(--peach); color:var(--warm);
+}
+#update-bell svg { width:21px; height:21px }
+#update-bell::after {
+  content:""; position:absolute; top:7px; right:7px; width:8px; height:8px;
+  border-radius:50%; background:var(--danger); border:2px solid var(--peach);
+}
 .back { width:fit-content; margin-bottom:12px; background:var(--peach); color:var(--warm); border-radius:12px; font-weight:600; padding:0 14px }
 .back svg, #lesson-prev svg { transform:rotate(180deg) }
 main:has(#start[hidden]) { max-width:705px; margin-top:26px }

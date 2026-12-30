@@ -147,6 +147,8 @@ Tryb próbny działa w pamięci karty. Nie otwiera Twojej bazy. Pobieranie i odt
 
 ## Jak poruszać się po aplikacji?
 
+Po przewinięciu ekranu w dół wybierz **↑ Na górę** przy dolnej krawędzi. Wrócisz do górnego paska na tym samym ekranie. Filtry, wybrany zakres wpisów i krok samouczka pozostaną bez zmian. W przewijanym menu lub oknie przycisk na końcu treści przewija tylko to okno. Możesz go użyć także podczas edycji bez zapisywania lub zamykania formularza.
+
 Gdy otworzysz ustawienia z listy zadań, a następnie kopie, wybierz **Wróć** dwa razy. Zobaczysz poprzednią listę z ustawionymi filtrami.
 
 Na górnym pasku siatka otwiera **Moją przestrzeń**, tarcza prowadzi do **Marzeń i celów**, a lista z zaznaczeniami do modułu **Moje zadania**. Podświetlenie wskazuje bieżący ekran. Plus dodaje sprawę do skrzynki z dowolnego ekranu. Trzy kreski po prawej otwierają menu. Stuknij jedną z pięciu miniaturek, żeby wybrać stały motyw. Rozmiar tekstu zmienisz w **Wygląd i ustawienia**.
@@ -407,6 +409,10 @@ Kopię z wersji 0.7, 0.8 lub 0.9 otworzysz w Cele 0.7.0 lub nowszej wersji. Zawi
 
 **Jak zainstalować i aktualizować aplikację? Czy działa offline?**
 
-Otwórz [Instalacja i aktualizacje](https://kloosekdev001.github.io/cele/#instalacja). Na iPhonie użyj w Safari opcji **Udostępnij → Do ekranu początkowego**, a na Androidzie w Chrome wybierz **Dodaj do ekranu głównego**. Uruchom Cele z ikony i przed odłączeniem sieci poczekaj na „Gotowa do pracy offline”. Do aktualizacji połącz się z internetem. Gdy nowa wersja będzie gotowa, przycisk **Sprawdź aktualizacje** zmieni się w **Zaktualizuj teraz**.
+Otwórz [Instalacja i aktualizacje](https://kloosekdev001.github.io/cele/#instalacja). Na iPhonie użyj w Safari opcji **Udostępnij → Do ekranu początkowego**, a na Androidzie w Chrome wybierz **Dodaj do ekranu głównego**. Uruchom Cele z ikony i przed odłączeniem sieci poczekaj na „Gotowa do pracy offline”. Do sprawdzenia aktualizacji połącz się z internetem.
+
+**Dzwonek przy numerze wersji** w stopce oznacza, że nowa wersja jest gotowa. Stuknij dzwonek, a potem **Zaktualizuj teraz**. Samo stuknięcie dzwonka nie przeładowuje aplikacji. Numer wersji nadal prowadzi do informacji o Cele.
+
+Jeśli dzwonka nie ma, możesz w każdej chwili wybrać **Instalacja i aktualizacje → Sprawdź aktualizacje**. Gdy pobieranie się zakończy, ten sam przycisk zmieni się w **Zaktualizuj teraz**. Cele sprawdzają też aktualizacje po powrocie do aplikacji lub odzyskaniu połączenia, jeśli od poprzedniego sprawdzenia upłynęło co najmniej 15 minut. Dzwonek działa wewnątrz aplikacji i nie wymaga zgody na powiadomienia systemowe.
 
 [Pełny opis modułu](marzenia.md) · [Materiały źródłowe](wymagania.md#materiały-wykorzystane-w-analizie) · [Prywatność i licencja](../README.md#prywatność-i-warunki-korzystania)

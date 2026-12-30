@@ -31,6 +31,7 @@
       <path d="M7 39h50M16 48h32M27 57h10M32 6v7M10 15l5 5M49 20l5-5M4 28l5 1M55 29l5-1" stroke-width="4.5"/>
       <path d="M17 33a15 15 0 0 1 30 0Z" fill="currentColor" stroke="none"/>
     </symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M12 2v2m-6 7a6 6 0 0 1 12 0c0 3 1 4.5 2 6H4c1-1.5 2-3 2-6Zm4 9a2.5 2.5 0 0 0 4 0"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
     <symbol id="hamburger" viewBox="0 0 24 24"><path d="M5 5h14M5 12h14M5 19h14"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
@@ -431,7 +432,7 @@
   <section id="instalacja" hidden>
     <h1 tabindex="-1">Instalacja i aktualizacje</h1>
     <div class="paper stack" id="updates">
-      <h2><span id="version-label">Wersja</span> <span id="app-version">0.11.2</span></h2>
+      <h2><span id="version-label">Wersja</span> <span id="app-version">0.11.3</span></h2>
       <button id="check-update" class="secondary" aria-describedby="update-note">Sprawdź aktualizacje</button>
       <div role="status" id="update-note"></div>
       <p>Aktualizacja zachowuje wpisy. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline” w stopce.</p>
@@ -717,6 +718,7 @@
         </details>
         <details>
           <summary>Jak poruszać się po długiej liście?</summary>
+          <p>Po przewinięciu ekranu wybierz „Na górę”, aby wrócić do początku. W długim oknie przycisk pod treścią przewija tylko to okno.</p>
           <p>Gdy wpisów jest więcej niż 50, nad i pod listą pojawi się wybór zakresu oraz przyciski <b>Poprzednia</b> i <b>Następna</b>. Wyszukiwanie i filtry działają na całej liście. W trybie czytania wszystkie cele pojawiają się jeden pod drugim.</p>
           <p>Aby zmienić kolejność, wyczyść wyszukiwanie na aktywnej liście celów. Otwórz trzy kropki przy celu, wpisz numer w polu <b>Pozycja</b> i wybierz <b>Przenieś</b>. Możesz też nacisnąć Enter.</p>
         </details>
@@ -743,7 +745,7 @@
         </details>
         <details>
           <summary>Czy aplikacja działa bez internetu?</summary>
-          <p>Przy pierwszym uruchomieniu poczekaj na „Gotowa do pracy offline” w stopce. W menu <a href="#instalacja">Instalacja i aktualizacje</a> znajdziesz instrukcję instalacji. Gdy nowa wersja będzie gotowa, przycisk „Sprawdź aktualizacje” zmieni się w „Zaktualizuj teraz”.</p>
+          <p>Przy pierwszym uruchomieniu poczekaj na „Gotowa do pracy offline” w stopce. W menu <a href="#instalacja">Instalacja i aktualizacje</a> znajdziesz instrukcję instalacji. Gdy nowa wersja będzie gotowa, stuknij dzwonek przy numerze wersji w stopce i wybierz „Zaktualizuj teraz”. Możesz też wybrać „Sprawdź aktualizacje” w menu instalacji.</p>
         </details>
       </div>
     </div>
@@ -752,7 +754,7 @@
   <section id="informacje" hidden>
     <h1 tabindex="-1">O aplikacji Cele</h1>
     <div class="paper stack">
-      <h2><span>Wersja beta</span> 0.11.2</h2>
+      <h2><span>Wersja beta</span> 0.11.3</h2>
       <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. W „Moich zadaniach” możesz zebrać sprawy w skrzynce, przypisać działania do celów i zaplanować dzień. Plus na górnym pasku dodaje sprawę do skrzynki. Na karcie celu zaplanujesz projekt i sprawdzisz postępy. Wyszukiwarka obejmuje też notatki i listy zakupów. Na długich listach możesz wybrać zakres wpisów, a w opcjach celu wpisać jego nową pozycję.</p>
       <a class="secondary" href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Samouczek i pomoc</a>
       <a id="open-trial" class="study" href="proba.html" target="_blank" rel="noopener">Wypróbuj na fikcyjnych danych (nowa karta)</a>
@@ -765,8 +767,12 @@
   <footer class="spread">
     <a href="#instalacja" id="offline"><svg aria-hidden="true" hidden><use href="#check"/></svg><span role="status">Przygotowuję tryb offline…</span></a>
     <a class="install" href="#instalacja"><svg aria-hidden="true"><use href="#download"/></svg>Zainstaluj</a>
-    <a href="#informacje">Cele 0.11.2</a>
+    <span class="footer-version">
+      <a id="update-bell" href="#instalacja" aria-label="Nowa wersja jest gotowa. Przejdź do aktualizacji." title="Nowa wersja jest gotowa. Przejdź do aktualizacji." hidden><svg aria-hidden="true"><use href="#bell"/></svg></a>
+      <a href="#informacje">Cele 0.11.3</a>
+    </span>
   </footer>
+  <button type="button" class="to-top" title="Na górę" hidden><svg aria-hidden="true"><use href="#arrow"/></svg><span>Na górę</span></button>
 </main>
 <template id="row">
   <li>

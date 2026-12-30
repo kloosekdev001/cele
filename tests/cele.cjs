@@ -257,6 +257,7 @@ async function run() {
     broken = true
     await p.click('#check-update')
     await p.waitForFunction(()=>document.querySelector('#update-note').textContent.includes('Nie pobrano'))
+    assert(await p.isHidden('#update-bell'))
     await context.setOffline(true)
     await p.reload()
     await ready()

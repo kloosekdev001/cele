@@ -1,5 +1,11 @@
 # Historia zmian
 
+## 0.11.3 – Powrót na górę i dzwonek aktualizacji
+
+- Po przewinięciu ekranu przy dolnej krawędzi pojawia się **Na górę**. W przewijanych oknach przycisk na końcu treści przenosi na początek danego okna. Formularz pozostaje otwarty, a szkic i pozycja strony są zachowane.
+- Dzwonek w stopce prowadzi do przycisku **Zaktualizuj teraz**. Pojawia się dopiero po przygotowaniu nowej wersji. Po powrocie do aplikacji lub odzyskaniu sieci Cele sprawdzają dostępność aktualizacji, jeśli od ostatniego sprawdzenia minęło co najmniej 15 minut.
+- Zaktualizowaliśmy pomoc po polsku i angielsku. Schemat danych pozostaje w wersji 9.
+
 ## 0.11.2 – Wyjście z próby i ćwiczenie z szybką notatką
 
 - W każdej próbie przycisk **Wyjdź z trybu próbnego** jest widoczny nad instrukcją i w menu. Otwiera zwykły ekran główny bez przenoszenia fikcyjnych wpisów. Wyjście jest dostępne także przy błędzie ładowania próby.
