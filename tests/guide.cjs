@@ -64,9 +64,12 @@ module.exports = async function guide(url, serverOnline) {
     assert(await p.evaluate(()=>document.querySelector('.example img').naturalWidth>0))
     await preview('poczatek')
     const action = p.locator('#lesson-next')
-    const labels = ['Dodaj do mojej listy','Na początek','Kończę przegląd','Zapisz komentarz','Oznacz jako osiągnięte']
+    const labels = ['Dalej','Dalej','Dalej','Dalej','Zakończ samouczek']
+    const instructions = ['Dodaj do mojej listy','Na początek','Kończę przegląd','Zapisz komentarz','Oznacz jako osiągnięte']
     for (let i=0;i<labels.length;i++) {
       assert.equal(await action.textContent(),labels[i])
+      assert(await p.getByRole('button',{name:labels[i],exact:true}).isVisible())
+      assert((await p.locator('.lesson article:visible b').allTextContents()).includes(instructions[i]))
       assert.equal(await p.textContent('#lesson-count'),'Krok '+(i+1)+' z 5')
       assert.equal(await p.locator('.lesson article:visible').count(),1)
       if (i===1) {
@@ -80,7 +83,15 @@ module.exports = async function guide(url, serverOnline) {
       assert(await p.evaluate(()=>document.activeElement.matches('.lesson h3')))
     }
     await p.waitForSelector('#lesson-list')
+    assert(await action.isHidden())
     await preview('koniec','.lesson')
+    await p.tap('#lesson-prev')
+    assert.equal(await action.textContent(),'Zakończ samouczek')
+    await p.tap('#lesson-prev')
+    assert.equal(await action.textContent(),'Dalej')
+    await action.press('Enter')
+    await action.press('Enter')
+    await p.waitForSelector('#lesson-list')
     assert.deepEqual(await saved(),before)
     await p.tap('#lesson-reset')
     assert.equal(await action.textContent(),labels[0])

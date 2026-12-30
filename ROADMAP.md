@@ -16,9 +16,9 @@ Numery wersji oznaczają planowane wydania. Faktycznie opublikowane zmiany opisu
 | 9 · 0.9 | Pełny odbiór P0 | Sprawdzamy wszystkie 27 wymagań, aktualizację ze starszej wersji, import oraz próbę z pięcioma użytkownikami. |
 | 10 · 1.0 | Pierwsze stabilne wydanie | Działa instalacja na iPhonie i Androidzie, instrukcja, link i kod QR. Udostępnianie aplikacji nie ujawnia wpisów. |
 
-## Stan wersji 0.4.3
+## Stan wersji 0.4.4
 
-Działają własne listy, czytanie z opcjonalnym licznikiem, komentarze, historia zmian i refleksje. Wersja 0.4.1 dodaje [samouczek i przewodnik](docs/przewodnik.md) oraz nawigację w stylu Fiszki. Od 0.4.2 można udostępnić aplikację przez wiadomość, link lub kod QR. Od 0.4.3 wygląd może dostosowywać się do ustawień urządzenia. Zadania pozostają przykładowe do czasu wdrożenia GTD. W 0.7 uzupełnimy analizę celu o powiązane działania i oczekiwania. Makiety z etapu 0 są dostępne w [osobnym pliku](docs/makiety.html).
+Działają własne listy, czytanie z opcjonalnym licznikiem, komentarze, historia zmian i refleksje. Wersja 0.4.1 wprowadziła [samouczek i przewodnik](docs/przewodnik.md) oraz nawigację w stylu Fiszki. W 0.4.4 uprościliśmy przechodzenie między krokami samouczka. Od 0.4.2 można udostępnić aplikację przez wiadomość, link lub kod QR. Od 0.4.3 wygląd może dostosowywać się do ustawień urządzenia. Zadania pozostają przykładowe do czasu wdrożenia GTD. W 0.7 uzupełnimy analizę celu o powiązane działania i oczekiwania. Makiety z etapu 0 są dostępne w [osobnym pliku](docs/makiety.html).
 
 ## Etap 4 · Próba na telefonach
 

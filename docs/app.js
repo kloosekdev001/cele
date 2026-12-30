@@ -89,7 +89,7 @@ function setupLesson() {
     next.hidden = done
     prev.hidden = !index
     reset.hidden = el('lesson-list').hidden = !done
-    if (!done) next.textContent = current.dataset.action
+    next.querySelector('span').textContent = index === last - 1 ? 'Zakończ samouczek' : 'Dalej'
     current.querySelector('h3').focus({preventScroll:true})
     if (lesson.getBoundingClientRect().top < 0) lesson.scrollIntoView({block:'start'})
   }

@@ -6,6 +6,8 @@ Cele pomagają wracać do planów, które łatwo odłożyć na później. Możes
 
 **W aplikacji** otwórz menu i wybierz **Samouczek i pomoc**. Możesz też skorzystać ze skrótu pod kartami na ekranie głównym. Pięć kroków przećwiczysz na fikcyjnej wyprawie w Bieszczady. Samouczek nie zmienia Twoich wpisów, komentarzy ani licznika. Po przygotowaniu aplikacji do pracy offline możesz go przejść również bez internetu.
 
+Wybierz **Dalej**, aby zobaczyć kolejny krok, lub **Wstecz**, aby wrócić do poprzedniego. W piątym kroku wybierz **Zakończ samouczek**. Na ekranie podsumowania możesz otworzyć własną listę lub powtórzyć samouczek. Nazwy takie jak „Dodaj do mojej listy” w treści instrukcji wskazują przyciski, których użyjesz na własnej liście.
+
 ## Jak poruszać się po aplikacji?
 
 Na górnym pasku siatka otwiera **Moją przestrzeń**, tarcza prowadzi do **Marzeń i celów**, a lista z zaznaczeniami do **Zadań i projektów**. Podświetlenie wskazuje bieżący ekran. Trzy kreski po prawej otwierają menu. Stuknij jedną z pięciu miniaturek, żeby wybrać stały motyw. Rozmiar tekstu zmienisz w **Wygląd i ustawienia**.
@@ -38,7 +40,7 @@ W metodzie [Getting Things Done](https://gettingthingsdone.com/what-is-gtd/) Dav
 | Jaki wynik wymaga kilku działań? | Mieć zaplanowany dojazd, trasę i noclegi. |
 | Co mogę zrobić teraz? | Sprawdzić piątkowe połączenia do Cisnej. |
 
-W wersji 0.4.3 możesz zapisać następny krok jako komentarz w **Analizie**. [Zadania i projekty](https://kloosekdev001.github.io/cele/#zadania) pokazują na razie przykład wyjazdu. Możesz zmienić widok i zaznaczyć wykonane czynności. Zaznaczenia znikną po odświeżeniu. Własne zadania, projekty i powiązania z celami są w [planie rozwoju](../ROADMAP.md).
+W wersji 0.4.4 możesz zapisać następny krok jako komentarz w **Analizie**. [Zadania i projekty](https://kloosekdev001.github.io/cele/#zadania) pokazują na razie przykład wyjazdu. Możesz zmienić widok i zaznaczyć wykonane czynności. Zaznaczenia znikną po odświeżeniu. Własne zadania, projekty i powiązania z celami są w [planie rozwoju](../ROADMAP.md).
 
 ## Pierwszy cel w pięciu krokach
 

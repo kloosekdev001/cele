@@ -1,5 +1,10 @@
 # Historia zmian
 
+## 0.4.4 – Czytelna nawigacja w samouczku
+
+- Między krokami prowadzą przyciski „Dalej” i „Wstecz” ze strzałkami. W piątym kroku „Zakończ samouczek” otwiera podsumowanie.
+- Nazwy czynności na własnej liście pozostały w treści instrukcji. Przejście przez przykład nie zmienia wpisów ani licznika.
+
 ## 0.4.3 – Motyw systemowy
 
 - W menu i w „Wygląd i ustawienia” można wybrać **Systemowy**. Jasne i ciemne kolory aplikacji oraz paska przeglądarki zmieniają się zgodnie z ustawieniami urządzenia, także po powrocie z tła.

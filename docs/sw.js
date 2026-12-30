@@ -1,6 +1,6 @@
 // Zmień wersję przy każdej zmianie plików aplikacji.
 const prefix = 'cele-assets-'
-const cacheName = prefix + '0.4.3'
+const cacheName = prefix + '0.4.4'
 const assets = [
   'index.html', 'cele.css', 'app.js', 'icon.js', 'share.js', 'goals.js', 'journal.js', 'reading.js', 'store.js', 'pwa.js', 'manifest.webmanifest',
   'font/Inter.woff2', 'font/OFL.txt', 'art/gory.webp', 'art/jezioro.webp',

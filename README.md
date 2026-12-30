@@ -8,11 +8,11 @@ Bezpłatna aplikacja do prywatnego planowania. Działa bez konta i po pobraniu z
 
 Pomysł na prywatną listę marzeń i regularne czytanie pochodzi z „It Works!” R.H.J. Metoda Getting Things Done Davida Allena podpowiada, jak wybrać następne działanie. W **Analizie** możesz zapisać ten krok przy celu. Moduł **Zadania i projekty** zawiera na razie przykłady, które resetują się po odświeżeniu.
 
-W menu wybierz **Samouczek i pomoc**. Na przykładzie wyprawy w Bieszczady przećwiczysz pięć kroków bez zmiany własnych wpisów ani licznika. Ćwiczenie działa też offline.
+W menu wybierz **Samouczek i pomoc**. Na przykładzie wyprawy w Bieszczady przećwiczysz pięć kroków bez zmiany własnych wpisów ani licznika. Przyciski **Dalej** i **Wstecz** prowadzą między krokami. W ostatnim kroku wybierz **Zakończ samouczek**. Ćwiczenie działa też offline.
 
 ## Marzenia i cele w wersji 0.4
 
-**Wersja próbna 0.4.3** ułatwia czytanie listy na telefonie i wznawianie pracy po przerwie. [Trzydniowa próba na iPhonie i Androidzie](docs/proba-0.4.md) obejmuje siedem scenariuszy, również bez połączenia z siecią.
+**Wersja próbna 0.4.4** ułatwia czytanie listy na telefonie i wznawianie pracy po przerwie. [Trzydniowa próba na iPhonie i Androidzie](docs/proba-0.4.md) obejmuje siedem scenariuszy, również bez połączenia z siecią.
 
 1. Wybierz **Marzenia i cele** i dodaj pierwszy cel. Wystarczy treść. Opis, kryterium osiągnięcia i planowana data są opcjonalne.
 2. Dodaj wpis na koniec listy albo zachowaj go w pomysłach. Przeciągnij za uchwyt lub użyj opcji „W górę”, „W dół” i „Na początek”.

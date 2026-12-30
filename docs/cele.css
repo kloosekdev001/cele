@@ -132,7 +132,7 @@ footer { margin-top:32px; border-top:1px solid var(--line); padding-top:8px; fon
 footer a, .back { min-height:44px; text-decoration:none; color:var(--muted); gap:7px }
 #offline svg { color:var(--green) }
 .back { width:fit-content; margin-bottom:12px; background:var(--peach); color:var(--warm); border-radius:12px; font-weight:600; padding:0 14px }
-.back svg { transform:rotate(180deg) }
+.back svg, #lesson-prev svg { transform:rotate(180deg) }
 main:has(#start[hidden]) { max-width:705px; margin-top:26px }
 h1+p { margin-top:12px }
 .stack, dialog { padding:clamp(18px,3.8vw,26px); margin:22px 0 }
