@@ -20,6 +20,14 @@ Wzorem dla 0.4.1 jest [wydanie telefoniczne Fiszki](https://github.com/kloosekde
 
 W trybie systemowym w bazie oraz w kopii zapisujemy `settings.theme` o wartości `system`. W atrybucie `data-theme` dokumentu ustawiamy aktualny wariant `light` lub `dark` zgodnie z `prefers-color-scheme`. Zmiana wyglądu urządzenia aktualizuje tylko kolory strony i metadane `theme-color`. Nie zmienia rewizji danych. Wersje sprzed 0.4.3 nie rozpoznają wartości `system`.
 
+## Notatki i zakupy od 0.10
+
+Schemat 8 dodaje do rekordu `goals` tablice `notes` i `shopping`. Przy aktualizacji obie zaczynają jako puste. Elementy mają własne identyfikatory oraz daty utworzenia i ostatniej zmiany. Notatka zawiera tekst oraz opcjonalne powiązanie przez `goalId` lub `taskId`. Co najwyżej jedno z tych pól może być wypełnione. Wpis przeniesiony do kosza zachowuje powiązanie. Trwałe usunięcie lub zamiana sprawy w projekt odpina notatki w tej samej transakcji.
+
+Lista zawiera nazwę, flagę `later` i uporządkowaną tablicę `items`. Produkt ma odrębny identyfikator, tekst oraz flagę `bought`. Przy braku nazwy listy widok pokazuje jej pierwszy produkt. Przy imporcie odrzucamy powtórzone identyfikatory, nieprawidłowe typy i nieistniejące powiązania. Pełne kopie w schematach 2–7 tworzą puste zbiory notatek i zakupów. Podsumowanie importu ostrzega przed zastąpieniem obecnych danych.
+
+Moduł `dictation.js` dopuszcza rozpoznawanie w przeglądarce tylko po potwierdzeniu dostępności lokalnego pakietu dla języka interfejsu i ustawieniu `processLocally` na `true`. Brak pakietu lub obsługi pozostawia wprowadzanie z klawiatury. Cele nie pobierają pakietów, nie wysyłają dźwięku i nie zapisują nagrań. Dyktowanie klawiatury systemowej podlega ustawieniom urządzenia i dostawcy klawiatury.
+
 ## Komunikaty po zapisie od 0.9.2
 
 Potwierdzenie operacji wywołujemy przez `feedback()` po pomyślnym zakończeniu transakcji. Przy dłuższym oczekiwaniu `saving()` sygnalizuje trwający zapis. Komunikat ma rolę `status`, pozostawia fokus na kontrolce i trafia do aktywnego okna. Jednocześnie widoczny jest jeden pasek z wynikiem lub akcją, np. „Cofnij”.
@@ -28,7 +36,7 @@ Błąd zapisu pozostawia formularz otwarty. Widoczny komunikat z rolą `alert` o
 
 ## Język interfejsu od 0.9.1
 
-Językiem domyślnym jest polski. W menu wybieramy `pl` lub `en`. Preferencja `cele-ui-language` w localStorage jest osobna dla Cele i niezależna od ustawień Fiszki. Nie wchodzi do kopii JSON. Schemat IndexedDB i kopii pozostaje w wersji 7. Brak zapisu preferencji nie blokuje przełączania języka. Karta ćwiczeń nie zapisuje wyboru.
+Językiem domyślnym jest polski. W menu wybieramy `pl` lub `en`. Preferencja `cele-ui-language` w localStorage jest osobna dla Cele i niezależna od ustawień Fiszki. Nie wchodzi do kopii JSON. Brak zapisu preferencji nie blokuje przełączania języka. Karta ćwiczeń nie zapisuje wyboru.
 
 Moduł `i18n.js` wiąże teksty i atrybuty szablonu przed pierwszym odczytem bazy. Słownik `en.js` zawiera odpowiedniki polskich napisów. Przy zmianie języka odświeżamy teksty, atrybut `lang`, daty i widoki bez przeładowywania dokumentu. Przy dodawaniu komunikatu przekaż jego stałą część do `msg()`. Treści wpisów, notatek i kontekstów użytkownika przekazuj do widoku bezpośrednio. Wartości identyfikatorów, stanów w bazie oraz adresy ekranów nie zależą od języka.
 
@@ -58,7 +66,7 @@ Wersje 0.8 i 0.9 korzystają ze schematu 7 wprowadzonego w 0.7. Po błędzie pie
 
 Po nieoczekiwanym zamknięciu połączenia następna operacja otwiera bazę ponownie. Po zgłoszeniu konfliktu ponownie odczytujemy stan. Jeśli rewizja i pełne dane są identyczne jak przed zapisem, dopuszczamy jedną ponowną próbę z pierwotną rewizją. Wykrycie zmiany blokuje zapis. Błędy braku miejsca nie powodują ponowienia. Zmiana wersji bazy w innej karcie blokuje zapis do czasu odświeżenia. Po powrocie z tła odczytujemy aktualną rewizję i odświeżamy widok, jeśli nie trwa zapis, przeciąganie ani edycja. Zmiana w innej karcie podczas edycji nadal wywołuje kontrolę konfliktu.
 
-Baza IndexedDB `cele` w wersji 7 zachowuje magazyn `preferences` z rekordem `current` i magazyn `lists` z rekordem `goals`. Zmiana wersji odbywa się w jednej transakcji. Przy aktualizacji z 0.1 lub 0.2 do ustawień dochodzi widoczny domyślnie licznik. Każdy cel z 0.2 dostaje puste tablice komentarzy i historii. Kolejność, pozycje w koszu i daty osiągnięć z 0.2 pozostają bez zmian. Przy aktualizacji z 0.3–0.4.4 dodajemy do rekordu `goals` pustą tablicę `tasks`, zachowując ustawienia, kolejność, pełną historię, komentarze i sesje. Przy aktualizacji z 0.4.5 sprawdzamy stare zadania i dodajemy do każdego pola planowania. Lista przyjmuje wartość `next`, znacznik zmiany pochodzi z daty wykonania lub utworzenia. Zachowujemy identyfikatory, stan, notatki, powiązania i kolejność. Przy konflikcie między kartami zapis jest odrzucany, a wpisany tekst pozostaje w otwartym edytorze.
+Baza IndexedDB `cele` w wersji 8 zachowuje magazyn `preferences` z rekordem `current` i magazyn `lists` z rekordem `goals`. Zmiana wersji odbywa się w jednej transakcji. Przy aktualizacji z 0.1 lub 0.2 do ustawień dochodzi widoczny domyślnie licznik. Każdy cel z 0.2 dostaje puste tablice komentarzy i historii. Kolejność, pozycje w koszu i daty osiągnięć z 0.2 pozostają bez zmian. Przy aktualizacji z 0.3–0.4.4 dodajemy do rekordu `goals` pustą tablicę `tasks`, zachowując ustawienia, kolejność, pełną historię, komentarze i sesje. Przy aktualizacji z 0.4.5 sprawdzamy stare zadania i dodajemy do każdego pola planowania. Lista przyjmuje wartość `next`, znacznik zmiany pochodzi z daty wykonania lub utworzenia. Zachowujemy identyfikatory, stan, notatki, powiązania i kolejność. Przy konflikcie między kartami zapis jest odrzucany, a wpisany tekst pozostaje w otwartym edytorze.
 
 Kopia JSON w schemacie 7 zawiera `app` o wartości `cele`, numer `schema`, czas `exportedAt` w ISO UTC, ustawienia `settings` z polami `theme`, `size` i `counter`, tablicę `goals`, kolejność `order`, zakończone przeglądy `sessions` oraz zadania `tasks`, projekty `projects`, przeglądy tygodnia `weekly` i powiązania do przywrócenia `recovery`.
 
@@ -89,7 +97,7 @@ Analiza korzysta z tej samej listy działań co karta celu. Do ostatniego kroku 
 
 ### Odtwarzanie danych
 
-Przed importem sprawdzamy strukturę, typy, daty, unikalność identyfikatorów, zgodność kolejności i istnienie powiązanych celów i projektów. Pełny import po potwierdzeniu zastępuje cele, zadania, projekty, kosz, dziennik, przeglądy i ustawienia. Import schematu 4 używa tej samej migracji co aktualizacja z 0.4.5. Schematy 2 i 3 dają pustą listę zadań. Przed zastąpieniem obecnych zadań pustą listą wyświetlamy ostrzeżenie. Schemat 2 przechodzi tę samą migrację co dane aplikacji 0.2. Import schematu 1 zmienia tylko motyw i rozmiar tekstu. Data ostatnio wygenerowanej kopii dotyczy danego urządzenia.
+Przed importem sprawdzamy strukturę, typy, daty, unikalność identyfikatorów, zgodność kolejności i istnienie powiązanych celów i projektów. Pełny import po potwierdzeniu zastępuje notatki, listy zakupów, cele, zadania, projekty, kosz, dziennik, przeglądy i ustawienia. Import schematu 4 używa tej samej migracji co aktualizacja z 0.4.5. Schematy 2 i 3 dają pustą listę zadań. Przed zastąpieniem obecnych zadań pustą listą wyświetlamy ostrzeżenie. Schemat 2 przechodzi tę samą migrację co dane aplikacji 0.2. Import schematu 1 zmienia tylko motyw i rozmiar tekstu. Data ostatnio wygenerowanej kopii dotyczy danego urządzenia.
 
 Przy każdej zmianie zasobów należy podnieść identyfikator pamięci podręcznej w `sw.js` i sprawdzić kompletność listy plików. Publiczne makiety i zrzut dla README nie są częścią pakietu offline.
 

@@ -1,6 +1,8 @@
 import { msg, locale, setupLanguage, translateStatus } from './i18n.js'
 import { feedback, clearFeedback, activePanel, saving } from './feedback.js'
 import { icon } from './icon.js'
+import { setupNotebook } from './notebook.js'
+import { setupDictation } from './dictation.js'
 import { setupGoals } from './goals.js'
 import { themes, sizes, readBackup, exportText, DataError } from './store.js'
 import { setupSharing } from './share.js'
@@ -51,6 +53,11 @@ function renderRoute() {
   const page = blocked || !destination ? el('start') : destination
   const from = current?.id
   if (current) positions.set(current, window.scrollY)
+  if (notebook.active()) {
+    history.replaceState(null,'','#'+current.id)
+    notebook.cancel()
+    return
+  }
   if (el('editor').open || el('comment').open || el('task-editor').open) {
     history.replaceState(null, '', '#' + current.id)
     if (el('remove-task').open) el('remove-task').close()
@@ -188,7 +195,7 @@ for (const [value, symbol] of Object.entries(themeIcons)) {
 
 let db, opening, state, pending, outdated = false
 const dialog = el('confirm')
-const controls = document.querySelectorAll('#task-view, #task-tools input, #task-tools select, #task-tools button, #global-query, [data-add], [data-planning], #add-task, #first-task, #capture, #group, #query, #ustawienia input, [data-choice], [data-export], #choose, #restore')
+const controls = document.querySelectorAll('[data-new-note], [data-new-list], #note-query, #task-view, #task-tools input, #task-tools select, #task-tools button, #global-query, [data-add], [data-planning], #add-task, #first-task, #capture, #group, #query, #ustawienia input, [data-choice], [data-export], #choose, #restore')
 const lock = locked => controls.forEach(node => { node.disabled = locked })
 function showError(message) {
   if (message) {
@@ -252,6 +259,7 @@ else systemDark.addListener(syncSystemTheme)
 
 function paint() {
   goals.render()
+  notebook.render()
   const { theme, size } = state.settings
   applyTheme(theme)
   document.documentElement.dataset.size = size
@@ -424,6 +432,8 @@ el('file').onchange = async event => {
       ? msg('Kopia zastąpi wszystkie obecne cele (') + state.goals.length + msg(') i sprawy (') + state.tasks.length +
         msg('). Cele w kopii — ') + goals.length + msg(', w tym w koszu — ') + goals.filter(g => g.trashed).length +
         msg('. Sprawy w kopii (w tym skrzynka, materiały i kosz) — ') + pending.tasks.length + '. ' +
+        msg('Notatki — ')+pending.notes.length+msg('. Listy zakupów — ')+pending.shopping.length+'. '+
+        ((state.notes.length || state.shopping.length) ? msg('Bieżące notatki i listy zakupów zostaną zastąpione. ') : '')+
         msg('Projekty — ')+pending.projects.length+msg('. Przeglądy tygodnia — ')+pending.weekly.history.length+
         (pending.weekly.current ? msg(' i jeden w toku. ') : '. ') +
         (state.projects.length && !pending.projects.length ? msg('Kopia usunie wszystkie obecne projekty. ') : '') +
@@ -460,12 +470,15 @@ el('restore').onclick = async () => {
   }
 }
 
-const goals = setupGoals(() => state, save)
+const notebook = setupNotebook(() => state,save)
+const goals = setupGoals(() => state, save, notebook)
+const dictation = setupDictation()
 function setPageTitle(page) {
   document.title = (trial ? msg('Próba · ') : '') +
     (page.id==='start' ? 'Cele' : page.querySelector('h1').textContent+' – Cele')
 }
 function localiseView() {
+  dictation.translate()
   translateLesson()
   filterTasks()
   showDate()

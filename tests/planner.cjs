@@ -179,7 +179,7 @@ serverOnline(false)
     const downloaded = p.waitForEvent('download')
     await tap('#kopia [data-export]')
     const copy = JSON.parse(fs.readFileSync(await (await downloaded).path(),'utf8'))
-    assert.equal(copy.schema,7)
+    assert.equal(copy.schema,8)
     assert.equal(copy.tasks.length,10)
     assert.equal(copy.tasks.find(t=>t.title===items[3]).day,day)
     assert.deepEqual(copy.tasks.find(t=>t.title===items[0]).contexts,['Telefon','Dom'])
@@ -207,7 +207,7 @@ serverOnline(false)
       await other.waitForFunction(()=>document.querySelector('#result').textContent.includes('bez zmian'))
       assert.deepEqual(await snapshot(),saved)
     }
-    const {projects,weekly,recovery,...oldCopy} = copy
+    const {projects,weekly,recovery,notes,shopping,...oldCopy} = copy
     const legacy = {...oldCopy,schema:4,tasks:copy.tasks.filter(t=>t.goalId || t.completed)
       .map(({id,title,note,goalId,created,completed})=>({id,title,note,goalId,created,completed}))}
     await restore(legacy)

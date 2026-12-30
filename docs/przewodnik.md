@@ -8,6 +8,37 @@ Cele pomagają wracać do planów, które łatwo odłożyć na później. Możes
 
 Wybierz **Dalej**, aby zobaczyć kolejny krok, lub **Wstecz**, aby wrócić do poprzedniego. W piątym kroku wybierz **Zakończ samouczek**. Na ekranie podsumowania możesz otworzyć własną listę lub powtórzyć samouczek. Nazwy takie jak „Dodaj do mojej listy” w treści instrukcji wskazują przyciski, których użyjesz na własnej liście.
 
+## Notatki, zakupy i dyktowanie
+
+### Jak szybko zapisać myśl?
+
+1. Na ekranie głównym stuknij **+** przy **Notatkach**. Plus na górnym pasku nadal prowadzi do skrzynki zadań.
+2. Wpisz lub podyktuj tekst. Możesz od razu wybrać **Zapisz notatkę**.
+3. Aby powiązać wpis, wybierz **Cel** lub **Zadanie** i wskaż pozycję z listy. Możesz też zacząć od **Dodaj notatkę** na karcie celu lub w edycji istniejącego zadania.
+4. W [Notatkach](https://kloosekdev001.github.io/cele/#notatki) wyszukaj fragment tekstu. Otwórz wpis, aby go poprawić, przypiąć w innym miejscu lub wybrać **Bez powiązania**.
+
+Notatka zachowuje powiązanie z wpisem przeniesionym do kosza. Po trwałym usunięciu wpisu lub zamianie sprawy ze skrzynki w projekt notatka pozostanie osobno. Samodzielne usunięcie notatki wymaga potwierdzenia i jest trwałe.
+
+### Jak przygotować zakupy?
+
+1. Stuknij **+** obok **Zakupów**. Nazwa listy jest opcjonalna. Wybierz **Na teraz** albo **Na później**.
+2. Wpisz „Chleb” i wybierz **Dodaj** albo naciśnij Enter. Aplikacja od razu zapisze pozycję. Możesz wkleić kilka produktów naraz, każdy w osobnym wierszu. Na klawiaturze komputera Shift+Enter zaczyna kolejny wiersz.
+3. Stuknij produkt, aby oznaczyć go jako kupiony. Drugie stuknięcie cofnie zaznaczenie. U góry zobaczysz postęp zakupów. Ołówek otwiera edycję, kosz pozwala usunąć produkt.
+4. Aby przenieść całą listę, rozwiń wiersz z nazwą i terminem. Zmień termin i wybierz **Gotowe**. Ten przycisk zapisuje też ostatni wpisany produkt.
+5. Otwórz [Listy zakupów](https://kloosekdev001.github.io/cele/#zakupy), aby wrócić do zakupów. W wyszukiwarce aplikacji wybierz **Wszystkie**, aby znaleźć również odłożone listy po nazwie lub produkcie.
+
+| Notatka przypięta do celu | Lista podczas zakupów |
+| --- | --- |
+| ![Powiązanie notatki z celem](poradnik/notatka.png) | ![Produkty do kupienia i licznik](poradnik/zakupy.png) |
+
+### Jak dyktować?
+
+Stuknij w pole tekstowe. Na iPhonie użyj mikrofonu na klawiaturze. Jeśli go nie widzisz, sprawdź **Ustawienia → Ogólne → Klawiatura → Włącz dyktowanie**. Na Androidzie użyj mikrofonu klawiatury i sprawdź ustawienia pisania głosowego. Możesz dyktować jeden produkt naraz i zatwierdzać go przyciskiem **Dodaj**.
+
+Przycisk **Jak dyktować?** ustawia kursor w polu i pokazuje wskazówkę. W przeglądarkach obsługujących lokalne rozpoznawanie mowy pojawia się **Dyktuj**. Po przyznaniu dostępu do mikrofonu możesz mówić w języku interfejsu. Potrzebny jest zainstalowany lokalny pakiet tego języka. Jeśli go brakuje, skorzystaj z klawiatury. Sprawdź tekst przed zapisaniem.
+
+Cele nie przechowują dźwięku. Dyktowanie systemowe może wymagać internetu lub przetwarzać mowę poza urządzeniem, zależnie od dostawcy klawiatury i ustawień telefonu.
+
 ## Skąd wiem, czy zmiana się zapisała?
 
 Po zapisaniu komentarza u dołu karty celu pojawia się **Zapisano komentarz**. Podobne potwierdzenia zobaczysz przy zadaniach, projektach, przeglądach i zmianie ustawień. W trybie próbnym zmiany obowiązują tylko do odświeżenia strony.
@@ -291,11 +322,13 @@ Tuż po przeniesieniu do kosza wybierz **Cofnij**. Później otwórz **Kosz**, w
 Wpisy zostają w profilu przeglądarki. Aplikacja nie wysyła ich na serwer. Dostęp mogą mieć osoby korzystające z tego samego profilu i skrypty innych aplikacji w tej samej domenie. Nie zakładaj, że osobna instalacja pokaże dane otwarte wcześniej w przeglądarce.
 
 1. W miejscu, w którym widzisz swoje wpisy, wybierz **Kopia zapasowa → Pobierz kopię**.
-2. Przenieś plik JSON bezpiecznie. Jest niezaszyfrowany i zawiera też zadania i ich powiązania, kosz, historię, komentarze oraz przeglądy. Nie publikuj go w repozytorium.
+2. Przenieś plik JSON bezpiecznie. Jest niezaszyfrowany i zawiera też notatki, listy zakupów, zadania i ich powiązania, kosz, historię, komentarze oraz przeglądy. Nie publikuj go w repozytorium.
 3. Na nowym urządzeniu wybierz **Kopia zapasowa → Wybierz plik JSON**. Przeczytaj podsumowanie przed potwierdzeniem. **Przywrócenie pełnej kopii zastępuje dotychczasowe dane na urządzeniu docelowym.**
 4. Sprawdź kolejność, komentarze i przypisania zadań, zanim usuniesz dane ze starego urządzenia.
 
 W **Wygląd i ustawienia** znajdziesz datę ostatniego utworzenia pliku w tym profilu. Sprawdź też, czy masz plik w bezpiecznym miejscu. Import na innym urządzeniu nie przenosi tej daty.
+
+Kopia z wersji 0.10 wymaga Cele 0.10.0 lub nowszej wersji. **Przywrócenie pełnej kopii sprzed 0.10 usuwa z aplikacji bieżące notatki i listy zakupów.** Zanim potwierdzisz, pobierz aktualną kopię.
 
 Kopię z wersji 0.7, 0.8 lub 0.9 otworzysz w Cele 0.7.0 lub nowszej wersji. Zawiera ona także kosz projektów i powiązania potrzebne do przywracania. Cele 0.9 przyjmują także kopie z 0.6. Przywrócenie pełnej kopii sprzed 0.6 usunie obecne projekty i historię przeglądów tygodnia. Najpierw pobierz aktualną kopię. Przy aktualizacji z 0.4.5 otwarte zadania trafią do **Następnych**, a ukończone znajdziesz w **Wykonanych**. **Przywrócenie pełnej kopii z wersji 0.2–0.4.4 usuwa obecne zadania**, ponieważ w tych plikach ich nie było. Przed przywróceniem pobierz aktualną kopię.
 

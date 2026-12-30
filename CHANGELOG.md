@@ -1,5 +1,13 @@
 # Historia zmian
 
+## 0.10.0 – Notatki, listy zakupów i dyktowanie
+
+- Na ekranie głównym pojawiły się skróty do notatek i zakupów. Plus przy każdym skrócie od razu otwiera edytor. Plus w górnym pasku nadal dodaje sprawę do skrzynki.
+- Notatki można zapisać osobno lub przypiąć do celu albo zadania. Usunięcie powiązanego wpisu zachowuje treść notatki.
+- Listy „Na teraz” i „Na później” obsługują wpisywanie pojedynczych produktów, wklejanie wielu wierszy, edycję, usuwanie i odhaczanie zakupów. Aplikacja pokazuje liczbę kupionych produktów.
+- Pola tekstowe obsługują mikrofon klawiatury systemowej. Jeśli przeglądarka udostępnia lokalne rozpoznawanie i ma odpowiedni pakiet językowy, można też użyć przycisku „Dyktuj”. Cele zapisują zatwierdzony tekst bez nagrań.
+- Wyszukiwanie, kopie zapasowe, pomoc w obu językach i tryb próbny obejmują nowe moduły. Baza i kopia mają schemat 8. Aktualizacja zachowuje wpisy. Przywrócenie pełnej kopii sprzed 0.10 zastępuje notatki i listy pustymi zbiorami.
+
 ## 0.9.2 – Potwierdzenia zapisu i komunikaty o błędach
 
 - Krótkie potwierdzenia pojawiają się także w otwartej karcie celu, projekcie i menu. Przy dłuższym oczekiwaniu widać „Zapisywanie…”. W trybie próbnym komunikat ma oznaczenie „Próba”.

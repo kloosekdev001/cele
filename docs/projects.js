@@ -1,3 +1,4 @@
+import { detachNotes } from './store.js'
 import { feedback } from './feedback.js'
 import { msg } from './i18n.js'
 import { pages } from './pages.js'
@@ -175,7 +176,10 @@ export function setupProjects({getState,save,form,row,openCard,showPlan}) {
     const now = new Date().toISOString()
     const p = {...(previous || {id:crypto.randomUUID(),created:now,closed:null,trashed:null}),...fields,modified:now}
     const patch = {projects:previous ? data.projects.map(item=>item.id===p.id ? p : item) : [p,...data.projects]}
-    if (inbox) patch.recovery = forget(data,'task',inbox.id)
+    if (inbox) {
+      patch.recovery = forget(data,'task',inbox.id)
+      patch.notes = detachNotes(data.notes,'taskId',inbox.id)
+    }
     if (inbox || first) {
       patch.tasks = data.tasks.filter(t=>t.id!==inbox?.id)
       if (first) patch.tasks.unshift({...taskDefaults,id:crypto.randomUUID(),created:now,modified:now,

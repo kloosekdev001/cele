@@ -2,6 +2,7 @@ import { msg, locale } from './i18n.js'
 import { pages } from './pages.js'
 import { statuses } from './store.js'
 import { lists } from './planner.js'
+import { listName } from './notebook.js'
 import { icon } from './icon.js'
 
 const el = id => document.getElementById(id)
@@ -12,13 +13,13 @@ const node = (tag,text)=>{
   return element
 }
 
-export function setupSearch({getState,projects,openCard,openTask}) {
+export function setupSearch({getState,notebook,projects,openCard,openTask}) {
   const query = el('global-query')
   const results = el('global-results')
   const pager = pages(results,'Wyniki wyszukiwania')
   const tabs = document.querySelectorAll('[data-scope]')
   const descriptions = {
-    current:'Cele, projekty, działania, skrzynka i materiały. Wybierz „Wszystkie”, aby uwzględnić zakończone i odłożone wpisy.',
+    current:'Cele, projekty, działania, skrzynka, materiały, notatki i zakupy. Wybierz „Wszystkie”, aby uwzględnić zakończone i odłożone wpisy.',
     all:'Wszystkie wpisy poza koszem, również zakończone i odłożone.',
     trash:'Tylko wpisy w koszu. Otwórz wpis, aby go przywrócić lub trwale usunąć.'
   }
@@ -90,6 +91,18 @@ export function setupSearch({getState,projects,openCard,openTask}) {
       const status = task.completed ? msg('Wykonane') : task.cancelled ? msg('Anulowane') :
         task.list==='reference' ? msg('Zapisany') : msg(lists[task.list])
       add(task,type,status,[task.title,task.note,task.waiting,...task.contexts],()=>openTask(task))
+    }
+    if (scope!=='trash') {
+      for (const note of data.notes) {
+        add({id:note.id,title:note.text.slice(0,120)},msg('Notatka'),
+          note.goalId ? msg('Cel') : note.taskId ? msg('Zadanie') : msg('Bez powiązania'),
+          [note.text],()=>notebook.openNote(note))
+      }
+      for (const list of data.shopping) {
+        if (scope==='current' && list.later) continue
+        add({id:list.id,title:listName(list)},msg('Lista zakupów'),list.later ? msg('Na później') : msg('Na teraz'),
+          [list.title,...list.items.map(item=>item.text)],()=>notebook.openList(list))
+      }
     }
     const n = matches.length
     count.textContent = n ? msg('Znalezione wpisy (')+n+')' : msg('Brak wyników w tym widoku.')

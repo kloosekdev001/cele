@@ -12,7 +12,7 @@ export async function openDatabase() {
   const state = {
     settings:{theme:'light',size:'normal',counter:true},revision:0,lastExport:null,
     goals:[goal('g1',msg('Założyć ogród na balkonie')),goal('g2',msg('Przejść z plecakiem przez Bieszczady'))],
-    order:['g1','g2'],sessions:[],projects:[],recovery:[],weekly:{current:null,history:[]},
+    order:['g1','g2'],sessions:[],projects:[],recovery:[],notes:[],shopping:[],weekly:{current:null,history:[]},
     tasks:[
       {...task('t1',msg('Sprawdzić rozkład pociągów')),list:'calendar',day:'2030-06-11',time:'09:00'},
       {...task('t2',msg('Potwierdzić nocleg')),goalId:'g2',list:'waiting',waiting:msg('Odpowiedź schroniska'),

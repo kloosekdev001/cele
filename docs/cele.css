@@ -216,7 +216,7 @@ details p { padding:0 8px 18px }
 #group { font-weight:630; cursor:pointer; min-height:48px }
 .search-box { display:flex; overflow:hidden; align-items:center; flex:1 1 13rem; padding:0 10px 0 14px; gap:9px; color:var(--muted) }
 .search-box:focus-within { outline:2px solid var(--accent) }
-#query, #task-query, #global-query { font:inherit; flex:1 1 0; width:0; overflow:hidden; margin:0; height:auto; min-width:0; background:none; border:none; color:var(--ink); min-height:46px; outline:none }
+#query, #task-query, #global-query, #note-query { font:inherit; flex:1 1 0; width:0; overflow:hidden; margin:0; height:auto; min-width:0; background:none; border:none; color:var(--ink); min-height:46px; outline:none }
 #query::-webkit-search-cancel-button { display:none }
 #query::placeholder, textarea::placeholder { color:var(--muted); opacity:.93 }
 #clear, #exit-editor, #close-card { padding:9px; min-width:44px }
@@ -610,6 +610,7 @@ dialog .spread { gap:8px }
 }
 /* Klawiatura i tekst powiększony w ustawieniach urządzenia */
 #skip-content { position:fixed; z-index:5; top:10px; left:10px; transform:translateY(-150%) }
+#skip-content:not(:focus) { clip-path:inset(100%) }
 #skip-content:focus { transform:none }
 #retry-storage { margin-bottom:18px }
 #task-privacy { font-size:.9rem; margin-block:12px }
@@ -647,3 +648,63 @@ input::placeholder, textarea::placeholder, #query::placeholder { color:var(--mut
 }
 #menu .language-row svg { flex:none }
 #uiLanguage { width:auto; min-width:0; max-width:100%; min-height:44px; margin:0 0 0 auto; padding:6px 9px; font-size:max(16px,1rem) }
+/* Szybkie notatki i zakupy */
+.quick-tools { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr)); gap:12px; margin-top:12px }
+.quick-tools > div { display:flex; align-items:center; padding:8px; gap:4px; border-radius:16px }
+.quick-tools a { display:flex; align-items:center; flex:1; gap:7px; padding:6px; min-height:44px; color:inherit; font-weight:650; text-decoration:none }
+.quick-tools a svg { color:var(--warm) }
+.quick-tools > div + div a svg { color:var(--blue) }
+.quick-tools button { padding:0; width:44px; min-height:44px; flex:none }
+#notes, #zakupy .project-list { margin-top:14px }
+#zakupy h2 { font-size:1.04rem; margin-top:22px; color:var(--muted) }
+#notes-empty:not(:empty) { margin-top:16px }
+#notes strong, .linked-notes .project-row strong {
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; white-space:pre-wrap
+}
+.linked-notes { margin-top:16px; border-top:1px solid var(--line); padding-top:12px }
+.linked-notes .project-row { padding:10px 12px; margin-top:8px; box-shadow:none }
+.linked-notes .project-row strong { font-weight:500; font-size:.94rem }
+.linked-notes .spread button { font-size:.875rem; padding:6px 10px }
+#note-privacy, #shopping-privacy { font-size:.86rem; margin-block:10px }
+#note-error:empty, #shopping-error:empty, .dictation-status:empty, #shopping-items:empty { display:none }
+#delete-note, #delete-shopping, #notebook-erase { color:var(--danger) }
+#delete-note { display:flex; margin:10px auto 0 }
+#shopping-form label, #note-form label { display:grid; grid-template-columns:minmax(0,1fr); font-weight:620; margin:12px 0 0; gap:6px }
+:is(#shopping-form,#note-form) :is(input,textarea,select) {
+  font:inherit; font-size:1rem; color:inherit; font-weight:480; width:100%; min-width:0; min-height:46px; height:auto;
+  padding:10px 12px; resize:vertical; background:var(--page); border:1px solid var(--line); border-radius:12px; text-overflow:ellipsis
+}
+#shopping-form .buttons, #note-error:not(:empty) { margin-top:12px }
+#shopping-editor .spread { gap:8px }
+#shopping-form { margin-top:10px }
+#shopping-meta summary { font-size:.94rem; padding:10px 0; color:var(--warm) }
+#shopping-meta[open] { padding-bottom:6px; border-bottom:1px solid var(--line) }
+#shopping-meta label:first-of-type { margin-top:2px }
+#shopping-editor .buttons { margin-top:10px }
+#shopping-editor .shopping-progress { margin-top:14px }
+#shopping-items span { min-width:0 }
+@media (min-height:600px) {
+  #shopping-editor .spread { position:sticky; top:-1px; background:var(--surface); z-index:1; padding-block:4px }
+}
+#shopping-heading { flex:1 1 9rem; font-size:1.12rem }
+#shopping-editor .primary { padding:8px 14px }
+.shopping-progress { display:grid; gap:6px; color:var(--green) }
+.shopping-progress progress { width:100%; height:7px; accent-color:var(--green) }
+#shopping-items { list-style:none; padding:0; margin:12px 0 }
+#shopping-items li { display:flex; align-items:center; border-bottom:1px solid var(--line); padding-block:4px }
+#shopping-items label { flex:1; min-width:0; font-size:1rem }
+#shopping-items label:has(:checked) { background:none; color:var(--muted); text-decoration:line-through }
+#shopping-items input { width:21px; height:21px }
+#shopping-items button { padding:0; width:44px; flex:none; color:var(--muted) }
+#shopping-items button svg { width:18px }
+.dictation { display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin:0 }
+.dictation button { padding:5px 8px; color:var(--blue); font-size:.86rem }
+.dictation button[aria-pressed=true] { color:var(--danger); background:var(--peach) }
+.dictation-status { font-size:.86rem; padding:0 6px 8px }
+@media (max-width:380px) {
+  .quick-tools { gap:8px }
+  .quick-tools > div { padding:6px }
+  .quick-tools a { gap:5px; font-size:.875rem; padding-inline:3px }
+}
+label[hidden] + .dictation, label:has(:disabled) + .dictation { display:none }
+.dictation-status { flex:1 1 100% }

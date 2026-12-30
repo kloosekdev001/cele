@@ -169,7 +169,7 @@ module.exports = async function acceptance(url, serverOnline) {
     await other.tap('#restore')
     await other.waitForFunction(()=>document.querySelector('#result').textContent.includes('Przywrócono'))
     const restored=await snapshot(other)
-    for (const key of ['goals','order','tasks','projects','sessions','weekly','settings','recovery']) assert.deepEqual(restored[key],copy[key])
+    for (const key of ['goals','order','tasks','projects','sessions','weekly','settings','recovery','notes','shopping']) assert.deepEqual(restored[key],copy[key])
     assert.equal(restored.lastExport,null)
     await upload({...copy,projects:[]})
     await other.waitForFunction(()=>document.querySelector('#result').textContent.includes('bez zmian'))

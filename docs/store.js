@@ -14,7 +14,7 @@ export const prompts = {
   obstacle:'Co mi przeszkadza?',
   step:'Jaki krok mogę podjąć?'
 }
-const schema = 7
+const schema = 8
 
 function exactly(value, keys) {
   return value !== null && typeof value === 'object' && !Array.isArray(value) &&
@@ -181,6 +181,31 @@ function validateProjects({projects,weekly,tasks,goals,recovery},legacy=false) {
   }
 }
 
+function validateNotebook({goals,tasks,notes,shopping}) {
+  const goalIds = new Set(goals.map(g=>g.id))
+  const taskIds = new Set(tasks.map(t=>t.id))
+  const ids = new Set()
+  const valid = entry => uniqueId(entry.id,ids) && timestamp(entry.created) && timestamp(entry.modified)
+  const text = value => typeof value==='string' && value.trim()
+  if (!Array.isArray(notes) || !notes.every(n=>
+    exactly(n,['id','created','modified','text','goalId','taskId']) && valid(n) && text(n.text) &&
+    (n.goalId===null || goalIds.has(n.goalId)) && (n.taskId===null || taskIds.has(n.taskId)) &&
+    !(n.goalId && n.taskId))) throw new DataError(msg('Nieprawidłowa notatka lub jej powiązanie.'))
+  if (!Array.isArray(shopping) || !shopping.every(list=>{
+    const items = new Set()
+    return exactly(list,['id','created','modified','title','later','items']) && valid(list) &&
+      typeof list.title==='string' && typeof list.later==='boolean' && Array.isArray(list.items) &&
+      list.items.every(item=>
+        exactly(item,['id','text','bought']) && uniqueId(item.id,items) &&
+        text(item.text) && typeof item.bought==='boolean')
+  })) throw new DataError(msg('Nieprawidłowa lista zakupów.'))
+}
+
+// Usunięcie celu lub zadania zachowuje treść przypiętych notatek.
+export function detachNotes(notes,key,id) {
+  return notes.map(note=>note[key]===id ? {...note,[key]:null} : note)
+}
+
 function upgradeList(data, version) {
   let list
   if (version===2) list = migrateList(data)
@@ -206,11 +231,14 @@ function upgradeList(data, version) {
     list.recovery = list.goals.filter(g=>g.trashed).flatMap(g=>remember(list,'goal',g.id))
   } else list.recovery = data.recovery
   validateProjects(list)
+  list.notes = version<8 ? [] : data.notes
+  list.shopping = version<8 ? [] : data.shopping
+  validateNotebook(list)
   return list
 }
 
-export function exportText({settings, goals, order, sessions, tasks, projects, weekly, recovery}, date) {
-  return JSON.stringify({app:'cele', schema, exportedAt:date, settings, goals, order, sessions, tasks, projects, weekly, recovery}, null, 2)
+export function exportText({settings, goals, order, sessions, tasks, projects, weekly, recovery, notes, shopping}, date) {
+  return JSON.stringify({app:'cele', schema, exportedAt:date, settings, goals, order, sessions, tasks, projects, weekly, recovery, notes, shopping}, null, 2)
 }
 
 export async function readBackup(file) {
@@ -219,13 +247,14 @@ export async function readBackup(file) {
   try { copy = JSON.parse(await file.text()) }
   catch { throw new DataError(msg('Nie udało się odczytać pliku JSON.')) }
   if (copy?.app !== 'cele') throw new DataError(msg('To nie jest kopia Cele.'))
-  if (![1,2,3,4,5,6,schema].includes(copy.schema)) throw new DataError(msg('Ta wersja kopii nie jest obsługiwana.'))
+  if (![1,2,3,4,5,6,7,schema].includes(copy.schema)) throw new DataError(msg('Ta wersja kopii nie jest obsługiwana.'))
   const keys = ['app','schema','exportedAt','settings']
   if (copy.schema >= 2) keys.push('goals','order')
   if (copy.schema >= 3) keys.push('sessions')
   if (copy.schema >= 4) keys.push('tasks')
   if (copy.schema >= 6) keys.push('projects','weekly')
   if (copy.schema >= 7) keys.push('recovery')
+  if (copy.schema >= 8) keys.push('notes','shopping')
   if (!exactly(copy, keys) || !timestamp(copy.exportedAt)) throw new DataError(msg('Nieprawidłowa struktura kopii.'))
   const {settings} = copy
   validateSettings(settings, copy.schema < 3)
@@ -282,6 +311,7 @@ export function validateState(state) {
   validateSessions(state.sessions)
   validateTasks(state.tasks, state.goals)
   validateProjects(state)
+  validateNotebook(state)
 }
 
 // Numer rewizji, ustawienia oraz wpisy z kolejnością zmieniają się w jednej transakcji.
@@ -300,16 +330,16 @@ export function snapshot(db, patch, revision) {
     }
     list.onsuccess = () => {
       try {
-        state = {...state, ...(list.result ?? {goals:[], order:[], sessions:[], tasks:[], projects:[], recovery:[], weekly:{current:null,history:[]}})}
+        state = {...state, ...(list.result ?? {goals:[], order:[], sessions:[], tasks:[], projects:[], recovery:[], notes:[], shopping:[], weekly:{current:null,history:[]}})}
         if (patch) {
           if (state.revision !== revision) throw new Error('conflict')
           state = {...state, ...patch, revision:revision + 1}
         }
         validateState(state)
         if (!patch) return
-        const {goals, order, sessions, tasks, projects, weekly, recovery, ...metadata} = state
+        const {goals, order, sessions, tasks, projects, weekly, recovery, notes, shopping, ...metadata} = state
         prefs.put(metadata, 'current')
-        if (patch.goals || patch.order || patch.sessions || patch.tasks || patch.projects || patch.weekly || patch.recovery) lists.put({goals, order, sessions, tasks, projects, weekly, recovery}, 'goals')
+        if (patch.goals || patch.order || patch.sessions || patch.tasks || patch.projects || patch.weekly || patch.recovery || patch.notes || patch.shopping) lists.put({goals, order, sessions, tasks, projects, weekly, recovery, notes, shopping}, 'goals')
       } catch (error) {
         reason = error
         tx.abort()

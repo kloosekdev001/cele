@@ -8,7 +8,7 @@ import { setupWeekly } from './weekly.js'
 import { arrange, details, heading, isAction, isOpen, lists, localDay, todayGroup, visibleIn } from './planner.js'
 import { setupTaskForm } from './task-form.js'
 import { icon } from './icon.js'
-import { statuses } from './store.js'
+import { statuses, detachNotes } from './store.js'
 
 const el = id => document.getElementById(id)
 const node = (tag, text, style) => {
@@ -21,7 +21,7 @@ const normalize = value => value.normalize().toLocaleLowerCase(locale)
 const goalLabel = goal => goal.status === 'active' && !goal.trashed
   ? goal.title : (goal.trashed ? msg('Cel w koszu') : msg(statuses[goal.status])) + ' · ' + goal.title
 
-export function setupTasks(getState, save, openCard) {
+export function setupTasks(getState, save, openCard, notebook) {
   const pager = pages(el('tasks'),'Moje zadania')
   const linkedPager = pages(el('linked-tasks'),'Zadania celu')
   const picker = el('task-picker')
@@ -322,7 +322,7 @@ export function setupTasks(getState, save, openCard) {
     busy = true
     try {
       const ok = await save(() => next ? {tasks:updated} :
-        {tasks:updated,recovery:forget(getState(),'task',previous.id)})
+        {tasks:updated,notes:detachNotes(getState().notes,'taskId',previous.id),recovery:forget(getState(),'task',previous.id)})
       if (error !== el('error')) error.textContent = ok ? '' : el('error').textContent
       if (ok && previous && isOpen(previous) && next?.completed && next.projectId &&
           !el('card').open && !el('project-card').open) {
@@ -339,10 +339,10 @@ export function setupTasks(getState, save, openCard) {
   }
 
   const form = setupTaskForm({
-    getGoals:()=>goals, getState, getProjects:()=>projects, goalLabel, saveTask:change, isBusy:()=>busy, onSaved
+    notebook, getGoals:()=>goals, getState, getProjects:()=>projects, goalLabel, saveTask:change, isBusy:()=>busy, onSaved
   })
   const projects = setupProjects({getState,save,form,row,openCard,showPlan})
-  const search = setupSearch({getState,projects,openCard,openTask:t=>form.open(t,projects.goalId(t))})
+  const search = setupSearch({getState,notebook,projects,openCard,openTask:t=>form.open(t,projects.goalId(t))})
   const weekly = setupWeekly({getState,save,form,projects,row,openCard})
   el('add-task').onclick = el('first-task').onclick = () => {
     if (view.value==='inbox') return form.open(null,null,'inbox','',true)

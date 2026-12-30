@@ -23,7 +23,7 @@ function contexts(value) {
   return [...unique.values()]
 }
 
-export function setupTaskForm({getGoals,goalLabel,saveTask,onSaved,isBusy,getState,getProjects}) {
+export function setupTaskForm({notebook,getGoals,goalLabel,saveTask,onSaved,isBusy,getState,getProjects}) {
   const editor = el('task-editor')
   const form = el('task-form')
   const title = el('task-title')
@@ -144,6 +144,7 @@ export function setupTaskForm({getGoals,goalLabel,saveTask,onSaved,isBusy,getSta
     el('delete-task').hidden = !task || inbox && !task.trashed
     el('delete-task-label').textContent = task?.trashed ? msg('Usuń trwale') : msg('Do kosza')
     updateFields()
+    notebook.showLinks('task',task && !task.trashed ? task.id : null)
     original = draft()
     editor.showModal()
     editor.scrollTop = 0

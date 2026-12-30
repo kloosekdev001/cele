@@ -6,7 +6,7 @@ import { icon } from './icon.js'
 import { recordChange, setupJournal } from './journal.js'
 import { setupReading } from './reading.js'
 import { setupTasks } from './tasks.js'
-import { statuses } from './store.js'
+import { statuses, detachNotes } from './store.js'
 
 const el = id => document.getElementById(id)
 const group = el('group')
@@ -26,13 +26,13 @@ const text = (tag, value) => {
   return node
 }
 
-export function setupGoals(getState, save) {
+export function setupGoals(getState, save, notebook) {
   const pager = pages(list,'Marzenia i cele')
   const position = el('move-position')
   let selected, editing, busy = false
   let ranks = new Map()
   const reading = setupReading(getState, save, openCard)
-  const tasks = setupTasks(getState, save, openCard)
+  const tasks = setupTasks(getState, save, openCard, notebook)
   const journal = setupJournal(async (previous, comments) => {
     const next = {...previous, comments, modified:new Date().toISOString()}
     if (await change(previous,next)) {
@@ -166,6 +166,7 @@ export function setupGoals(getState, save) {
         const data = getState()
         if (next?.trashed && !previous?.trashed) patch.recovery = [...data.recovery,...remember(data,'goal',next.id)]
         if (previous?.trashed && next && !next.trashed) Object.assign(patch,recoveryPlan(data,'goal',previous).patch)
+        if (!next) patch.notes = detachNotes(data.notes,'goalId',previous.id)
         if (!next) patch.recovery = forget(data,'goal',previous.id)
         if (!next) patch.projects = getState().projects.map(project =>
           project.goalId===previous.id ? {...project,goalId:null,modified:new Date().toISOString()} : project)
@@ -203,6 +204,7 @@ export function setupGoals(getState, save) {
     }
     info.hidden = options
     tasks.show(options ? null : goal.id)
+    notebook.showLinks('goal',options || goal.trashed ? null : goal.id)
     el('journal').hidden = options
     if (!options) journal.show(goal)
     el('trash').hidden = !options
@@ -307,7 +309,7 @@ export function setupGoals(getState, save) {
 
   let original
   const values = () => Object.fromEntries(new FormData(form))
-  const dirty = () => tasks.dirty() || journal.dirty() || (editor.open && JSON.stringify(values()) !== original)
+  const dirty = () => notebook.dirty() || tasks.dirty() || journal.dirty() || (editor.open && JSON.stringify(values()) !== original)
   function edit(goal) {
     editing = goal
     form.reset()
@@ -333,7 +335,8 @@ export function setupGoals(getState, save) {
   el('continue-edit').onclick = () => el('discard').close()
   el('drop-edit').onclick = () => {
     el('discard').close()
-    if (el('task-editor').open) el('task-editor').close()
+    if (notebook.active()) notebook.discard()
+    else if (el('task-editor').open) el('task-editor').close()
     else if (el('comment').open) el('comment').close()
     else editor.close()
   }

@@ -180,7 +180,7 @@ module.exports = async function journal(browser, url) {
     console.log('Przeglądy offline, podwójne kliknięcie, północ w Polsce i wyłączanie licznika OK')
 
     const copy = await exportCopy()
-    assert.equal(copy.schema,7)
+    assert.equal(copy.schema,8)
     assert.equal(copy.sessions.length,5)
     assert.equal(copy.sessions[4].day,'2031-02-02')
     assert.equal(copy.settings.counter,false)

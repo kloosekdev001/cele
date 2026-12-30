@@ -182,7 +182,7 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
   const download = p.waitForEvent('download')
   await p.click('#kopia [data-export]')
   const copy = JSON.parse(fs.readFileSync(await (await download).path(),'utf8'))
-  assert.equal(copy.schema,7)
+  assert.equal(copy.schema,8)
   assert.equal(copy.goals.length,5)
   assert.equal(copy.goals.find(g=>g.title===c).achievements.length,1)
   assert.equal(copy.goals.find(g=>g.title===a).description,'Szlak na wrzesień')
@@ -200,7 +200,7 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
     await p.waitForFunction(()=>document.querySelector('#result').textContent.includes('bez zmian'))
   }
 
-  for (const version of [1,2,3,4,5,6]) {
+  for (const version of [1,2,3,4,5,6,7]) {
     const other = await context.browser().newContext()
     try {
       const restored = await other.newPage()
@@ -221,10 +221,11 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
               if (version>=5) data.tasks = data.tasks.map(t=>({...t,
                 modified:created,list:'next',contexts:['Telefon'],day:'',time:'',due:'2030-03-01',
                 waiting:'',review:'',cancelled:null,trashed:null}))
-              if (version===6) {
+              if (version>=6) {
+                if (version>=7) data.recovery=[]
                 data.tasks=data.tasks.map(t=>({...t,projectId:null}))
                 data.weekly={current:{started:created,step:1,skipped:[0]},history:[]}
-                data.projects=[{id:'p1',goalId:order[0],title:'Wyprawa',note:'',created,modified:created,closed:null}]
+                data.projects=[{id:'p1',goalId:order[0],title:'Wyprawa',note:'',created,modified:created,closed:null,...(version>=7 ? {trashed:null} : {})}]
               }
             }
             req.result.createObjectStore('lists').put(data,'goals')
@@ -243,7 +244,7 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
       await restored.waitForSelector('html[data-theme=oled][data-size=large]')
       assert.equal(await restored.isChecked('#counter'),version<3)
       if (version>=4) {
-        if (version===6) {
+        if (version>=6) {
           await restored.goto(url+'#projekty')
           await restored.waitForSelector('#project-list button')
           assert.match(await restored.textContent('#project-list'),/Wyprawa/)
@@ -282,5 +283,5 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
   await navigate('ustawienia')
   await p.check('[value=sage]')
   await theme('sage')
-  console.log('Migracja z baz 1–6, kopie ustawień i wpisów oraz odtworzenie w drugim profilu OK')
+  console.log('Migracja z baz 1–7, kopie ustawień i wpisów oraz odtworzenie w drugim profilu OK')
 }
