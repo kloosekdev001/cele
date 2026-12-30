@@ -1,3 +1,4 @@
+import { icon } from './icon.js'
 import { prompts, statuses } from './store.js'
 
 const el = id => document.getElementById(id)
@@ -178,7 +179,9 @@ export function setupJournal(replaceComments) {
     if (panel === 'history') return history()
     if (panel === 'analysis') return analysis()
     if (!goal.trashed) {
-      content.append(action('Dodaj komentarz', () => edit(null), 'secondary add-comment'))
+      const add = action('Dodaj komentarz', () => edit(null), 'secondary add-comment')
+      add.prepend(icon('plus'))
+      content.append(add)
     }
     if (!goal.comments.length) content.append(node('p','Nie ma jeszcze komentarzy.'))
     for (const comment of goal.comments) content.append(note(comment))

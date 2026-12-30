@@ -21,7 +21,7 @@
       <path d="M17 33a15 15 0 0 1 30 0Z" fill="currentColor" stroke="none"/>
     </symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
-    <symbol id="hamburger" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+    <symbol id="hamburger" viewBox="0 0 24 24"><path d="M5 5h14M5 12h14M5 19h14"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
     <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
@@ -34,23 +34,51 @@
     <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
     <symbol id="grip" viewBox="0 0 24 24"><path stroke-width="3.5" d="M9 6v.1M15 6v.1M9 12v.1M15 12v.1M9 18v.1M15 18v.1"/></symbol>
     <symbol id="more" viewBox="0 0 24 24"><path stroke-width="3.5" d="M12 5v.1M12 12v.1M12 19v.1"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><path d="M20 11a8.6 8.6 0 1 1-7-7M16 12a4 4 0 1 1-4-4M12 12l5-5V4l3-2v3h3l-3 3h-4"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M3 5l1.6 1.6L8 3m3 2h10M3 12l1.6 1.6L8 10m3 2h10M3 19l1.6 1.6L8 17m3 2h10"/></symbol>
+    <symbol id="day" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 1 1 10 3a8 8 0 0 0 11 11Z"/></symbol>
+    <symbol id="leaf" viewBox="0 0 24 24"><path d="M20 3C14 7 3 3 4 14c1 10 19 8 16-11ZM3 21l12-10"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 3 14h8l-1 8 11-12h-8z"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 5l5 5"/></symbol>
+    <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7L10 14m-1-9H4v15h15v-5"/></symbol>
+    <symbol id="mark" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
   </defs>
 </svg>
 <header>
   <div class="bar">
     <a class="brand" href="#start" aria-label="Cele – strona główna"><svg aria-hidden="true"><use href="#sun"/></svg>Cele</a>
     <nav aria-label="Główne">
-      <a class="install" href="#instalacja"><svg aria-hidden="true"><use href="#download"/></svg>Zainstaluj</a>
-      <button id="open-menu" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true"><use href="#hamburger"/></svg></button>
-      <div id="menu" hidden>
-        <a href="#ustawienia"><svg aria-hidden="true"><use href="#palette"/></svg>Wygląd i ustawienia</a>
-        <a href="#kopia"><svg aria-hidden="true"><use href="#folder"/></svg>Kopia zapasowa</a>
-        <a href="#instalacja"><svg aria-hidden="true"><use href="#download"/></svg>Instalacja i aktualizacje</a>
-        <a href="#informacje"><svg aria-hidden="true"><use href="#info"/></svg>O aplikacji</a>
-      </div>
+      <a href="#start" aria-label="Moja przestrzeń" title="Moja przestrzeń"><svg aria-hidden="true"><use href="#grid"/></svg></a>
+      <a href="#marzenia" aria-label="Marzenia i cele" title="Marzenia i cele"><svg aria-hidden="true"><use href="#target"/></svg></a>
+      <a href="#zadania" aria-label="Zadania i projekty" title="Zadania i projekty"><svg aria-hidden="true"><use href="#list"/></svg></a>
     </nav>
+    <button id="open-menu" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true"><use href="#hamburger"/></svg></button>
   </div>
 </header>
+<dialog id="menu" aria-labelledby="menu-title">
+  <div class="spread">
+    <h2 id="menu-title">Menu</h2>
+    <button autofocus id="close-menu" aria-label="Zamknij menu"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <fieldset>
+    <legend>Wygląd</legend>
+    <div id="theme-choices"></div>
+  </fieldset>
+  <div class="menu-group">
+    <a href="#ustawienia"><svg aria-hidden="true"><use href="#palette"/></svg>Wygląd i ustawienia</a>
+    <a href="#kopia"><svg aria-hidden="true"><use href="#folder"/></svg>Kopia zapasowa</a>
+  </div>
+  <div class="menu-group">
+    <a href="#instalacja"><svg aria-hidden="true"><use href="#download"/></svg>Instalacja i aktualizacje</a>
+    <a href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Samouczek i pomoc</a>
+    <a href="#informacje"><svg aria-hidden="true"><use href="#info"/></svg>O aplikacji</a>
+  </div>
+</dialog>
 <main>
   <noscript>Włącz JavaScript, aby korzystać z aplikacji Cele.</noscript>
   <div id="error" class="notice" role="alert" hidden></div>
@@ -63,24 +91,26 @@
     </div>
     <div class="modules">
       <div class="module paper personal">
-        <img src="art/gory.webp" width="800" height="400" alt="">
+        <img src="art/szlak.svg" width="100" height="82" alt="">
         <div class="copy">
           <h2>Marzenia i cele</h2>
           <p>Ułóż marzenia według ważności i wracaj do swojej listy każdego dnia.</p>
-          <div class="spread shortcuts"><a class="go" href="#marzenia"><span id="open-list">Moja lista</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a href="#czytanie" id="quick-read" hidden><svg aria-hidden="true"><use href="#book"/></svg>Czytaj</a>
-          </div>
+        </div>
+        <div class="shortcuts">
+          <a class="go primary" href="#marzenia"><svg aria-hidden="true"><use href="#target"/></svg><span id="open-list">Moja lista</span></a>
+          <a href="#czytanie" id="quick-read" class="study" hidden><svg aria-hidden="true"><use href="#book"/></svg>Czytaj</a>
         </div>
       </div>
       <a class="module paper tasks" href="#zadania">
-        <img src="art/jezioro.webp" width="800" height="400" alt="">
+        <img src="art/rejs.svg" width="100" height="82" alt="">
         <div class="copy">
           <h2>Zadania i projekty</h2>
           <p>Uporządkuj sprawy i wybierz następny krok w każdym projekcie.</p>
-          <span class="go">Zobacz przykładowe zadania <svg aria-hidden="true"><use href="#arrow"/></svg></span>
         </div>
+        <span class="go explore"><svg aria-hidden="true"><use href="#list"/></svg>Zobacz przykładowe zadania</span>
       </a>
     </div>
+    <a class="guide-link study" href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Jak zacząć? Zobacz samouczek</a>
   </section>
   <section id="marzenia" hidden>
     <div class="spread">
@@ -100,7 +130,7 @@
       <img src="art/gory.webp" alt="">
       <h2>Co chcesz osiągnąć?</h2>
       <p>Dodaj marzenie do listy lub zapisz luźny pomysł na później.</p>
-      <button class="primary" data-add disabled>Dodaj pierwszy cel</button>
+      <button class="primary" data-add disabled><svg aria-hidden="true"><use href="#plus"/></svg>Dodaj pierwszy cel</button>
     </div>
     <a href="#czytanie" id="read-list" class="primary" hidden>
       <span><svg aria-hidden="true"><use href="#book"/></svg>Przeczytaj listę</span>
@@ -141,6 +171,7 @@
     <h1 tabindex="-1">Zadania i projekty</h1>
     <p>Wypróbuj listę na przykładzie wyjazdu w Bieszczady. Zaznaczenia znikną po odświeżeniu strony.</p>
     <div class="paper stack">
+      <img class="trip" src="art/jezioro.webp" alt="" width="800" height="400">
       <h2>Wyjazd w Bieszczady</h2>
       <fieldset class="switch">
         <legend>Widok zadań</legend>
@@ -175,13 +206,13 @@
     <div class="paper stack">
       <h2>Pobierz kopię danych</h2>
       <p>Plik JSON zawiera wszystkie wpisy, kosz, kolejność, komentarze, historię zmian, zakończone przeglądy i ustawienia. Jest niezaszyfrowany. Przechowuj go w bezpiecznym miejscu.</p>
-      <button class="primary" data-export>Pobierz kopię</button>
+      <button class="primary" data-export><svg aria-hidden="true"><use href="#download"/></svg>Pobierz kopię</button>
       <p id="last" aria-live="polite"></p>
     </div>
     <div class="paper stack">
       <h2>Przywróć z pliku</h2>
       <p>Wyczyszczenie danych przeglądarki usuwa wpisy i ustawienia. Plik kopii pozwala je odzyskać lub przenieść na inne urządzenie.</p>
-      <button class="secondary" id="choose">Wybierz plik JSON</button>
+      <button class="secondary" id="choose"><svg aria-hidden="true"><use href="#folder"/></svg>Wybierz plik JSON</button>
       <input type="file" id="file" accept=".json,application/json" hidden>
       <div role="status" id="result"></div>
     </div>
@@ -189,7 +220,7 @@
   <section id="instalacja" hidden>
     <h1 tabindex="-1">Instalacja i aktualizacje</h1>
     <div class="paper stack">
-      <h2><span id="version-label">Wersja</span> <span id="app-version">0.4.0</span></h2>
+      <h2><span id="version-label">Wersja</span> <span id="app-version">0.4.1</span></h2>
       <button id="check-update" class="secondary" aria-describedby="update-note">Sprawdź aktualizacje</button>
       <div role="status" id="update-note"></div>
       <p>Aktualizacja zachowuje wpisy. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline” w stopce.</p>
@@ -202,20 +233,132 @@
       <p><b>Komputer</b> — w Chrome lub Edge użyj ikony instalacji w pasku adresu, jeśli jest dostępna.</p>
     </div>
   </section>
+  <section id="samouczek" hidden>
+    <h1 tabindex="-1">Jak korzystać z aplikacji Cele?</h1>
+    <p>Cele pomagają wracać do planów, które łatwo odłożyć na później. Ułóż prywatną listę marzeń według ważności i wybierz, co możesz zrobić już dziś.</p>
+
+    <div class="paper lesson" role="group" aria-labelledby="lesson-title">
+      <div class="spread">
+        <h2 id="lesson-title">Samouczek</h2>
+        <span id="lesson-count">Krok 1 z 5</span>
+      </div>
+      <progress id="lesson-progress" max="5" value="1" aria-label="Krok samouczka"></progress>
+      <p class="lesson-note">Ćwiczysz na przykładzie. Twoja lista i licznik pozostaną bez zmian.</p>
+      <article data-action="Dodaj do mojej listy">
+        <h3 tabindex="-1">Zapisz pierwsze marzenie</h3>
+        <p>W module „Marzenia i cele” wybierz <b>Dodaj pierwszy cel</b> lub <b>Dodaj</b>. Wystarczy jedno zdanie. Tutaj wypróbuj gotowy przykład.</p>
+        <div class="example">
+          <img src="art/gory.webp" alt="" width="800" height="400">
+          <small>Co chcesz osiągnąć?</small>
+          <strong>Przejść z plecakiem przez Bieszczady</strong>
+        </div>
+      </article>
+      <article hidden data-action="Na początek">
+        <h3 tabindex="-1">Wybierz, co jest ważniejsze</h3>
+        <p>Wyprawa jest teraz ważniejsza niż ogród. Na swojej liście możesz przeciągnąć cel za sześć kropek lub wybrać <b>Na początek</b> w menu z trzema kropkami.</p>
+        <ol class="example demo-list">
+          <li><span>1</span>Założyć ogród na balkonie</li>
+          <li><span>2</span>Przejść z plecakiem przez Bieszczady<svg aria-hidden="true"><use href="#grip"/></svg><svg aria-hidden="true"><use href="#more"/></svg></li>
+        </ol>
+      </article>
+      <article hidden data-action="Kończę przegląd">
+        <h3 tabindex="-1">Przeczytaj listę</h3>
+        <p>Wyprawa jest już pierwsza. Nad swoją listą wybierz <b>Przeczytaj listę</b>. Przeczytaj cele po kolei. Dopiero <b>Kończę przegląd</b> zapisuje sesję.</p>
+        <div class="example demo-reading">
+          <svg aria-hidden="true"><use href="#sun"/></svg>
+          <strong>Przejść z plecakiem przez Bieszczady</strong>
+          <span>Założyć ogród na balkonie</span>
+        </div>
+      </article>
+      <article hidden data-action="Zapisz komentarz">
+        <h3 tabindex="-1">Zaplanuj mały krok</h3>
+        <p>Stuknij w treść celu. W zakładce <b>Analiza</b> wybierz <b>Odpowiedz</b> pod jednym z pytań. Odpowiedź będzie komentarzem przy celu.</p>
+        <div class="example">
+          <small>Jaki krok mogę podjąć?</small>
+          <strong>Sprawdzę dojazd do Cisnej na piątek.</strong>
+        </div>
+      </article>
+      <article hidden data-action="Oznacz jako osiągnięte">
+        <h3 tabindex="-1">Zaznacz osiągnięcie</h3>
+        <p>Wyobraź sobie powrót z wyprawy. Otwórz cel i wybierz <b>Zmień stan</b>. Ty decydujesz, kiedy uznać marzenie za spełnione.</p>
+        <div class="example">
+          <small>Po czym poznasz, że to się udało?</small>
+          <strong>Przejdę z Cisnej do Wołosatego w cztery dni.</strong>
+        </div>
+      </article>
+      <article hidden>
+        <h3 tabindex="-1">Wyprawa zakończona!</h3>
+        <p>Po takiej zmianie cel trafia na listę <b>Osiągnięte</b>. Możesz tam sprawdzić datę, komentarze i historię zmian.</p>
+        <div class="example demo-result"><svg aria-hidden="true"><use href="#check"/></svg><strong>Przejść z plecakiem przez Bieszczady</strong></div>
+        <p>Teraz pomyśl o jednej rzeczy, do której chcesz wrócić jutro.</p>
+      </article>
+      <div class="lesson-controls">
+        <button class="secondary" id="lesson-prev" hidden>Wstecz</button>
+        <button id="lesson-next" class="primary">Dodaj do mojej listy</button>
+        <a id="lesson-list" class="primary" href="#marzenia" hidden>Otwórz moją listę <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <button id="lesson-reset" hidden>Powtórz samouczek</button>
+    </div>
+
+    <div class="paper stack">
+      <h2>Skąd ten pomysł?</h2>
+      <p>W książce <cite>It Works!</cite> R.H.J. proponuje spisać to, czego naprawdę chcesz, w kolejności od najważniejszego. Zachowaj listę dla siebie, regularnie ją czytaj i poprawiaj, gdy zmienią się Twoje priorytety.</p>
+      <p>Czytanie pomaga przypomnieć sobie, co jest ważne. W Cele możesz też zapisać, co się zmieniło, co Ci przeszkadza i jaki krok chcesz podjąć.</p>
+      <p><cite>Getting Things Done</cite> (GTD) Davida Allena pomaga uporządkować sprawy i wybrać konkretne działanie. Wyprawa to cel, a sprawdzenie dojazdu to jedno z działań. Moduł <a href="#zadania">Zadania i projekty</a> zawiera na razie tylko przykładowy wyjazd. Zaznaczenia znikną po odświeżeniu.</p>
+    </div>
+
+    <div class="paper stack">
+      <h2>Częste pytania</h2>
+      <div id="guide-faq">
+        <details>
+          <summary>Czy muszę czytać listę trzy razy dziennie?</summary>
+          <p>Nie. Rano, w południe i wieczorem to propozycja z książki. Czytaj we własnym rytmie. Licznik zaczyna od zera o lokalnej północy. W <a href="#ustawienia">ustawieniach</a> możesz go ukryć. Aplikacja nadal zapisuje zakończone przeglądy.</p>
+        </details>
+        <details>
+          <summary>Co zrobić z pomysłem na później?</summary>
+          <p>Przy dodawaniu wybierz <b>Zapisz jako pomysł</b>. Jeśli cel jest już na liście, wybierz <b>Zmień stan</b> i <b>Odłóż na później</b>. Pomysły i odłożone cele nie pojawiają się w czytaniu. Wybierz odpowiednią listę nad wyszukiwarką, aby do nich wrócić.</p>
+        </details>
+        <details>
+          <summary>Gdzie są uchwyty i przycisk czytania?</summary>
+          <p>Wybierz <b>Na liście</b> i wyczyść wyszukiwanie. Do czytania wystarczy jeden aktywny cel. Do zmiany kolejności potrzeba co najmniej dwóch.</p>
+        </details>
+        <details>
+          <summary>Jak poprawić cel lub dodać notatkę?</summary>
+          <p>Otwórz cel i wybierz <b>Edytuj</b>. W „Więcej szczegółów” możesz dodać opis, kryterium osiągnięcia i datę. W zakładce <b>Historia</b> sprawdzisz poprzednie brzmienie. W zakładce <b>Komentarze</b> możesz dodać, poprawić lub usunąć notatkę. Usunięta notatka znika też z historii i wyszukiwania.</p>
+        </details>
+        <details>
+          <summary>Jak odzyskać usunięty cel?</summary>
+          <p>Po przeniesieniu do kosza wybierz <b>Cofnij</b>. Później otwórz <b>Kosz</b> w przełączniku list, wybierz wpis i stuknij <b>Przywróć</b>. Po trwałym usunięciu pozostaje wcześniejsza kopia danych.</p>
+        </details>
+        <details>
+          <summary>Gdzie są moje dane? Jak zmienić telefon?</summary>
+          <p>Wpisy zostają w profilu przeglądarki, bez synchronizacji z serwerem. Inne osoby używające profilu i aplikacje w tej samej domenie mogą mieć do nich dostęp.</p>
+          <p>Przed zmianą telefonu pobierz <a href="#kopia">kopię zapasową</a>. Przenieś plik bezpiecznie. Na nowym urządzeniu w „Kopii zapasowej” stuknij <b>Wybierz plik JSON</b>. Plik jest niezaszyfrowany. <b>Przywrócenie pełnej kopii zastępuje dane na urządzeniu docelowym.</b></p>
+        </details>
+        <details>
+          <summary>Czy aplikacja działa bez internetu?</summary>
+          <p>Przy pierwszym uruchomieniu poczekaj na „Gotowa do pracy offline” w stopce. W menu <a href="#instalacja">Instalacja i aktualizacje</a> znajdziesz instrukcję instalacji. Gdy nowa wersja będzie gotowa, przycisk „Sprawdź aktualizacje” zmieni się w „Zaktualizuj teraz”.</p>
+        </details>
+      </div>
+    </div>
+    <a class="secondary" href="#marzenia">Przejdź do mojej listy <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </section>
   <section id="informacje" hidden>
     <h1 tabindex="-1">O aplikacji Cele</h1>
     <div class="paper stack">
-      <h2>Wersja próbna 0.4.0</h2>
+      <h2>Wersja próbna 0.4.1</h2>
       <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. Moduł „Zadania i projekty” zawiera na razie przykłady.</p>
+      <a class="secondary" href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Samouczek i pomoc</a>
       <p>Dane pozostają w profilu przeglądarki. Skrypty innych aplikacji w tej samej domenie mogą mieć do nich dostęp. Zachowaj kopię przed zmianą urządzenia lub przeglądarki.</p>
       <p>Autor — Kloosek. Aplikacja jest bezpłatna do prywatnego, niekomercyjnego planowania.</p>
-      <a href="https://github.com/kloosekdev001/cele">Dokumentacja i licencja na GitHubie ↗</a>
+      <a href="https://github.com/kloosekdev001/cele">Dokumentacja i licencja na GitHubie <svg aria-hidden="true"><use href="#external"/></svg></a>
       <a href="font/OFL.txt">Inter — SIL Open Font License 1.1</a>
     </div>
   </section>
   <footer class="spread">
     <a href="#instalacja" id="offline"><svg aria-hidden="true" hidden><use href="#check"/></svg><span role="status">Przygotowuję tryb offline…</span></a>
-    <a href="#informacje">Cele 0.4.0</a>
+    <a class="install" href="#instalacja"><svg aria-hidden="true"><use href="#download"/></svg>Zainstaluj</a>
+    <a href="#informacje">Cele 0.4.1</a>
   </footer>
 </main>
 <template id="row">
@@ -256,15 +399,15 @@
   <h2 id="goal-title"></h2>
   <div id="goal-info"></div>
   <div id="options" class="buttons">
-    <button class="primary" id="edit">Edytuj</button>
-    <button class="secondary" id="status" aria-controls="choices">Zmień stan</button>
+    <button class="primary" id="edit"><svg aria-hidden="true"><use href="#pen"/></svg>Edytuj</button>
+    <button class="secondary" id="status" aria-controls="choices"><svg aria-hidden="true"><use href="#list"/></svg>Zmień stan</button>
     <div id="choices" hidden></div>
     <div id="moves">
       <button data-move="up">W górę</button>
       <button data-move="down">W dół</button>
       <button data-move="first">Na początek</button>
     </div>
-    <button id="trash">Do kosza</button>
+    <button id="trash"><svg aria-hidden="true"><use href="#bin"/></svg>Do kosza</button>
   </div>
   <div id="trash-options" class="buttons" hidden>
     <button id="recover" class="primary">Przywróć</button>

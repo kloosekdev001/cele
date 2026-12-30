@@ -197,13 +197,14 @@ module.exports = async function mobile(url, serverOnline) {
     const other = await page()
     // Utrata połączenia z IndexedDB po uśpieniu aplikacji podczas edycji.
     await other.addInitScript(()=>{
-      const open = indexedDB.open.bind(indexedDB)
-      indexedDB.open = (...args) => {
+      // WebKit może utworzyć kolejny obiekt indexedDB po przeładowaniu strony.
+      const open = IDBFactory.prototype.open
+      IDBFactory.prototype.open = function (...args) {
         if (window.failNextOpen) {
           window.failNextOpen = false
           throw new DOMException('Przerwa w dostępie','UnknownError')
         }
-        const request = open(...args)
+        const request = open.apply(this,args)
         if (args[0]==='cele') request.addEventListener('success',()=>{
           window.interruptDatabase = () => {
             request.result.close()

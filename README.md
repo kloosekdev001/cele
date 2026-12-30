@@ -4,9 +4,15 @@
 
 Bezpłatna aplikacja do prywatnego planowania. Działa bez konta i po pobraniu zasobów również offline.
 
+[Samouczek w aplikacji](https://kloosekdev001.github.io/cele/#samouczek) · [Ilustrowany przewodnik i częste pytania](docs/przewodnik.md)
+
+Pomysł na prywatną listę marzeń i regularne czytanie pochodzi z „It Works!” R.H.J. Metoda Getting Things Done Davida Allena podpowiada, jak wybrać następne działanie. W **Analizie** możesz zapisać ten krok przy celu. Moduł **Zadania i projekty** zawiera na razie przykłady, które resetują się po odświeżeniu.
+
+W menu wybierz **Samouczek i pomoc**. Na przykładzie wyprawy w Bieszczady przećwiczysz pięć kroków bez zmiany własnych wpisów ani licznika. Ćwiczenie działa też offline.
+
 ## Marzenia i cele w wersji 0.4
 
-**Wersja próbna 0.4.0** ułatwia czytanie listy na telefonie i wznawianie pracy po przerwie. [Trzydniowa próba na iPhonie i Androidzie](docs/proba-0.4.md) obejmuje siedem scenariuszy, również bez połączenia z siecią.
+**Wersja próbna 0.4.1** ułatwia czytanie listy na telefonie i wznawianie pracy po przerwie. [Trzydniowa próba na iPhonie i Androidzie](docs/proba-0.4.md) obejmuje siedem scenariuszy, również bez połączenia z siecią.
 
 1. Wybierz **Marzenia i cele** i dodaj pierwszy cel. Wystarczy treść. Opis, kryterium osiągnięcia i planowana data są opcjonalne.
 2. Dodaj wpis na koniec listy albo zachowaj go w pomysłach. Przeciągnij za uchwyt lub użyj opcji „W górę”, „W dół” i „Na początek”.
@@ -17,8 +23,6 @@ Bezpłatna aplikacja do prywatnego planowania. Działa bez konta i po pobraniu z
 
 Aktualizacja z 0.2 zachowuje cele, ich kolejność, daty osiągnięć i wygląd. Historia poprzednich wersji celu zaczyna się od pierwszej edycji w 0.3.
 
-„Zadania i projekty” to nadal przykładowe dane, które resetują się po odświeżeniu.
-
 ### Aktualizowanie aplikacji
 
 W menu wybierz **Instalacja i aktualizacje**. Od wersji 0.3.1 po wybraniu **Sprawdź aktualizacje** ten sam przycisk zmieni się w **Zaktualizuj teraz**, gdy nowe wydanie będzie gotowe. Stuknij go ponownie. Wersję aplikacji sprawdzisz także w stopce.
@@ -27,11 +31,11 @@ W menu wybierz **Instalacja i aktualizacje**. Od wersji 0.3.1 po wybraniu **Spra
 
 ![Widok główny Cele w wersji 0.4](docs/ekran.webp)
 
-W menu znajdziesz pięć motywów, zmianę rozmiaru tekstu, kopię zapasową danych oraz instrukcję instalacji. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline”. Do działania aplikacji potrzebna jest przeglądarka z obsługą JavaScript.
+Na górnym pasku ikona siatki otwiera ekran główny, tarcza prowadzi do marzeń, a lista z zaznaczeniami do zadań. W menu znajdziesz pięć motywów, zmianę rozmiaru tekstu, kopię zapasową danych oraz instrukcję instalacji. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline”. Do działania aplikacji potrzebna jest przeglądarka z obsługą JavaScript.
 
 ### Instalacja i uruchomienie
 
-Otwórz [aplikację](https://kloosekdev001.github.io/cele/) w Chrome na Androidzie lub Safari na iPhonie i wybierz „Zainstaluj”, aby zobaczyć instrukcję dla swojego telefonu.
+Otwórz [aplikację](https://kloosekdev001.github.io/cele/) w Chrome na Androidzie lub Safari na iPhonie i wybierz w stopce „Zainstaluj”, aby zobaczyć instrukcję dla swojego telefonu.
 
 Do sprawdzenia lokalnego można użyć `python3 -m http.server 8080 --bind 127.0.0.1 --directory docs` z katalogu repozytorium i otworzyć `http://127.0.0.1:8080/`. Bezpośrednie otwarcie pliku HTML z dysku nie obsługuje instalacji PWA.
 
@@ -51,6 +55,8 @@ Do sprawdzenia lokalnego można użyć `python3 -m http.server 8080 --bind 127.0
 ## Testy
 
 Uruchom `node tests/cele.cjs` z katalogu głównego w środowisku z Node.js, pakietem `playwright` oraz Chromium. Domyślna ścieżka to `/usr/bin/chromium`. Można ją zmienić zmienną `CHROMIUM`. Test korzysta z tymczasowego profilu i lokalnego serwera pod ścieżką `/cele/`. Obejmuje kryteria instalowalności w Chromium, migrację z 0.1 i 0.2, import kopii z 0.1–0.3, awarie, edycję, wyszukiwanie, kosz, komentarze, historię, analizę i przegląd przez północ w strefie Europe/Warsaw. Sprawdza też przeciąganie symulowanym dotykiem i myszą, obsługę klawiaturą, odłączenie sieci i aktualizacje. Faktyczna instalacja i uruchomienie z ikony wymagają oddzielnej próby na urządzeniach.
+
+Uruchom `node tests/cele.cjs --guide` w Chromium lub dodaj `--webkit` dla WebKit. Test obejmuje skróty w nagłówku, trzy wejścia do samouczka, pięć kroków bez serwera, pytania i odpowiedzi oraz pracę na własnej liście w profilu testowym. Porównuje dane przed ćwiczeniem i po nim.
 
 Uruchom `node tests/cele.cjs --mobile` w Chromium albo `node tests/cele.cjs --mobile --webkit` w WebKit. Test obejmuje C01–C07, trzy symulowane dni ze zmianą czasu w Polsce, przerwę w dostępie do IndexedDB i odtworzenie kopii w osobnym profilu. Próby na telefonach są opisane [oddzielnie](docs/proba-0.4.md).
 

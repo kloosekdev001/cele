@@ -1,3 +1,4 @@
+import { icon } from './icon.js'
 import { recordChange, setupJournal } from './journal.js'
 import { setupReading } from './reading.js'
 import { statuses } from './store.js'
@@ -89,7 +90,7 @@ export function setupGoals(getState, save) {
       const row = el('row').content.firstElementChild.cloneNode(true)
       row.dataset.id = goal.id
       const rank = ranks.get(goal.id)
-      row.querySelector('.rank').textContent = rank ?? ({idea:'✧',later:'–',done:'✓',trash:'×'})[category(goal)]
+      row.querySelector('.rank').append(rank ?? icon(({idea:'star',later:'clock',done:'check',trash:'bin'})[category(goal)]))
       row.querySelector('.row-copy span').textContent = goal.title
       const sub = []
       if (filter === 'all') sub.push(statuses[goal.status])

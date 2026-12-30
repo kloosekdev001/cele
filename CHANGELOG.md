@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 0.4.1 – Samouczek i wygląd w stylu Fiszki
+
+- Z ekranu głównego, menu i strony „O aplikacji” można otworzyć **Samouczek i pomoc**. Pięć kroków na przykładzie wyprawy w Bieszczady działa offline i nie zmienia wpisów ani licznika.
+- Opisaliśmy inspiracje z „It Works!” i Getting Things Done. [Ilustrowany przewodnik](docs/przewodnik.md) i siedem odpowiedzi w aplikacji pomagają zacząć, odzyskać wpis i przenieść dane.
+- Górny pasek pozwala przechodzić między ekranem głównym i modułami. W menu można bezpośrednio wybrać jeden z pięciu motywów. Przycisk „Zainstaluj” przenieśliśmy do stopki.
+- Dopasowaliśmy typografię, przyciski, linki, karty i ikony do Fiszki. Dodaliśmy własne miniatury szlaku i żaglówki. Format danych i kopii pozostaje bez zmian.
+
 ## 0.4.0 – Próba modułu na telefonie
 
 - Przycisk czytania i dzienny licznik są razem nad aktywną listą. Powiększono pola dotykowe uchwytów, menu i zakładek. Na ekranach o wysokości od 480 px przycisk zamykania karty i edytora pozostaje widoczny podczas przewijania.

@@ -30,6 +30,9 @@ const server = http.createServer((req, res) => {
 async function run() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
   const url = 'http://127.0.0.1:' + server.address().port + '/cele/'
+  if (process.argv.includes('--guide')) {
+    return require('./guide.cjs')(url, online => {version = online ? baseVersion : null})
+  }
   if (process.argv.includes('--mobile')) {
     return require('./mobile.cjs')(url, online => {version = online ? baseVersion : null})
   }
@@ -63,13 +66,14 @@ async function run() {
       if (width===360 && process.env.PREVIEW) await p.screenshot({path:'/tmp/mobile.png',fullPage:true})
       for (const percent of [100,200]) {
         await p.evaluate(v => document.documentElement.style.fontSize = v+'%', percent)
-        for (const id of ['start','marzenia','czytanie','zadania','ustawienia','kopia','instalacja','informacje']) {
+        for (const id of ['start','marzenia','czytanie','zadania','ustawienia','kopia','instalacja','samouczek','informacje']) {
           await navigate(id)
           assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), [width,percent,id].join(' '))
         }
         await navigate('start')
         await p.click('#open-menu')
         const menu = await p.locator('#menu').boundingBox()
+        assert(await p.locator('#menu').evaluate(m => m.scrollWidth<=m.clientWidth), 'Treść menu wystaje')
         assert(menu.x>=0 && menu.x+menu.width<=width+1, 'Menu poza ekranem '+[width, percent, menu.x])
         await p.keyboard.press('Escape')
         assert.equal(await p.evaluate(()=>document.activeElement.id),'open-menu')
@@ -77,9 +81,17 @@ async function run() {
     }
     await p.evaluate(() => document.documentElement.style.fontSize = '')
     await p.keyboard.press('Enter')
+    await see('#menu[open]')
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'close-menu')
+    await p.keyboard.press('Tab')
     await p.keyboard.press('Tab')
     await p.keyboard.press('Enter')
+    await theme('dark')
+    assert.equal(await p.getAttribute('#theme-choices [aria-pressed=true]','data-choice'),'dark')
+    for (let i=0;i<4;i++) await p.keyboard.press('Tab')
+    await p.keyboard.press('Enter')
     await see('#ustawienia')
+    assert(await p.isChecked('[name=theme][value=dark]'))
     for (const key of ['dark','oled','sepia','light','sage']) {
       await p.check('[value='+key+']')
       await theme(key)
@@ -145,6 +157,11 @@ async function run() {
     await noDB.goto(url+'#ustawienia')
     await noDB.waitForSelector('#error')
     assert.equal(await noDB.locator('[value=sepia]').isDisabled(),true)
+    await noDB.click('#open-menu')
+    assert(await noDB.isDisabled('[data-choice=sage]'))
+    await noDB.click('#menu [href="#samouczek"]')
+    await noDB.click('#lesson-next')
+    assert.equal(await noDB.textContent('#lesson-count'),'Krok 2 z 5')
     await noDB.close()
     await p.evaluate(()=>{
       IDBObjectStore.prototype.put = function () {throw new DOMException('Brak miejsca', 'QuotaExceededError')}

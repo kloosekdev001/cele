@@ -1,3 +1,4 @@
+import { icon } from './icon.js'
 import { setupGoals } from './goals.js'
 import { themes, sizes, snapshot, openDatabase, readBackup, exportText } from './store.js'
 import { setupPwa } from './pwa.js'
@@ -15,23 +16,18 @@ function showDate() {
 
 const menu = el('menu')
 const trigger = el('open-menu')
-function setMenu(open) {
-  menu.hidden = !open
-  trigger.setAttribute('aria-expanded', String(open))
+trigger.onclick = () => {
+  menu.showModal()
+  trigger.setAttribute('aria-expanded', 'true')
 }
-trigger.onclick = () => setMenu(menu.hidden)
-document.addEventListener('click', event => {
-  if (!trigger.contains(event.target)) setMenu(false)
-})
-document.addEventListener('focusin', event => {
-  if (!event.target.closest('nav')) setMenu(false)
-})
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !menu.hidden) {
-    setMenu(false)
-    trigger.focus()
-  }
-})
+menu.onclose = () => trigger.setAttribute('aria-expanded', 'false')
+el('close-menu').onclick = () => menu.close()
+menu.onclick = event => {
+  if (event.target.closest('a')) menu.close()
+  if (event.target !== menu) return
+  const {left, top, right, bottom} = menu.getBoundingClientRect()
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) menu.close()
+}
 
 const pages = Array.from(document.querySelectorAll('main section'))
 let current
@@ -47,6 +43,10 @@ function renderRoute() {
   for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close()
   el('feedback').hidden = true
   for (const node of pages) node.hidden = node !== page
+  for (const link of document.querySelectorAll('nav a, #menu a')) {
+    if (link.hash === '#' + page.id) link.setAttribute('aria-current', 'page')
+    else link.removeAttribute('aria-current')
+  }
   el('back').hidden = page.id === 'start'
   el('back').href = page.id === 'czytanie' ? '#marzenia' : '#start'
   const title = page.querySelector('h1')
@@ -59,6 +59,40 @@ function renderRoute() {
 }
 history.scrollRestoration = 'manual'
 window.addEventListener('hashchange', renderRoute)
+
+// Samouczek zmienia wyłącznie widok przykładu. Nie korzysta z magazynu wpisów.
+function setupLesson() {
+  const lesson = el('samouczek').querySelector('.lesson')
+  const steps = lesson.querySelectorAll('article')
+  const last = steps.length - 1
+  const next = el('lesson-next')
+  const prev = el('lesson-prev')
+  const reset = el('lesson-reset')
+  const count = el('lesson-count')
+  const progress = el('lesson-progress')
+  let index = 0
+
+  function show(step) {
+    if (step < 0 || step > last) return
+    steps[index].hidden = true
+    index = step
+    const current = steps[index]
+    current.hidden = false
+    const done = index === last
+    count.textContent = done ? 'Gotowe' : 'Krok ' + (index + 1) + ' z ' + last
+    progress.value = Math.min(index + 1, last)
+    next.hidden = done
+    prev.hidden = !index
+    reset.hidden = el('lesson-list').hidden = !done
+    if (!done) next.textContent = current.dataset.action
+    current.querySelector('h3').focus({preventScroll:true})
+    if (lesson.getBoundingClientRect().top < 0) lesson.scrollIntoView({block:'start'})
+  }
+  prev.onclick = () => show(index - 1)
+  next.onclick = () => show(index + 1)
+  reset.onclick = () => show(0)
+}
+setupLesson()
 
 // Przykłady nie trafiają do bazy ani do kopii zapasowej.
 const tasks = [
@@ -90,7 +124,18 @@ function filterTasks() {
 el('zadania').onchange = filterTasks
 filterTasks()
 
-for (const [value, name] of Object.entries(themes)) {
+const themeIcons = {light:'day', dark:'moon', sage:'leaf', sepia:'book', oled:'bolt'}
+for (const [value, symbol] of Object.entries(themeIcons)) {
+  const name = themes[value]
+  const choice = document.createElement('button')
+  choice.dataset.choice = value
+  const preview = document.createElement('span')
+  preview.dataset.theme = value
+  preview.append(icon(symbol), icon('mark'))
+  choice.append(preview, name)
+  choice.onclick = () => save(() => ({settings:{...state.settings, theme:value}}))
+  el('theme-choices').append(choice)
+
   const label = document.createElement('label')
   const input = document.createElement('input')
   input.type = 'radio'
@@ -98,15 +143,17 @@ for (const [value, name] of Object.entries(themes)) {
   input.value = value
   const swatch = document.createElement('i')
   swatch.dataset.theme = value
+  swatch.append(icon(symbol))
   label.append(input, swatch, name)
   el('themes').append(label)
 }
 
 let db, opening, state, pending, outdated = false
 const dialog = el('confirm')
-const controls = document.querySelectorAll('[data-add], #group, #query, #ustawienia input, [data-export], #choose, #restore')
+const controls = document.querySelectorAll('[data-add], #group, #query, #ustawienia input, [data-choice], [data-export], #choose, #restore')
 const lock = locked => controls.forEach(node => { node.disabled = locked })
 function showError(message) {
+  if (message && menu.open) menu.close()
   el('error').hidden = !message
   el('error').textContent = message
 }
@@ -119,6 +166,9 @@ function paint() {
     getComputedStyle(document.documentElement).getPropertyValue('--header').trim()
   for (const input of document.querySelectorAll('#ustawienia input')) {
     input.checked = input.type === 'checkbox' ? state.settings[input.name] : state.settings[input.name] === input.value
+  }
+  for (const choice of el('theme-choices').children) {
+    choice.setAttribute('aria-pressed', String(choice.dataset.choice === theme))
   }
   el('last').textContent = state.lastExport
     ? 'Ostatnio utworzona kopia — ' + new Date(state.lastExport).toLocaleString('pl-PL')
