@@ -18,9 +18,15 @@ Wzorem dla 0.4.1 jest [wydanie telefoniczne Fiszki](https://github.com/kloosekde
 - Miniatury szlaku i rejsu powstały dla Cele. Zachowujemy znak wschodzącego słońca i własne ilustracje krajobrazowe. Wszystkie grafiki interfejsu przechowujemy lokalnie i uwzględniamy w `sw.js`.
 - Samouczek przechowuje tylko numer bieżącego kroku w pamięci strony. Ćwiczenie nie otwiera bazy ani nie zapisuje sesji. Zrzuty do przewodnika można odtworzyć poleceniem `GUIDE_PREVIEW=/tmp/cele node tests/cele.cjs --guide --webkit`.
 
+## Zaproszenie do aplikacji
+
+Moduł `share.js` pobiera adres z publicznego pola `og:url` w `index.html`. Wiadomość składa się wyłącznie ze stałej treści i adresu. W wariancie bez opisu do Web Share API przekazujemy jedynie pole `url`. Otwarcie okna niczego nie wysyła. Schowek i udostępnianie uruchamiają się tylko po wybraniu odpowiedniego przycisku.
+
+Kod w `art/instalacja.png` powstał lokalnie z adresu `https://kloosekdev001.github.io/cele/?instalacja=1` przy użyciu biblioteki Python qrcode. Obraz ma 410 × 410 px, poziom korekcji M i margines czterech modułów. Jest częścią pamięci offline. Po zmianie adresu wygeneruj go ponownie i sprawdź odczyt ze zrzutu ekranu. Sprawdź również adres ikony w `og:image` oraz odnośniki w dokumentacji.
+
 ## Zapis w wersji 0.4
 
-Wersja 0.4.1 używa tego samego schematu bazy i kopii co 0.3. Po nieoczekiwanym zamknięciu połączenia następna operacja otwiera bazę ponownie. Nie powtarzamy automatycznie zapisów. Zmiana wersji bazy w innej karcie blokuje zapis do czasu odświeżenia. Po powrocie z tła odczytujemy aktualną rewizję i odświeżamy widok, jeśli nie trwa zapis, przeciąganie ani edycja. Zmiana w innej karcie podczas edycji nadal wywołuje kontrolę konfliktu.
+Wersja 0.4.2 używa tego samego schematu bazy i kopii co 0.3. Po nieoczekiwanym zamknięciu połączenia następna operacja otwiera bazę ponownie. Nie powtarzamy automatycznie zapisów. Zmiana wersji bazy w innej karcie blokuje zapis do czasu odświeżenia. Po powrocie z tła odczytujemy aktualną rewizję i odświeżamy widok, jeśli nie trwa zapis, przeciąganie ani edycja. Zmiana w innej karcie podczas edycji nadal wywołuje kontrolę konfliktu.
 
 Baza IndexedDB `cele` w wersji 3 zachowuje magazyn `preferences` z rekordem `current` i magazyn `lists` z rekordem `goals`. Zmiana wersji odbywa się w jednej transakcji. Przy aktualizacji z 0.1 lub 0.2 do ustawień dochodzi widoczny domyślnie licznik. Każdy dotychczasowy cel dostaje puste tablice komentarzy i historii. Kolejność, pozycje w koszu i daty osiągnięć z 0.2 pozostają bez zmian. Przy konflikcie między kartami zapis jest odrzucany, a wpisany tekst pozostaje w otwartym edytorze.
 

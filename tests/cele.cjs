@@ -30,6 +30,9 @@ const server = http.createServer((req, res) => {
 async function run() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
   const url = 'http://127.0.0.1:' + server.address().port + '/cele/'
+  if (process.argv.includes('--share')) {
+    return require('./share.cjs')(url, online => {version = online ? baseVersion : null})
+  }
   if (process.argv.includes('--guide')) {
     return require('./guide.cjs')(url, online => {version = online ? baseVersion : null})
   }

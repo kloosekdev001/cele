@@ -32,7 +32,7 @@ W metodzie [Getting Things Done](https://gettingthingsdone.com/what-is-gtd/) Dav
 | Jaki wynik wymaga kilku działań? | Mieć zaplanowany dojazd, trasę i noclegi. |
 | Co mogę zrobić teraz? | Sprawdzić piątkowe połączenia do Cisnej. |
 
-W wersji 0.4.1 możesz zapisać następny krok jako komentarz w **Analizie**. [Zadania i projekty](https://kloosekdev001.github.io/cele/#zadania) pokazują na razie przykład wyjazdu. Możesz zmienić widok i zaznaczyć wykonane czynności. Zaznaczenia znikną po odświeżeniu. Własne zadania, projekty i powiązania z celami są w [planie rozwoju](../ROADMAP.md).
+W wersji 0.4.2 możesz zapisać następny krok jako komentarz w **Analizie**. [Zadania i projekty](https://kloosekdev001.github.io/cele/#zadania) pokazują na razie przykład wyjazdu. Możesz zmienić widok i zaznaczyć wykonane czynności. Zaznaczenia znikną po odświeżeniu. Własne zadania, projekty i powiązania z celami są w [planie rozwoju](../ROADMAP.md).
 
 ## Pierwszy cel w pięciu krokach
 
@@ -73,6 +73,21 @@ Wybierz **Zapisz komentarz**. Odpowiedź znajdziesz też w **Komentarzach** i **
 ### 5. Zdecyduj, kiedy cel jest osiągnięty
 
 Po powrocie z wyprawy otwórz cel i wybierz **Zmień stan → Oznacz jako osiągnięte**. W przełączniku list wybierz **Osiągnięte**. Wpis zachowa datę osiągnięcia, komentarze i historię. Możesz go później ponownie dodać do aktywnej listy.
+
+## Jak polecić Cele innej osobie?
+
+1. Otwórz menu i wybierz **Udostępnij aplikację**. W oknie zobaczysz treść zaproszenia. Przewiń ją, żeby przeczytać całość.
+2. Domyślnie zaproszenie zawiera opis, podpis autora, instrukcje dla iPhone’a i Androida oraz [link do instalacji](https://kloosekdev001.github.io/cele/?instalacja=1). Odznacz **Dołącz instrukcję, opis i podpis autora**, aby wysłać sam adres.
+3. Wybierz **Udostępnij** i wskaż komunikator. Możesz też skopiować wiadomość lub link i wkleić do rozmowy. Jeśli przeglądarka nie obsługuje udostępniania, dostępne jest kopiowanie. Jeśli zablokuje schowek, wybierz „Kopiuj” na zaznaczonym tekście.
+4. Jeśli jesteście obok siebie, wybierz w menu **Kod QR i link**. Druga osoba może zeskanować kod aparatem. Pokażesz go również bez internetu. Do pierwszego otwarcia Cele odbiorca potrzebuje połączenia z siecią.
+
+| Wiadomość z opisem | Kod do zeskanowania |
+| --- | --- |
+| ![Okno udostępniania aplikacji](poradnik/zaproszenie.png) | ![Kod QR i link do instalacji Cele](poradnik/qr.png) |
+
+**Czy odbiorca zobaczy moje cele?**
+
+Zaproszenie zawiera publiczny adres Cele. Twoje wpisy, komentarze i ustawienia zostają na urządzeniu. Udostępnianie nie służy do przenoszenia danych. Użyj do tego kopii zapasowej.
 
 ## Częste pytania
 

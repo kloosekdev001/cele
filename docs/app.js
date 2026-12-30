@@ -1,6 +1,7 @@
 import { icon } from './icon.js'
 import { setupGoals } from './goals.js'
 import { themes, sizes, snapshot, openDatabase, readBackup, exportText } from './store.js'
+import { setupSharing } from './share.js'
 import { setupPwa } from './pwa.js'
 
 const el = id => document.getElementById(id)
@@ -24,9 +25,13 @@ menu.onclose = () => trigger.setAttribute('aria-expanded', 'false')
 el('close-menu').onclick = () => menu.close()
 menu.onclick = event => {
   if (event.target.closest('a')) menu.close()
-  if (event.target !== menu) return
-  const {left, top, right, bottom} = menu.getBoundingClientRect()
-  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) menu.close()
+}
+for (const panel of [menu, el('invitation')]) {
+  panel.addEventListener('click', event => {
+    if (event.target !== panel) return
+    const {left, top, right, bottom} = panel.getBoundingClientRect()
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) panel.close()
+  })
 }
 
 const pages = Array.from(document.querySelectorAll('main section'))
@@ -297,6 +302,7 @@ el('restore').onclick = async () => {
 }
 
 const goals = setupGoals(() => state, save)
+setupSharing()
 renderRoute()
 showDate()
 async function resume() {

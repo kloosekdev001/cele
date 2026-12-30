@@ -98,8 +98,8 @@ nav a[aria-current], #menu a[aria-current] { background:var(--peach); color:var(
   width:17px; height:17px; border-radius:50%; padding:2px; stroke-width:3;
 }
 .menu-group { border-top:1px solid var(--line); padding-top:6px; margin-top:10px }
-#menu a { display:flex; padding:6px 5px; justify-content:start; gap:12px; font-size:.875rem }
-#menu a svg { color:var(--muted); width:19px; height:19px }
+#menu a, #menu [data-share] { width:100%; text-align:left; display:flex; padding:6px 5px; justify-content:start; gap:12px; font-size:.875rem }
+#menu .menu-group svg { color:var(--muted); width:19px; height:19px }
 @media (min-width:801px) and (min-height:780px) {
   #menu { top:78px; max-height:calc(100dvh - 92px) }
 }
@@ -380,4 +380,38 @@ dialog .spread { gap:8px }
 @media (max-width:480px) {
   .guide-link { gap:7px }
   .lesson-controls > * { padding-inline:10px }
+}
+/* Zaproszenie do aplikacji */
+.share-row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px; padding-top:6px; border-top:1px solid var(--line) }
+.share-row button { color:var(--warm); font-size:.875rem; padding:6px 2px; gap:6px }
+.share-row [data-share=qr] { color:var(--muted) }
+#invitation {
+  width:min(410px,92vw); max-height:92dvh; padding:16px; border-radius:22px;
+  background:var(--header); font-size:.875rem;
+}
+#invitation > * + * { margin-top:10px }
+#invitation .spread { flex-wrap:nowrap }
+#invite-title { font-size:1.4375rem }
+#close-invite { background:var(--soft); width:44px; height:44px; flex:none; padding:0 }
+#invitation label { padding:4px 0; background:none; color:var(--ink); font-weight:550 }
+#invitation .buttons { gap:8px; margin-top:5px }
+#invitation .buttons button { flex:1 1 124px; padding:8px; font-size:inherit; line-height:1.25; min-height:46px }
+#invite-note { color:var(--green) }
+#invite-note:empty { display:none }
+#invite-message {
+  display:block; font:inherit; font-size:1rem; line-height:1.35; width:100%; min-width:0;
+  max-height:clamp(115px,20dvh,200px); resize:none; padding:9px 11px; border-radius:12px;
+  border:1px solid var(--line); background:var(--surface); color:var(--ink); overflow-wrap:anywhere;
+}
+#invite-qr { display:block; width:min(164px,100%); height:auto; margin-inline:auto; border-radius:8px; image-rendering:pixelated }
+#invite-hint + #invite-qr { width:min(205px,100%) }
+#invitation .platforms { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(9em,100%),1fr)); gap:6px }
+.platforms p { background:var(--soft); padding:10px; border-radius:10px; font-size:.8125rem; line-height:1.4; color:var(--ink) }
+.platforms b { display:block; color:var(--warm); margin-bottom:4px }
+@media (max-width:365px) {
+  .share-row button { font-size:.8125rem }
+}
+@media (max-height:700px) {
+  #invite-qr { width:123px }
+  #invite-hint + #invite-qr { width:min(164px,100%) }
 }

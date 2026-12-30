@@ -4,7 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f4f0">
-  <meta name="description" content="Cele – prywatny plan na marzenia, projekty i zadania. Twoja lista marzeń i celów dostępna również offline.">
+  <meta name="description" content="Cele – bezpłatna aplikacja do prywatnego planowania. Zapisuj marzenia, ustalaj priorytety i wracaj do swojej listy offline, bez logowania.">
+  <meta name="author" content="Kloosek">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Cele · Kloosek">
+  <meta property="og:description" content="Zapisuj marzenia i wracaj do swojej listy bez logowania, także offline. Zobacz, jak zainstalować bezpłatną aplikację Cele na iPhonie i Androidzie.">
+  <meta property="og:url" content="https://kloosekdev001.github.io/cele/?instalacja=1">
+  <meta property="og:image" content="https://kloosekdev001.github.io/cele/art/cele-512.png">
+  <meta property="og:image:alt" content="Ikona aplikacji Cele ze wschodzącym słońcem">
   <title>Cele</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="art/cele.svg">
@@ -47,6 +55,8 @@
     <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7L10 14m-1-9H4v15h15v-5"/></symbol>
     <symbol id="mark" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M7 10H5q-2 0-2 2v8q0 2 2 2h14q2 0 2-2v-8q0-2-2-2h-2"/></symbol>
+    <symbol id="qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4m-7 0v4m4 0h3m0-7v.1"/></symbol>
   </defs>
 </svg>
 <header>
@@ -75,8 +85,29 @@
   </div>
   <div class="menu-group">
     <a href="#instalacja"><svg aria-hidden="true"><use href="#download"/></svg>Instalacja i aktualizacje</a>
+    <button data-share="message" aria-haspopup="dialog" aria-controls="invitation"><svg aria-hidden="true"><use href="#share"/></svg>Udostępnij aplikację</button>
+    <button data-share="qr" aria-haspopup="dialog" aria-controls="invitation"><svg aria-hidden="true"><use href="#qr"/></svg>Kod QR i link</button>
     <a href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Samouczek i pomoc</a>
     <a href="#informacje"><svg aria-hidden="true"><use href="#info"/></svg>O aplikacji</a>
+  </div>
+</dialog>
+<dialog id="invitation" aria-labelledby="invite-title" aria-describedby="invite-hint">
+  <div class="spread">
+    <h2 id="invite-title">Udostępnij Cele</h2>
+    <button autofocus id="close-invite" aria-label="Zamknij okno udostępniania"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <p id="invite-hint">Link i kod QR otwierają instrukcję instalacji. Twoje cele i komentarze zostają na urządzeniu.</p>
+  <label><input id="include-description" type="checkbox" checked>Dołącz instrukcję, opis i podpis autora</label>
+  <div class="buttons">
+    <button id="send-invite" class="primary" hidden><svg aria-hidden="true"><use href="#share"/></svg>Udostępnij</button>
+    <button id="copy-invite" class="secondary">Kopiuj wiadomość i link</button>
+  </div>
+  <p id="invite-note" role="status"></p>
+  <textarea id="invite-message" aria-label="Wiadomość z linkiem do aplikacji" readonly spellcheck="false"></textarea>
+  <img id="invite-qr" width="410" height="410" src="art/instalacja.png" alt="Kod QR do instalacji aplikacji Cele">
+  <div class="platforms">
+    <p><b>iPhone · Safari</b><span id="ios-path">Udostępnij (↑) → Do ekranu początkowego → Dodaj</span></p>
+    <p><b>Android · Chrome</b><span id="android-path">Menu ⋮ → Dodaj do ekranu głównego → Zainstaluj</span></p>
   </div>
 </dialog>
 <main>
@@ -219,18 +250,27 @@
   </section>
   <section id="instalacja" hidden>
     <h1 tabindex="-1">Instalacja i aktualizacje</h1>
-    <div class="paper stack">
-      <h2><span id="version-label">Wersja</span> <span id="app-version">0.4.1</span></h2>
+    <div class="paper stack" id="updates">
+      <h2><span id="version-label">Wersja</span> <span id="app-version">0.4.2</span></h2>
       <button id="check-update" class="secondary" aria-describedby="update-note">Sprawdź aktualizacje</button>
       <div role="status" id="update-note"></div>
       <p>Aktualizacja zachowuje wpisy. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline” w stopce.</p>
     </div>
     <div class="paper stack" id="install-guide">
       <h2>Dodaj Cele do ekranu głównego</h2>
+      <p>W Cele zapiszesz marzenia, ułożysz je według ważności i zaplanujesz następny krok. Aplikacja jest bezpłatna i działa bez konta.</p>
       <button id="install-now" class="primary" hidden>Zainstaluj aplikację</button>
-      <p><b>Android</b> — otwórz stronę w Chrome. W menu wybierz „Dodaj do ekranu głównego” i potwierdź instalację.</p>
-      <p><b>iPhone lub iPad</b> — otwórz stronę w Safari. Wybierz „Udostępnij”, „Do ekranu początkowego”, a potem „Dodaj”.</p>
+      <p id="install-android"><b>Android</b> — otwórz link w Chrome. W menu ⋮ wybierz „Dodaj do ekranu głównego” i potwierdź instalację.</p>
+      <p id="install-ios"><b>iPhone lub iPad</b> — otwórz link w Safari. Wybierz „Udostępnij”, „Do ekranu początkowego”, a potem „Dodaj”.</p>
       <p><b>Komputer</b> — w Chrome lub Edge użyj ikony instalacji w pasku adresu, jeśli jest dostępna.</p>
+      <div class="buttons">
+        <a class="primary" href="#start">Otwórz Cele <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="study" href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Wypróbuj samouczek</a>
+      </div>
+    </div>
+    <div class="share-row">
+      <button data-share="message" aria-haspopup="dialog" aria-controls="invitation"><svg aria-hidden="true"><use href="#share"/></svg>Udostępnij aplikację</button>
+      <button data-share="qr" aria-haspopup="dialog" aria-controls="invitation"><svg aria-hidden="true"><use href="#qr"/></svg>Kod QR i link</button>
     </div>
   </section>
   <section id="samouczek" hidden>
@@ -311,6 +351,10 @@
       <h2>Częste pytania</h2>
       <div id="guide-faq">
         <details>
+          <summary>Jak polecić Cele bez udostępniania moich wpisów?</summary>
+          <p>W menu wybierz <b>Udostępnij aplikację</b>. Możesz wysłać gotową wiadomość z instrukcją instalacji lub odznaczyć pole nad przyciskami i skopiować sam link. Jeśli jesteście obok siebie, wybierz <b>Kod QR i link</b>. Druga osoba może zeskanować kod aparatem telefonu. Zaproszenie nie zawiera Twoich wpisów ani ustawień.</p>
+        </details>
+        <details>
           <summary>Czy muszę czytać listę trzy razy dziennie?</summary>
           <p>Nie. Rano, w południe i wieczorem to propozycja z książki. Czytaj we własnym rytmie. Licznik zaczyna od zera o lokalnej północy. W <a href="#ustawienia">ustawieniach</a> możesz go ukryć. Aplikacja nadal zapisuje zakończone przeglądy.</p>
         </details>
@@ -346,7 +390,7 @@
   <section id="informacje" hidden>
     <h1 tabindex="-1">O aplikacji Cele</h1>
     <div class="paper stack">
-      <h2>Wersja próbna 0.4.1</h2>
+      <h2>Wersja próbna 0.4.2</h2>
       <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. Moduł „Zadania i projekty” zawiera na razie przykłady.</p>
       <a class="secondary" href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Samouczek i pomoc</a>
       <p>Dane pozostają w profilu przeglądarki. Skrypty innych aplikacji w tej samej domenie mogą mieć do nich dostęp. Zachowaj kopię przed zmianą urządzenia lub przeglądarki.</p>
@@ -358,7 +402,7 @@
   <footer class="spread">
     <a href="#instalacja" id="offline"><svg aria-hidden="true" hidden><use href="#check"/></svg><span role="status">Przygotowuję tryb offline…</span></a>
     <a class="install" href="#instalacja"><svg aria-hidden="true"><use href="#download"/></svg>Zainstaluj</a>
-    <a href="#informacje">Cele 0.4.1</a>
+    <a href="#informacje">Cele 0.4.2</a>
   </footer>
 </main>
 <template id="row">

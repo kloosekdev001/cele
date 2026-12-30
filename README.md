@@ -12,7 +12,7 @@ W menu wybierz **Samouczek i pomoc**. Na przykładzie wyprawy w Bieszczady prze�
 
 ## Marzenia i cele w wersji 0.4
 
-**Wersja próbna 0.4.1** ułatwia czytanie listy na telefonie i wznawianie pracy po przerwie. [Trzydniowa próba na iPhonie i Androidzie](docs/proba-0.4.md) obejmuje siedem scenariuszy, również bez połączenia z siecią.
+**Wersja próbna 0.4.2** ułatwia czytanie listy na telefonie i wznawianie pracy po przerwie. [Trzydniowa próba na iPhonie i Androidzie](docs/proba-0.4.md) obejmuje siedem scenariuszy, również bez połączenia z siecią.
 
 1. Wybierz **Marzenia i cele** i dodaj pierwszy cel. Wystarczy treść. Opis, kryterium osiągnięcia i planowana data są opcjonalne.
 2. Dodaj wpis na koniec listy albo zachowaj go w pomysłach. Przeciągnij za uchwyt lub użyj opcji „W górę”, „W dół” i „Na początek”.
@@ -22,6 +22,12 @@ W menu wybierz **Samouczek i pomoc**. Na przykładzie wyprawy w Bieszczady prze�
 6. Nad aktywną listą wybierz **Przeczytaj listę**. Obok napisu widać licznik dzisiejszych przeglądów. Podczas czytania możesz otworzyć kartę celu i wrócić w to samo miejsce. Dopiero **Kończę przegląd** zapisuje sesję. Licznik zaczyna nowy dzień o lokalnej północy. Możesz go ukryć w menu **Wygląd i ustawienia**. Aplikacja nadal zapisuje zakończone sesje.
 
 Aktualizacja z 0.2 zachowuje cele, ich kolejność, daty osiągnięć i wygląd. Historia poprzednich wersji celu zaczyna się od pierwszej edycji w 0.3.
+
+### Udostępnianie aplikacji
+
+W menu wybierz **Udostępnij aplikację**. Do wiadomości dołączone są opis Cele, podpis autora i wskazówki dla iPhone’a i Androida. Wyłącz opcję nad przyciskami, jeśli chcesz wysłać tylko [link do instalacji](https://kloosekdev001.github.io/cele/?instalacja=1). Możesz też wybrać **Kod QR i link** i pokazać kod drugiej osobie. Zaproszenie nie zawiera Twoich wpisów, ustawień ani kopii danych.
+
+<a href="https://kloosekdev001.github.io/cele/?instalacja=1"><img src="docs/art/instalacja.png" width="164" height="164" alt="Kod QR do instalacji Cele"></a>
 
 ### Aktualizowanie aplikacji
 
@@ -55,6 +61,8 @@ Do sprawdzenia lokalnego można użyć `python3 -m http.server 8080 --bind 127.0
 ## Testy
 
 Uruchom `node tests/cele.cjs` z katalogu głównego w środowisku z Node.js, pakietem `playwright` oraz Chromium. Domyślna ścieżka to `/usr/bin/chromium`. Można ją zmienić zmienną `CHROMIUM`. Test korzysta z tymczasowego profilu i lokalnego serwera pod ścieżką `/cele/`. Obejmuje kryteria instalowalności w Chromium, migrację z 0.1 i 0.2, import kopii z 0.1–0.3, awarie, edycję, wyszukiwanie, kosz, komentarze, historię, analizę i przegląd przez północ w strefie Europe/Warsaw. Sprawdza też przeciąganie symulowanym dotykiem i myszą, obsługę klawiaturą, odłączenie sieci i aktualizacje. Faktyczna instalacja i uruchomienie z ikony wymagają oddzielnej próby na urządzeniach.
+
+Uruchom `node tests/cele.cjs --share` lub dodaj `--webkit`. Test symuluje systemowe udostępnianie i schowek bez wysyłania wiadomości. Sprawdza treść zaproszenia, sam adres, anulowanie, brak uprawnień, uruchomienie z linku i dostęp do kodu QR offline.
 
 Uruchom `node tests/cele.cjs --guide` w Chromium lub dodaj `--webkit` dla WebKit. Test obejmuje skróty w nagłówku, trzy wejścia do samouczka, pięć kroków bez serwera, pytania i odpowiedzi oraz pracę na własnej liście w profilu testowym. Porównuje dane przed ćwiczeniem i po nim.
 

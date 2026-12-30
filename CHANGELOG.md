@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 0.4.2 – Udostępnianie aplikacji
+
+- W menu i w „Instalacji i aktualizacjach” są dwie opcje, „Udostępnij aplikację” oraz „Kod QR i link”. Obie prowadzą do okna zaproszenia. Można wysłać opis z instrukcją i podpisem autora lub tylko adres.
+- Dodaliśmy kopiowanie wiadomości i ręczne zaznaczanie tekstu, gdy schowek jest niedostępny. Kod QR działa również offline.
+- Link otwiera instrukcję instalacji z przyciskami „Otwórz Cele” i „Wypróbuj samouczek”. Zwykłe wejście z menu nadal pokazuje najpierw aktualizacje.
+- Zaproszenie zawiera stały publiczny adres Cele. Nie zawiera danych z listy ani bieżącego adresu strony użytkownika.
+
 ## 0.4.1 – Samouczek i wygląd w stylu Fiszki
 
 - Z ekranu głównego, menu i strony „O aplikacji” można otworzyć **Samouczek i pomoc**. Pięć kroków na przykładzie wyprawy w Bieszczady działa offline i nie zmienia wpisów ani licznika.
