@@ -60,6 +60,7 @@
     <symbol id="auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18" fill="currentColor"/></symbol>
   </defs>
 </svg>
+<button id="skip-content" class="primary">Przejdź do treści</button>
 <header>
   <div class="bar">
     <a class="brand" href="#start" aria-label="Cele – strona główna"><svg aria-hidden="true"><use href="#sun"/></svg>Cele</a>
@@ -116,7 +117,9 @@
 <main>
   <noscript>Włącz JavaScript, aby korzystać z aplikacji Cele.</noscript>
   <div id="feedback" role="status" hidden><span></span><button id="undo">Cofnij</button></div>
+  <div id="network" class="notice" role="status" hidden></div>
   <div id="error" class="notice" role="alert" hidden></div>
+  <button id="retry-storage" class="secondary" hidden>Spróbuj ponownie otworzyć dane</button>
   <div id="update" class="notice" hidden>Nowa wersja jest gotowa. <button id="refresh">Zaktualizuj teraz</button></div>
   <a id="back" class="back" href="#start" hidden><svg aria-hidden="true"><use href="#arrow"/></svg>Wróć</a>
   <section id="start">
@@ -191,7 +194,7 @@
       <span><svg aria-hidden="true"><use href="#book"/></svg>Przeczytaj listę</span>
       <span id="list-counter" hidden></span>
     </a>
-    <ol id="goals" class="paper" hidden></ol>
+    <ol id="goals" aria-label="Lista celów" class="paper" hidden></ol>
     <p id="nothing" class="paper stack" hidden></p>
     <div class="list-footer">
       <a href="#kopia">Kopia zapasowa</a>
@@ -269,7 +272,7 @@
       <button class="primary" id="first-task" disabled><svg aria-hidden="true"><use href="#plus"/></svg>Dodaj pierwsze zadanie</button>
     </div>
     <p id="task-result" role="status"></p>
-    <ul class="paper task-list" id="tasks" hidden></ul>
+    <ul class="paper task-list" id="tasks" aria-label="Lista spraw" hidden></ul>
     <p class="paper stack" id="task-none" hidden>Brak zadań w tym widoku.</p>
     <details id="task-demo">
       <summary>Przykład planowania wyjazdu</summary>
@@ -371,14 +374,14 @@
       <h2>Przywróć z pliku</h2>
       <p>Wyczyszczenie danych przeglądarki usuwa wpisy i ustawienia. Plik kopii pozwala je odzyskać lub przenieść na inne urządzenie.</p>
       <button class="secondary" id="choose"><svg aria-hidden="true"><use href="#folder"/></svg>Wybierz plik JSON</button>
-      <input type="file" id="file" accept=".json,application/json" hidden>
+      <input type="file" id="file" aria-label="Plik kopii Cele" accept=".json,application/json" hidden>
       <div role="status" id="result"></div>
     </div>
   </section>
   <section id="instalacja" hidden>
     <h1 tabindex="-1">Instalacja i aktualizacje</h1>
     <div class="paper stack" id="updates">
-      <h2><span id="version-label">Wersja</span> <span id="app-version">0.7.0</span></h2>
+      <h2><span id="version-label">Wersja</span> <span id="app-version">0.8.0</span></h2>
       <button id="check-update" class="secondary" aria-describedby="update-note">Sprawdź aktualizacje</button>
       <div role="status" id="update-note"></div>
       <p>Aktualizacja zachowuje wpisy. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline” w stopce.</p>
@@ -541,6 +544,16 @@
           <p>Przed zmianą telefonu pobierz <a href="#kopia">kopię zapasową</a>. Przenieś plik bezpiecznie. Na nowym urządzeniu w „Kopii zapasowej” stuknij <b>Wybierz plik JSON</b>. Plik jest niezaszyfrowany. <b>Przywrócenie pełnej kopii zastępuje dane na urządzeniu docelowym.</b></p>
         </details>
         <details>
+          <summary>Jak poruszać się po długiej liście?</summary>
+          <p>Gdy wpisów jest więcej niż 50, nad i pod listą pojawi się wybór zakresu oraz przyciski <b>Poprzednia</b> i <b>Następna</b>. Wyszukiwanie i filtry działają na całej liście. W trybie czytania wszystkie cele pojawiają się jeden pod drugim.</p>
+          <p>Aby zmienić kolejność, wyczyść wyszukiwanie na aktywnej liście celów. Otwórz trzy kropki przy celu, wpisz numer w polu <b>Pozycja</b> i wybierz <b>Przenieś</b>. Możesz też nacisnąć Enter.</p>
+        </details>
+        <details>
+          <summary>Co zrobić, jeśli zapis się nie udał?</summary>
+          <p>Zostaw formularz otwarty. Skopiuj tekst w bezpieczne miejsce. Jeśli zabrakło miejsca, zwolnij je bez usuwania danych Cele i ponów zapis tym samym przyciskiem. Jeśli wpis zmienił się w innej karcie, porównaj obie wersje przed kolejną próbą.</p>
+          <p>Jeśli przy starcie nie można otworzyć bazy, zamknij pozostałe karty Cele, sprawdź dostęp przeglądarki do pamięci i wybierz <b>Spróbuj ponownie otworzyć dane</b>. Nie usuwaj aplikacji ani danych przeglądarki.</p>
+        </details>
+        <details>
           <summary>Czy aplikacja działa bez internetu?</summary>
           <p>Przy pierwszym uruchomieniu poczekaj na „Gotowa do pracy offline” w stopce. W menu <a href="#instalacja">Instalacja i aktualizacje</a> znajdziesz instrukcję instalacji. Gdy nowa wersja będzie gotowa, przycisk „Sprawdź aktualizacje” zmieni się w „Zaktualizuj teraz”.</p>
         </details>
@@ -551,8 +564,8 @@
   <section id="informacje" hidden>
     <h1 tabindex="-1">O aplikacji Cele</h1>
     <div class="paper stack">
-      <h2>Wersja próbna 0.7.0</h2>
-      <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. W „Moich zadaniach” możesz zebrać sprawy w skrzynce, przypisać działania do celów i zaplanować dzień. Plus na górnym pasku dodaje sprawę do skrzynki. Na karcie celu zaplanujesz projekt i sprawdzisz postępy. Wyszukiwarka obejmuje oba moduły.</p>
+      <h2>Wersja próbna 0.8.0</h2>
+      <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. W „Moich zadaniach” możesz zebrać sprawy w skrzynce, przypisać działania do celów i zaplanować dzień. Plus na górnym pasku dodaje sprawę do skrzynki. Na karcie celu zaplanujesz projekt i sprawdzisz postępy. Wyszukiwarka obejmuje oba moduły. Na długich listach możesz wybrać zakres wpisów, a w opcjach celu wpisać jego nową pozycję.</p>
       <a class="secondary" href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Samouczek i pomoc</a>
       <p>Dane pozostają w profilu przeglądarki. Skrypty innych aplikacji w tej samej domenie mogą mieć do nich dostęp. Zachowaj kopię przed zmianą urządzenia lub przeglądarki.</p>
       <p>Autor — Kloosek. Aplikacja jest bezpłatna do prywatnego, niekomercyjnego planowania.</p>
@@ -563,7 +576,7 @@
   <footer class="spread">
     <a href="#instalacja" id="offline"><svg aria-hidden="true" hidden><use href="#check"/></svg><span role="status">Przygotowuję tryb offline…</span></a>
     <a class="install" href="#instalacja"><svg aria-hidden="true"><use href="#download"/></svg>Zainstaluj</a>
-    <a href="#informacje">Cele 0.7.0</a>
+    <a href="#informacje">Cele 0.8.0</a>
   </footer>
 </main>
 <template id="row">
@@ -611,6 +624,10 @@
       <button data-move="up">W górę</button>
       <button data-move="down">W dół</button>
       <button data-move="first">Na początek</button>
+      <form id="move-form" autocomplete="off">
+        <label>Pozycja<input id="move-position" type="number" inputmode="numeric" min="1" required></label>
+        <button class="secondary">Przenieś</button>
+      </form>
     </div>
     <button id="trash"><svg aria-hidden="true"><use href="#bin"/></svg>Do kosza</button>
   </div>
@@ -778,6 +795,7 @@
       <p id="task-link-hint"></p>
       <label>Notatka (opcjonalnie)<textarea id="task-note" rows="2"></textarea></label>
     </div>
+    <p id="task-privacy" hidden>Wpisy zostają w tej przeglądarce. Inni użytkownicy profilu i aplikacje w tej samej domenie mogą mieć do nich dostęp.</p>
     <p id="task-error" role="alert"></p>
     <div class="buttons">
       <button type="submit" class="primary" id="save-task">Dodaj zadanie</button>

@@ -1,3 +1,4 @@
+import { pages } from './pages.js'
 import { forget, remember, recoveryPlan } from './relations.js'
 import { isOpen, taskDefaults } from './planner.js'
 import { icon } from './icon.js'
@@ -19,6 +20,9 @@ export function projectStatus(project,tasks) {
 }
 
 export function setupProjects({getState,save,form,row,feedback,openCard,showPlan}) {
+  const pager = pages(el('project-list'),'Projekty')
+  const goalProjects = pages(el('linked-projects'),'Projekty celu')
+  const steps = pages(el('project-tasks'),'Zadania projektu')
   const card = el('project-card')
   const confirm = el('project-close')
   const method = el('close-method')
@@ -60,7 +64,7 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
       filter==='missing' ? active.filter(p=>status(p)==='Brak kroku') : active
     el('open-projects').textContent = 'Projekty ('+active.length+')'
     el('project-count').textContent = 'Widoczne projekty ('+visible.length+')'
-    el('project-list').replaceChildren(...visible.map(button))
+    pager.render(visible,button,filter)
     el('project-empty').hidden = !!visible.length
     el('project-empty').textContent = filter==='active' ? 'Zacznij od wyniku, np. „Mam zaplanowany wyjazd w Bieszczady”.' :
       filter==='trash' ? 'Kosz projektów jest pusty.' : filter==='closed' ? 'Nie masz zamkniętych projektów.' : 'Nie ma projektów bez kroku.'
@@ -99,7 +103,7 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
     if (p.trashed) {
       const plan = recoveryPlan(getState(),'project',p)
       el('project-actions').hidden = true
-      el('project-tasks').replaceChildren()
+      steps.render([],null,selected)
       el('project-advice').textContent = 'Zadania do ponownego połączenia ('+plan.restored+'). '+plan.message
       return
     }
@@ -108,24 +112,23 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
     el('project-advice').textContent = state==='Brak kroku' ?
       'Dodaj kolejny krok lub oczekiwanie. Jeśli wynik jest osiągnięty, zamknij projekt.' :
       state==='Czekam' ? 'Pozostały tylko oczekiwania.' : ''
-    const content = document.createDocumentFragment()
-    for (const [label,items] of [
-      ['Działania',tasks.filter(t=>isOpen(t) && t.list!=='waiting')],
-      ['Czekam',tasks.filter(t=>isOpen(t) && t.list==='waiting')],
-      ['Zakończone i anulowane',tasks.filter(t=>!isOpen(t))]
-    ]) {
-      items.forEach((t,index)=>{
-        const item = row(t,'project')
-        if (!index) item.prepend(node('h3',label,'task-heading'))
-        content.append(item)
-      })
-    }
-    el('project-tasks').replaceChildren(content)
+    const section = t=>!isOpen(t) ? 'Zakończone i anulowane' : t.list==='waiting' ? 'Czekam' : 'Działania'
+    const ordered = [...tasks.filter(t=>isOpen(t) && t.list!=='waiting'),
+      ...tasks.filter(t=>isOpen(t) && t.list==='waiting'),...tasks.filter(t=>!isOpen(t))]
+    let last
+    steps.render(ordered,(t,i)=>{
+      const item = row(t,'project')
+      const title = section(t)
+      if (!i || last!==title) item.prepend(node('h3',title,'task-heading'))
+      last = title
+      return item
+    },selected)
   }
   function open(id) {
     if (!find(id)) return
     if (card.open && el('card').open) el('card').close()
     selected = id
+    if (!el('projekty').hidden) pager.reveal(id)
     el('project-error').textContent = ''
     renderCard()
     if (!card.open) card.showModal()
@@ -134,7 +137,7 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
   el('exit-project').onclick = () => card.close()
   card.onclose = () => {
     if (card.open) return
-    el('project-tasks').replaceChildren()
+    steps.render([],null)
     const root = el('card').open ? el('card') : document.querySelector('main section:not([hidden])')
     const target = Array.from(root.querySelectorAll('[data-project]')).find(btn=>btn.dataset.project===selected)
     if (target && document.activeElement===document.body) target.focus({preventScroll:true})
@@ -191,7 +194,7 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
   function showForGoal(goal) {
     const list = getState().projects
     const linked = list.filter(p=>!p.trashed && p.goalId===goal.id)
-    el('linked-projects').replaceChildren(...linked.map(button))
+    goalProjects.render(linked,button,goal.id)
     el('link-project').hidden = !list.some(p=>canLink(p,goal.id))
     el('new-goal-project').onclick = () => form.project(null,goal.id)
     el('link-project').onclick = () => {
@@ -226,6 +229,7 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
     const projects = data.projects.map(item=>item===p ? {...p,goalId:destination.id,modified:new Date().toISOString()} : item)
     if (!await write({projects},error)) return
     picker.close()
+    goalProjects.reveal(p.id)
     const linked = Array.from(el('linked-projects').children).find(btn=>btn.dataset.project===p.id)
     linked?.focus()
   }
@@ -340,5 +344,5 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
       feedback('Zamknięto projekt.')
     }
   }
-  return {render,button,open,find,status,goalId,store,showForGoal,busy:()=>busy}
+  return {render,button,open,find,status,goalId,store,showForGoal,revealTask:steps.reveal,busy:()=>busy}
 }

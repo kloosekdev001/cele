@@ -25,6 +25,16 @@ export function setupPwa(dirty) {
   const note = el('update-note')
   const offline = el('offline')
   const check = el('check-update')
+  const network = el('network')
+  const offlineNote = 'Brak sieci. Połącz się z internetem i ponownie sprawdź aktualizacje.'
+  function connectivity() {
+    if (navigator.onLine && note.textContent===offlineNote) note.textContent = 'Sieć jest dostępna. Możesz sprawdzić aktualizacje.'
+    network.hidden = navigator.onLine
+    network.textContent = navigator.onLine ? '' : 'Brak sieci. Możesz pracować lokalnie. Sprawdzanie aktualizacji wymaga połączenia.'
+  }
+  window.addEventListener('online',connectivity)
+  window.addEventListener('offline',connectivity)
+  connectivity()
   const unavailable = () => {
     offline.querySelector('span').textContent = 'Tryb offline niedostępny'
     offline.querySelector('svg').setAttribute('hidden', '')
@@ -89,6 +99,10 @@ export function setupPwa(dirty) {
   check.onclick = async () => {
     if (check.hasAttribute('aria-disabled')) return
     if (!el('update').hidden) return activateUpdate()
+    if (!navigator.onLine) {
+      note.textContent = offlineNote
+      return
+    }
     check.setAttribute('aria-disabled','true')
     note.textContent = 'Sprawdzam…'
     try {

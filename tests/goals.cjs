@@ -88,7 +88,8 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
   for (const [type,y] of [['touchStart',handle.y+20],['touchMove',dest.y+38],['touchEnd',null]]) {
     await touch.send('Input.dispatchTouchEvent',{type,touchPoints:y ? [{x,y}] : []})
   }
-  await p.waitForFunction(t=>document.querySelector('#reading p')?.textContent===t,b)
+  await p.waitForSelector('#feedback:not([hidden])')
+  await p.waitForFunction(t=>document.querySelector('#goals li:first-child .row-copy span')?.textContent===t,b)
   assert.deepEqual(await titles(p),[b,c,a])
   await action(2,'[data-move=first]')
   await touch.detach()
@@ -109,10 +110,11 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
   assert.deepEqual(await titles(p),[c,a,b])
   assert(await p.evaluate(()=>document.activeElement.classList.contains('actions')))
   await row(0).locator('.handle').dragTo(row(2),{targetPosition:{x:50,y:55}})
-  await p.waitForFunction(title=>document.querySelector('#reading p')?.textContent===title,a)
+  await p.waitForFunction(title=>document.querySelector('#goals li:first-child .row-copy span')?.textContent===title,a)
   assert.deepEqual(await titles(p),[a,b,c])
   await action(1,'[data-move=down]')
   await p.click('#read-list')
+  await p.waitForSelector('#reading p')
   assert.deepEqual(await p.locator('#reading p').allTextContents(),[a,c,b])
   await p.click('#czytanie a')
   await transition(1,'done')

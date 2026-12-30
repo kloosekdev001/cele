@@ -1,3 +1,4 @@
+import { pages } from './pages.js'
 import { remember, recoveryPlan, forget } from './relations.js'
 import { icon } from './icon.js'
 import { recordChange, setupJournal } from './journal.js'
@@ -24,6 +25,8 @@ const text = (tag, value) => {
 }
 
 export function setupGoals(getState, save) {
+  const pager = pages(list,'Marzenia i cele')
+  const position = el('move-position')
   let selected, editing, timer, busy = false
   let ranks = new Map()
   const reading = setupReading(getState, save, openCard)
@@ -94,8 +97,7 @@ export function setupGoals(getState, save) {
     el('clear').hidden = !query.value
     el('search-hint').hidden = !term || filter !== 'active'
     el('read-list').hidden = !order.length || filter !== 'active' || !!term
-    const frag = document.createDocumentFragment()
-    for (const goal of rows) {
+    pager.render(rows, goal=>{
       const row = el('row').content.firstElementChild.cloneNode(true)
       row.dataset.id = goal.id
       const rank = ranks.get(goal.id)
@@ -119,13 +121,13 @@ export function setupGoals(getState, save) {
       actions.setAttribute('aria-label','Opcje wpisu „' + goal.title + '”')
       actions.onclick = () => openCard(goal,true)
       row.querySelector('.title-button').onclick = () => openCard(goal,false)
-      frag.append(row)
-    }
-    list.replaceChildren(frag)
+      return row
+    },filter+'/'+term)
   }
 
   function focusRow(id, selector = '.title-button') {
     if (el('marzenia').hidden) return
+    pager.reveal(id)
     const row = Array.from(list.children).find(node => node.dataset.id === id)
     if (row) row.querySelector(selector).focus()
     else (el('tools').hidden ? el('empty').querySelector('button') : group).focus()
@@ -219,7 +221,9 @@ export function setupGoals(getState, save) {
     el('status').setAttribute('aria-expanded','false')
     for (const button of el('choices').children) button.hidden = button.value === goal.status
     el('moves').hidden = !options || !canMove() || !rank || ranks.size === 1
-    for (const button of el('moves').children) {
+    position.value = rank || ''
+    position.max = ranks.size
+    for (const button of el('moves').querySelectorAll('[data-move]')) {
       button.disabled = button.dataset.move === 'down' ? rank === ranks.size : rank === 1
     }
     card.showModal()
@@ -387,7 +391,16 @@ export function setupGoals(getState, save) {
       feedback('Pozycja ' + (index+1) + ' z ' + ranks.size)
     } else renderList()
   }
-  for (const button of el('moves').children) {
+  position.onkeydown = event => {
+    if (event.key!=='Enter' || event.isComposing) return
+    event.preventDefault()
+    position.form.requestSubmit()
+  }
+  el('move-form').onsubmit = event => {
+    event.preventDefault()
+    if (selected && canMove() && !el('moves').hidden) move(selected,position.valueAsNumber-1)
+  }
+  for (const button of el('moves').querySelectorAll('[data-move]')) {
     button.onclick = () => {
       const current = ranks.get(selected.id)-1
       const dest = {up:current-1, down:current+1, first:0}
@@ -447,8 +460,9 @@ export function setupGoals(getState, save) {
       row.classList.remove('dragging')
       row.style.transform = ''
       handle.onclick = null
-      const index = Array.from(list.children).indexOf(row)
-      if (e.type === 'pointercancel' || index === initial || index < 0) renderList()
+      const local = Array.from(list.children).indexOf(row)
+      const index = local + list.start - 1
+      if (e.type === 'pointercancel' || index === initial || local < 0) renderList()
       else move(goal,index)
     }
   }

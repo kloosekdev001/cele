@@ -30,6 +30,7 @@ const server = http.createServer((req, res) => {
 async function run() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
   const url = 'http://127.0.0.1:' + server.address().port + '/cele/'
+  if (process.argv.includes('--large')) return require('./large.cjs')(url, online => {version = online ? baseVersion : null})
   if (process.argv.includes('--links')) {
     return require('./links.cjs')(url, online => {version = online ? baseVersion : null})
   }
@@ -144,6 +145,23 @@ async function run() {
     }
     await upload(JSON.stringify(copy))
     await p.click('#cancel')
+    await theme('dark')
+    // Nieudany zapis list w imporcie musi wycofać też zapis ustawień.
+    await upload(JSON.stringify(copy))
+    await p.evaluate(()=>{
+      const put = IDBObjectStore.prototype.put
+      IDBObjectStore.prototype.put = function(...args) {
+        if (this.name==='lists') {
+          IDBObjectStore.prototype.put = put
+          throw new DOMException('Brak miejsca','QuotaExceededError')
+        }
+        return put.apply(this,args)
+      }
+    })
+    await p.click('#restore')
+    await p.waitForFunction(()=>document.querySelector('#result').textContent.includes('Nie przywrócono'))
+    assert.match(await p.textContent('#error'),/Brak miejsca/)
+    await p.reload()
     await theme('dark')
     await upload(JSON.stringify(copy))
     await p.click('#restore')

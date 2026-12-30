@@ -1,3 +1,4 @@
+import { pages } from './pages.js'
 import { statuses } from './store.js'
 import { lists } from './planner.js'
 import { icon } from './icon.js'
@@ -13,6 +14,7 @@ const node = (tag,text)=>{
 export function setupSearch({getState,projects,openCard,openTask}) {
   const query = el('global-query')
   const results = el('global-results')
+  const pager = pages(results,'Wyniki wyszukiwania')
   const tabs = document.querySelectorAll('[data-scope]')
   const descriptions = {
     current:'Cele, projekty, działania, skrzynka i materiały. Wybierz „Wszystkie”, aby uwzględnić zakończone i odłożone wpisy.',
@@ -32,16 +34,19 @@ export function setupSearch({getState,projects,openCard,openTask}) {
     const data = getState()
     const term = normalize(query.value.trim())
     el('search-description').textContent = descriptions[scope]
-    results.replaceChildren()
+    const key = scope+'/'+term
     const count = el('global-count')
     count.textContent = ''
-    if (!data || (!term && scope!=='trash')) return
-    const fragment = document.createDocumentFragment()
+    if (!data || (!term && scope!=='trash')) return pager.render([],null,key)
+    const matches = []
     const inScope = (item,inactive) => item.trashed ? scope==='trash' :
       scope==='all' || (scope==='current' && !inactive)
     function add(item,type,status,fields,open) {
       const match = fields.find(value=>value && normalize(value).includes(term))
       if (term && !match) return
+      matches.push({item,type,status,match,open})
+    }
+    function result({item,type,status,match,open}) {
       const link = node('button','')
       link.className = 'paper project-row'
       const copy = document.createElement('span')
@@ -57,7 +62,7 @@ export function setupSearch({getState,projects,openCard,openTask}) {
         lastResult = link.dataset.result
         open()
       }
-      fragment.append(link)
+      return link
     }
     for (const goal of data.goals) {
       if (!inScope(goal,['later','done'].includes(goal.status))) continue
@@ -85,9 +90,9 @@ export function setupSearch({getState,projects,openCard,openTask}) {
         task.list==='reference' ? 'Zapisany' : lists[task.list]
       add(task,type,status,[task.title,task.note,task.waiting,...task.contexts],()=>openTask(task))
     }
-    const n = fragment.childElementCount
+    const n = matches.length
     count.textContent = n ? 'Znalezione wpisy ('+n+')' : 'Brak wyników w tym widoku.'
-    results.append(fragment)
+    pager.render(matches,result,key)
   }
   for (const tab of tabs) tab.onclick = ()=>{
     scope = tab.dataset.scope

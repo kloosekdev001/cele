@@ -115,6 +115,8 @@ export function setupTaskForm({getGoals,goalLabel,saveTask,onSaved,isBusy,getSta
     el('decision-label').textContent = inbox ? 'Czy wymaga działania?' : 'Lista'
     el('capture-line').hidden = el('capture-hint').hidden = !fast
     el('task-fields').hidden = fast
+    const data = getState()
+    el('task-privacy').hidden = fast || !!(data.tasks.length || data.projects.length || data.goals.length)
     for (const field of el('task-fields').querySelectorAll('input,textarea,select')) field.disabled = fast || !!task?.trashed
     quick.disabled = !fast
     quick.required = fast

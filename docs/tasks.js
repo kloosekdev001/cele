@@ -1,3 +1,4 @@
+import { pages } from './pages.js'
 import { forget } from './relations.js'
 import { setupSearch } from './search.js'
 import { setupProjects } from './projects.js'
@@ -19,6 +20,8 @@ const goalLabel = goal => goal.status === 'active' && !goal.trashed
   ? goal.title : (goal.trashed ? 'Cel w koszu' : statuses[goal.status]) + ' · ' + goal.title
 
 export function setupTasks(getState, save, openCard, feedback) {
+  const pager = pages(el('tasks'),'Moje zadania')
+  const linkedPager = pages(el('linked-tasks'),'Zadania celu')
   const picker = el('task-picker')
   const choice = el('task-choice')
   const query = el('task-query')
@@ -81,10 +84,14 @@ export function setupTasks(getState, save, openCard, feedback) {
     if (getState() && today !== localDay()) render(goals)
   }
 
+  const planPositions = new Map()
+  let planId
   function analysis(goal) {
     const panel = el('analysis-plan')
     panel.replaceChildren()
     if (!goal || goal.trashed || panel.hidden) return
+    if (planId!==goal.id) planPositions.clear()
+    planId = goal.id
     const tasks = forGoal(goal.id)
     const open = tasks.filter(isOpen)
     const last = tasks.filter(t=>t.completed).sort((a,b)=>b.completed.localeCompare(a.completed))[0]
@@ -93,14 +100,17 @@ export function setupTasks(getState, save, openCard, feedback) {
       const group = node('div','','plan-block')
       group.append(node('h3',title))
       if (!items.length) group.append(node('p',empty))
-      for (const item of items) {
+      const list = node('div','')
+      group.append(list)
+      if (!planPositions.has(title)) planPositions.set(title,{})
+      pages(list,title,planPositions.get(title)).render(items,item=>{
         const button = node('button','','plan-entry')
         const body = node('span','')
         body.append(node('strong',item.title),node('small',label(item)))
         button.append(body,icon('arrow'))
         button.onclick = ()=>click(item)
-        group.append(button)
-      }
+        return button
+      })
       panel.append(group)
     }
     const openTask = t=>form.open(t,projects.goalId(t))
@@ -135,7 +145,7 @@ export function setupTasks(getState, save, openCard, feedback) {
     el('goal-task-count').textContent = linked.length
       ? 'Wykonano ' + linked.filter(t=>t.completed).length + ' z ' + linked.length : 'Brak zadań'
     el('link-task').hidden = !getState().tasks.some(t=>linkable(t) && !t.projectId && t.goalId!==id)
-    el('linked-tasks').replaceChildren(...linked.map(task => row(task,true)))
+    linkedPager.render(linked,task=>row(task,true),id)
   }
 
   function renderList() {
@@ -170,15 +180,14 @@ export function setupTasks(getState, save, openCard, feedback) {
       ({today:'Na dziś nie ma zaplanowanych spraw. Zajrzyj do „Następnych”.', inbox:'Skrzynka jest pusta. Dodaj sprawę plusem na górnym pasku.',
         calendar:'Brak zaplanowanych działań. Wybierz inny dzień lub dodaj zadanie.'})[filter] || 'Brak wpisów w tym widoku.'
     let last = ''
-    const result = document.createDocumentFragment()
-    for (const task of arrange(matches,filter,today)) {
+    const key = JSON.stringify([filter,term,projectFilter.value,context.value,calendar.value])
+    pager.render(arrange(matches,filter,today),(task,i)=>{
       const group = heading(task,filter,today)
       const item = row(task,false)
-      if (group && group!==last) item.prepend(node('h3',group,'task-heading'))
+      if (group && (!i || group!==last)) item.prepend(node('h3',group,'task-heading'))
       last = group
-      result.append(item)
-    }
-    el('tasks').replaceChildren(result)
+      return item
+    },key)
   }
   function selectView(value) {
     view.value = value
@@ -265,6 +274,9 @@ export function setupTasks(getState, save, openCard, feedback) {
       return
     }
     const inReview = !el('przeglad').hidden && !linked && !inProject
+    if (linked) linkedPager.reveal(id)
+    else if (inProject) projects.revealTask(id)
+    else if (!inReview) pager.reveal(id)
     const list = el(linked ? 'linked-tasks' : inProject ? 'project-tasks' : inReview ? 'review-content' : 'tasks')
     const item = Array.from(list.querySelectorAll('[data-task]')).find(row=>row.dataset.task===id && row.getClientRects().length)
     const fallback = linked ? el('new-goal-task') : inProject ? el('exit-project') : inReview ? el('review-add') : el('add-task')

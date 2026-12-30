@@ -206,9 +206,7 @@ details p { padding:0 8px 18px }
   #menu { padding-inline:12px }
   #theme-choices { gap:6px; font-size:.75rem }
 }
-@media (prefers-reduced-motion:reduce) {
-  button, a, .explore { transition:none }
-}
+
 /* Moja lista */
 #tools { display:flex; flex-wrap:wrap; gap:12px; margin:22px 0 16px }
 #group, .search-box, #goal-form textarea, #goal-form input {
@@ -588,4 +586,48 @@ dialog .spread { gap:8px }
 #global-results small:first-child { color:var(--warm); font-weight:640 }
 @media (max-width:390px) {
   #projekty .journal-switch button { flex-basis:44% }
+}
+/* Długie listy i wybór pozycji */
+.list-pages {
+  display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center;
+  margin-block:12px; font-size:.9rem; scroll-margin-block:12px;
+}
+.list-pages button { padding:8px 11px; flex:1 1 auto; max-width:14rem }
+.list-pages button:disabled { cursor:default; opacity:.5 }
+.list-pages select, #move-position {
+  font:inherit; min-width:0; max-width:100%; min-height:44px; padding:8px;
+  background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:12px;
+}
+.list-pages select { text-align:center; font-size:1rem }
+#move-form { display:flex; flex-wrap:wrap; width:100%; gap:10px; align-items:end; margin-block:8px }
+#move-form label { display:flex; flex:1; align-items:center; gap:10px; flex-wrap:wrap }
+#move-form button { flex:1 }
+#move-position { width:5.5em; font-size:1rem; background:var(--page) }
+@media (max-width:520px) {
+  .list-pages select { flex:1 1 100% }
+}
+/* Klawiatura i tekst powiększony w ustawieniach urządzenia */
+#skip-content { position:fixed; z-index:5; top:10px; left:10px; transform:translateY(-150%) }
+#skip-content:focus { transform:none }
+#retry-storage { margin-bottom:18px }
+#task-privacy { font-size:.9rem; margin-block:12px }
+#moves button:disabled, .list-pages button:disabled { opacity:.67 }
+:focus-visible { scroll-margin-block:12px }
+input::placeholder, textarea::placeholder, #query::placeholder { color:var(--muted); opacity:1 }
+#clear:focus-visible { outline-offset:-4px }
+#goals .actions, #goals .handle { flex:none }
+#task-editor:has(#task-error:not(:empty)) .buttons { position:static }
+#task-editor:has(#task-error:not(:empty)) { scroll-padding-bottom:12px }
+@media (max-width:560px) {
+  #task-form { container-type:inline-size }
+  @container (width < 17em) {
+    #task-form .buttons { position:static }
+  }
+  #goals li { flex-wrap:wrap }
+  .title-button { flex:1 1 11rem }
+  #goals .handle { margin-left:auto }
+  .rank { white-space:nowrap; min-width:2.1em }
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { transition:none !important; scroll-behavior:auto !important }
 }

@@ -37,6 +37,7 @@ for (const panel of [menu, el('invitation')]) {
 
 const pages = Array.from(document.querySelectorAll('main section'))
 let current, searchFrom
+el('skip-content').onclick = () => current.querySelector('h1').focus()
 const positions = new Map()
 function renderRoute() {
   const page = pages.find(node => '#' + node.id === location.hash) || el('start')
@@ -171,12 +172,27 @@ for (const [value, symbol] of Object.entries(themeIcons)) {
 
 let db, opening, state, pending, outdated = false
 const dialog = el('confirm')
-const controls = document.querySelectorAll('[data-add], [data-planning], #add-task, #first-task, #capture, #group, #query, #ustawienia input, [data-choice], [data-export], #choose, #restore')
+const controls = document.querySelectorAll('#task-view, #task-tools input, #task-tools select, #task-tools button, #global-query, [data-add], [data-planning], #add-task, #first-task, #capture, #group, #query, #ustawienia input, [data-choice], [data-export], #choose, #restore')
 const lock = locked => controls.forEach(node => { node.disabled = locked })
 function showError(message) {
   if (message && menu.open) menu.close()
   el('error').hidden = !message
   el('error').textContent = message
+}
+// Błąd może pojawić się poza ekranem, zwłaszcza przy powiększeniu tekstu.
+// Fokus w aktywnym oknie prowadzi od komunikatu do kolejnej próby zapisu.
+const alerts = new MutationObserver(records=>{
+  for (const {target} of records) {
+    if (!target.textContent || !target.getClientRects().length) continue
+    const panel = target.closest('dialog')
+    if (!panel && document.querySelector('dialog[open]')) continue
+    target.focus({preventScroll:true})
+    if (document.activeElement===target) target.scrollIntoView({block:'center'})
+  }
+})
+for (const alert of document.querySelectorAll('[role=alert]')) {
+  alert.tabIndex = -1
+  alerts.observe(alert,{childList:true})
 }
 function applyTheme(theme) {
   const active = theme === 'system' ? (systemDark.matches ? 'dark' : 'light') : theme
@@ -229,7 +245,9 @@ async function connection() {
 function unavailable() {
   db = null
   lock(true)
-  showError('Brak dostępu do bazy Cele. Zamknij pozostałe karty aplikacji, sprawdź ustawienia przeglądarki i odśwież stronę. Zapis i kopie są wyłączone.')
+  el('retry-storage').hidden = outdated
+  showError(outdated ? 'Baza Cele została zaktualizowana. Skopiuj niezapisany tekst i odśwież stronę.' :
+    'Brak dostępu do bazy Cele. Zamknij inne karty aplikacji i sprawdź ustawienia przeglądarki. Zapis i kopie są wyłączone.')
 }
 // Zachowaj kolejność szybkich zmian motywu i rozmiaru z tej samej karty.
 let queue = Promise.resolve()
@@ -251,6 +269,8 @@ async function commit(patch) {
     } else if (error?.message === 'conflict') {
       try { state = await snapshot(await connection()) } catch { unavailable(); return false }
       showError('Dane zmieniono w innej karcie. Sprawdź bieżący stan i ponów zmianę.')
+    } else if (error?.name==='QuotaExceededError') {
+      showError('Brak miejsca na urządzeniu. Nie zapisano zmian. Zwolnij miejsce bez usuwania danych Cele i ponów zapis.')
     } else {
       showError('Nie udało się zapisać danych. Sprawdź wolne miejsce i spróbuj ponownie.')
     }
@@ -333,6 +353,8 @@ el('restore').onclick = async () => {
       goals.tasks.selectView('all')
     }
     el('result').textContent = 'Przywrócono dane z pliku.'
+  } else {
+    el('result').textContent = 'Nie przywrócono kopii. Wpisy nie zostały zastąpione. Wybierz plik ponownie po rozwiązaniu problemu.'
   }
 }
 
@@ -363,8 +385,20 @@ document.addEventListener('visibilitychange', resume)
 window.addEventListener('pageshow', event => { if (event.persisted) resume() })
 setupPwa(goals.dirty)
 lock(true)
-try {
-  state = await snapshot(await connection())
-  paint()
-  lock(false)
-} catch { unavailable() }
+async function loadData() {
+  const retry = el('retry-storage')
+  retry.disabled = true
+  try {
+    state = await snapshot(await connection())
+    paint()
+    lock(false)
+    showError('')
+    if (!retry.hidden) current.querySelector('h1').focus()
+    retry.hidden = true
+  } catch {
+    db?.close()
+    unavailable()
+  } finally { retry.disabled = false }
+}
+el('retry-storage').onclick = loadData
+await loadData()

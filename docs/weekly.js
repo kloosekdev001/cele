@@ -1,3 +1,4 @@
+import { pages } from './pages.js'
 import { arrange, displayDate, isOpen, localDay, visibleIn } from './planner.js'
 import { icon } from './icon.js'
 
@@ -22,6 +23,7 @@ export function setupWeekly({getState,save,form,projects,row,openCard}) {
   const confirm = el('review-confirm')
   const next = el('review-next')
   const expanded = new Set()
+  const positions = new Map()
   let busy = false, pending, lastStep
 
   function group(id,title,items,build,show = false) {
@@ -33,12 +35,18 @@ export function setupWeekly({getState,save,form,projects,row,openCard}) {
     details.append(summary)
     const body = document.createElement(build ? 'div' : 'ul')
     body.className = build ? 'review-links' : 'task-list'
-    if (items.length) body.append(...items.map(item=>build ? build(item) : row(item,'review')))
-    else body.append(node(build?'p':'li','Brak wpisów.'))
     details.append(body)
+    function populate() {
+      if (!details.open || body.childElementCount) return
+      if (!items.length) return body.append(node(build?'p':'li','Brak wpisów.'))
+      if (!positions.has(id)) positions.set(id,{})
+      pages(body,title,positions.get(id)).render(items,build || (item=>row(item,'review')))
+    }
     details.open = expanded.has(id) || (show && !expanded.has('closed-'+id))
+    populate()
     details.ontoggle = () => {
       if (!details.isConnected) return
+      populate()
       expanded.delete(details.open ? 'closed-'+id : id)
       expanded.add(details.open ? id : 'closed-'+id)
     }
@@ -65,7 +73,7 @@ export function setupWeekly({getState,save,form,projects,row,openCard}) {
     }
     content.replaceChildren()
     const step = current?.step
-    if (lastStep!==step) expanded.clear()
+    if (lastStep!==step) { expanded.clear(); positions.clear() }
     lastStep = step
     if (!current) return
     const inbox = tasks.filter(t=>visibleIn(t,'inbox',today))

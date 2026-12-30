@@ -1,5 +1,13 @@
 # Historia zmian
 
+## 0.8.0 – Długie listy, klawiatura i odzyskiwanie pracy
+
+- Cele, zadania, projekty, wyniki wyszukiwania i grupy przeglądu tygodnia pokazują do 50 wpisów na stronie. Aplikacja tworzy treść zwiniętej grupy po jej otwarciu, a pełną listę do czytania po wejściu w tryb czytania.
+- W opcjach aktywnego celu można podać jego nową pozycję. Fokus podąża za wpisem także przy przenoszeniu między stronami.
+- Skrót „Przejdź do treści”, opisane zakresy i układ dla dużego tekstu ułatwiają korzystanie z klawiatury.
+- Gdy brakuje miejsca, formularz zachowuje szkic i pokazuje komunikat. Po błędzie otwarcia bazy przy starcie można ponowić próbę bez odświeżenia. Przy braku sieci aplikacja wyjaśnia, jak kontynuować pracę.
+- Baza i kopia JSON pozostają w schemacie 7. [Próby na długich listach](docs/proba-0.8.md) obejmują także zapis bez sieci i ponowne otwarcie bazy.
+
 ## 0.7.0 – Od celu do działania
 
 - W sekcji „Zaplanuj krok” tworzysz projekt lub przypinasz istniejący. Przed zmianą widać poprzedni cel. Z projektu przejdziesz do celu i możesz go odpiąć bez usuwania zadań.

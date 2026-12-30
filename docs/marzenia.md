@@ -12,6 +12,8 @@ Nagłówek zawiera powrót, nazwę modułu i wyszukiwanie. Domyślnie otwiera si
 
 Aktywna lista pokazuje numer, treść, uchwyt do przesuwania i menu. Stuknięcie treści otwiera kartę. Przeciąganie działa tylko za uchwyt, aby nie utrudniać przewijania. Menu udostępnia „W górę”, „W dół”, „Na początek”, „Edytuj”, „Zmień stan” i „Do kosza”. Po przesunięciu fokus zostaje na wpisie. Czytnik ogłasza np. „Pozycja 2 z 5”. Na krańcach listy niedostępne ruchy są wyłączone.
 
+Od wersji 0.8 listy dłuższe niż 50 wpisów mają wybór zakresu. Przeciąganie działa na widocznej stronie. W menu celu można wpisać pozycję z pełnej listy i zatwierdzić przyciskiem „Przenieś” lub klawiszem Enter. Lista przechodzi do nowej pozycji. Czytanie pokazuje wszystkie aktywne cele w ustalonej kolejności.
+
 Wyszukiwanie ignoruje wielkość liter. Pozycja w wynikach zachowuje numer z pełnej listy. Zamiast uchwytu widnieje komunikat „Wyczyść wyszukiwanie, aby zmienić kolejność”. Po zamknięciu karty przywracamy zapytanie, przewinięcie i fokus.
 
 ### Dodawanie i edycja

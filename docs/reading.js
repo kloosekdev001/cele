@@ -8,7 +8,8 @@ export function setupReading(getState, save, openCard) {
     session = {id:crypto.randomUUID(), started:new Date().toISOString()}
     el('session-error').textContent = ''
     anchor = null
-    counter()
+    const state = getState()
+    if (state) render(new Map(state.goals.map(goal=>[goal.id,goal])))
   }
 
   function counter() {
@@ -35,6 +36,7 @@ export function setupReading(getState, save, openCard) {
   function render(byId) {
     const {order} = getState()
     reading.replaceChildren()
+    if (el('czytanie').hidden) return counter()
     for (const id of order) {
       const row = document.createElement('p')
       const button = document.createElement('button')

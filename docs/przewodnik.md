@@ -16,6 +16,18 @@ Na górnym pasku siatka otwiera **Moją przestrzeń**, tarcza prowadzi do **Marz
 | --- | --- |
 | ![Skróty i dwie karty modułów](poradnik/start.png) | ![Menu z wybranym motywem systemowym w trybie ciemnym](poradnik/menu.png) |
 
+### Jak pracować z długimi listami?
+
+Kiedy lista przekroczy 50 wpisów, wybierz zakres nad listą lub pod nią. Na przykład **51–100 z 500** otwiera drugą stronę. Przyciskami **Poprzednia** i **Następna** przejdziesz o jedną stronę. Wyszukiwanie i filtry nadal obejmują wszystkie wpisy w wybranym widoku. Rozwinięcie grupy w przeglądzie tygodnia pokazuje jej zawartość.
+
+| Zakres listy | Zmiana pozycji |
+| --- | --- |
+| ![Druga strona listy celów](poradnik/lista.png) | ![Przenoszenie celu z pozycji 51 na 500](poradnik/pozycja.png) |
+
+**Jak przenieść cel na inną stronę?** Wybierz **Na liście** i wyczyść wyszukiwanie. Stuknij trzy kropki przy celu. W polu **Pozycja** wpisz np. 500 i wybierz **Przenieś**. Lista pokaże cel w nowym miejscu. Przeciąganie uchwytem działa w obrębie widocznej strony. W trybie czytania wszystkie cele nadal widzisz na jednym ekranie do przewijania.
+
+**Jak korzystać z klawiatury?** Na początku strony naciśnij Tab, a następnie Enter na przycisku **Przejdź do treści**. Tab i Shift z Tab przenoszą między elementami. Strzałkami zmienisz zakres w polu wyboru, Enter zatwierdza pozycję celu, a Escape zamyka okno. Przy niezapisanej edycji wybierz, czy zachować otwarty formularz.
+
 ### Jak dopasować wygląd Cele do telefonu?
 
 W menu pod miniaturkami wybierz **Systemowy**. Tę samą opcję znajdziesz w **Wygląd i ustawienia → Motyw**. Jeśli telefon wieczorem przechodzi w tryb ciemny, Cele też zmienią wygląd. Rano aplikacja wróci do jasnych kolorów razem z telefonem.
@@ -205,6 +217,18 @@ Zaproszenie zawiera publiczny adres Cele. Twoje wpisy, komentarze i ustawienia z
 
 ## Częste pytania
 
+**Co zrobić, jeśli zabraknie miejsca?**
+
+Zostaw formularz otwarty i skopiuj ważny tekst w bezpieczne miejsce. Zwolnij miejsce na urządzeniu bez usuwania danych Cele ani przeglądarki. Ponownie wybierz przycisk zapisu. Komunikat o błędzie oznacza, że ostatnia zmiana nie została zapisana. Po zamknięciu lub odświeżeniu aplikacji możesz stracić szkic.
+
+**Co zrobić, jeśli baza się nie otworzy?**
+
+Zamknij pozostałe karty Cele. Sprawdź, czy przeglądarka może przechowywać dane. Wybierz **Spróbuj ponownie otworzyć dane**. Po udanym odczycie aplikacja włączy zapisywanie i tworzenie kopii. Jeśli baza zmieniła wersję w innej karcie, skopiuj szkic i odśwież stronę.
+
+**Czy mogę kontynuować bez sieci?**
+
+Po przygotowaniu aplikacji do pracy offline możesz dodawać wpisy i tworzyć kopie. Sprawdzanie aktualizacji wymaga połączenia. Po powrocie sieci wybierz ponownie **Sprawdź aktualizacje**.
+
 **Czy trzeba czytać listę trzy razy dziennie?**
 
 Nie. Trzy sesje to propozycja. Możesz czytać rzadziej lub częściej. Licznik zaczyna od zera o lokalnej północy. W [ustawieniach](https://kloosekdev001.github.io/cele/#ustawienia) możesz go ukryć. Aplikacja nadal zapisuje zakończone przeglądy.
@@ -234,7 +258,7 @@ Wpisy zostają w profilu przeglądarki. Aplikacja nie wysyła ich na serwer. Dos
 3. Na nowym urządzeniu wybierz **Kopia zapasowa → Wybierz plik JSON**. Przeczytaj podsumowanie przed potwierdzeniem. **Przywrócenie pełnej kopii zastępuje dotychczasowe dane na urządzeniu docelowym.**
 4. Sprawdź kolejność, komentarze i przypisania zadań, zanim usuniesz dane ze starego urządzenia.
 
-Kopię z wersji 0.7 otworzysz w Cele 0.7.0 lub nowszej wersji. Zawiera ona także kosz projektów i powiązania potrzebne do przywracania. Cele 0.7 przyjmują kopie z 0.6. Przywrócenie pełnej kopii sprzed 0.6 usunie obecne projekty i historię przeglądów tygodnia. Najpierw pobierz aktualną kopię. Przy aktualizacji z 0.4.5 otwarte zadania trafią do **Następnych**, a ukończone znajdziesz w **Wykonanych**. **Przywrócenie pełnej kopii z wersji 0.2–0.4.4 usuwa obecne zadania**, ponieważ w tych plikach ich nie było. Przed przywróceniem pobierz aktualną kopię.
+Kopię z wersji 0.7 lub 0.8 otworzysz w Cele 0.7.0 lub nowszej wersji. Zawiera ona także kosz projektów i powiązania potrzebne do przywracania. Cele 0.8 przyjmują kopie z 0.6 i 0.7. Przywrócenie pełnej kopii sprzed 0.6 usunie obecne projekty i historię przeglądów tygodnia. Najpierw pobierz aktualną kopię. Przy aktualizacji z 0.4.5 otwarte zadania trafią do **Następnych**, a ukończone znajdziesz w **Wykonanych**. **Przywrócenie pełnej kopii z wersji 0.2–0.4.4 usuwa obecne zadania**, ponieważ w tych plikach ich nie było. Przed przywróceniem pobierz aktualną kopię.
 
 **Jak zainstalować i aktualizować aplikację? Czy działa offline?**
 

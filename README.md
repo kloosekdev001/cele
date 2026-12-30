@@ -10,7 +10,17 @@ Pomysł na prywatną listę marzeń i regularne czytanie pochodzi z „It Works!
 
 W menu wybierz **Samouczek i pomoc**. Na przykładzie wyprawy w Bieszczady przećwiczysz pięć kroków bez zmiany własnych wpisów ani licznika. Przyciski **Dalej** i **Wstecz** prowadzą między krokami. W ostatnim kroku wybierz **Zakończ samouczek**. Ćwiczenie działa też offline.
 
-## Nowości w wersji próbnej 0.7.0
+## Nowości w wersji próbnej 0.8.0
+
+- **Długie listy** wyświetlają po 50 wpisów. Wybierz zakres nad lub pod listą. Wyszukiwanie i filtrowanie nadal obejmują cały zbiór, a czytanie celów zachowuje ciągły układ.
+- **Zmiana pozycji** działa także między stronami. Otwórz trzy kropki przy celu, wpisz numer w polu **Pozycja** i wybierz **Przenieś** lub naciśnij Enter.
+- **Klawiatura i duży tekst**. Pierwsze naciśnięcie Tab na stronie odsłania skrót **Przejdź do treści**. Układ list i formularzy dostosowuje się do powiększenia.
+- **Problemy z zapisem**. Gdy zabraknie miejsca, zostaw otwarty formularz, zwolnij miejsce bez usuwania danych Cele i ponów zapis. Jeśli baza jest chwilowo niedostępna przy starcie, możesz ponownie otworzyć dane bez odświeżania strony.
+- **Praca offline**. Po utracie sieci możesz kontynuować pracę. Aplikacja informuje, kiedy sprawdzenie aktualizacji wymaga połączenia.
+
+[Przewodnik po długich listach](docs/przewodnik.md#jak-pracować-z-długimi-listami) · [Próby wersji 0.8](docs/proba-0.8.md)
+
+## Powiązania i wyszukiwanie
 
 - **Zaplanuj krok** na karcie celu. Dodaj projekt, przypnij istniejący lub zapisz pojedyncze zadanie. Stuknij nazwę celu w projekcie, żeby wrócić do jego karty.
 - **Analiza** pokazuje, co możesz zrobić, na co czekasz i jaki krok udało się ostatnio wykonać. Otwórz działanie, żeby je zaktualizować. Możesz też dopisać refleksję bez tworzenia zadania.
@@ -66,7 +76,7 @@ W menu wybierz **Instalacja i aktualizacje**. Od wersji 0.3.1 po wybraniu **Spra
 
 **Jeśli masz jeszcze 0.3 lub starszą wersję**, po sprawdzeniu aktualizacji przewiń na samą górę ekranu i tam wybierz **Zaktualizuj teraz**. Nie usuwaj aplikacji ani danych przeglądarki.
 
-![Widok główny Cele w wersji 0.7](docs/ekran.webp)
+![Widok główny Cele w wersji 0.8](docs/ekran.webp)
 
 Na górnym pasku ikona siatki otwiera ekran główny, tarcza prowadzi do marzeń, a lista z zaznaczeniami do zadań. W menu znajdziesz wybór motywu, zmianę rozmiaru tekstu, kopię zapasową danych oraz instrukcję instalacji. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline”. Do działania aplikacji potrzebna jest przeglądarka z obsługą JavaScript.
 
@@ -95,6 +105,8 @@ Jeden cel może mieć wiele zadań. W edycji zadania możesz zmienić cel lub wy
 
 Uruchom `node tests/cele.cjs` z katalogu głównego w środowisku z Node.js, pakietem `playwright` oraz Chromium. Domyślna ścieżka to `/usr/bin/chromium`. Można ją zmienić zmienną `CHROMIUM`. Test korzysta z tymczasowego profilu i lokalnego serwera pod ścieżką `/cele/`. Obejmuje kryteria instalowalności w Chromium, migrację z wersji bazy 1–6, import kopii, awarie, edycję, wyszukiwanie, kosz, komentarze, historię, analizę i przegląd przez północ w strefie Europe/Warsaw. Sprawdza też przeciąganie symulowanym dotykiem i myszą, obsługę klawiaturą, odłączenie sieci i aktualizacje. Faktyczna instalacja i uruchomienie z ikony wymagają oddzielnej próby na urządzeniach.
 
+Uruchom `node tests/cele.cjs --large` w Chromium lub dodaj `--webkit` dla WebKit. Test tworzy 3600 fikcyjnych wpisów w osobnym profilu. Sprawdza zmianę stron, edycję, przenoszenie między stronami, powiększenie, awarie bazy oraz powrót sieci. Wypisuje czas i liczbę elementów, bez treści wpisów.
+
 Uruchom `node tests/cele.cjs --links` w Chromium lub dodaj `--webkit` dla WebKit. Test obejmuje analizę celu, łączenie i odpinanie projektów, pracę bez sieci, wyszukiwanie, kosz, przywracanie po zmianie przypisań i odrzucanie kopii z błędnymi powiązaniami.
 
 Uruchom `node tests/cele.cjs --projects` w Chromium lub dodaj `--webkit` dla WebKit. Test obejmuje utworzenie projektu ze skrzynki, awarię zapisu, przypisania i filtry, zamknięcie projektu, trzy etapy przeglądu, wznowienie offline, zmianę czasu, odtworzenie w drugim profilu i odrzucanie niepoprawnych kopii.
@@ -119,7 +131,7 @@ Aplikacja działa bez konta. Cele, zadania i ustawienia pozostają w profilu prz
 
 Pobieraj kopię z menu **Kopia zapasowa**, szczególnie przed czyszczeniem danych lub zmianą urządzenia. Plik JSON zawiera również zadania i ich powiązania, kosz, komentarze, historię celu i daty przeglądów. Nie jest szyfrowany. Usunięcie komentarza nie zmienia wcześniej pobranych kopii.
 
-Kopie utworzone w 0.7 wymagają co najmniej wersji 0.7.0. Aplikacja przyjmuje też kopie z 0.6. **Przywrócenie pełnej kopii sprzed 0.6 usuwa bieżące projekty i przeglądy tygodnia.** Sama aktualizacja zachowuje wcześniejsze zadania, ich daty i cele. Możesz przywrócić kopię z 0.4.5, ale nie zawiera ona późniejszych spraw ani przypisanych im dat. Przywrócenie pełnej kopii zastępuje wszystkie wpisy i ustawienia. **Kopie z wersji 0.2–0.4.4 nie zawierają zadań. Przywrócenie takiego pliku usuwa obecne zadania i ich powiązania.** **Kopia z 0.2 nie zawiera komentarzy, historii zmian ani sesji**, więc jej przywrócenie usuwa te dane z aplikacji. Plik z 0.1 zmienia tylko motyw i rozmiar tekstu. Nigdy nie załączaj prywatnych wpisów ani kopii danych do publicznych zgłoszeń.
+Wersje 0.7 i 0.8 używają tego samego formatu kopii. Takie kopie wymagają co najmniej wersji 0.7.0. Aplikacja przyjmuje też kopie z 0.6. **Przywrócenie pełnej kopii sprzed 0.6 usuwa bieżące projekty i przeglądy tygodnia.** Sama aktualizacja zachowuje wcześniejsze zadania, ich daty i cele. Możesz przywrócić kopię z 0.4.5, ale nie zawiera ona późniejszych spraw ani przypisanych im dat. Przywrócenie pełnej kopii zastępuje wszystkie wpisy i ustawienia. **Kopie z wersji 0.2–0.4.4 nie zawierają zadań. Przywrócenie takiego pliku usuwa obecne zadania i ich powiązania.** **Kopia z 0.2 nie zawiera komentarzy, historii zmian ani sesji**, więc jej przywrócenie usuwa te dane z aplikacji. Plik z 0.1 zmienia tylko motyw i rozmiar tekstu. Nigdy nie załączaj prywatnych wpisów ani kopii danych do publicznych zgłoszeń.
 
 [Licencja](LICENSE) przewiduje bezpłatne korzystanie do prywatnego, niekomercyjnego planowania. Zachowujesz prawa do swoich wpisów. Krój [Inter](https://github.com/rsms/inter) pochodzi z dystrybucji [Fiszki](https://github.com/kloosekdev001/fiszka/blob/main/telefon/index.html) i podlega [SIL OFL 1.1](docs/font/OFL.txt).
 

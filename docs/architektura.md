@@ -26,7 +26,15 @@ Moduł `share.js` pobiera adres z publicznego pola `og:url` w `index.html`. Wiad
 
 Kod w `art/instalacja.png` powstał lokalnie z adresu `https://kloosekdev001.github.io/cele/?instalacja=1` przy użyciu biblioteki Python qrcode. Obraz ma 410 × 410 px, poziom korekcji M i margines czterech modułów. Jest częścią pamięci offline. Po zmianie adresu wygeneruj go ponownie i sprawdź odczyt ze zrzutu ekranu. Sprawdź również adres ikony w `og:image` oraz odnośniki w dokumentacji.
 
-## Zapis w wersji 0.7.0
+## Wyświetlanie długich list w wersji 0.8
+
+Moduł `pages.js` dzieli przefiltrowane i posortowane wpisy na strony po 50. Zachowuje bieżący zakres przy ponownym rysowaniu i ogranicza go do ostatniej istniejącej strony po usunięciu wpisów. Po edycji może przejść do strony wpisu według identyfikatora. Zmiana filtra ustawia początek wyników. Pozycja celu i operacje przesuwania używają numeru z pełnej listy. Przegląd tygodnia tworzy wiersze po rozwinięciu danej grupy. Tryb czytania tworzy pełną listę po otwarciu.
+
+Numery stron i zapytania pozostają w pamięci widoku. Baza nadal przechowuje całą kolekcję w jednym rekordzie. Podział na strony ogranicza liczbę elementów interfejsu. Odczyt, walidacja i zapis nadal zależą od rozmiaru danych.
+
+## Zapis w wersji 0.8.0
+
+Wersja 0.8 korzysta ze schematu 7 wprowadzonego w 0.7. Po błędzie pierwszego odczytu można ponowić otwarcie i walidację bazy. Zapis pozostaje zablokowany do udanego odczytu. Błąd limitu pamięci ma osobny komunikat. Szkic pozostaje w otwartym formularzu do ponowienia lub anulowania. Odświeżenie aplikacji może usunąć niezapisany tekst.
 
 Po nieoczekiwanym zamknięciu połączenia następna operacja otwiera bazę ponownie. Nie powtarzamy automatycznie zapisów. Zmiana wersji bazy w innej karcie blokuje zapis do czasu odświeżenia. Po powrocie z tła odczytujemy aktualną rewizję i odświeżamy widok, jeśli nie trwa zapis, przeciąganie ani edycja. Zmiana w innej karcie podczas edycji nadal wywołuje kontrolę konfliktu.
 
