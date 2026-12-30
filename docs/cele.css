@@ -186,6 +186,7 @@ details p { padding:0 8px 18px }
 .dragging .handle { cursor:grabbing }
 .list-footer { margin-top:20px; gap:15px }
 .list-footer a:not(.primary) { font-size:.92rem; display:flex; min-height:44px; align-items:center }
+body:has(dialog[open]) #feedback { visibility:hidden }
 #feedback {
   display:flex; align-items:center; gap:6px; min-height:46px; padding:6px 16px; border:1px solid var(--line);
   position:fixed; z-index:2; bottom:calc(14px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
@@ -231,4 +232,55 @@ dialog .spread { gap:8px }
   #add { padding:10px 13px }
   .list-footer .primary { width:100% }
   #quick-read { padding:0 8px }
+}
+/* Codzienny przegląd */
+.progress-label { color:var(--green); background:var(--mint); font-weight:650; font-size:.91rem; padding:7px 12px; border-radius:12px; width:fit-content }
+#list-counter { margin-top:12px }
+#reading button { font:inherit; letter-spacing:inherit; color:inherit; white-space:pre-wrap; padding:4px 8px; text-wrap:balance }
+#empty-reading button { margin-top:16px }
+#rhythm { text-align:center; font-size:.91rem; margin-block:18px 24px }
+#periods { display:flex; flex-wrap:wrap; gap:7px; margin-block:9px; justify-content:center }
+#periods span { flex:1 1 5em; border:1px solid var(--line); padding:8px; border-radius:12px; background:var(--surface); color:var(--muted) }
+#periods .completed { background:var(--mint); color:var(--green) }
+#periods .completed::before { content:"✓ "; font-weight:700 }
+.review-buttons > * { flex:1 1 14rem }
+.counter-option { padding-block:14px; border-block:1px solid var(--line) }
+.counter-option label { font-weight:620; padding:10px; border-radius:12px }
+.counter-option p { margin:8px 10px 0; font-size:.9rem }
+
+/* Karta celu, refleksje i oś czasu */
+#card { width:min(94%,570px) }
+#card #goal-title { margin-top:8px; font-size:1.55rem }
+#card #goal-info { font-size:.96rem }
+#journal { border-top:1px solid var(--line); padding-top:18px }
+.journal-switch { display:flex; flex-wrap:wrap; background:var(--soft); border-radius:14px; padding:4px; gap:3px }
+.journal-switch button { font-size:.875rem; flex:1 1 auto; padding:6px; min-height:40px; color:var(--muted) }
+.journal-switch button[aria-pressed=true] { background:var(--surface); color:var(--ink); border-radius:11px; box-shadow:0 1px 5px #0001 }
+#journal-content { margin-top:15px; font-size:.96rem }
+#journal-content > p { text-align:center; margin:15px auto 0 }
+.add-comment { width:100% }
+.add-comment::before { content:"＋"; font-size:1.15em }
+#journal-content article { margin-top:12px; background:var(--page); padding:15px 16px 10px; border-radius:16px; border:1px solid var(--line) }
+#journal-content small { display:block; font-size:.82rem; color:var(--muted); margin-bottom:5px }
+#journal-content strong { display:block; margin-bottom:5px; font-weight:660 }
+#journal-content article p { white-space:pre-wrap; color:var(--ink); margin:4px 0 7px }
+#journal-content article button { color:var(--warm); font-size:.9rem; padding:6px 12px; margin-left:-10px; margin-right:12px }
+#journal:has([data-panel=history][aria-pressed=true]) article { background:none; border:none; border-radius:0; border-left:2px solid var(--line); margin:0 0 0 6px; padding:0 0 18px 18px; position:relative }
+#journal:has([data-panel=history][aria-pressed=true]) article::before {
+  content:""; position:absolute; width:10px; height:10px; border-radius:50%;
+  left:-6px; top:5px; background:var(--accent); box-shadow:0 0 0 4px var(--surface);
+}
+#comment-form label { display:grid; grid-template-columns:minmax(0,1fr); margin:14px 0; font-weight:620; cursor:default }
+#comment-form :is(textarea, select) {
+  font:inherit; font-size:1rem; letter-spacing:inherit; min-width:0; width:100%; font-weight:490;
+  color:var(--ink); background:var(--page); border-radius:13px; border:1px solid var(--line); padding:11px 12px; resize:vertical;
+}
+#session-error, #comment-error { color:var(--warm) }
+@media (hover:hover) {
+  #reading button:hover, #journal-content article button:hover { background:var(--peach); color:var(--warm) }
+}
+@media (max-width:480px) {
+  .journal-switch button { font-size:.83rem; padding-inline:4px }
+  #periods span { padding:7px 4px; font-size:.86rem }
+  #card #goal-title { font-size:1.35rem }
 }

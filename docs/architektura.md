@@ -6,15 +6,19 @@ Od wersji 0.1 katalog `docs/` zawiera aplikację, statyczny podgląd makiet i do
 
 Manifest, adres startowy i zakres service workera muszą pozostać wewnątrz `/cele/`. Ścieżki zasobów są względne. Nowa pamięć podręczna otrzymuje nazwę `cele-assets-<wersja>`. Aktywujemy ją po pobraniu kompletu plików. Proponujemy przeładowanie po zapisie formularza. Przy błędzie zachowujemy poprzednią działającą wersję. Usuwamy tylko własne stare pamięci podręczne.
 
-**Granica prywatności.** Pod wspólnym adresem kloosekdev001.github.io aplikacje Cele i Fiszka mają ten sam origin. Osobne nazwy magazynów zapobiegają kolizjom, ale nie odcinają dostępu innym skryptom tej domeny. W 0.2 zachowujemy dotychczasowy adres, aby umożliwić aktualizację i migrację ustawień. Przed pierwszym zapisem informujemy o granicach prywatności. Dla pełnej izolacji od pozostałych aplikacji zalecana jest osobna domena. Zmiana domeny po wydaniu wymaga eksportu i importu. Profil przeglądarki i plik kopii nie zapewniają szyfrowania aplikacyjnego.
+**Granica prywatności.** Pod wspólnym adresem kloosekdev001.github.io aplikacje Cele i Fiszka mają ten sam origin. Osobne nazwy magazynów zapobiegają kolizjom, ale nie odcinają dostępu innym skryptom tej domeny. W 0.3 zachowujemy dotychczasowy adres, aby umożliwić aktualizację i migrację ustawień. Przed pierwszym zapisem informujemy o granicach prywatności. Dla pełnej izolacji od pozostałych aplikacji zalecana jest osobna domena. Zmiana domeny po wydaniu wymaga eksportu i importu. Profil przeglądarki i plik kopii nie zapewniają szyfrowania aplikacyjnego.
 
-## Zapis w wersji 0.2
+## Zapis w wersji 0.3
 
-Baza IndexedDB `cele` w wersji 2 zachowuje magazyn `preferences` i rekord `current` z wersji 1. Nowy magazyn `lists` mieści rekord `goals` z tablicą wpisów i kolejnością identyfikatorów aktywnej listy. Pusta lista po migracji nie zawiera danych demonstracyjnych. Ustawienia, rewizja i lista są zapisywane atomowo. W przypadku konfliktu z inną kartą zapis jest odrzucany, a wpisany tekst pozostaje w otwartym edytorze.
+Baza IndexedDB `cele` w wersji 3 zachowuje magazyn `preferences` z rekordem `current` i magazyn `lists` z rekordem `goals`. Zmiana wersji odbywa się w jednej transakcji. Przy aktualizacji z 0.1 lub 0.2 do ustawień dochodzi widoczny domyślnie licznik. Każdy dotychczasowy cel dostaje puste tablice komentarzy i historii. Kolejność, pozycje w koszu i daty osiągnięć z 0.2 pozostają bez zmian. Przy konflikcie między kartami zapis jest odrzucany, a wpisany tekst pozostaje w otwartym edytorze.
 
-Kopia JSON w schemacie 2 zawiera `app` o wartości `cele`, numer `schema`, czas `exportedAt` w ISO UTC, `settings` z polami `theme` i `size`, tablicę `goals` i kolejność `order`. Wpis przechowuje treść, opis, kryterium, datę docelową, stan, daty utworzenia i zmian, daty osiągnięć oraz metadane kosza. Pozycja aktywnego celu w koszu jest indeksem od zera. Zachowujemy daty osiągnięcia także po ponownej aktywacji celu.
+Kopia JSON w schemacie 3 zawiera `app` o wartości `cele`, numer `schema`, czas `exportedAt` w ISO UTC, ustawienia `settings` z polami `theme`, `size` i `counter`, tablicę `goals`, kolejność `order` i zakończone przeglądy `sessions`.
 
-Sprawdzamy składnię, kompletność i dozwolone wartości pól, unikalność identyfikatorów i zgodność kolejności. Pełny import po potwierdzeniu zastępuje wpisy, kosz i ustawienia. Schemat 1 zawiera wyłącznie ustawienia, dlatego jego import pozostawia bieżące wpisy i kolejność bez zmian. Data ostatnio wygenerowanej kopii dotyczy danego urządzenia.
+- Cel zawiera treść, opis, kryterium, datę docelową, stan, daty utworzenia i zmian, daty osiągnięć, metadane kosza, komentarze i historię. Pozycję w koszu liczymy od zera.
+- `comments` przechowuje identyfikator, treść, wybrany temat oraz daty dodania i edycji. Oś czasu łączy aktualne komentarze z `history`, datą utworzenia i dawnymi osiągnięciami. W historii zapisujemy poprzednie pola celu, zmiany stanu, przeniesienie do kosza i przywrócenie. Nie kopiujemy komentarzy ani nie zapisujemy przesunięć na liście.
+- Każda sesja ma identyfikator, czas rozpoczęcia i zakończenia w UTC oraz lokalny dzień zakończenia. Ukrycie licznika zmienia tylko widok. Ponowne potwierdzenie tego samego identyfikatora nie dopisuje sesji.
+
+Przed importem sprawdzamy strukturę, typy, daty, unikalność identyfikatorów i zgodność kolejności. Pełny import po potwierdzeniu zastępuje wpisy, kosz, dziennik, przeglądy i ustawienia. Schemat 2 przechodzi tę samą migrację co dane aplikacji 0.2. Import schematu 1 zmienia tylko motyw i rozmiar tekstu. Data ostatnio wygenerowanej kopii dotyczy danego urządzenia.
 
 Przy każdej zmianie zasobów należy podnieść identyfikator pamięci podręcznej w `sw.js` i sprawdzić kompletność listy plików. Publiczne makiety i zrzut dla README nie są częścią pakietu offline.
 

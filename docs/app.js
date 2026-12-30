@@ -3,13 +3,15 @@ import { themes, sizes, snapshot, openDatabase, readBackup, exportText } from '.
 import { setupPwa } from './pwa.js'
 
 const el = id => document.getElementById(id)
+let dateTimer
 function showDate() {
+  clearTimeout(dateTimer)
+  goals.reading.counter()
   const date = new Date()
   el('today').textContent = date.toLocaleDateString('pl-PL', {weekday:'long', day:'numeric', month:'long'})
   el('today').dateTime = date.toISOString()
-  setTimeout(showDate, new Date(date.getFullYear(), date.getMonth(), date.getDate()+1) - date + 100)
+  dateTimer = setTimeout(showDate, new Date(date.getFullYear(), date.getMonth(), date.getDate()+1) - date + 100)
 }
-showDate()
 
 const menu = el('menu')
 const trigger = el('open-menu')
@@ -37,9 +39,9 @@ const positions = new Map()
 function renderRoute() {
   const page = pages.find(node => '#' + node.id === location.hash) || el('start')
   if (current) positions.set(current, window.scrollY)
-  if (el('editor').open) {
+  if (el('editor').open || el('comment').open) {
     history.replaceState(null, '', '#' + current.id)
-    if (!el('discard').open) el('cancel-edit').click()
+    if (!el('discard').open) el(el('comment').open ? 'cancel-comment' : 'cancel-edit').click()
     return
   }
   for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close()
@@ -53,10 +55,10 @@ function renderRoute() {
   const resume = page.id === 'start' || (page.id === 'marzenia' && current?.id === 'czytanie')
   window.scrollTo(0, resume ? positions.get(page) || 0 : 0)
   current = page
+  if (page.id === 'czytanie') goals.reading.enter()
 }
 history.scrollRestoration = 'manual'
 window.addEventListener('hashchange', renderRoute)
-renderRoute()
 
 // Przykłady nie trafiają do bazy ani do kopii zapasowej.
 const tasks = [
@@ -116,7 +118,7 @@ function paint() {
   document.querySelector('meta[name=theme-color]').content =
     getComputedStyle(document.documentElement).getPropertyValue('--header').trim()
   for (const input of document.querySelectorAll('#ustawienia input')) {
-    input.checked = state.settings[input.name] === input.value
+    input.checked = input.type === 'checkbox' ? state.settings[input.name] : state.settings[input.name] === input.value
   }
   el('last').textContent = state.lastExport
     ? 'Ostatnio utworzona kopia — ' + new Date(state.lastExport).toLocaleString('pl-PL')
@@ -153,7 +155,8 @@ async function commit(patch) {
 }
 
 el('ustawienia').onchange = event => {
-  const {name, value} = event.target
+  const {name} = event.target
+  const value = event.target.type === 'checkbox' ? event.target.checked : event.target.value
   save(() => ({settings:{...state.settings, [name]:value}}))
 }
 for (const button of document.querySelectorAll('[data-export]')) {
@@ -199,7 +202,9 @@ el('file').onchange = async event => {
       ? 'Obecnie masz ' + state.goals.length + ' wpisów. Kopia zastąpi je w całości. Wpisy w kopii — ' +
         goals.length + ', w tym w koszu — ' + goals.filter(g => g.trashed).length + '. '
       : 'Kopia z wersji 0.1. Twoje wpisy pozostaną bez zmian. '
-    el('summary').textContent = counts + 'Motyw „' + themes[settings.theme] + '”, rozmiar tekstu „' + sizes[settings.size] + '”.'
+    const details = goals ? 'Komentarze — ' + goals.reduce((n,g) => n + g.comments.length,0) +
+      '. Przeglądy — ' + pending.sessions.length + '. Obecne komentarze, historia i przeglądy zostaną zastąpione. ' : ''
+    el('summary').textContent = counts + details + 'Motyw „' + themes[settings.theme] + '”, rozmiar tekstu „' + sizes[settings.size] + '”.'
     dialog.showModal()
   } catch (error) {
     el('result').textContent = error.message + ' Dane pozostały bez zmian.'
@@ -209,7 +214,7 @@ el('cancel').onclick = () => dialog.close()
 el('restore').onclick = async () => {
   dialog.close()
   const copy = pending
-  if (await save(() => copy)) {
+  if (await save(() => copy.goals ? copy : {settings:{...state.settings, ...copy.settings}})) {
     if (copy.goals) {
       el('group').value = 'active'
       el('group').onchange()
@@ -219,6 +224,10 @@ el('restore').onclick = async () => {
 }
 
 const goals = setupGoals(() => state, save)
+renderRoute()
+showDate()
+document.addEventListener('visibilitychange', () => { if (!document.hidden) showDate() })
+window.addEventListener('pageshow', showDate)
 setupPwa(goals.dirty)
 lock(true)
 try {

@@ -16,14 +16,14 @@ Numery wersji oznaczają planowane wydania. Faktycznie opublikowane zmiany opisu
 | 9 · 0.9 | Pełny odbiór P0 | Sprawdzamy wszystkie 27 wymagań, aktualizację ze starszej wersji, import oraz próbę z pięcioma użytkownikami. |
 | 10 · 1.0 | Pierwsze stabilne wydanie | Działa instalacja na iPhonie i Androidzie, instrukcja, link i kod QR. Udostępnianie aplikacji nie ujawnia wpisów. |
 
-## Stan wersji 0.2
+## Stan wersji 0.3
 
-Wersja 0.2 wprowadza własne cele, pomysły, kolejność i kosz zgodnie z C01–C03 i C07. Dane zapisują się w IndexedDB na dotychczasowej domenie GitHub Pages. Pliki z 0.1 przywracają wyłącznie ustawienia. Aplikacja zawiera też prosty widok czytania. Zadania pozostają przykładowe. Makiety z etapu 0 są dostępne w [osobnym pliku](docs/makiety.html).
+Działają własne listy, czytanie z opcjonalnym licznikiem, komentarze, historia zmian i refleksje. Zadania pozostają przykładowe do czasu wdrożenia GTD. W 0.7 uzupełnimy analizę celu o powiązane działania i oczekiwania. Makiety z etapu 0 są dostępne w [osobnym pliku](docs/makiety.html).
 
-## Najbliższa kolejność prac w 0.3
+## Próba na telefonach w 0.4
 
-1. Rozszerzyć czytanie o dobrowolny licznik sesji i zasady zakończenia przeglądu.
-2. Dodać komentarze i historię zmian oraz rozszerzyć schemat kopii z zachowaniem starszych wersji.
-3. Dodać podpowiedzi do refleksji i sprawdzić C04–C06. Podczas kilkudniowej próby na telefonach zweryfikować instalację, powrót z edycji i pracę offline.
+1. Na Androidzie i iPhonie otworzyć aplikację z ikony. Przez kilka dni przejść [siedem prób modułu](docs/marzenia.md#próby-odbioru-pierwszego-modułu) na fikcyjnych danych.
+2. Przerwać czytanie, wrócić do celu po edycji i zakończyć przegląd offline. Porównać licznik przed północą i po niej, również po wznowieniu z tła.
+3. Odtworzyć kopię w osobnym profilu. Sprawdzić kolejność, historię, daty i komentarze. Zanotować problemy z zapisem i obsługą na małym ekranie przed rozpoczęciem GTD.
 
 Po 1.0 rozważymy funkcje P1, zaczynając od przypomnień i cykliczności. Decyzję podejmiemy na podstawie prób użytkowych.

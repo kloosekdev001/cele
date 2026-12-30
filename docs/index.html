@@ -108,12 +108,32 @@
       <a href="#czytanie" id="read-list" class="primary" hidden><svg aria-hidden="true"><use href="#book"/></svg>Przeczytaj listę</a>
       <a href="#kopia">Kopia zapasowa</a>
     </div>
+    <p id="list-counter" class="progress-label" hidden></p>
     <div id="feedback" role="status" hidden><span></span><button id="undo">Cofnij</button></div>
   </section>
   <section id="czytanie" hidden>
-    <h1 tabindex="-1">Czytanie listy</h1>
-    <div class="paper stack reading"><svg aria-hidden="true"><use href="#sun"/></svg><div id="reading"></div></div>
-    <a href="#marzenia" class="primary">Wróć do mojej listy</a>
+    <div class="spread">
+      <h1 tabindex="-1">Czytanie listy</h1>
+      <span class="progress-label" id="day-count" hidden></span>
+    </div>
+    <div class="paper stack reading">
+      <svg aria-hidden="true"><use href="#sun"/></svg>
+      <div id="reading"></div>
+      <div id="empty-reading" hidden>
+        <p>Dodaj cel do swojej listy, aby zacząć czytanie.</p>
+        <button class="primary" data-add disabled>Dodaj cel</button>
+      </div>
+    </div>
+    <div id="rhythm" hidden>
+      <p>Możesz czytać rano, w południe i wieczorem.</p>
+      <div id="periods"><span></span><span></span><span></span></div>
+      <p id="completed-times"></p>
+    </div>
+    <p id="session-error" role="alert"></p>
+    <div class="buttons review-buttons">
+      <button id="finish" class="primary" hidden><svg aria-hidden="true"><use href="#check"/></svg>Kończę przegląd</button>
+      <a href="#marzenia" class="secondary">Wróć do mojej listy</a>
+    </div>
   </section>
   <section id="zadania" hidden>
     <h1 tabindex="-1">Zadania i projekty</h1>
@@ -140,6 +160,10 @@
         <label><input type="radio" name="size" value="large">Duży</label>
         <label><input type="radio" name="size" value="larger">Bardzo duży</label>
       </fieldset>
+      <div class="counter-option">
+        <label><input id="counter" type="checkbox" name="counter">Pokazuj licznik trzech przeglądów dziennie</label>
+        <p>Możesz czytać o dowolnej porze. Po ukryciu licznika aplikacja nadal zapisuje zakończone przeglądy.</p>
+      </div>
       <p>Zmiany zapisują się w tym profilu przeglądarki. Inne osoby, które go używają, mogą zobaczyć Twoje dane. Aplikacja nie wysyła ich na serwer.</p>
       <a href="#kopia" class="secondary">Kopia zapasowa <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
@@ -148,7 +172,7 @@
     <h1 tabindex="-1">Kopia zapasowa</h1>
     <div class="paper stack">
       <h2>Pobierz kopię danych</h2>
-      <p>Plik JSON zawiera wszystkie wpisy, także kosz, kolejność i ustawienia. Jest niezaszyfrowany. Przechowuj go w bezpiecznym miejscu.</p>
+      <p>Plik JSON zawiera wszystkie wpisy, kosz, kolejność, komentarze, historię zmian, zakończone przeglądy i ustawienia. Jest niezaszyfrowany. Przechowuj go w bezpiecznym miejscu.</p>
       <button class="primary" data-export>Pobierz kopię</button>
       <p id="last" aria-live="polite"></p>
     </div>
@@ -170,7 +194,7 @@
       <p><b>Komputer</b> — w Chrome lub Edge użyj ikony instalacji w pasku adresu, jeśli jest dostępna.</p>
     </div>
     <div class="paper stack">
-      <h2>Wersja 0.2</h2>
+      <h2>Wersja 0.3</h2>
       <p>Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline” na dole ekranu. Aktualizacje zachowują dane.</p>
       <button id="check-update" class="secondary">Sprawdź aktualizacje</button>
       <div role="status" id="update-note"></div>
@@ -179,8 +203,8 @@
   <section id="informacje" hidden>
     <h1 tabindex="-1">O aplikacji Cele</h1>
     <div class="paper stack">
-      <h2>Wersja próbna 0.2</h2>
-      <p>Zapisuj własne marzenia i cele, układaj je według ważności i czytaj offline. Moduł „Zadania i projekty” zawiera na razie przykłady.</p>
+      <h2>Wersja próbna 0.3</h2>
+      <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. Moduł „Zadania i projekty” zawiera na razie przykłady.</p>
       <p>Dane pozostają w profilu przeglądarki. Skrypty innych aplikacji w tej samej domenie mogą mieć do nich dostęp. Zachowaj kopię przed zmianą urządzenia lub przeglądarki.</p>
       <p>Autor — Kloosek. Aplikacja jest bezpłatna do prywatnego, niekomercyjnego planowania.</p>
       <a href="https://github.com/kloosekdev001/cele">Dokumentacja i licencja na GitHubie ↗</a>
@@ -189,7 +213,7 @@
   </section>
   <footer class="spread">
     <a href="#instalacja" id="offline"><svg aria-hidden="true" hidden><use href="#check"/></svg><span role="status">Przygotowuję tryb offline…</span></a>
-    <a href="#informacje">Cele 0.2</a>
+    <a href="#informacje">Cele 0.3</a>
   </footer>
 </main>
 <template id="row">
@@ -245,6 +269,34 @@
     <button id="delete">Usuń trwale</button>
   </div>
   <p id="card-error" role="alert"></p>
+  <div id="journal" hidden>
+    <div class="journal-switch" role="group" aria-label="Widok karty celu">
+      <button data-panel="comments">Komentarze</button>
+      <button data-panel="analysis">Analiza</button>
+      <button data-panel="history">Historia</button>
+    </div>
+    <div id="journal-content"></div>
+  </div>
+</dialog>
+<dialog id="comment" aria-labelledby="comment-title">
+  <h2 id="comment-title">Dodaj komentarz</h2>
+  <form id="comment-form" autocomplete="off">
+    <label>Temat<select id="prompt"></select></label>
+    <label>Twoja notatka<textarea id="comment-body" rows="5" required autofocus placeholder="Zapisz myśl, postęp lub przeszkodę"></textarea></label>
+    <p id="comment-error" role="alert"></p>
+    <div class="buttons">
+      <button class="primary" id="save-comment">Zapisz komentarz</button>
+      <button type="button" id="cancel-comment">Anuluj</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="remove-comment" aria-labelledby="remove-title">
+  <h2 id="remove-title">Usunąć komentarz?</h2>
+  <p>Notatka zniknie również z historii celu. Tej operacji nie można cofnąć.</p>
+  <div class="buttons">
+    <button id="keep-comment" class="secondary" autofocus>Anuluj</button>
+    <button id="erase-comment">Usuń komentarz</button>
+  </div>
 </dialog>
 <dialog id="permanent" aria-labelledby="permanent-title">
   <h2 id="permanent-title">Usunąć wpis na zawsze?</h2>

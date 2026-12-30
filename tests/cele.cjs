@@ -84,14 +84,14 @@ async function run() {
     const download = p.waitForEvent('download')
     await p.click('#kopia [data-export]')
     const copy = JSON.parse(fs.readFileSync(await (await download).path(),'utf8'))
-    assert.deepEqual(copy.settings,{theme:'sage',size:'large'})
+    assert.deepEqual(copy.settings,{theme:'sage',size:'large',counter:true})
     await p.waitForFunction(()=>document.querySelector('#last').textContent.includes('Ostatnio'))
     await navigate('ustawienia')
     await p.check('[value=dark]')
     await theme('dark')
     await navigate('kopia')
     const upload = content => p.setInputFiles('#file',{name:'cele.json',mimeType:'application/json',buffer:Buffer.from(content)})
-    for (const invalid of ['{',JSON.stringify({...copy,schema:3}),JSON.stringify({...copy,order:["missing"]}),
+    for (const invalid of ['{',JSON.stringify({...copy,schema:4}),JSON.stringify({...copy,order:["missing"]}),
       JSON.stringify({...copy,settings:{theme:'wrong',size:'normal'}})]) {
       await p.evaluate(()=>document.querySelector('#result').textContent='')
       await upload(invalid)
@@ -146,6 +146,7 @@ async function run() {
     console.log('Konflikt kart, brak bazy i brak miejsca OK')
     console.log('Eksport, walidacja, anulowanie i przywrócenie ustawień OK')
     await require('./goals.cjs')({p, context, url, navigate, theme, upload, ready})
+    await require('./journal.cjs')(context.browser(),url)
     await navigate('zadania')
     await p.check('#samples input >> nth=0')
     await p.check('input[value=all]')

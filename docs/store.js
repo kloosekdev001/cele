@@ -1,15 +1,22 @@
 export const themes = {light:'Jasny', sage:'Szałwia', sepia:'Sepia', dark:'Ciemny', oled:'OLED'}
 export const sizes = {normal:'Zwykły', large:'Duży', larger:'Bardzo duży'}
 export const statuses = {active:'Na liście', idea:'Pomysły', later:'Odłożone', done:'Osiągnięte'}
-const schema = 2
+export const prompts = {
+  note:'Komentarz',
+  progress:'Co się zmieniło?',
+  obstacle:'Co mi przeszkadza?',
+  step:'Jaki krok mogę podjąć?'
+}
+const schema = 3
 
 function exactly(value, keys) {
   return value !== null && typeof value === 'object' && !Array.isArray(value) &&
     Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key))
 }
 const option = (choices, value) => typeof value === 'string' && Object.hasOwn(choices, value)
-function validateSettings(settings) {
-  if (!exactly(settings, ['theme','size']) ||
+function validateSettings(settings, legacy = false) {
+  const keys = legacy ? ['theme','size'] : ['theme','size','counter']
+  if (!exactly(settings, keys) || (!legacy && typeof settings.counter !== 'boolean') ||
       !option(themes, settings.theme) || !option(sizes, settings.size)) {
     throw new Error('Nieprawidłowe ustawienia.')
   }
@@ -24,15 +31,57 @@ function date(value) {
     !value.startsWith('0000') && timestamp(value + 'T00:00:00.000Z'))
 }
 
-const fields = ['id','title','description','criterion','target','status','created','modified',
+function uniqueId(id, ids) {
+  if (typeof id !== 'string' || !/^[a-z0-9-]{1,64}$/i.test(id) || ids.has(id)) return false
+  ids.add(id)
+  return true
+}
+
+function validEvent(event) {
+  if (!timestamp(event?.at)) return false
+  if (event.type === 'status') {
+    return exactly(event, ['type','at','from','to']) && option(statuses,event.from) &&
+      option(statuses,event.to) && event.from !== event.to
+  }
+  if (event.type === 'edit') {
+    const {before} = event
+    return exactly(event, ['type','at','before']) &&
+      exactly(before, ['title','description','criterion','target']) &&
+      typeof before.title === 'string' && before.title.trim() &&
+      typeof before.description === 'string' && typeof before.criterion === 'string' && date(before.target)
+  }
+  return ['trash','restore'].includes(event.type) && exactly(event, ['type','at'])
+}
+
+function validateJournal(goal) {
+  const ids = new Set()
+  if (!Array.isArray(goal.history) || !goal.history.every(validEvent) ||
+      !Array.isArray(goal.comments) || !goal.comments.every(comment =>
+        exactly(comment, ['id','text','prompt','created','edited']) && uniqueId(comment.id,ids) &&
+        typeof comment.text === 'string' && comment.text.trim() && option(prompts,comment.prompt) &&
+        timestamp(comment.created) && (comment.edited === null || timestamp(comment.edited)))) {
+    throw new Error('Nieprawidłowe komentarze lub historia celu.')
+  }
+}
+
+function validateSessions(sessions) {
+  const ids = new Set()
+  if (!Array.isArray(sessions) || !sessions.every(session =>
+    exactly(session, ['id','started','finished','day']) && uniqueId(session.id,ids) &&
+    timestamp(session.started) && timestamp(session.finished) && session.day && date(session.day))) {
+    throw new Error('Nieprawidłowe dane przeglądów.')
+  }
+}
+
+const oldFields = ['id','title','description','criterion','target','status','created','modified',
   'statusAt','achievements','trashed','position']
 
-function validateList({goals, order}) {
+const fields = [...oldFields,'comments','history']
+function validateList({goals, order}, legacy = false) {
   if (!Array.isArray(goals) || !Array.isArray(order)) throw new Error('Brak listy celów.')
   const ids = new Set(), active = new Set()
   for (const goal of goals) {
-    if (!exactly(goal, fields) || typeof goal.id !== 'string' ||
-        !/^[a-z0-9-]{1,64}$/i.test(goal.id) || ids.has(goal.id) ||
+    if (!exactly(goal, legacy ? oldFields : fields) || !uniqueId(goal.id, ids) ||
         typeof goal.title !== 'string' || !goal.title.trim() ||
         typeof goal.description !== 'string' || typeof goal.criterion !== 'string' ||
         !date(goal.target) || !option(statuses, goal.status) ||
@@ -44,7 +93,7 @@ function validateList({goals, order}) {
           ? !Number.isSafeInteger(goal.position) || goal.position < 0 : goal.position !== null)) {
       throw new Error('Nieprawidłowy lub powtórzony wpis.')
     }
-    ids.add(goal.id)
+    if (!legacy) validateJournal(goal)
     if (!goal.trashed && goal.status === 'active') active.add(goal.id)
   }
   if (order.length !== active.size || !order.every(id => active.delete(id))) {
@@ -52,8 +101,13 @@ function validateList({goals, order}) {
   }
 }
 
-export function exportText({settings, goals, order}, date) {
-  return JSON.stringify({app:'cele', schema, exportedAt:date, settings, goals, order}, null, 2)
+function migrateList(list) {
+  validateList(list, true)
+  return {order:list.order, goals:list.goals.map(goal => ({...goal, comments:[], history:[]})), sessions:[]}
+}
+
+export function exportText({settings, goals, order, sessions}, date) {
+  return JSON.stringify({app:'cele', schema, exportedAt:date, settings, goals, order, sessions}, null, 2)
 }
 
 export async function readBackup(file) {
@@ -62,24 +116,45 @@ export async function readBackup(file) {
   try { copy = JSON.parse(await file.text()) }
   catch { throw new Error('Nie udało się odczytać pliku JSON.') }
   if (copy?.app !== 'cele') throw new Error('To nie jest kopia Cele.')
-  if (![1,schema].includes(copy.schema)) throw new Error('Ta wersja kopii nie jest obsługiwana.')
+  if (![1,2,schema].includes(copy.schema)) throw new Error('Ta wersja kopii nie jest obsługiwana.')
   const keys = ['app','schema','exportedAt','settings']
-  if (copy.schema === schema) keys.push('goals','order')
+  if (copy.schema >= 2) keys.push('goals','order')
+  if (copy.schema === schema) keys.push('sessions')
   if (!exactly(copy, keys) || !timestamp(copy.exportedAt)) throw new Error('Nieprawidłowa struktura kopii.')
-  const {settings, goals, order} = copy
-  validateSettings(settings)
+  const {settings, goals, order, sessions} = copy
+  validateSettings(settings, copy.schema < schema)
   // Stara kopia nie zawierała wpisów. Jej przywrócenie nigdy nie kasuje istniejących celów.
   if (copy.schema === 1) return {settings}
+  if (copy.schema === 2) return {settings:{...settings, counter:true}, ...migrateList(copy)}
   validateList(copy)
-  return {settings, goals, order}
+  validateSessions(sessions)
+  return {settings, goals, order, sessions}
 }
 
 export function openDatabase(onClose) {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open('cele', 2)
+    const req = indexedDB.open('cele', 3)
     req.onupgradeneeded = event => {
       if (event.oldVersion < 1) req.result.createObjectStore('preferences')
       if (event.oldVersion < 2) req.result.createObjectStore('lists')
+      // Cała migracja odbywa się w transakcji zmiany wersji, także przy skoku z 0.1.
+      if (event.oldVersion >= 1) {
+        const prefs = req.transaction.objectStore('preferences')
+        const read = prefs.get('current')
+        read.onsuccess = () => {
+          if (!read.result) return
+          validateSettings(read.result.settings, true)
+          read.result.settings.counter = true
+          prefs.put(read.result, 'current')
+        }
+      }
+      if (event.oldVersion === 2) {
+        const lists = req.transaction.objectStore('lists')
+        const read = lists.get('goals')
+        read.onsuccess = () => {
+          if (read.result) lists.put(migrateList(read.result), 'goals')
+        }
+      }
     }
     req.onerror = req.onblocked = () => reject(new Error('Nie można otworzyć bazy Cele.'))
     req.onsuccess = () => {
@@ -101,8 +176,8 @@ export function snapshot(db, patch, revision) {
     const list = lists.get('goals')
     let state, reason
     list.onsuccess = () => {
-      const defaults = {revision:0, settings:{theme:'light', size:'normal'}, lastExport:null}
-      state = {...(read.result ?? defaults), ...(list.result ?? {goals:[], order:[]})}
+      const defaults = {revision:0, settings:{theme:'light', size:'normal', counter:true}, lastExport:null}
+      state = {...(read.result ?? defaults), ...(list.result ?? {goals:[], order:[], sessions:[]})}
       try {
         if (patch) {
           if (state.revision !== revision) throw new Error('conflict')
@@ -110,10 +185,11 @@ export function snapshot(db, patch, revision) {
         }
         validateSettings(state.settings)
         validateList(state)
+        validateSessions(state.sessions)
         if (!patch) return
-        const {goals, order, ...metadata} = state
+        const {goals, order, sessions, ...metadata} = state
         prefs.put(metadata, 'current')
-        if (patch.goals || patch.order) lists.put({goals, order}, 'goals')
+        if (patch.goals || patch.order || patch.sessions) lists.put({goals, order, sessions}, 'goals')
       } catch (error) {
         reason = error
         tx.abort()

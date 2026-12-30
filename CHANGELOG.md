@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 0.3 – Przeglądy, komentarze i historia
+
+- Dodano zakończenie przeglądu, powrót do miejsca czytania i opcjonalny dzienny licznik z godzinami zakończenia.
+- Dodano prywatne komentarze z edycją, wyszukiwaniem i usuwaniem. Odpowiedzi na trzy pytania w „Analizie” zapisują się jako komentarze.
+- Historia łączy notatki z poprzednimi wersjami celu, zmianami stanu i operacjami kosza. Usunięty komentarz znika również z osi czasu.
+- Rozszerzono lokalną bazę i kopie JSON o nowe dane. Zachowano odczyt kopii z 0.1 i 0.2 oraz daty wcześniejszych osiągnięć.
+
 ## 0.2 – Marzenia i cele
 
 - Zastąpiono przykłady celów własnymi wpisami. Dodano kartę, edycję, opcjonalne kryterium i datę.

@@ -180,7 +180,7 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
   const download = p.waitForEvent('download')
   await p.click('#kopia [data-export]')
   const copy = JSON.parse(fs.readFileSync(await (await download).path(),'utf8'))
-  assert.equal(copy.schema,2)
+  assert.equal(copy.schema,3)
   assert.equal(copy.goals.length,5)
   assert.equal(copy.goals.find(g=>g.title===c).achievements.length,1)
   assert.equal(copy.goals.find(g=>g.title===a).description,'Szlak na wrzesień')
@@ -198,35 +198,49 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
     await p.waitForFunction(()=>document.querySelector('#result').textContent.includes('bez zmian'))
   }
 
-  const other = await context.browser().newContext()
-  try {
-    const restored = await other.newPage()
-    restored.setDefaultTimeout(7500)
-    await restored.goto(url+'makiety.html')
-    await restored.evaluate(()=>new Promise((resolve,reject)=>{
-      const req=indexedDB.open('cele',1)
-      req.onupgradeneeded=()=>req.result.createObjectStore('preferences')
-      req.onsuccess=()=>{
-        const tx=req.result.transaction('preferences','readwrite')
-        tx.objectStore('preferences').put({settings:{theme:'oled',size:'large'},revision:7,lastExport:null},'current')
-        tx.oncomplete=()=>{req.result.close();resolve()}
-        tx.onabort=reject
+  for (const version of [1,2]) {
+    const other = await context.browser().newContext()
+    try {
+      const restored = await other.newPage()
+      restored.setDefaultTimeout(7500)
+      await restored.goto(url+'makiety.html')
+      await restored.evaluate(({version,goals,order})=>new Promise((resolve,reject)=>{
+        const req=indexedDB.open('cele',version)
+        req.onupgradeneeded=()=>{
+          req.result.createObjectStore('preferences')
+          if (version===2) req.result.createObjectStore('lists').put({goals,order},'goals')
+        }
+        req.onsuccess=()=>{
+          const tx=req.result.transaction('preferences','readwrite')
+          tx.objectStore('preferences').put({settings:{theme:'oled',size:'large'},revision:7,lastExport:null},'current')
+          tx.oncomplete=()=>{req.result.close();resolve()}
+          tx.onabort=reject
+        }
+      }),{version,goals:copy.goals.map(({comments,history,...rest})=>rest),order:copy.order})
+      await restored.goto(url+'#kopia')
+      await restored.waitForSelector('html[data-theme=oled][data-size=large]')
+      if (version===2) {
+        await restored.goto(url+'#marzenia')
+        assert.deepEqual(await titles(restored),[a,c,'Założyć ogród na balkonie'])
+        await restored.locator('.title-button').nth(1).click()
+        await restored.click('[data-panel=history]')
+        assert.match(await restored.textContent('#journal-content'),/Osiągnięto cel/)
+        await restored.click('#close-card')
+        await restored.goto(url+'#kopia')
       }
-    }))
-    await restored.goto(url+'#kopia')
-    await restored.waitForSelector('html[data-theme=oled][data-size=large]')
-    await restored.setInputFiles('#file',{name:'cele.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(copy))})
-    await restored.click('#restore')
-    await restored.waitForSelector('html[data-theme=light]')
-    await restored.goto(url+'#marzenia')
-    assert.deepEqual(await titles(restored),[a,c,'Założyć ogród na balkonie'])
-    await restored.selectOption('#group','idea')
-    assert.deepEqual(await titles(restored),['Zobaczyć zorzę polarną'])
-    await restored.selectOption('#group','trash')
-    assert.deepEqual(await titles(restored),[b])
-  } finally { await other.close() }
+      await restored.setInputFiles('#file',{name:'cele.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(copy))})
+      await restored.click('#restore')
+      await restored.waitForSelector('html[data-theme=light]')
+      await restored.goto(url+'#marzenia')
+      assert.deepEqual(await titles(restored),[a,c,'Założyć ogród na balkonie'])
+      await restored.selectOption('#group','idea')
+      assert.deepEqual(await titles(restored),['Zobaczyć zorzę polarną'])
+      await restored.selectOption('#group','trash')
+      assert.deepEqual(await titles(restored),[b])
+    } finally { await other.close() }
+  }
   await navigate('ustawienia')
   await p.check('[value=sage]')
   await theme('sage')
-  console.log('Migracja 0.1, kopie obu wersji i odtworzenie w drugim profilu OK')
+  console.log('Migracja z 0.1 i 0.2, kopie ustawień i wpisów i odtworzenie w drugim profilu OK')
 }
