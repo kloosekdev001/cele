@@ -1,3 +1,4 @@
+import { msg, locale } from './i18n.js'
 import { pages } from './pages.js'
 import { remember, recoveryPlan, forget } from './relations.js'
 import { icon } from './icon.js'
@@ -13,8 +14,8 @@ const list = el('goals')
 const card = el('card')
 const editor = el('editor')
 const form = el('goal-form')
-const date = value => new Date(value).toLocaleDateString('pl-PL', {dateStyle:'long'})
-const normalize = value => value.trim().normalize().toLocaleLowerCase('pl-PL')
+const date = value => new Date(value).toLocaleDateString(locale, {dateStyle:'long'})
+const normalize = value => value.trim().normalize().toLocaleLowerCase(locale)
 const groups = {...statuses, all:'Wszystkie', trash:'Kosz'}
 const category = goal => goal.trashed ? 'trash' : goal.status
 const canMove = () => group.value === 'active' && !query.value.trim()
@@ -68,9 +69,9 @@ export function setupGoals(getState, save) {
     }
     counts.all = goals.length - counts.trash
     for (const option of group.options) {
-      option.textContent = groups[option.value] + ' (' + counts[option.value] + ')'
+      option.textContent = msg(groups[option.value]) + ' (' + counts[option.value] + ')'
     }
-    el('open-list').textContent = 'Moja lista (' + order.length + ')'
+    el('open-list').textContent = msg('Moja lista (') + order.length + ')'
     el('quick-read').hidden = !order.length
     reading.render(byId)
     tasks.render(byId)
@@ -92,8 +93,8 @@ export function setupGoals(getState, save) {
     el('empty').hidden = !!goals.length
     list.hidden = !rows.length
     el('nothing').hidden = !goals.length || !!rows.length
-    el('nothing').textContent = term ? 'Brak wyników na tej liście.' :
-      filter === 'trash' ? 'Kosz jest pusty.' : 'Na tej liście nie ma jeszcze wpisów.'
+    el('nothing').textContent = term ? msg('Brak wyników na tej liście.') :
+      filter === 'trash' ? msg('Kosz jest pusty.') : msg('Na tej liście nie ma jeszcze wpisów.')
     el('clear').hidden = !query.value
     el('search-hint').hidden = !term || filter !== 'active'
     el('read-list').hidden = !order.length || filter !== 'active' || !!term
@@ -104,21 +105,21 @@ export function setupGoals(getState, save) {
       row.querySelector('.rank').append(rank ?? icon(({idea:'star',later:'clock',done:'check',trash:'bin'})[category(goal)]))
       row.querySelector('.row-copy span').textContent = goal.title
       const sub = []
-      if (filter === 'all') sub.push(statuses[goal.status])
-      if (goal.trashed) sub.push('W koszu od ' + date(goal.trashed))
-      else if (goal.status === 'done') sub.push('Osiągnięto ' + date(goal.statusAt))
-      else if (goal.target) sub.push('Cel na ' + date(goal.target + 'T12:00'))
-      if (goal.comments.length) sub.push('Komentarze (' + goal.comments.length + ')')
+      if (filter === 'all') sub.push(msg(statuses[goal.status]))
+      if (goal.trashed) sub.push(msg('W koszu od ') + date(goal.trashed))
+      else if (goal.status === 'done') sub.push(msg('Osiągnięto ') + date(goal.statusAt))
+      else if (goal.target) sub.push(msg('Cel na ') + date(goal.target + 'T12:00'))
+      if (goal.comments.length) sub.push(msg('Komentarze (') + goal.comments.length + ')')
       const linked = tasks.forGoal(goal.id)
-      if (linked.length) sub.push('Zadania do zrobienia (' + linked.filter(t=>!t.completed).length + ')')
+      if (linked.length) sub.push(msg('Zadania do zrobienia (') + linked.filter(t=>!t.completed).length + ')')
       row.querySelector('small').textContent = sub.join(' · ')
       const handle = row.querySelector('.handle')
       handle.hidden = !canMove() || rows.length < 2
-      handle.setAttribute('aria-label','Przenieś cel ' + rank)
+      handle.setAttribute('aria-label',msg('Przenieś cel ') + rank)
       handle.onclick = () => openCard(goal,true)
       handle.onpointerdown = event => drag(event, row, goal)
       const actions = row.querySelector('.actions')
-      actions.setAttribute('aria-label','Opcje wpisu „' + goal.title + '”')
+      actions.setAttribute('aria-label',msg('Opcje wpisu „') + goal.title + '”')
       actions.onclick = () => openCard(goal,true)
       row.querySelector('.title-button').onclick = () => openCard(goal,false)
       return row
@@ -133,7 +134,7 @@ export function setupGoals(getState, save) {
     else (el('tools').hidden ? el('empty').querySelector('button') : group).focus()
   }
 
-  function feedback(message, undo, label = 'Cofnij') {
+  function feedback(message, undo, label = msg('Cofnij')) {
     clearTimeout(timer)
     const bar = el('feedback')
     bar.firstElementChild.textContent = message
@@ -151,10 +152,10 @@ export function setupGoals(getState, save) {
     error.textContent = ''
     if (previous && JSON.stringify(at(previous.id)) !== JSON.stringify(previous)) {
       if (!card.open && !editor.open) {
-        feedback('Wpis zmienił się. Sprawdź aktualną listę.')
+        feedback(msg('Wpis zmienił się. Sprawdź aktualną listę.'))
         return false
       }
-      error.textContent = 'Ten wpis został zmieniony. Skopiuj swój tekst i ponownie otwórz bieżący wpis.'
+      error.textContent = msg('Ten wpis został zmieniony. Skopiuj swój tekst i ponownie otwórz bieżący wpis.')
       return false
     }
     const {goals, order} = getState()
@@ -195,7 +196,7 @@ export function setupGoals(getState, save) {
     el('goal-recovery').hidden = !warning
     el('goal-recovery').textContent = warning
     const rank = ranks.get(goal.id)
-    el('meta').textContent = groups[category(goal)] + (rank ? ' · Pozycja ' + rank + ' z ' + ranks.size : '')
+    el('meta').textContent = msg(groups[category(goal)]) + (rank ? msg(' · Pozycja ') + rank + msg(' z ') + ranks.size : '')
     el('goal-title').textContent = goal.title
     el('card-error').textContent = ''
     const info = el('goal-info')
@@ -204,11 +205,11 @@ export function setupGoals(getState, save) {
       if (value) info.append(text('b',name), text('p',value))
     }
     if (!options) {
-      add('Opis', goal.description)
-      add('Po czym poznasz, że to się udało?', goal.criterion)
-      if (goal.target) add('Planowana data', date(goal.target + 'T12:00'))
-      add('Dodano', date(goal.created))
-      if (goal.achievements.length) add('Osiągnięto', goal.achievements.map(date).join(', '))
+      add(msg('Opis'), goal.description)
+      add(msg('Po czym poznasz, że to się udało?'), goal.criterion)
+      if (goal.target) add(msg('Planowana data'), date(goal.target + 'T12:00'))
+      add(msg('Dodano'), date(goal.created))
+      if (goal.achievements.length) add(msg('Osiągnięto'), goal.achievements.map(date).join(', '))
     }
     info.hidden = options
     tasks.show(options ? null : goal.id)
@@ -260,16 +261,16 @@ export function setupGoals(getState, save) {
       if (status === 'done') goal.achievements = [...goal.achievements,now]
       if (await change(selected,goal)) {
         card.close()
-        const message = 'Przeniesiono do „' + statuses[status] + '”.'
+        const message = msg('Przeniesiono do „') + msg(statuses[status]) + '”.'
         const n = tasks.forGoal(goal.id).filter(t=>!t.completed).length
         if (n && ['done','later'].includes(status)) {
-          feedback(message+' Otwarte zadania ('+n+').',()=>{
+          feedback(message+msg(' Otwarte zadania (')+n+').',()=>{
             el('feedback').hidden = true
             const current = at(goal.id)
             if (!current || current.trashed) return
             openCard(current,false)
             el('review-open').click()
-          },'Przejrzyj')
+          },msg('Przejrzyj'))
         } else feedback(message)
         focusRow(goal.id)
       }
@@ -282,7 +283,7 @@ export function setupGoals(getState, save) {
     const restored = {...goal, trashed:null, position:null, modified:new Date().toISOString()}
     if (await change(goal,restored,goal.position)) {
       card.close()
-      feedback('Przywrócono do „' + statuses[goal.status] + '”. ' + warning)
+      feedback(msg('Przywrócono do „') + msg(statuses[goal.status]) + '”. ' + warning)
       focusRow(goal.id)
     }
   }
@@ -294,14 +295,14 @@ export function setupGoals(getState, save) {
       card.close()
       focusRow(goal.id)
       const trashed = at(goal.id)
-      feedback('Przeniesiono do kosza.', () => recover(trashed))
+      feedback(msg('Przeniesiono do kosza.'), () => recover(trashed))
     }
   }
   el('recover').onclick = () => recover(selected)
   el('delete').onclick = () => {
-    el('delete-summary').textContent = '„' + selected.title + '”. Liczba usuwanych komentarzy — ' + selected.comments.length + '. Usuniesz również historię celu. Tej operacji nie można cofnąć.'
-    if (getState().tasks.some(task=>task.goalId===selected.id)) el('delete-summary').textContent += ' Powiązane zadania pozostaną na liście bez celu.'
-    if (getState().projects.some(p=>p.goalId===selected.id)) el('delete-summary').textContent += ' Projekty i ich kroki pozostaną bez celu.'
+    el('delete-summary').textContent = msg('„') + selected.title + msg('”. Liczba usuwanych komentarzy — ') + selected.comments.length + msg('. Usuniesz również historię celu. Tej operacji nie można cofnąć.')
+    if (getState().tasks.some(task=>task.goalId===selected.id)) el('delete-summary').textContent += msg(' Powiązane zadania pozostaną na liście bez celu.')
+    if (getState().projects.some(p=>p.goalId===selected.id)) el('delete-summary').textContent += msg(' Projekty i ich kroki pozostaną bez celu.')
     el('permanent').showModal()
   }
   el('keep').onclick = () => el('permanent').close()
@@ -310,7 +311,7 @@ export function setupGoals(getState, save) {
     if (await change(selected,null)) {
       card.close()
       focusRow(selected.id)
-      feedback('Usunięto wpis.')
+      feedback(msg('Usunięto wpis.'))
     }
   }
 
@@ -323,9 +324,9 @@ export function setupGoals(getState, save) {
     form.elements.title.setCustomValidity('')
     for (const key of Object.keys(values())) form.elements[key].value = goal?.[key] ?? ''
     original = JSON.stringify(values())
-    el('editor-title').textContent = goal ? 'Edytuj cel' : 'Nowy cel'
+    el('editor-title').textContent = goal ? msg('Edytuj cel') : msg('Nowy cel')
     el('extras').open = !!goal
-    el('save-goal').textContent = goal ? 'Zapisz zmiany' : 'Dodaj do mojej listy'
+    el('save-goal').textContent = goal ? msg('Zapisz zmiany') : msg('Dodaj do mojej listy')
     el('save-idea').hidden = !!goal
     el('privacy').hidden = !!getState().goals.length
     el('form-error').textContent = ''
@@ -358,7 +359,7 @@ export function setupGoals(getState, save) {
     const fields = values()
     fields.title = fields.title.trim()
     if (!fields.title) {
-      form.elements.title.setCustomValidity('Wpisz treść celu.')
+      form.elements.title.setCustomValidity(msg('Wpisz treść celu.'))
       form.elements.title.reportValidity()
       return
     }
@@ -380,7 +381,7 @@ export function setupGoals(getState, save) {
     }
     if (el('czytanie').hidden) focusRow(goal.id)
     else if (!editing) location.hash = 'marzenia'
-    feedback(editing ? 'Zapisano zmiany.' : goal.status === 'idea' ? 'Zapisano pomysł.' : 'Dodano cel do listy.')
+    feedback(editing ? msg('Zapisano zmiany.') : goal.status === 'idea' ? msg('Zapisano pomysł.') : msg('Dodano cel do listy.'))
   }
 
   async function move(goal, index) {
@@ -388,7 +389,7 @@ export function setupGoals(getState, save) {
     if (await change(goal,goal,index)) {
       card.close()
       focusRow(goal.id, '.actions')
-      feedback('Pozycja ' + (index+1) + ' z ' + ranks.size)
+      feedback(msg('Pozycja ') + (index+1) + msg(' z ') + ranks.size)
     } else renderList()
   }
   position.onkeydown = event => {

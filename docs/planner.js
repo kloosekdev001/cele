@@ -1,3 +1,4 @@
+import { msg, locale } from './i18n.js'
 export const lists = {
   inbox:'Skrzynka', next:'Następne', calendar:'Kalendarz', waiting:'Czekam',
   someday:'Kiedyś / może', reference:'Materiały'
@@ -12,7 +13,7 @@ export function localDay(date = new Date()) {
   return [date.getFullYear().toString().padStart(4,'0'), ...[date.getMonth()+1,date.getDate()].map(n=>String(n).padStart(2,'0'))].join('-')
 }
 export function displayDate(day) {
-  return new Date(day+'T12:00').toLocaleDateString('pl-PL',{day:'numeric',month:'short',year:'numeric'})
+  return new Date(day+'T12:00').toLocaleDateString(locale,{day:'numeric',month:'short',year:'numeric'})
 }
 
 // Zaległe terminy i plan mają pierwszeństwo. Przegląd oczekiwania nie jest terminem.
@@ -54,23 +55,23 @@ export function arrange(tasks, view, today) {
 }
 
 export function heading(task, view, today) {
-  if (view === 'today') return groups[todayGroup(task,today)]
-  if (view === 'calendar') return (task.day === today ? 'Dzisiaj · ' : '') + displayDate(task.day)
+  if (view === 'today') return msg(groups[todayGroup(task,today)])
+  if (view === 'calendar') return (task.day === today ? msg('Dzisiaj · ') : '') + displayDate(task.day)
   return ''
 }
 
 export function details(task,today,view) {
   const planned = view==='today' && todayGroup(task,today)===1
-  const labels = task.list===view || planned ? [] : [lists[task.list]]
-  if (task.cancelled) labels.push('Anulowane')
-  if (task.completed) labels.push('Wykonane')
+  const labels = task.list===view || planned ? [] : [msg(lists[task.list])]
+  if (task.cancelled) labels.push(msg('Anulowane'))
+  if (task.completed) labels.push(msg('Wykonane'))
   if (task.day) {
-    if (planned || view==='calendar') labels.push(task.time || 'Bez ustalonej godziny')
+    if (planned || view==='calendar') labels.push(task.time || msg('Bez ustalonej godziny'))
     else labels.push(displayDate(task.day) + (task.time ? ', '+task.time : ''))
   }
-  if (task.due) labels.push(task.due === today ? 'Termin dzisiaj' : 'Termin '+displayDate(task.due))
+  if (task.due) labels.push(task.due === today ? msg('Termin dzisiaj') : msg('Termin ')+displayDate(task.due))
   if (task.waiting) labels.push(task.waiting)
-  if (task.review) labels.push(task.review === today ? 'Sprawdź dzisiaj' : 'Do sprawdzenia '+displayDate(task.review))
-  if (view!=='today' && todayGroup(task,today) === 0) labels.unshift('Zaległe')
+  if (task.review) labels.push(task.review === today ? msg('Sprawdź dzisiaj') : msg('Do sprawdzenia ')+displayDate(task.review))
+  if (view!=='today' && todayGroup(task,today) === 0) labels.unshift(msg('Zaległe'))
   return [...labels,...task.contexts].join(' · ')
 }

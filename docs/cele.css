@@ -467,13 +467,13 @@ dialog .spread { gap:8px }
 .tasks .study { position:relative; font-size:.875rem; padding:10px 14px }
 .tasks .go { max-width:100%; position:relative }
 #task-tools { grid-template-columns:minmax(0,1fr) }
-#task-form input, #task-tools select, #calendar-day {
+#task-form input, #task-tools select, #calendar-day, #uiLanguage {
   font:inherit; font-size:1rem; letter-spacing:inherit; min-width:0; width:100%; min-height:46px; height:auto;
   font-weight:490; color:var(--ink); background:var(--page); border-radius:13px;
   border:1px solid var(--line); padding:10px 12px; box-sizing:border-box
 }
 #task-form input:is([type=date],[type=time]), #calendar-day { appearance:none; padding-inline:9px }
-#task-tools select, #calendar-day { background:var(--surface) }
+#task-tools select, #calendar-day, #uiLanguage { background:var(--surface) }
 #task-view { font-weight:620 }
 #task-tools #context-filter { flex:1 1 152px }
 #clear-tasks, #calendar-tools button { font-size:.87rem; padding:9px 12px }
@@ -639,3 +639,9 @@ input::placeholder, textarea::placeholder, #query::placeholder { color:var(--mut
 #trial p { color:var(--ink); font-size:.9rem }
 #settings-backup { border-top:1px solid var(--line); padding-top:18px }
 #settings-last { margin:8px 0 14px }
+#menu .language-row {
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px;
+  padding:6px 5px; font-size:.875rem; font-weight:600;
+}
+#menu .language-row svg { flex:none }
+#uiLanguage { width:auto; min-width:0; max-width:100%; min-height:44px; margin:0 0 0 auto; padding:6px 9px; font-size:max(16px,1rem) }

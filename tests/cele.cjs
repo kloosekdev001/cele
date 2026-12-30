@@ -30,6 +30,7 @@ const server = http.createServer((req, res) => {
 async function run() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
   const url = 'http://127.0.0.1:' + server.address().port + '/cele/'
+  if (process.argv.includes('--language')) return require('./language.cjs')(url, online => {version = online ? baseVersion : null})
   if (process.argv.includes('--acceptance')) return require('./acceptance.cjs')(url, online => {version = online ? baseVersion : null})
   if (process.argv.includes('--large')) return require('./large.cjs')(url, online => {version = online ? baseVersion : null})
   if (process.argv.includes('--links')) {
@@ -110,6 +111,8 @@ async function run() {
     assert.equal(await p.getAttribute('#theme-choices [aria-pressed=true]','data-choice'),'dark')
     for (let i=0;i<4;i++) await p.keyboard.press('Tab')
     assert.equal(await p.evaluate(()=>document.activeElement.dataset.choice),'system')
+    await p.keyboard.press('Tab')
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'uiLanguage')
     await p.keyboard.press('Tab')
     assert.equal(await p.evaluate(()=>document.activeElement.hash),'#szukaj')
     await p.keyboard.press('Tab')

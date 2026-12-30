@@ -1,3 +1,4 @@
+import { msg } from './i18n.js'
 import { isAction, taskDefaults } from './planner.js'
 
 const el = id => document.getElementById(id)
@@ -49,18 +50,18 @@ export function setupTaskForm({getGoals,goalLabel,saveTask,onSaved,isBusy,getSta
     const target = getGoals().get(project ? project.goalId : goal.value)
     const hint = el('task-link-hint')
     el('task-goal-field').hidden = !!project
-    if (project) hint.textContent = 'Cel z projektu — ' + (target?.title || 'bez celu') + '.' +
-      (old && old!==target ? ' Zastąpi dotychczasowe powiązanie z „'+old.title+'”.' : '')
-    else if (old && old !== target) hint.textContent = 'Po zapisaniu wpis zostanie odpięty od celu „' + old.title + '”.'
-    else if (target?.trashed) hint.textContent = 'Cel jest w koszu. Możesz zachować powiązanie lub wybrać inny cel.'
-    else hint.textContent = target ? target.title : 'Cel możesz wybrać później.'
+    if (project) hint.textContent = msg('Cel z projektu — ') + (target?.title || msg('bez celu')) + '.' +
+      (old && old!==target ? msg(' Zastąpi dotychczasowe powiązanie z „')+old.title+'”.' : '')
+    else if (old && old !== target) hint.textContent = msg('Po zapisaniu wpis zostanie odpięty od celu „') + old.title + '”.'
+    else if (target?.trashed) hint.textContent = msg('Cel jest w koszu. Możesz zachować powiązanie lub wybrać inny cel.')
+    else hint.textContent = target ? target.title : msg('Cel możesz wybrać później.')
   }
   goal.onchange = projectField.onchange = updateHint
   function updateFirst() {
     const active = list.value==='project' && !editingProject
     el('first-fields').hidden = !active
     el('first-label').hidden = firstType.value==='none'
-    el('first-prompt').textContent = firstType.value==='waiting' ? 'Na kogo lub na co czekasz?' : 'Co zrobisz najpierw?'
+    el('first-prompt').textContent = firstType.value==='waiting' ? msg('Na kogo lub na co czekasz?') : msg('Co zrobisz najpierw?')
     el('first-check').hidden = firstType.value!=='waiting'
     first.required = active && firstType.value!=='none'
     first.setCustomValidity('')
@@ -71,7 +72,7 @@ export function setupTaskForm({getGoals,goalLabel,saveTask,onSaved,isBusy,getSta
     const value = list.value
     const action = isAction({list:value})
     const project = value==='project'
-    el('task-content-label').textContent = project ? 'Oczekiwany wynik' : 'Treść'
+    el('task-content-label').textContent = project ? msg('Oczekiwany wynik') : msg('Treść')
     el('task-project-field').hidden = (!action && value!=='now') || projectField.options.length===1
     updateFirst()
     updateHint()
@@ -82,17 +83,17 @@ export function setupTaskForm({getGoals,goalLabel,saveTask,onSaved,isBusy,getSta
     waiting.setCustomValidity('')
     el('deadline-field').hidden = !action
     el('state-field').hidden = !action || !editing
-    el('decision-hint').textContent = editingProject ? 'Zmiana celu obejmie wszystkie kroki tego projektu.' : hints[value]
+    el('decision-hint').textContent = editingProject ? msg('Zmiana celu obejmie wszystkie kroki tego projektu.') : msg(hints[value])
     const lost = []
-    if (editing?.projectId && !action) lost.push('przypisanie do projektu')
-    if (editing?.day && value!=='calendar') lost.push('dzień i godzinę wykonania')
-    if (editing?.waiting && value!=='waiting') lost.push('dane oczekiwania')
-    if (editing?.due && !action) lost.push('termin graniczny')
-    if ((editing?.completed || editing?.cancelled) && !action) lost.push('stan zadania')
-    el('decision-warning').textContent = lost.length ? 'Zmiana listy usunie ' + lost.join(', ') + '.' : ''
-    save.textContent = project ? (editingProject ? 'Zapisz projekt' : 'Utwórz projekt') : capture ? 'Do skrzynki' : editing?.trashed ? 'Przywróć' :
-      value==='now' ? 'Potwierdzam wykonanie' : value==='trash' ? 'Do kosza' :
-      editing ? 'Zapisz zmiany' : action ? 'Dodaj zadanie' : 'Zapisz wpis'
+    if (editing?.projectId && !action) lost.push(msg('przypisanie do projektu'))
+    if (editing?.day && value!=='calendar') lost.push(msg('dzień i godzinę wykonania'))
+    if (editing?.waiting && value!=='waiting') lost.push(msg('dane oczekiwania'))
+    if (editing?.due && !action) lost.push(msg('termin graniczny'))
+    if ((editing?.completed || editing?.cancelled) && !action) lost.push(msg('stan zadania'))
+    el('decision-warning').textContent = lost.length ? msg('Zmiana listy usunie ') + lost.join(', ') + '.' : ''
+    save.textContent = project ? (editingProject ? msg('Zapisz projekt') : msg('Utwórz projekt')) : capture ? msg('Do skrzynki') : editing?.trashed ? msg('Przywróć') :
+      value==='now' ? msg('Potwierdzam wykonanie') : value==='trash' ? msg('Do kosza') :
+      editing ? msg('Zapisz zmiany') : action ? msg('Dodaj zadanie') : msg('Zapisz wpis')
   }
   list.onchange = updateFields
 
@@ -103,16 +104,16 @@ export function setupTaskForm({getGoals,goalLabel,saveTask,onSaved,isBusy,getSta
     el('list-field').hidden = projectMode
     firstType.value = 'next'
     first.value = el('first-review').value = ''
-    projectField.replaceChildren(new Option('Bez projektu',''))
+    projectField.replaceChildren(new Option(msg('Bez projektu'),''))
     for (const p of getState().projects) {
-      if (!p.trashed && (!p.closed || p.id===task?.projectId)) projectField.add(new Option((p.closed ? 'Zamknięty · ' : '')+p.title,p.id))
+      if (!p.trashed && (!p.closed || p.id===task?.projectId)) projectField.add(new Option((p.closed ? msg('Zamknięty · ') : '')+p.title,p.id))
     }
     projectField.value = task?.projectId || projectId || ''
     capture = fast
     const inbox = task?.list === 'inbox'
-    el('task-editor-title').textContent = projectMode ? (project ? 'Edytuj projekt' : 'Nowy projekt') : fast ? 'Dodaj do skrzynki' : task?.trashed ? 'Wpis w koszu' :
-      inbox ? 'Uporządkuj sprawę' : task ? 'Edytuj wpis' : 'Nowe zadanie'
-    el('decision-label').textContent = inbox ? 'Czy wymaga działania?' : 'Lista'
+    el('task-editor-title').textContent = projectMode ? (project ? msg('Edytuj projekt') : msg('Nowy projekt')) : fast ? msg('Dodaj do skrzynki') : task?.trashed ? msg('Wpis w koszu') :
+      inbox ? msg('Uporządkuj sprawę') : task ? msg('Edytuj wpis') : msg('Nowe zadanie')
+    el('decision-label').textContent = inbox ? msg('Czy wymaga działania?') : msg('Lista')
     el('capture-line').hidden = el('capture-hint').hidden = !fast
     el('task-fields').hidden = fast
     const data = getState()
@@ -134,13 +135,13 @@ export function setupTaskForm({getGoals,goalLabel,saveTask,onSaved,isBusy,getSta
     day.value = task?.day || date
     el('task-contexts').value = task?.contexts.join(', ') || ''
     state.value = task?.completed ? 'done' : task?.cancelled ? 'cancelled' : 'open'
-    goal.replaceChildren(new Option('Bez celu',''))
+    goal.replaceChildren(new Option(msg('Bez celu'),''))
     for (const item of getGoals().values()) {
       if (!item.trashed || item.id === goalId) goal.add(new Option(goalLabel(item),item.id))
     }
     goal.value = goalId || ''
     el('delete-task').hidden = !task || inbox && !task.trashed
-    el('delete-task-label').textContent = task?.trashed ? 'Usuń trwale' : 'Do kosza'
+    el('delete-task-label').textContent = task?.trashed ? msg('Usuń trwale') : msg('Do kosza')
     updateFields()
     original = draft()
     editor.showModal()
@@ -162,12 +163,12 @@ export function setupTaskForm({getGoals,goalLabel,saveTask,onSaved,isBusy,getSta
     if (editing?.trashed) return commit({...editing,trashed:null})
     const content = capture ? quick : title
     if (!content.value.trim()) {
-      content.setCustomValidity('Wpisz treść sprawy.')
+      content.setCustomValidity(msg('Wpisz treść sprawy.'))
       content.reportValidity()
       return
     }
     if (list.value==='waiting' && !waiting.value.trim()) {
-      waiting.setCustomValidity('Wpisz, na kogo lub na co czekasz.')
+      waiting.setCustomValidity(msg('Wpisz, na kogo lub na co czekasz.'))
       waiting.reportValidity()
       return
     }
@@ -179,7 +180,7 @@ export function setupTaskForm({getGoals,goalLabel,saveTask,onSaved,isBusy,getSta
     }
     if (list.value==='project') {
       if (first.required && !first.value.trim()) {
-        first.setCustomValidity('Wpisz pierwszy krok lub wybierz „Dodam później”.')
+        first.setCustomValidity(msg('Wpisz pierwszy krok lub wybierz „Dodam później”.'))
         first.reportValidity()
         return
       }
@@ -198,7 +199,7 @@ export function setupTaskForm({getGoals,goalLabel,saveTask,onSaved,isBusy,getSta
     const next = {...base,...fields,list:list.value==='now' ? 'next' : list.value}
     const project = selectedProject()
     if (projectField.value && !project && isAction(next)) {
-      error.textContent = 'Projekt jest niedostępny. Wybierz inny projekt.'
+      error.textContent = msg('Projekt jest niedostępny. Wybierz inny projekt.')
       return
     }
     next.projectId = project?.id || null
@@ -221,10 +222,10 @@ export function setupTaskForm({getGoals,goalLabel,saveTask,onSaved,isBusy,getSta
   editor.oncancel = event => { event.preventDefault(); el('cancel-task').click() }
   el('delete-task').onclick = () => {
     el('task-removal').textContent = editing.title
-    el('remove-task-title').textContent = editing.trashed ? 'Usunąć wpis na zawsze?' : 'Przenieść wpis do kosza?'
-    el('removal-hint').textContent = editing.trashed ? 'Cel pozostanie bez zmian. Tej operacji nie można cofnąć.' :
-      'Ostatnią zapisaną wersję możesz przywrócić z kosza w Moich zadaniach.'
-    el('erase-task').textContent = editing.trashed ? 'Usuń trwale' : 'Do kosza'
+    el('remove-task-title').textContent = editing.trashed ? msg('Usunąć wpis na zawsze?') : msg('Przenieść wpis do kosza?')
+    el('removal-hint').textContent = editing.trashed ? msg('Cel pozostanie bez zmian. Tej operacji nie można cofnąć.') :
+      msg('Ostatnią zapisaną wersję możesz przywrócić z kosza w Moich zadaniach.')
+    el('erase-task').textContent = editing.trashed ? msg('Usuń trwale') : msg('Do kosza')
     el('remove-task').showModal()
   }
   el('keep-task').onclick = () => el('remove-task').close()

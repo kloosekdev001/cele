@@ -1,5 +1,10 @@
+import { msg, preferredLanguage } from './i18n.js'
 // Osobna strona zapobiega otwarciu prywatnej listy przez starszą wersję offline.
 const loading = document.getElementById('loading')
+const preferred = preferredLanguage()
+document.documentElement.lang = preferred
+loading.textContent = msg(loading.textContent,preferred)
+document.title = msg(document.title,preferred)
 try {
   const response = await fetch('./index.html')
   if (!response.ok) throw new Error()
@@ -18,6 +23,6 @@ try {
   document.body.replaceChildren(...shell.body.childNodes)
   await import('./app.js?trial')
 } catch {
-  loading.textContent = 'Próba wymaga Cele 0.9 lub nowszej wersji. Sprawdź połączenie, zaktualizuj aplikację i ponownie otwórz ten adres.'
+  loading.textContent = msg('Próba wymaga Cele 0.9 lub nowszej wersji. Sprawdź połączenie, zaktualizuj aplikację i ponownie otwórz ten adres.',preferred)
   document.body.replaceChildren(loading)
 }

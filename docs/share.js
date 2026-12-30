@@ -1,3 +1,4 @@
+import { msg, language } from './i18n.js'
 const el = id => document.getElementById(id)
 
 // Odbiorca widzi instrukcję przed aktualizacjami tylko po wejściu z zaproszenia.
@@ -15,13 +16,13 @@ function openInstallation() {
 export function setupSharing() {
   openInstallation()
   // Stały adres z metadanych. Nigdy nie udostępniamy bieżącego URL ani danych użytkownika.
-  const url = document.querySelector('meta[property="og:url"]').content
-  const text = [
-    '📲 Zainstaluj Cele na telefonie',
-    'Zapisuj marzenia, ustalaj priorytety i wybieraj kolejne kroki. Cele to bezpłatna aplikacja do prywatnego planowania, którą stworzył Kloosek. Działa bez logowania.',
-    'iPhone — otwórz link w Safari.\n' + el('ios-path').textContent,
-    'Android — otwórz link w Chrome.\n' + el('android-path').textContent,
-    'Otwórz Cele z ikony na ekranie głównym. Gdy zobaczysz „Gotowa do pracy offline”, możesz korzystać z aplikacji bez internetu.'
+  const base = document.querySelector('meta[property="og:url"]').content
+  const description = () => [
+    msg('📲 Zainstaluj Cele na telefonie'),
+    msg('Zapisuj marzenia, ustalaj priorytety i wybieraj kolejne kroki. Cele to bezpłatna aplikacja do prywatnego planowania, którą stworzył Kloosek. Działa bez logowania.'),
+    msg('iPhone — otwórz link w Safari.\n') + el('ios-path').textContent,
+    msg('Android — otwórz link w Chrome.\n') + el('android-path').textContent,
+    msg('Otwórz Cele z ikony na ekranie głównym. Gdy zobaczysz „Gotowa do pracy offline”, możesz korzystać z aplikacji bez internetu.')
   ].join('\n\n')
   const dialog = el('invitation')
   const include = el('include-description')
@@ -32,13 +33,16 @@ export function setupSharing() {
   let invitation
 
   function update() {
+    const url = language==='en' ? base+'&lang=en' : base
+    const text = description()
+    el('invite-qr').src = language==='en' ? 'art/instalacja-en.png' : 'art/instalacja.png'
     invitation = include.checked ? {title:'Cele · Kloosek', text, url} : {url}
     message.value = include.checked ? text + '\n\n' + url : url
     message.rows = include.checked ? 7 : 2
     message.setSelectionRange(0,0)
     message.scrollTop = 0
     note.textContent = ''
-    copy.textContent = include.checked ? 'Kopiuj wiadomość i link' : 'Kopiuj sam link'
+    copy.textContent = include.checked ? msg('Kopiuj wiadomość i link') : msg('Kopiuj sam link')
   }
 
   for (const button of document.querySelectorAll('[data-share]')) {
@@ -61,13 +65,13 @@ export function setupSharing() {
     const current = invitation
     try {
       await navigator.clipboard.writeText(message.value)
-      if (invitation === current) note.textContent = include.checked ? 'Skopiowano wiadomość i link.' : 'Skopiowano link.'
+      if (invitation === current) note.textContent = include.checked ? msg('Skopiowano wiadomość i link.') : msg('Skopiowano link.')
     } catch {
       if (invitation !== current || !dialog.open) return
       message.focus()
       message.select()
       message.setSelectionRange(0,message.value.length)
-      note.textContent = 'Wybierz „Kopiuj” w menu urządzenia, aby skopiować zaznaczony tekst.'
+      note.textContent = msg('Wybierz „Kopiuj” w menu urządzenia, aby skopiować zaznaczony tekst.')
     }
   }
   send.onclick = async () => {
@@ -76,14 +80,14 @@ export function setupSharing() {
     send.disabled = true
     try {
       if (navigator.canShare && !navigator.canShare(current)) {
-        note.textContent = 'Przeglądarka nie obsługuje tej wiadomości. Użyj przycisku kopiowania.'
+        note.textContent = msg('Przeglądarka nie obsługuje tej wiadomości. Użyj przycisku kopiowania.')
         return
       }
       await navigator.share(current)
       if (current === invitation) dialog.close()
     } catch (error) {
       if (current === invitation && error.name !== 'AbortError') {
-        note.textContent = 'Nie udało się otworzyć udostępniania. Użyj przycisku kopiowania.'
+        note.textContent = msg('Nie udało się otworzyć udostępniania. Użyj przycisku kopiowania.')
       }
     } finally {
       send.disabled = false

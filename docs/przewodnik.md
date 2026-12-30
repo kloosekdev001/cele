@@ -8,6 +8,20 @@ Cele pomagają wracać do planów, które łatwo odłożyć na później. Możes
 
 Wybierz **Dalej**, aby zobaczyć kolejny krok, lub **Wstecz**, aby wrócić do poprzedniego. W piątym kroku wybierz **Zakończ samouczek**. Na ekranie podsumowania możesz otworzyć własną listę lub powtórzyć samouczek. Nazwy takie jak „Dodaj do mojej listy” w treści instrukcji wskazują przyciski, których użyjesz na własnej liście.
 
+## Jak zmienić język?
+
+1. Otwórz menu w prawym górnym rogu. Pod motywami znajdziesz **Język interfejsu**.
+2. Wybierz **English**. Otwarty widok, filtry i krok samouczka zostaną zachowane.
+3. Aby wrócić do polskiego, wybierz **Menu → Interface language → Polski**.
+
+| Polski | English |
+| --- | --- |
+| ![Język interfejsu pod wyborem motywu](poradnik/jezyk-pl.png) | ![Interface language in the English menu](poradnik/jezyk-en.png) |
+
+Zwykła aplikacja pamięta wybór w tym profilu przeglądarki. W trybie próbnym zmiana obowiązuje do odświeżenia. Treści wpisów i własne nazwy kontekstów pozostają w oryginale. Systemowe okna, klawiatura i wybór daty mogą używać języka urządzenia.
+
+[Otwórz angielski samouczek](https://kloosekdev001.github.io/cele/?lang=en#samouczek) lub [przećwicz na przykładowych danych](https://kloosekdev001.github.io/cele/proba.html?lang=en). Aby zaprosić kogoś po angielsku, przełącz język i wybierz **Share the app** albo **QR code and link**. Angielskie zaproszenie otwiera angielską instrukcję instalacji.
+
 ## Jak wypróbować Cele na fikcyjnych danych?
 
 Wybierz **Menu → O aplikacji → Wypróbuj na fikcyjnych danych** lub [otwórz tryb próbny](https://kloosekdev001.github.io/cele/proba.html). Rozwiń **Tryb próbny · zobacz ćwiczenie**. W tej karcie możesz używać formularzy, zmieniać kolejność i łączyć zadania z celami. Odświeżenie strony przywraca dwa przykładowe cele i cztery sprawy. Po ćwiczeniu zamknij kartę.

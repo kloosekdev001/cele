@@ -1,10 +1,11 @@
+import { msg, locale } from './i18n.js'
 import { pages } from './pages.js'
 import { statuses } from './store.js'
 import { lists } from './planner.js'
 import { icon } from './icon.js'
 
 const el = id => document.getElementById(id)
-const normalize = text => text.normalize().toLocaleLowerCase('pl-PL')
+const normalize = text => text.normalize().toLocaleLowerCase(locale)
 const node = (tag,text)=>{
   const element = document.createElement(tag)
   element.textContent = text
@@ -33,7 +34,7 @@ export function setupSearch({getState,projects,openCard,openTask}) {
   function render() {
     const data = getState()
     const term = normalize(query.value.trim())
-    el('search-description').textContent = descriptions[scope]
+    el('search-description').textContent = msg(descriptions[scope])
     const key = scope+'/'+term
     const count = el('global-count')
     count.textContent = ''
@@ -50,7 +51,7 @@ export function setupSearch({getState,projects,openCard,openTask}) {
       const link = node('button','')
       link.className = 'paper project-row'
       const copy = document.createElement('span')
-      copy.append(node('small',type+' · '+(item.trashed?'W koszu':status)),node('strong',item.title))
+      copy.append(node('small',type+' · '+(item.trashed?msg('W koszu'):status)),node('strong',item.title))
       if (match && match!==item.title && term) {
         const start = Math.max(0,normalize(match).indexOf(term)-36)
         const end = start+term.length+96
@@ -70,7 +71,7 @@ export function setupSearch({getState,projects,openCard,openTask}) {
       const comment = term && !fields.some(v=>normalize(v).includes(term)) &&
         goal.comments.find(c=>normalize(c.text).includes(term))
       if (comment) fields.push(comment.text)
-      add(goal,comment ? 'Komentarz do celu' : 'Cel',statuses[goal.status],fields,()=>{
+      add(goal,comment ? msg('Komentarz do celu') : msg('Cel'),msg(statuses[goal.status]),fields,()=>{
         openCard(goal,false)
         if (comment) {
           const index = goal.comments.indexOf(comment)
@@ -79,19 +80,19 @@ export function setupSearch({getState,projects,openCard,openTask}) {
       })
     }
     for (const project of data.projects) {
-      if (inScope(project,project.closed)) add(project,'Projekt',projects.status(project),
+      if (inScope(project,project.closed)) add(project,msg('Projekt'),projects.status(project),
         [project.title,project.note],()=>projects.open(project.id))
     }
     for (const task of data.tasks) {
       if (!inScope(task,task.completed || task.cancelled || task.list==='someday')) continue
-      const type = task.list==='reference' ? 'Materiał' : task.list==='inbox' ? 'Sprawa' :
-        task.list==='someday' ? 'Pomysł' : 'Zadanie'
-      const status = task.completed ? 'Wykonane' : task.cancelled ? 'Anulowane' :
-        task.list==='reference' ? 'Zapisany' : lists[task.list]
+      const type = task.list==='reference' ? msg('Materiał') : task.list==='inbox' ? msg('Sprawa') :
+        task.list==='someday' ? msg('Pomysł') : msg('Zadanie')
+      const status = task.completed ? msg('Wykonane') : task.cancelled ? msg('Anulowane') :
+        task.list==='reference' ? msg('Zapisany') : msg(lists[task.list])
       add(task,type,status,[task.title,task.note,task.waiting,...task.contexts],()=>openTask(task))
     }
     const n = matches.length
-    count.textContent = n ? 'Znalezione wpisy ('+n+')' : 'Brak wyników w tym widoku.'
+    count.textContent = n ? msg('Znalezione wpisy (')+n+')' : msg('Brak wyników w tym widoku.')
     pager.render(matches,result,key)
   }
   for (const tab of tabs) tab.onclick = ()=>{

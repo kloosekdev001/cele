@@ -17,7 +17,9 @@ Numery wersji oznaczają planowane wydania. Faktycznie opublikowane zmiany opisu
 | 9 · 0.9 | Pełny odbiór P0 | Sprawdzamy wszystkie 27 wymagań, aktualizację ze starszej wersji, import oraz próbę z pięcioma użytkownikami. |
 | 10 · 1.0 | Pierwsze stabilne wydanie | Działa instalacja na iPhonie i Androidzie, instrukcja, link i kod QR. Udostępnianie aplikacji nie ujawnia wpisów. |
 
-## Stan wersji 0.9.0
+## Stan wersji 0.9.1
+
+Przed rozszerzeniem zakresu modułów dodaliśmy [polski i angielski interfejs](docs/przewodnik.md#jak-zmienić-język), pomoc, samouczek i zaproszenia w obu językach. Wybór znajduje się w menu pod motywami, tak jak w Fiszce.
 
 W etapie 9 przeprowadziliśmy [przegląd techniczny 27 wymagań](docs/odbior-0.9.md). Działa [ćwiczenie na fikcyjnych danych](https://kloosekdev001.github.io/cele/proba.html). Przed zamknięciem odbioru pozostają [próba z pięcioma osobami](docs/proba-0.9.md) i sprawdzenie aplikacji na fizycznych telefonach, w tym obsługi czytników ekranu.
 

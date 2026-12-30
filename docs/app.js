@@ -1,3 +1,4 @@
+import { msg, locale, setupLanguage, translateStatus } from './i18n.js'
 import { icon } from './icon.js'
 import { setupGoals } from './goals.js'
 import { themes, sizes, readBackup, exportText } from './store.js'
@@ -13,7 +14,7 @@ function showDate() {
   goals.reading.counter()
   goals.tasks.tick()
   const date = new Date()
-  el('today').textContent = date.toLocaleDateString('pl-PL', {weekday:'long', day:'numeric', month:'long'})
+  el('today').textContent = date.toLocaleDateString(locale, {weekday:'long', day:'numeric', month:'long'})
   el('today').dateTime = date.toISOString()
   dateTimer = setTimeout(showDate, new Date(date.getFullYear(), date.getMonth(), date.getDate()+1) - date + 100)
 }
@@ -76,9 +77,8 @@ function renderRoute() {
   el('back').href = trail.length ? '#'+trail.at(-1) : page.id === 'czytanie' ? '#marzenia' :
     ['projekty','przeglad'].includes(page.id) ? '#zadania' : '#start'
   const title = page.querySelector('h1')
-  document.title = page.id === 'start' ? 'Cele' : title.textContent + ' – Cele'
+  setPageTitle(page)
   if (current) title.focus({preventScroll:true})
-  if (trial) document.title = 'Próba · '+document.title
   const resume = previous>=0 || page.id === 'start' || (page.id==='zadania' && ['projekty','przeglad'].includes(from)) || (page.id === 'marzenia' && current?.id === 'czytanie')
   current = page
   if (page.id === 'czytanie') goals.reading.enter()
@@ -99,6 +99,10 @@ function setupLesson() {
   const progress = el('lesson-progress')
   let index = 0
 
+  function translateLesson() {
+    count.textContent = index === last ? msg('Gotowe') : msg('Krok ') + (index + 1) + msg(' z ') + last
+    next.querySelector('span').textContent = index === last - 1 ? msg('Zakończ samouczek') : msg('Dalej')
+  }
   function show(step) {
     if (step < 0 || step > last) return
     steps[index].hidden = true
@@ -106,20 +110,20 @@ function setupLesson() {
     const current = steps[index]
     current.hidden = false
     const done = index === last
-    count.textContent = done ? 'Gotowe' : 'Krok ' + (index + 1) + ' z ' + last
+    translateLesson()
     progress.value = Math.min(index + 1, last)
     next.hidden = done
     prev.hidden = !index
     reset.hidden = el('lesson-list').hidden = !done
-    next.querySelector('span').textContent = index === last - 1 ? 'Zakończ samouczek' : 'Dalej'
     current.querySelector('h3').focus({preventScroll:true})
     if (lesson.getBoundingClientRect().top < 0) lesson.scrollIntoView({block:'start'})
   }
   prev.onclick = () => show(index - 1)
   next.onclick = () => show(index + 1)
   reset.onclick = () => show(0)
+  return translateLesson
 }
-setupLesson()
+const translateLesson = setupLesson()
 
 // Przykłady nie trafiają do bazy ani do kopii zapasowej.
 const sampleTasks = [
@@ -146,7 +150,7 @@ function filterTasks() {
       if (item.firstChild.checked) done++
     }
   }
-  el('count').textContent = 'Wykonano ' + done + ' z ' + total
+  el('count').textContent = msg('Wykonano ') + done + msg(' z ') + total
 }
 el('task-demo').onchange = filterTasks
 filterTasks()
@@ -231,15 +235,15 @@ function paint() {
     choice.setAttribute('aria-pressed', String(choice.dataset.choice === theme))
   }
   el('last').textContent = state.lastExport
-    ? 'Ostatnio utworzona kopia — ' + new Date(state.lastExport).toLocaleString('pl-PL')
-    : 'W tym profilu nie utworzono jeszcze kopii.'
+    ? msg('Ostatnio utworzona kopia — ') + new Date(state.lastExport).toLocaleString(locale)
+    : msg('W tym profilu nie utworzono jeszcze kopii.')
   el('settings-last').textContent = el('last').textContent
 }
 // Po uśpieniu telefonu przeglądarka może zamknąć połączenie z IndexedDB.
 // Otwieramy je raz dla wszystkich oczekujących operacji. Rewizja pozostaje
 // bez zmian, więc wznowiony zapis nadal wykrywa konflikt z drugą kartą.
 async function connection() {
-  if (outdated) throw new Error('Zmieniono wersję bazy.')
+  if (outdated) throw new Error(msg('Zmieniono wersję bazy.'))
   if (db) return db
   if (!opening) {
     opening = openDatabase(() => {
@@ -259,8 +263,8 @@ function unavailable() {
   db = null
   lock(true)
   el('retry-storage').hidden = outdated
-  showError(outdated ? 'Baza Cele została zaktualizowana. Skopiuj niezapisany tekst i odśwież stronę.' :
-    'Brak dostępu do bazy Cele. Zamknij inne karty aplikacji i sprawdź ustawienia przeglądarki. Zapis i kopie są wyłączone.')
+  showError(outdated ? msg('Baza Cele została zaktualizowana. Skopiuj niezapisany tekst i odśwież stronę.') :
+    msg('Brak dostępu do bazy Cele. Zamknij inne karty aplikacji i sprawdź ustawienia przeglądarki. Zapis i kopie są wyłączone.'))
 }
 // Zachowaj kolejność szybkich zmian motywu i rozmiaru z tej samej karty.
 let queue = Promise.resolve()
@@ -269,23 +273,36 @@ function save(getPatch) {
   return queue
 }
 
+async function saveSnapshot(database, patch, original) {
+  try {
+    return await snapshot(database, patch, original.revision)
+  } catch (error) {
+    if (error?.message!=='conflict') throw error
+    // Po przerwaniu transakcji sprawdź, czy konflikt rzeczywiście wystąpił.
+    // Jedna ponowna próba tylko dla identycznych danych, z pierwotną rewizją.
+    const check = await snapshot(database)
+    if (check.revision!==original.revision || JSON.stringify(check)!==JSON.stringify(original)) throw error
+    return snapshot(database, patch, original.revision)
+  }
+}
+
 async function commit(patch) {
   try {
-    state = await snapshot(await connection(), patch, state.revision)
+    state = await saveSnapshot(await connection(), patch, state)
     showError('')
     paint()
     return true
   } catch (error) {
     if (outdated) return false
     if (!db) {
-      showError('Nie można połączyć się z bazą. Zachowaj wpisany tekst i ponów zapis.')
+      showError(msg('Nie można połączyć się z bazą. Zachowaj wpisany tekst i ponów zapis.'))
     } else if (error?.message === 'conflict') {
       try { state = await snapshot(await connection()) } catch { unavailable(); return false }
-      showError('Dane zmieniono w innej karcie. Sprawdź bieżący stan i ponów zmianę.')
+      showError(msg('Dane zmieniono w innej karcie. Sprawdź bieżący stan i ponów zmianę.'))
     } else if (error?.name==='QuotaExceededError') {
-      showError('Brak miejsca na urządzeniu. Nie zapisano zmian. Zwolnij miejsce bez usuwania danych Cele i ponów zapis.')
+      showError(msg('Brak miejsca na urządzeniu. Nie zapisano zmian. Zwolnij miejsce bez usuwania danych Cele i ponów zapis.'))
     } else {
-      showError('Nie udało się zapisać danych. Sprawdź wolne miejsce i spróbuj ponownie.')
+      showError(msg('Nie udało się zapisać danych. Sprawdź wolne miejsce i spróbuj ponownie.'))
     }
     paint()
     return false
@@ -305,14 +322,14 @@ for (const button of document.querySelectorAll('[data-export]')) {
     let current
     try { current = await snapshot(await connection()) } catch {
       dialog.close()
-      showError('Nie można odczytać bieżących danych. Spróbuj ponownie utworzyć kopię.')
+      showError(msg('Nie można odczytać bieżących danych. Spróbuj ponownie utworzyć kopię.'))
       return
     }
     if (current.revision !== state.revision) {
       dialog.close()
       state = current
       paint()
-      showError('Dane zmieniono w innej karcie. Sprawdź bieżący stan i ponów pobieranie kopii.')
+      showError(msg('Dane zmieniono w innej karcie. Sprawdź bieżący stan i ponów pobieranie kopii.'))
       return
     }
     const date = new Date().toISOString()
@@ -337,24 +354,24 @@ el('file').onchange = async event => {
   try {
     pending = await readBackup(file)
     const {settings,goals} = pending
-    el('confirm-title').textContent = goals ? 'Zastąpić wszystkie dane?' : 'Zastąpić ustawienia?'
+    el('confirm-title').textContent = goals ? msg('Zastąpić wszystkie dane?') : msg('Zastąpić ustawienia?')
     const counts = goals
-      ? 'Kopia zastąpi wszystkie obecne cele (' + state.goals.length + ') i sprawy (' + state.tasks.length +
-        '). Cele w kopii — ' + goals.length + ', w tym w koszu — ' + goals.filter(g => g.trashed).length +
-        '. Sprawy w kopii (w tym skrzynka, materiały i kosz) — ' + pending.tasks.length + '. ' +
-        'Projekty — '+pending.projects.length+'. Przeglądy tygodnia — '+pending.weekly.history.length+
-        (pending.weekly.current ? ' i jeden w toku. ' : '. ') +
-        (state.projects.length && !pending.projects.length ? 'Kopia usunie wszystkie obecne projekty. ' : '') +
+      ? msg('Kopia zastąpi wszystkie obecne cele (') + state.goals.length + msg(') i sprawy (') + state.tasks.length +
+        msg('). Cele w kopii — ') + goals.length + msg(', w tym w koszu — ') + goals.filter(g => g.trashed).length +
+        msg('. Sprawy w kopii (w tym skrzynka, materiały i kosz) — ') + pending.tasks.length + '. ' +
+        msg('Projekty — ')+pending.projects.length+msg('. Przeglądy tygodnia — ')+pending.weekly.history.length+
+        (pending.weekly.current ? msg(' i jeden w toku. ') : '. ') +
+        (state.projects.length && !pending.projects.length ? msg('Kopia usunie wszystkie obecne projekty. ') : '') +
         ((state.weekly.current || state.weekly.history.length) && !pending.weekly.current && !pending.weekly.history.length ?
-          'Kopia usunie dotychczasowe przeglądy tygodnia. ' : '') +
-        (state.tasks.length && !pending.tasks.length ? 'Ta kopia usunie wszystkie obecne zadania i ich powiązania. ' : '')
-      : 'Kopia z wersji 0.1. Twoje wpisy pozostaną bez zmian. '
-    const details = goals ? 'Komentarze — ' + goals.reduce((n,g) => n + g.comments.length,0) +
-      '. Przeglądy — ' + pending.sessions.length + '. Obecne komentarze, historia i przeglądy zostaną zastąpione. ' : ''
-    el('summary').textContent = counts + details + 'Motyw „' + themes[settings.theme] + '”, rozmiar tekstu „' + sizes[settings.size] + '”.'
+          msg('Kopia usunie dotychczasowe przeglądy tygodnia. ') : '') +
+        (state.tasks.length && !pending.tasks.length ? msg('Ta kopia usunie wszystkie obecne zadania i ich powiązania. ') : '')
+      : msg('Kopia z wersji 0.1. Twoje wpisy pozostaną bez zmian. ')
+    const details = goals ? msg('Komentarze — ') + goals.reduce((n,g) => n + g.comments.length,0) +
+      msg('. Przeglądy — ') + pending.sessions.length + msg('. Obecne komentarze, historia i przeglądy zostaną zastąpione. ') : ''
+    el('summary').textContent = counts + details + msg('Motyw „') + msg(themes[settings.theme]) + msg('”, rozmiar tekstu „') + msg(sizes[settings.size]) + '”.'
     dialog.showModal()
   } catch (error) {
-    el('result').textContent = error.message + ' Dane pozostały bez zmian.'
+    el('result').textContent = error.message + msg(' Dane pozostały bez zmian.')
   }
 }
 el('cancel').onclick = () => dialog.close()
@@ -368,16 +385,38 @@ el('restore').onclick = async () => {
       el('group').onchange()
       goals.tasks.selectView('all')
     }
-    el('result').textContent = 'Przywrócono dane z pliku.'
+    el('result').textContent = msg('Przywrócono dane z pliku.')
   } else {
-    el('result').textContent = 'Nie przywrócono kopii. Wpisy nie zostały zastąpione. Wybierz plik ponownie po rozwiązaniu problemu.'
+    el('result').textContent = msg('Nie przywrócono kopii. Wpisy nie zostały zastąpione. Wybierz plik ponownie po rozwiązaniu problemu.')
   }
 }
 
 const goals = setupGoals(() => state, save)
+function setPageTitle(page) {
+  document.title = (trial ? msg('Próba · ') : '') +
+    (page.id==='start' ? 'Cele' : page.querySelector('h1').textContent+' – Cele')
+}
+function localiseView() {
+  translateLesson()
+  filterTasks()
+  showDate()
+  setPageTitle(current)
+}
+setupLanguage(trial, previous=>{
+  for (const id of ['network','update-note','version-label','check-update','error','session-error','review-error']) {
+    translateStatus(el(id),previous)
+  }
+  translateStatus(el('offline').querySelector('span'),previous)
+  el('feedback').hidden = true
+  el('task-result').textContent = ''
+  el('result').textContent = ''
+  if (trial && db && state) db.translateExamples(previous,state)
+  if (state) paint()
+  localiseView()
+})
 if (!trial) setupSharing()
 renderRoute()
-showDate()
+localiseView()
 async function resume() {
   if (document.hidden) return
   syncSystemTheme()
@@ -394,7 +433,7 @@ async function resume() {
     state = current
     paint()
   } catch {
-    if (!outdated && queue === writes) showError('Nie udało się odświeżyć danych. Sprawdź dostęp do pamięci urządzenia.')
+    if (!outdated && queue === writes) showError(msg('Nie udało się odświeżyć danych. Sprawdź dostęp do pamięci urządzenia.'))
   }
 }
 document.addEventListener('visibilitychange', resume)

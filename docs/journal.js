@@ -1,3 +1,4 @@
+import { msg, locale } from './i18n.js'
 import { icon } from './icon.js'
 import { prompts, statuses } from './store.js'
 
@@ -7,7 +8,7 @@ const body = el('comment-body')
 const prompt = el('prompt')
 const content = el('journal-content')
 const remove = el('remove-comment')
-const stamp = value => new Date(value).toLocaleString('pl-PL', {dateStyle:'medium',timeStyle:'short'})
+const stamp = value => new Date(value).toLocaleString(locale, {dateStyle:'medium',timeStyle:'short'})
 const node = (tag, text) => {
   const item = document.createElement(tag)
   item.textContent = text
@@ -44,7 +45,7 @@ export function setupJournal(replaceComments,showPlan) {
   function edit(comment, topic = 'note') {
     editing = comment
     original = comment || {text:'', prompt:topic}
-    el('comment-title').textContent = comment ? 'Edytuj komentarz' : 'Dodaj komentarz'
+    el('comment-title').textContent = comment ? msg('Edytuj komentarz') : msg('Dodaj komentarz')
     body.value = original.text
     prompt.value = original.prompt
     body.setCustomValidity('')
@@ -80,7 +81,7 @@ export function setupJournal(replaceComments,showPlan) {
     if (!editor.open || pending) return
     const text = body.value.trim()
     if (!text) {
-      body.setCustomValidity('Wpisz treść komentarza.')
+      body.setCustomValidity(msg('Wpisz treść komentarza.'))
       body.reportValidity()
       return
     }
@@ -108,11 +109,11 @@ export function setupJournal(replaceComments,showPlan) {
 
   function note(comment) {
     const item = document.createElement('article')
-    const time = stamp(comment.created) + (comment.edited ? ' · Edytowano ' + stamp(comment.edited) : '')
-    item.append(node('small',time), node('strong',prompts[comment.prompt]), node('p',comment.text))
+    const time = stamp(comment.created) + (comment.edited ? msg(' · Edytowano ') + stamp(comment.edited) : '')
+    item.append(node('small',time), node('strong',msg(prompts[comment.prompt])), node('p',comment.text))
     if (!goal.trashed) {
       const actions = document.createElement('div')
-      actions.append(action('Edytuj', () => edit(comment)), action('Usuń', () => confirmRemoval(comment)))
+      actions.append(action(msg('Edytuj'), () => edit(comment)), action(msg('Usuń'), () => confirmRemoval(comment)))
       item.append(actions)
     }
     return item
@@ -129,8 +130,8 @@ export function setupJournal(replaceComments,showPlan) {
       if (!dated.has(at)) events.push({type:'achievement', at})
     }
     const labels = {
-      create:'Dodano wpis', achievement:'Osiągnięto cel', trash:'Przeniesiono do kosza',
-      restore:'Przywrócono z kosza', edit:'Poprzednia wersja'
+      create:msg('Dodano wpis'), achievement:msg('Osiągnięto cel'), trash:msg('Przeniesiono do kosza'),
+      restore:msg('Przywrócono z kosza'), edit:msg('Poprzednia wersja')
     }
     for (const event of events.sort((a,b) => b.at.localeCompare(a.at))) {
       if (event.comment) {
@@ -139,14 +140,14 @@ export function setupJournal(replaceComments,showPlan) {
       }
       const item = document.createElement('article')
       const label = event.type === 'status'
-        ? statuses[event.from] + ' → ' + statuses[event.to] : labels[event.type]
+        ? msg(statuses[event.from]) + ' → ' + msg(statuses[event.to]) : labels[event.type]
       item.append(node('small',stamp(event.at)),node('strong',label))
       if (event.before) {
         const {title,description,criterion,target} = event.before
         item.append(node('p',title))
-        if (description) item.append(node('p','Opis — ' + description))
-        if (criterion) item.append(node('p','Kryterium — ' + criterion))
-        if (target) item.append(node('p','Planowana data — ' + new Date(target + 'T12:00').toLocaleDateString('pl-PL')))
+        if (description) item.append(node('p',msg('Opis — ') + description))
+        if (criterion) item.append(node('p',msg('Kryterium — ') + criterion))
+        if (target) item.append(node('p',msg('Planowana data — ') + new Date(target + 'T12:00').toLocaleDateString(locale)))
       }
       content.append(item)
     }
@@ -156,17 +157,17 @@ export function setupJournal(replaceComments,showPlan) {
     const last = goal.comments[0]
     if (last?.prompt === 'note') {
       const summary = document.createElement('article')
-      summary.append(node('small','Ostatnia notatka · ' + stamp(last.created)),node('p',last.text))
+      summary.append(node('small',msg('Ostatnia notatka · ') + stamp(last.created)),node('p',last.text))
       content.append(summary)
     }
     for (const [key,label] of Object.entries(prompts)) {
       if (key === 'note') continue
       const item = document.createElement('article')
-      if (last?.prompt === key) item.append(node('small','Ostatnia notatka · ' + stamp(last.created)))
-      item.append(node('strong',label))
+      if (last?.prompt === key) item.append(node('small',msg('Ostatnia notatka · ') + stamp(last.created)))
+      item.append(node('strong',msg(label)))
       const answer = goal.comments.find(comment => comment.prompt === key)
       if (answer) item.append(node('p',answer.text))
-      if (!goal.trashed) item.append(action(answer ? 'Dopisz refleksję' : 'Odpowiedz', () => edit(null,key)))
+      if (!goal.trashed) item.append(action(answer ? msg('Dopisz refleksję') : msg('Odpowiedz'), () => edit(null,key)))
       content.append(item)
     }
   }
@@ -181,11 +182,11 @@ export function setupJournal(replaceComments,showPlan) {
     if (panel === 'history') return history()
     if (panel === 'analysis') return analysis()
     if (!goal.trashed) {
-      const add = action('Dodaj komentarz', () => edit(null), 'secondary add-comment')
+      const add = action(msg('Dodaj komentarz'), () => edit(null), 'secondary add-comment')
       add.prepend(icon('plus'))
       content.append(add)
     }
-    if (!goal.comments.length) content.append(node('p','Nie ma jeszcze komentarzy.'))
+    if (!goal.comments.length) content.append(node('p',msg('Nie ma jeszcze komentarzy.')))
     for (const comment of goal.comments) content.append(note(comment))
   }
   for (const button of document.querySelectorAll('[data-panel]')) {

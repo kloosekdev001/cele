@@ -1,3 +1,4 @@
+import { msg, locale, language } from './i18n.js'
 import { localDay } from './planner.js'
 const el = id => document.getElementById(id)
 const finish = el('finish')
@@ -21,16 +22,16 @@ export function setupReading(getState, save, openCard) {
     const day = localDay(new Date())
     const today = state.sessions.filter(item => item.day === day)
     const n = today.length
-    const label = 'Dziś ' + Math.min(n,3) + ' z 3' + (n > 3 ? ' (+' + (n-3) + ')' : '')
+    const label = msg('Dziś ') + Math.min(n,3) + msg(' z 3') + (n > 3 ? ' (+' + (n-3) + ')' : '')
     el('day-count').textContent = label
     el('list-counter').textContent = label
-    const times = today.map(item => new Date(item.finished).toLocaleTimeString('pl-PL',{timeStyle:'short'}))
+    const times = today.map(item => new Date(item.finished).toLocaleTimeString(locale,{timeStyle:'short'}))
     for (const [index,slot] of Array.from(el('periods').children).entries()) {
       slot.classList.toggle('completed', index < n)
-      slot.textContent = times[index] || (index + 1) + '. przegląd'
+      slot.textContent = times[index] || (language==='en' ? msg('Przegląd')+' '+(index+1) : (index+1)+'. przegląd')
     }
     el('completed-times').hidden = n <= 3
-    el('completed-times').textContent = n > 3 ? 'Dodatkowe przeglądy o ' + times.slice(3).join(', ') : ''
+    el('completed-times').textContent = n > 3 ? msg('Dodatkowe przeglądy o ') + times.slice(3).join(', ') : ''
   }
 
   function render(byId) {

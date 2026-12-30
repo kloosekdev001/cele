@@ -1,3 +1,4 @@
+import { msg } from './i18n.js'
 import { isAction, isOpen } from './planner.js'
 
 // Kosz przechowuje tylko identyfikatory. Przeniesienie celu zachowuje skrót
@@ -56,7 +57,7 @@ export function recoveryPlan(state,kind,parent) {
   const patch = {recovery:state.recovery.filter(link=>link.kind!==kind || link.id!==parent.id)}
   if (taskIds.size) patch.tasks = state.tasks.map(t=>attach(t,taskIds))
   if (projectIds.size) patch.projects = state.projects.map(p=>attach(p,projectIds))
-  const message = conflicts ? 'Pominięte powiązania ('+conflicts+'). Zachowano nowsze przypisania lub zmieniony stan wpisu.' : ''
+  const message = conflicts ? msg('Pominięte powiązania (')+conflicts+msg('). Zachowano nowsze przypisania lub zmieniony stan wpisu.') : ''
   return {patch,restored,conflicts,message}
 }
 

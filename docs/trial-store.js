@@ -1,3 +1,4 @@
+import { msg } from './i18n.js'
 // Wpisy do próby pozostają w tej karcie. Brak połączenia z IndexedDB.
 import { taskDefaults } from './planner.js'
 import { validateState } from './store.js'
@@ -10,17 +11,34 @@ export async function openDatabase() {
   const task = (id,title)=>({...dates,...taskDefaults,id,title,completed:null,goalId:null,projectId:null,note:''})
   const state = {
     settings:{theme:'light',size:'normal',counter:true},revision:0,lastExport:null,
-    goals:[goal('g1','Założyć ogród na balkonie'),goal('g2','Przejść z plecakiem przez Bieszczady')],
+    goals:[goal('g1',msg('Założyć ogród na balkonie')),goal('g2',msg('Przejść z plecakiem przez Bieszczady'))],
     order:['g1','g2'],sessions:[],projects:[],recovery:[],weekly:{current:null,history:[]},
     tasks:[
-      {...task('t1','Sprawdzić rozkład pociągów'),list:'calendar',day:'2030-06-11',time:'09:00'},
-      {...task('t2','Potwierdzić nocleg'),goalId:'g2',list:'waiting',waiting:'Odpowiedź schroniska',
+      {...task('t1',msg('Sprawdzić rozkład pociągów')),list:'calendar',day:'2030-06-11',time:'09:00'},
+      {...task('t2',msg('Potwierdzić nocleg')),goalId:'g2',list:'waiting',waiting:msg('Odpowiedź schroniska'),
         review:'2030-06-12',due:'2030-06-15'},
-      {...task('t3','Wybrać nasiona ziół'),goalId:'g1'},
-      {...task('t4','Mapa szlaków'),list:'inbox'}
+      {...task('t3',msg('Wybrać nasiona ziół')),goalId:'g1'},
+      {...task('t4',msg('Mapa szlaków')),list:'inbox'}
     ]
   }
-  return {state,close(){}}
+  // Tłumacz wyłącznie fabryczne przykłady, dopóki użytkownik ich nie zmienił.
+  const examples = {
+    g1:'Założyć ogród na balkonie', g2:'Przejść z plecakiem przez Bieszczady',
+    t1:'Sprawdzić rozkład pociągów', t2:'Potwierdzić nocleg',
+    t3:'Wybrać nasiona ziół', t4:'Mapa szlaków'
+  }
+  function translateExamples(previous,view) {
+    for (const data of [this.state,view]) {
+      for (const item of [...data.goals,...data.tasks]) {
+        const original = examples[item.id]
+        if (original && item.title===msg(original,previous)) item.title = msg(original)
+        if (item.id==='t2' && item.waiting===msg('Odpowiedź schroniska',previous)) {
+          item.waiting = msg('Odpowiedź schroniska')
+        }
+      }
+    }
+  }
+  return {state,translateExamples,close(){}}
 }
 
 export async function snapshot(db,patch,revision) {

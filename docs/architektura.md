@@ -20,11 +20,19 @@ Wzorem dla 0.4.1 jest [wydanie telefoniczne Fiszki](https://github.com/kloosekde
 
 W trybie systemowym w bazie oraz w kopii zapisujemy `settings.theme` o wartości `system`. W atrybucie `data-theme` dokumentu ustawiamy aktualny wariant `light` lub `dark` zgodnie z `prefers-color-scheme`. Zmiana wyglądu urządzenia aktualizuje tylko kolory strony i metadane `theme-color`. Nie zmienia rewizji danych. Wersje sprzed 0.4.3 nie rozpoznają wartości `system`.
 
+## Język interfejsu od 0.9.1
+
+Językiem domyślnym jest polski. W menu wybieramy `pl` lub `en`. Preferencja `cele-ui-language` w localStorage jest osobna dla Cele i niezależna od ustawień Fiszki. Nie wchodzi do kopii JSON. Schemat IndexedDB i kopii pozostaje w wersji 7. Brak zapisu preferencji nie blokuje przełączania języka. Karta ćwiczeń nie zapisuje wyboru.
+
+Moduł `i18n.js` wiąże teksty i atrybuty szablonu przed pierwszym odczytem bazy. Słownik `en.js` zawiera odpowiedniki polskich napisów. Przy zmianie języka odświeżamy teksty, atrybut `lang`, daty i widoki bez przeładowywania dokumentu. Przy dodawaniu komunikatu przekaż jego stałą część do `msg()`. Treści wpisów, notatek i kontekstów użytkownika przekazuj do widoku bezpośrednio. Wartości identyfikatorów, stanów w bazie oraz adresy ekranów nie zależą od języka.
+
+Parametr `lang=en` otwiera angielski widok. W pustym profilu wybór zostaje zapamiętany. Osoba z zapisaną preferencją może zmienić ją w menu. Dwa manifesty zachowują ten sam identyfikator aplikacji i zakres. Angielski manifest wskazuje `?defaultLang=en` jako język startowy dla nowego profilu po instalacji. Wcześniejszy ręczny wybór ma przed nim pierwszeństwo. Oba manifesty, słownik i oba kody QR są dostępne offline.
+
 ## Zaproszenie do aplikacji
 
 Moduł `share.js` pobiera adres z publicznego pola `og:url` w `index.html`. Wiadomość składa się wyłącznie ze stałej treści i adresu. W wariancie bez opisu do Web Share API przekazujemy jedynie pole `url`. Otwarcie okna niczego nie wysyła. Schowek i udostępnianie uruchamiają się tylko po wybraniu odpowiedniego przycisku.
 
-Kod w `art/instalacja.png` powstał lokalnie z adresu `https://kloosekdev001.github.io/cele/?instalacja=1` przy użyciu biblioteki Python qrcode. Obraz ma 410 × 410 px, poziom korekcji M i margines czterech modułów. Jest częścią pamięci offline. Po zmianie adresu wygeneruj go ponownie i sprawdź odczyt ze zrzutu ekranu. Sprawdź również adres ikony w `og:image` oraz odnośniki w dokumentacji.
+Kod w `art/instalacja.png` powstał lokalnie z adresu `https://kloosekdev001.github.io/cele/?instalacja=1` przy użyciu biblioteki Python qrcode. Obraz ma 410 × 410 px, poziom korekcji M i margines czterech modułów. Jest częścią pamięci offline. Angielski odpowiednik `art/instalacja-en.png` prowadzi do tego samego adresu z dodatkowym parametrem `&lang=en`. Po zmianie adresu wygeneruj odpowiedni kod ponownie i sprawdź odczyt ze zrzutu ekranu. Sprawdź również adres ikony w `og:image` oraz odnośniki w dokumentacji.
 
 ## Wyświetlanie długich list w wersji 0.8
 
@@ -42,7 +50,7 @@ Moduł `trial-store.js` udostępnia ten sam odczyt i zapis z kontrolą rewizji i
 
 Wersje 0.8 i 0.9 korzystają ze schematu 7 wprowadzonego w 0.7. Po błędzie pierwszego odczytu można ponowić otwarcie i walidację bazy. Zapis pozostaje zablokowany do udanego odczytu. Błąd limitu pamięci ma osobny komunikat. Szkic pozostaje w otwartym formularzu do ponowienia lub anulowania. Odświeżenie aplikacji może usunąć niezapisany tekst.
 
-Po nieoczekiwanym zamknięciu połączenia następna operacja otwiera bazę ponownie. Nie powtarzamy automatycznie zapisów. Zmiana wersji bazy w innej karcie blokuje zapis do czasu odświeżenia. Po powrocie z tła odczytujemy aktualną rewizję i odświeżamy widok, jeśli nie trwa zapis, przeciąganie ani edycja. Zmiana w innej karcie podczas edycji nadal wywołuje kontrolę konfliktu.
+Po nieoczekiwanym zamknięciu połączenia następna operacja otwiera bazę ponownie. Po zgłoszeniu konfliktu ponownie odczytujemy stan. Jeśli rewizja i pełne dane są identyczne jak przed zapisem, dopuszczamy jedną ponowną próbę z pierwotną rewizją. Wykrycie zmiany blokuje zapis. Błędy braku miejsca nie powodują ponowienia. Zmiana wersji bazy w innej karcie blokuje zapis do czasu odświeżenia. Po powrocie z tła odczytujemy aktualną rewizję i odświeżamy widok, jeśli nie trwa zapis, przeciąganie ani edycja. Zmiana w innej karcie podczas edycji nadal wywołuje kontrolę konfliktu.
 
 Baza IndexedDB `cele` w wersji 7 zachowuje magazyn `preferences` z rekordem `current` i magazyn `lists` z rekordem `goals`. Zmiana wersji odbywa się w jednej transakcji. Przy aktualizacji z 0.1 lub 0.2 do ustawień dochodzi widoczny domyślnie licznik. Każdy cel z 0.2 dostaje puste tablice komentarzy i historii. Kolejność, pozycje w koszu i daty osiągnięć z 0.2 pozostają bez zmian. Przy aktualizacji z 0.3–0.4.4 dodajemy do rekordu `goals` pustą tablicę `tasks`, zachowując ustawienia, kolejność, pełną historię, komentarze i sesje. Przy aktualizacji z 0.4.5 sprawdzamy stare zadania i dodajemy do każdego pola planowania. Lista przyjmuje wartość `next`, znacznik zmiany pochodzi z daty wykonania lub utworzenia. Zachowujemy identyfikatory, stan, notatki, powiązania i kolejność. Przy konflikcie między kartami zapis jest odrzucany, a wpisany tekst pozostaje w otwartym edytorze.
 

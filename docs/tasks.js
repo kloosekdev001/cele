@@ -1,3 +1,4 @@
+import { msg, locale } from './i18n.js'
 import { pages } from './pages.js'
 import { forget } from './relations.js'
 import { setupSearch } from './search.js'
@@ -15,9 +16,9 @@ const node = (tag, text, style) => {
   if (style) item.className = style
   return item
 }
-const normalize = value => value.normalize().toLocaleLowerCase('pl-PL')
+const normalize = value => value.normalize().toLocaleLowerCase(locale)
 const goalLabel = goal => goal.status === 'active' && !goal.trashed
-  ? goal.title : (goal.trashed ? 'Cel w koszu' : statuses[goal.status]) + ' · ' + goal.title
+  ? goal.title : (goal.trashed ? msg('Cel w koszu') : msg(statuses[goal.status])) + ' · ' + goal.title
 
 export function setupTasks(getState, save, openCard, feedback) {
   const pager = pages(el('tasks'),'Moje zadania')
@@ -46,7 +47,7 @@ export function setupTasks(getState, save, openCard, feedback) {
     weekly.render()
     search.render()
     const previousFilter = projectFilter.value
-    projectFilter.replaceChildren(new Option('Każdy projekt',''),new Option('Bez projektu','-'))
+    projectFilter.replaceChildren(new Option(msg('Każdy projekt'),''),new Option(msg('Bez projektu'),'-'))
     for (const p of getState().projects) if (!p.closed && !p.trashed) projectFilter.add(new Option(p.title,'@'+p.id))
     projectFilter.value = previousFilter
     if (projectFilter.selectedIndex<0) projectFilter.value = ''
@@ -61,19 +62,19 @@ export function setupTasks(getState, save, openCard, feedback) {
       byGoal.get(goalId).push(task)
     }
     const selected = context.value
-    context.replaceChildren(new Option('Każdy kontekst',''),new Option('Bez kontekstu','-'))
+    context.replaceChildren(new Option(msg('Każdy kontekst'),''),new Option(msg('Bez kontekstu'),'-'))
     el('known-contexts').replaceChildren()
-    for (const name of new Set(['Telefon','Dom','Komputer','Poza domem',...contexts.values()]))
+    for (const name of new Set([msg('Telefon'),msg('Dom'),msg('Komputer'),msg('Poza domem'),...contexts.values()]))
       el('known-contexts').append(new Option(name,name))
-    for (const name of [...contexts.values()].sort((a,b)=>a.localeCompare(b,'pl')))
+    for (const name of [...contexts.values()].sort((a,b)=>a.localeCompare(b,locale)))
       context.add(new Option(name,'@'+normalize(name)))
     context.value = selected === '-' || contexts.has(selected.slice(1)) ? selected : ''
     for (const option of view.options) {
       const n = tasks.filter(task=>visibleIn(task,option.value,today)).length
-      option.textContent = views[option.value]+' ('+n+')'
+      option.textContent = msg(views[option.value])+' ('+n+')'
       if (option.value === 'inbox') {
         el('open-tasks').textContent = option.textContent
-        el('inbox-tab').textContent = n ? option.textContent : 'Skrzynka'
+        el('inbox-tab').textContent = n ? option.textContent : msg('Skrzynka')
       }
     }
     renderList()
@@ -115,12 +116,12 @@ export function setupTasks(getState, save, openCard, feedback) {
     }
     const openTask = t=>form.open(t,projects.goalId(t))
     const info = t=>[projects.find(t.projectId)?.title,details(t,today)].filter(Boolean).join(' · ')
-    add('Otwarte działania',open.filter(t=>t.list!=='waiting'),info,openTask,'Brak otwartych działań.')
-    add('Czekam',open.filter(t=>t.list==='waiting'),info,openTask,'Brak oczekiwań.')
-    add('Ostatni wykonany krok',last?[last]:[],t=>new Date(t.completed).toLocaleString('pl-PL',
-      {dateStyle:'medium',timeStyle:'short'}),openTask,'Nie ma jeszcze wykonanych kroków.')
-    if (related.length) add('Aktywne projekty',related,projects.status,p=>projects.open(p.id))
-    const back = node('button','Wróć do planu','secondary')
+    add(msg('Otwarte działania'),open.filter(t=>t.list!=='waiting'),info,openTask,msg('Brak otwartych działań.'))
+    add(msg('Czekam'),open.filter(t=>t.list==='waiting'),info,openTask,msg('Brak oczekiwań.'))
+    add(msg('Ostatni wykonany krok'),last?[last]:[],t=>new Date(t.completed).toLocaleString(locale,
+      {dateStyle:'medium',timeStyle:'short'}),openTask,msg('Nie ma jeszcze wykonanych kroków.'))
+    if (related.length) add(msg('Aktywne projekty'),related,projects.status,p=>projects.open(p.id))
+    const back = node('button',msg('Wróć do planu'),'secondary')
     back.onclick = showPlan
     panel.append(back)
   }
@@ -141,9 +142,9 @@ export function setupTasks(getState, save, openCard, feedback) {
     const linked = forGoal(id)
     const n = linked.filter(isOpen).length
     el('review-open').hidden = !n
-    el('review-open').textContent = 'Przejrzyj otwarte zadania ('+n+')'
+    el('review-open').textContent = msg('Przejrzyj otwarte zadania (')+n+')'
     el('goal-task-count').textContent = linked.length
-      ? 'Wykonano ' + linked.filter(t=>t.completed).length + ' z ' + linked.length : 'Brak zadań'
+      ? msg('Wykonano ') + linked.filter(t=>t.completed).length + msg(' z ') + linked.length : msg('Brak zadań')
     el('link-task').hidden = !getState().tasks.some(t=>linkable(t) && !t.projectId && t.goalId!==id)
     linkedPager.render(linked,task=>row(task,true),id)
   }
@@ -168,17 +169,17 @@ export function setupTasks(getState, save, openCard, feedback) {
     el('states').hidden = empty || !['all','open','done'].includes(filter)
     el('context-tools').hidden = filter!=='next'
     el('calendar-tools').hidden = filter!=='calendar'
-    el('add-task-label').textContent = filter==='inbox' ? 'Do skrzynki' : 'Dodaj'
+    el('add-task-label').textContent = filter==='inbox' ? msg('Do skrzynki') : msg('Dodaj')
     el('task-search').hidden = !tasks.length
     const narrowed = term || (filter==='next' && (context.value || projectFilter.value)) || (filter==='calendar' && calendar.value)
     el('task-count').hidden = !narrowed && (filter!=='inbox' || !matches.length)
-    el('task-count').textContent = narrowed ? 'Widoczne wpisy (' + matches.length + ')' :
-      'Od najstarszej sprawy. Otwórz wpis, aby wybrać, co z nim zrobić.'
+    el('task-count').textContent = narrowed ? msg('Widoczne wpisy (') + matches.length + ')' :
+      msg('Od najstarszej sprawy. Otwórz wpis, aby wybrać, co z nim zrobić.')
     el('tasks').hidden = !matches.length
     el('task-none').hidden = empty || !!matches.length
-    el('task-none').textContent = term || (filter==='next' && (context.value || projectFilter.value)) ? 'Brak wyników dla tych filtrów.' :
-      ({today:'Na dziś nie ma zaplanowanych spraw. Zajrzyj do „Następnych”.', inbox:'Skrzynka jest pusta. Dodaj sprawę plusem na górnym pasku.',
-        calendar:'Brak zaplanowanych działań. Wybierz inny dzień lub dodaj zadanie.'})[filter] || 'Brak wpisów w tym widoku.'
+    el('task-none').textContent = term || (filter==='next' && (context.value || projectFilter.value)) ? msg('Brak wyników dla tych filtrów.') :
+      ({today:msg('Na dziś nie ma zaplanowanych spraw. Zajrzyj do „Następnych”.'), inbox:msg('Skrzynka jest pusta. Dodaj sprawę plusem na górnym pasku.'),
+        calendar:msg('Brak zaplanowanych działań. Wybierz inny dzień lub dodaj zadanie.')})[filter] || msg('Brak wpisów w tym widoku.')
     let last = ''
     const key = JSON.stringify([filter,term,projectFilter.value,context.value,calendar.value])
     pager.render(arrange(matches,filter,today),(task,i)=>{
@@ -218,7 +219,7 @@ export function setupTasks(getState, save, openCard, feedback) {
     const box = document.createElement('input')
     box.type = 'checkbox'
     box.checked = !!task.completed
-    box.setAttribute('aria-label','Wykonane — ' + task.title)
+    box.setAttribute('aria-label',msg('Wykonane — ') + task.title)
     box.onchange = async () => {
       const completed = box.checked ? new Date().toISOString() : null
       if (busy) { box.checked = !!task.completed; return }
@@ -230,17 +231,17 @@ export function setupTasks(getState, save, openCard, feedback) {
     const body = node('div','')
     const edit = node('button',task.title,'task-edit')
     edit.append(icon('pen'))
-    edit.setAttribute('aria-label','Edytuj zadanie „' + task.title + '”')
+    edit.setAttribute('aria-label',msg('Edytuj zadanie „') + task.title + '”')
     edit.onclick = () => form.open(task,projects.goalId(task))
-    if (task.list==='inbox' && !task.trashed) edit.setAttribute('aria-label','Uporządkuj „'+task.title+'”')
-    if (task.trashed) edit.setAttribute('aria-label','Otwórz wpis w koszu „'+task.title+'”')
+    if (task.list==='inbox' && !task.trashed) edit.setAttribute('aria-label',msg('Uporządkuj „')+task.title+'”')
+    if (task.trashed) edit.setAttribute('aria-label',msg('Otwórz wpis w koszu „')+task.title+'”')
     body.append(edit)
     if (task.note) body.append(node('p',task.note,'task-note'))
     const project = projects.find(task.projectId)
     if (project && linked!=='project' && linked!==true) {
       const link = node('button',project.title,'task-target task-project-link')
       link.dataset.project = project.id
-      link.setAttribute('aria-label','Otwórz projekt „'+project.title+'”')
+      link.setAttribute('aria-label',msg('Otwórz projekt „')+project.title+'”')
       link.prepend(icon('folder'))
       link.onclick = () => projects.open(project.id)
       body.append(link)
@@ -250,7 +251,7 @@ export function setupTasks(getState, save, openCard, feedback) {
     if (!linked && goal) {
       const link = node('button',goalLabel(goal),'task-target')
       link.prepend(icon('target'))
-      link.setAttribute('aria-label','Otwórz cel „' + goalLabel(goal) + '”')
+      link.setAttribute('aria-label',msg('Otwórz cel „') + goalLabel(goal) + '”')
       link.onclick = () => {
         returnTaskId = task.id
         openCard(goal,false)
@@ -296,18 +297,18 @@ export function setupTasks(getState, save, openCard, feedback) {
     const index = previous ? tasks.findIndex(t=>t.id===previous.id) : -1
     if (previous && JSON.stringify(tasks[index]) !== JSON.stringify(previous)) {
       error.hidden = false
-      error.textContent = 'Zadanie zmieniono w innej karcie. Sprawdź bieżący wpis przed ponowną edycją.'
+      error.textContent = msg('Zadanie zmieniono w innej karcie. Sprawdź bieżący wpis przed ponowną edycją.')
       return false
     }
     if (next?.projectId && (!projects.find(next.projectId) || projects.find(next.projectId).trashed || (projects.find(next.projectId).closed && isOpen(next)))) {
       error.hidden = false
-      error.textContent = 'Wznów projekt przed przywróceniem zadania lub wybierz aktywny projekt.'
-      if (error===el('error')) feedback('Najpierw wznów zamknięty projekt.')
+      error.textContent = msg('Wznów projekt przed przywróceniem zadania lub wybierz aktywny projekt.')
+      if (error===el('error')) feedback(msg('Najpierw wznów zamknięty projekt.'))
       return false
     }
     if (next?.goalId && next.goalId !== (previous && projects.goalId(previous)) &&
         (!goals.has(next.goalId) || goals.get(next.goalId).trashed)) {
-      error.textContent = 'Cel jest niedostępny. Wybierz inny cel.'
+      error.textContent = msg('Cel jest niedostępny. Wybierz inny cel.')
       return false
     }
     if (next) next.modified = new Date().toISOString()
@@ -323,11 +324,11 @@ export function setupTasks(getState, save, openCard, feedback) {
       if (ok && previous && isOpen(previous) && next?.completed && next.projectId &&
           !el('card').open && !el('project-card').open) {
         const project = projects.find(next.projectId)
-        if (project && projects.status(project)==='Brak kroku') {
-          feedback('Ostatni krok wykonany. Możesz zamknąć projekt lub dodać kolejny krok.',()=>{
+        if (project && projects.status(project)===msg('Brak kroku')) {
+          feedback(msg('Ostatni krok wykonany. Możesz zamknąć projekt lub dodać kolejny krok.'),()=>{
             el('feedback').hidden = true
             projects.open(project.id)
-          },'Otwórz projekt')
+          },msg('Otwórz projekt'))
         }
       }
       return ok
@@ -351,7 +352,7 @@ export function setupTasks(getState, save, openCard, feedback) {
   let notice
   function onSaved(next, previous, capture) {
     if (capture) {
-      feedback('Dodano do skrzynki.')
+      feedback(msg('Dodano do skrzynki.'))
       return
     }
     if (!el('szukaj').hidden && !el('card').open && !el('project-card').open) return
@@ -365,9 +366,9 @@ export function setupTasks(getState, save, openCard, feedback) {
         } else selectView(destination)
       }
       clearTimeout(notice)
-      result.textContent = !next ? 'Usunięto trwale.' : next.trashed ? 'Przeniesiono do kosza.' :
-        next.completed ? 'Zapisano jako wykonane.' : next.cancelled ? 'Zadanie anulowane.' :
-        'Zapisano na liście „'+lists[next.list]+'”.'
+      result.textContent = !next ? msg('Usunięto trwale.') : next.trashed ? msg('Przeniesiono do kosza.') :
+        next.completed ? msg('Zapisano jako wykonane.') : next.cancelled ? msg('Zadanie anulowane.') :
+        msg('Zapisano na liście „')+msg(lists[next.list])+'”.'
       notice = setTimeout(()=>{result.textContent=''},4000)
     }
     focusTask((next || previous).id)
@@ -376,9 +377,9 @@ export function setupTasks(getState, save, openCard, feedback) {
   let candidates
   el('link-task').onclick = () => {
     candidates = getState().tasks.filter(task=>linkable(task) && !task.projectId && task.goalId!==linkedGoalId)
-    choice.replaceChildren(new Option('Wybierz zadanie',''))
+    choice.replaceChildren(new Option(msg('Wybierz zadanie'),''))
     for (const task of candidates) {
-      choice.add(new Option((task.completed ? 'Wykonane · ' : '') + task.title,task.id))
+      choice.add(new Option((task.completed ? msg('Wykonane · ') : '') + task.title,task.id))
     }
     el('link-error').textContent = ''
     previewLink()
@@ -390,10 +391,10 @@ export function setupTasks(getState, save, openCard, feedback) {
     const goal = goals.get(linkedGoalId)
     const available = goal && !goal.trashed
     el('link-preview').textContent = available
-      ? (task ? '„' + task.title + '”. ' : '') +
-        (old ? 'Zadanie zostanie odpięte od celu „' + old.title + '”. ' : '') +
-        'Cel po przypięciu — ' + goal.title
-      : 'Cel jest niedostępny. Zamknij okno i sprawdź listę celów.'
+      ? (task ? msg('„') + task.title + '”. ' : '') +
+        (old ? msg('Zadanie zostanie odpięte od celu „') + old.title + '”. ' : '') +
+        msg('Cel po przypięciu — ') + goal.title
+      : msg('Cel jest niedostępny. Zamknij okno i sprawdź listę celów.')
     el('confirm-link').disabled = !task || !available
   }
   choice.onchange = previewLink

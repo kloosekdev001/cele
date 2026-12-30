@@ -1,5 +1,9 @@
 # Cele
 
+[Open in English](https://kloosekdev001.github.io/cele/?lang=en) · [Tutorial and help](https://kloosekdev001.github.io/cele/?lang=en#samouczek) · [Practise with sample data](https://kloosekdev001.github.io/cele/proba.html?lang=en)
+
+Open **Menu → Język interfejsu → English** to switch languages. You can switch back under **Menu → Interface language → Polski**. Your goals, tasks and comments stay as you wrote them.
+
 [Otwórz Cele](https://kloosekdev001.github.io/cele/) · [Marzenia i cele](https://kloosekdev001.github.io/cele/#marzenia) · [Moje zadania](https://kloosekdev001.github.io/cele/#zadania)
 
 Bezpłatna aplikacja do prywatnego planowania. Działa bez konta i po pobraniu zasobów również offline.
@@ -10,7 +14,13 @@ Pomysł na prywatną listę marzeń i regularne czytanie pochodzi z „It Works!
 
 W menu wybierz **Samouczek i pomoc**. Na przykładzie wyprawy w Bieszczady przećwiczysz pięć kroków bez zmiany własnych wpisów ani licznika. Przyciski **Dalej** i **Wstecz** prowadzą między krokami. W ostatnim kroku wybierz **Zakończ samouczek**. Ćwiczenie działa też offline.
 
-## Nowości w wersji próbnej 0.9.0
+## Nowości w wersji próbnej 0.9.1
+
+W menu pod motywami wybierz **Język interfejsu → English**. Zmiana obejmuje oba moduły, wszystkie formularze, komunikaty, daty, pomoc, samouczek i ćwiczenia. Wybór działa również offline. Zapisuje się w tym profilu przeglądarki. Aplikacja nie tłumaczy prywatnych wpisów.
+
+[Jak zmieniać język](docs/przewodnik.md#jak-zmienić-język) · [Angielska instrukcja instalacji](https://kloosekdev001.github.io/cele/?instalacja=1&lang=en)
+
+## Tryb próbny i kopie zapasowe
 
 - **[Wypróbuj Cele na fikcyjnych danych](https://kloosekdev001.github.io/cele/proba.html)**. Ustaw kolejność celów, połącz cel z zadaniem i odszukaj oczekiwanie. Ćwiczenie działa w osobnej karcie. Odświeżenie przywraca przykłady.
 - **Wróć** prowadzi z kopii przez ustawienia do poprzedniej listy z zachowanym filtrem. W **Wygląd i ustawienia** sprawdzisz datę ostatniej kopii utworzonej w tym profilu.
@@ -113,7 +123,9 @@ Jeden cel może mieć wiele zadań. W edycji zadania możesz zmienić cel lub wy
 
 Uruchom `node tests/cele.cjs` z katalogu głównego w środowisku z Node.js, pakietem `playwright` oraz Chromium. Domyślna ścieżka to `/usr/bin/chromium`. Można ją zmienić zmienną `CHROMIUM`. Test korzysta z tymczasowego profilu i lokalnego serwera pod ścieżką `/cele/`. Obejmuje kryteria instalowalności w Chromium, migrację z wersji bazy 1–6, import kopii, awarie, edycję, wyszukiwanie, kosz, komentarze, historię, analizę i przegląd przez północ w strefie Europe/Warsaw. Sprawdza też przeciąganie symulowanym dotykiem i myszą, obsługę klawiaturą, odłączenie sieci i aktualizacje. Faktyczna instalacja i uruchomienie z ikony wymagają oddzielnej próby na urządzeniach.
 
-Do pełnego odbioru technicznego użyj `node tests/p0.cjs`. Potrzebny jest także WebKit z Playwright (`npx playwright install webkit`). Skrypt sprawdza listę wymagań w raporcie i uruchamia 23 zestawy testów. Próby na prawdziwych telefonach oraz badanie z uczestnikami prowadzi się osobno.
+Do pełnego odbioru technicznego użyj `node tests/p0.cjs`. Potrzebny jest także WebKit z Playwright (`npx playwright install webkit`). Skrypt sprawdza listę wymagań w raporcie i uruchamia 25 zestawów testów. Próby na prawdziwych telefonach oraz badanie z uczestnikami prowadzi się osobno.
+
+Uruchom `node tests/cele.cjs --language` w Chromium lub dodaj `--webkit`. Sprawdza zmianę języka podczas samouczka, tekst 200%, zapis wyboru, filtry, prywatne wpisy o treści identycznej z etykietami, projekty, przegląd, uszkodzoną kopię, zaproszenie, tryb próbny, brak sieci oraz zablokowany zapis preferencji.
 
 Uruchom `node tests/cele.cjs --acceptance` w Chromium lub dodaj `--webkit`. Test łączy oba moduły offline, importuje pełną kopię do pustego profilu, sprawdza odrzucenie uszkodzonych danych oraz izolację i reset ćwiczenia. Zmienna `ACCEPTANCE_PREVIEW=/tmp/cele` włącza zrzuty widoków z fikcyjnymi wpisami.
 

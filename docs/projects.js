@@ -1,3 +1,4 @@
+import { msg } from './i18n.js'
 import { pages } from './pages.js'
 import { forget, remember, recoveryPlan } from './relations.js'
 import { isOpen, taskDefaults } from './planner.js'
@@ -12,11 +13,11 @@ const node = (tag,text,style) => {
 }
 
 export function projectStatus(project,tasks) {
-  if (project.trashed) return 'W koszu'
-  if (project.closed) return 'Zamknięty'
+  if (project.trashed) return msg('W koszu')
+  if (project.closed) return msg('Zamknięty')
   const open = tasks.filter(isOpen)
-  if (!open.length) return 'Brak kroku'
-  return open.every(t=>t.list==='waiting') ? 'Czekam' : 'W toku'
+  if (!open.length) return msg('Brak kroku')
+  return open.every(t=>t.list==='waiting') ? msg('Czekam') : msg('W toku')
 }
 
 export function setupProjects({getState,save,form,row,feedback,openCard,showPlan}) {
@@ -39,10 +40,10 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
     link.dataset.project = project.id
     const copy = document.createElement('span')
     const state = status(project)
-    if (state==='Brak kroku') link.dataset.status = 'missing'
+    if (state===msg('Brak kroku')) link.dataset.status = 'missing'
     const tasks = members(project.id)
     copy.append(node('strong',project.title),node('span',state,'project-badge'))
-    if (tasks.length) copy.append(node('small','Otwarte działania i oczekiwania ('+tasks.filter(isOpen).length+')'))
+    if (tasks.length) copy.append(node('small',msg('Otwarte działania i oczekiwania (')+tasks.filter(isOpen).length+')'))
     link.append(copy,icon('arrow'))
     link.onclick = () => open(project.id)
     return link
@@ -61,13 +62,13 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
     const active = data.projects.filter(p=>!p.closed && !p.trashed)
     const visible = filter==='trash' ? data.projects.filter(p=>p.trashed) :
       filter==='closed' ? data.projects.filter(p=>p.closed && !p.trashed) :
-      filter==='missing' ? active.filter(p=>status(p)==='Brak kroku') : active
-    el('open-projects').textContent = 'Projekty ('+active.length+')'
-    el('project-count').textContent = 'Widoczne projekty ('+visible.length+')'
+      filter==='missing' ? active.filter(p=>status(p)===msg('Brak kroku')) : active
+    el('open-projects').textContent = msg('Projekty (')+active.length+')'
+    el('project-count').textContent = msg('Widoczne projekty (')+visible.length+')'
     pager.render(visible,button,filter)
     el('project-empty').hidden = !!visible.length
-    el('project-empty').textContent = filter==='active' ? 'Zacznij od wyniku, np. „Mam zaplanowany wyjazd w Bieszczady”.' :
-      filter==='trash' ? 'Kosz projektów jest pusty.' : filter==='closed' ? 'Nie masz zamkniętych projektów.' : 'Nie ma projektów bez kroku.'
+    el('project-empty').textContent = filter==='active' ? msg('Zacznij od wyniku, np. „Mam zaplanowany wyjazd w Bieszczady”.') :
+      filter==='trash' ? msg('Kosz projektów jest pusty.') : filter==='closed' ? msg('Nie masz zamkniętych projektów.') : msg('Nie ma projektów bez kroku.')
     for (const tab of document.querySelectorAll('[data-projects]'))
       tab.setAttribute('aria-pressed',String(tab.dataset.projects===filter))
     if (card.open) renderCard()
@@ -84,13 +85,13 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
     const state = status(p)
     el('project-title').textContent = p.title
     el('project-state').textContent = state
-    el('project-state').classList.toggle('missing',state==='Brak kroku')
+    el('project-state').classList.toggle('missing',state===msg('Brak kroku'))
     el('project-note').textContent = p.note
     const goal = getState().goals.find(g=>g.id===p.goalId)
     const link = el('project-goal')
     link.hidden = !goal || !!p.trashed
     if (goal) {
-      link.replaceChildren(icon('target'),(goal.trashed ? 'Cel w koszu · ' : 'Cel · ')+goal.title)
+      link.replaceChildren(icon('target'),(goal.trashed ? msg('Cel w koszu · ') : msg('Cel · '))+goal.title)
       link.onclick = () => {
         if (el('card').open && el('card').dataset.goal===goal.id) return card.close()
         if (el('card').open) el('card').close()
@@ -104,15 +105,15 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
       const plan = recoveryPlan(getState(),'project',p)
       el('project-actions').hidden = true
       steps.render([],null,selected)
-      el('project-advice').textContent = 'Zadania do ponownego połączenia ('+plan.restored+'). '+plan.message
+      el('project-advice').textContent = msg('Zadania do ponownego połączenia (')+plan.restored+'). '+plan.message
       return
     }
     el('project-actions').hidden = !!p.closed
-    el('finish-project').textContent = p.closed ? 'Wznów projekt' : 'Zamknij projekt'
-    el('project-advice').textContent = state==='Brak kroku' ?
-      'Dodaj kolejny krok lub oczekiwanie. Jeśli wynik jest osiągnięty, zamknij projekt.' :
-      state==='Czekam' ? 'Pozostały tylko oczekiwania.' : ''
-    const section = t=>!isOpen(t) ? 'Zakończone i anulowane' : t.list==='waiting' ? 'Czekam' : 'Działania'
+    el('finish-project').textContent = p.closed ? msg('Wznów projekt') : msg('Zamknij projekt')
+    el('project-advice').textContent = state===msg('Brak kroku') ?
+      msg('Dodaj kolejny krok lub oczekiwanie. Jeśli wynik jest osiągnięty, zamknij projekt.') :
+      state===msg('Czekam') ? msg('Pozostały tylko oczekiwania.') : ''
+    const section = t=>!isOpen(t) ? msg('Zakończone i anulowane') : t.list==='waiting' ? msg('Czekam') : msg('Działania')
     const ordered = [...tasks.filter(t=>isOpen(t) && t.list!=='waiting'),
       ...tasks.filter(t=>isOpen(t) && t.list==='waiting'),...tasks.filter(t=>!isOpen(t))]
     let last
@@ -162,12 +163,12 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
     const error = el('task-error')
     if ((previous && JSON.stringify(previous)!==JSON.stringify(find(previous.id))) ||
         (inbox && JSON.stringify(inbox)!==JSON.stringify(data.tasks.find(t=>t.id===inbox.id)))) {
-      error.textContent = 'Dane uległy zmianie. Sprawdź aktualny wpis przed ponowną edycją.'
+      error.textContent = msg('Dane uległy zmianie. Sprawdź aktualny wpis przed ponowną edycją.')
       return false
     }
     if (fields.goalId && fields.goalId!==(previous || inbox)?.goalId &&
         !data.goals.some(g=>g.id===fields.goalId && !g.trashed)) {
-      error.textContent = 'Cel jest niedostępny. Wybierz inny cel.'
+      error.textContent = msg('Cel jest niedostępny. Wybierz inny cel.')
       return false
     }
     const now = new Date().toISOString()
@@ -200,8 +201,8 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
     el('link-project').onclick = () => {
       destination = goal
       candidates = list.filter(p=>canLink(p,goal.id))
-      choice.replaceChildren(new Option('Wybierz projekt',''))
-      for (const p of candidates) choice.add(new Option((p.closed ? 'Zamknięty · ' : '')+p.title,p.id))
+      choice.replaceChildren(new Option(msg('Wybierz projekt'),''))
+      for (const p of candidates) choice.add(new Option((p.closed ? msg('Zamknięty · ') : '')+p.title,p.id))
       el('project-link-error').textContent = ''
       preview()
       picker.showModal()
@@ -211,8 +212,8 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
     const p = candidates.find(p=>p.id===choice.value)
     const previous = getState().goals.find(g=>g.id===p?.goalId)
     el('save-project-link').disabled = !p
-    el('project-link-preview').textContent = (previous ? 'Projekt zostanie odpięty od celu „'+previous.title+'”. ' : '')+
-      'Projekt i jego zadania zostaną przypisane do celu „'+destination.title+'”.'
+    el('project-link-preview').textContent = (previous ? msg('Projekt zostanie odpięty od celu „')+previous.title+'”. ' : '')+
+      msg('Projekt i jego zadania zostaną przypisane do celu „')+destination.title+'”.'
   }
   choice.onchange = preview
   el('cancel-project-link').onclick = () => picker.close()
@@ -223,7 +224,7 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
     const data = getState()
     const error = el('project-link-error')
     if (find(p.id)!==p || !data.goals.some(g=>g.id===destination.id && !g.trashed)) {
-      error.textContent = 'Dane uległy zmianie. Otwórz ponownie wybór projektu.'
+      error.textContent = msg('Dane uległy zmianie. Otwórz ponownie wybór projektu.')
       return
     }
     const projects = data.projects.map(item=>item===p ? {...p,goalId:destination.id,modified:new Date().toISOString()} : item)
@@ -238,13 +239,13 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
   function ask(action) {
     const project = getSelected()
     const labels = {
-      unlink:['Odpiąć projekt od celu?', 'Projekt i jego zadania pozostaną na listach bez celu.', 'Odepnij'],
-      trash:['Przenieść projekt do kosza?', 'Zadania pozostaną na swoich listach. Przywrócenie projektu połączy je ponownie, jeśli nadal będą wolne.', 'Do kosza'],
-      erase:['Usunąć projekt na zawsze?', 'Usuniesz także jego notatkę. Zadania pozostaną na listach. Tej operacji nie można cofnąć.', 'Usuń trwale']
+      unlink:[msg('Odpiąć projekt od celu?'), msg('Projekt i jego zadania pozostaną na listach bez celu.'), msg('Odepnij')],
+      trash:[msg('Przenieść projekt do kosza?'), msg('Zadania pozostaną na swoich listach. Przywrócenie projektu połączy je ponownie, jeśli nadal będą wolne.'), msg('Do kosza')],
+      erase:[msg('Usunąć projekt na zawsze?'), msg('Usuniesz także jego notatkę. Zadania pozostaną na listach. Tej operacji nie można cofnąć.'), msg('Usuń trwale')]
     }
     const [title,description,label] = labels[action]
     el('decision-title').textContent = title
-    el('decision-info').textContent = '„'+project.title+'”. '+description
+    el('decision-info').textContent = msg('„')+project.title+'”. '+description
     el('decision-accept').textContent = label
     el('decision-error').textContent = ''
     el('decision-accept').onclick = () => changeLinks(action,project)
@@ -255,7 +256,7 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
     const data = getState()
     const error = decision.open ? el('decision-error') : el('project-error')
     if (getSelected()!==project) {
-      error.textContent = 'Projekt uległ zmianie. Sprawdź bieżący stan.'
+      error.textContent = msg('Projekt uległ zmianie. Sprawdź bieżący stan.')
       return
     }
     const modified = new Date().toISOString()
@@ -266,19 +267,19 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
       patch.projects = replace({trashed:modified})
       patch.recovery = [...data.recovery,...remember(data,'project',project.id)]
       patch.tasks = data.tasks.map(t=>t.projectId===project.id ? {...t,projectId:null,modified} : t)
-      message = 'Przeniesiono projekt do kosza.'
+      message = msg('Przeniesiono projekt do kosza.')
     } else if (action==='restore') {
       const plan = recoveryPlan(data,'project',project)
       Object.assign(patch,plan.patch)
       patch.projects = replace({trashed:null})
-      message = 'Przywrócono projekt. '+plan.message
+      message = msg('Przywrócono projekt. ')+plan.message
     } else if (action==='erase') {
       patch.projects = data.projects.filter(p=>p!==project)
       patch.recovery = forget(data,'project',project.id)
-      message = 'Usunięto projekt.'
+      message = msg('Usunięto projekt.')
     } else {
       patch.projects = replace({goalId:null})
-      message = 'Odpięto projekt od celu.'
+      message = msg('Odpięto projekt od celu.')
     }
     if (!await write(patch,error)) return
     decision.close()
@@ -299,12 +300,12 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
     const needed = closing.open.length>0
     el('close-choices').hidden = !needed
     el('confirm-project').disabled = needed && !method.value
-    el('close-summary').textContent = '„'+closing.project.title+'”. Otwarte działania i oczekiwania ('+closing.open.length+').'
+    el('close-summary').textContent = msg('„')+closing.project.title+msg('”. Otwarte działania i oczekiwania (')+closing.open.length+').'
     el('close-explanation').textContent = ({
-      detach:'Zadania pozostaną na listach i zachowają cel projektu.',
-      done:'Wszystkie otwarte działania i oczekiwania zostaną oznaczone jako wykonane.',
-      cancel:'Otwarte zadania trafią na listę „Anulowane”.'
-    })[method.value] || 'Zamknięcie projektu nie zmieni stanu celu.'
+      detach:msg('Zadania pozostaną na listach i zachowają cel projektu.'),
+      done:msg('Wszystkie otwarte działania i oczekiwania zostaną oznaczone jako wykonane.'),
+      cancel:msg('Otwarte zadania trafią na listę „Anulowane”.')
+    })[method.value] || msg('Zamknięcie projektu nie zmieni stanu celu.')
   }
   method.onchange = explain
   el('finish-project').onclick = async () => {
@@ -327,7 +328,7 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
     if (busy || (closing.open.length && !method.value)) return
     const data = getState()
     if (closing.project!==getSelected() || closing.open.some(t=>!data.tasks.includes(t))) {
-      el('close-error').textContent = 'Projekt uległ zmianie. Wróć i sprawdź stan zadań.'
+      el('close-error').textContent = msg('Projekt uległ zmianie. Wróć i sprawdź stan zadań.')
       return
     }
     const now = new Date().toISOString()
@@ -341,7 +342,7 @@ export function setupProjects({getState,save,form,row,feedback,openCard,showPlan
     if (await write({projects,tasks},el('close-error'))) {
       confirm.close()
       card.close()
-      feedback('Zamknięto projekt.')
+      feedback(msg('Zamknięto projekt.'))
     }
   }
   return {render,button,open,find,status,goalId,store,showForGoal,revealTask:steps.reveal,busy:()=>busy}

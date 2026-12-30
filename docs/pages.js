@@ -1,3 +1,4 @@
+import { msg } from './i18n.js'
 // Każda lista ma własną stronę. Filtr i kolejność dotyczą pełnego zbioru.
 const size = 50
 export function pages(list,label,position = {}) {
@@ -6,19 +7,16 @@ export function pages(list,label,position = {}) {
     const bar = document.createElement('div')
     bar.className = 'list-pages'
     bar.setAttribute('role','group')
-    bar.setAttribute('aria-label',label)
-    const button = (text,delta)=>{
+    const button = delta=>{
       const action = document.createElement('button')
       action.type = 'button'
       action.className = 'secondary'
-      action.textContent = text
       action.onclick = ()=>go(index+delta)
       return action
     }
     const select = document.createElement('select')
-    select.setAttribute('aria-label','Zakres wpisów · '+label)
     select.onchange = ()=>go(select.selectedIndex)
-    bar.append(select,button('Poprzednia',-1),button('Następna',1))
+    bar.append(select,button(-1),button(1))
     return bar
   }
   const top = controls(), bottom = controls()
@@ -36,11 +34,15 @@ export function pages(list,label,position = {}) {
     }
     if (count>1) for (const bar of [top,bottom]) {
       const [select,prev,next] = bar.children
+      bar.setAttribute('aria-label',msg(label))
+      select.setAttribute('aria-label',msg('Zakres wpisów · ')+msg(label))
+      prev.textContent = msg('Poprzednia')
+      next.textContent = msg('Następna')
       prev.disabled = index===0
       next.disabled = index===count-1
       const options = []
       for (let i=0;i<count;i++) {
-        const range = (i*size+1)+'–'+Math.min((i+1)*size,items.length)+' z '+items.length
+        const range = (i*size+1)+'–'+Math.min((i+1)*size,items.length)+msg(' z ')+items.length
         options.push(new Option(range,String(i)))
       }
       select.replaceChildren(...options)

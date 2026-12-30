@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 0.9.1 – Polski i angielski
+
+- Pod motywami w menu można wybrać **Polski** lub **English**. Przełączenie języka zachowuje otwarty ekran, krok samouczka, filtry i treść wpisów.
+- Przetłumaczyliśmy formularze, daty, komunikaty, etykiety dostępności, pomoc, samouczek i tryb próbny. Angielska wiadomość i kod QR prowadzą do angielskiej instrukcji instalacji.
+- Słownik i oba kody QR działają offline. Język jest ustawieniem profilu przeglądarki, poza kopią zapasową. Tryb próbny zachowuje wybór tylko do odświeżenia.
+- Odczyt ustawień i list odbiera wyniki w osobnych zdarzeniach tej samej transakcji. Przy zgłoszeniu konfliktu ponowienie zapisu jest możliwe tylko po sprawdzeniu zgodności pełnego stanu i rewizji. Format bazy i kopii pozostaje bez zmian.
+
 ## 0.9.0 – Próba na fikcyjnych danych i odbiór techniczny
 
 - W menu „O aplikacji” można otworzyć osobną kartę z fikcyjnymi celami i zadaniami. Zmiany pozostają w pamięci karty do odświeżenia. Po przygotowaniu Cele do pracy offline ćwiczenie działa również bez sieci.
