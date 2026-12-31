@@ -39,6 +39,12 @@ W edytorze zadania pole **Notatka (opcjonalnie)** służy do dopisania szczegó�
 
 Notatka zachowuje powiązanie z wpisem przeniesionym do kosza. Po trwałym usunięciu wpisu lub zamianie sprawy ze skrzynki w projekt notatka pozostanie osobno. Samodzielne usunięcie notatki wymaga potwierdzenia i jest trwałe.
 
+### Co oznaczają ikony przy notatkach?
+
+Ikona i podpis pokazują bieżące powiązanie. Kartka oznacza zwykłą notatkę, tarcza cel, koszyk listę zakupów, a lista z haczykami zadanie. Po wykonaniu zadania zobaczysz haczyk w kółku. Przy wpisach ze skrzynki, materiałach i odłożonych pomysłach sprawdź nazwę listy obok ikony.
+
+Kwadrat po lewej stronie zmienia stan powiązanego zadania. Zaznacz go, aby zakończyć zadanie. Odznacz, aby wznowić. Zmiana jest widoczna w **Moich zadaniach** i przy każdej notatce tego zadania. Stuknięcie tekstu nadal otwiera notatkę, a uchwyt po prawej zmienia kolejność.
+
 ### Jak zmienić kolejność notatek?
 
 Otwórz [Notatki](https://kloosekdev001.github.io/cele/#notatki) i wyczyść pole wyszukiwania. Gdy masz co najmniej dwie notatki, po prawej stronie każdej z nich zobaczysz uchwyt z sześcioma kropkami.
@@ -60,6 +66,8 @@ W [Notatkach](https://kloosekdev001.github.io/cele/#notatki) otwórz zapisany te
 | **Podziel na zadania** | Z każdego niepustego wiersza powstaje osobne zadanie. Wybierz **Następne** lub **Skrzynka** i opcjonalnie cel. |
 | **Utwórz listę zakupów** | Każdy niepusty wiersz to produkt. Możesz nadać liście nazwę, wybrać **Na teraz** albo **Na później** i wskazać cel lub zadanie. |
 | **Dopisz do listy zakupów** | Wskaż istniejącą listę. Nowe produkty pojawią się na końcu. Kupione pozostaną zaznaczone. |
+
+Przy **Utwórz jedno zadanie** możesz wybrać **Zrobię od razu**. Jeśli chcesz wrócić do zadania później, wybierz **Zamknij**. Zadanie pozostanie otwarte w **Moje zadania → Następne**. Gdy skończysz, otwórz je i wybierz **Potwierdzam wykonanie** albo zaznacz kwadrat przy zadaniu. Jeśli praca jest już gotowa, możesz potwierdzić ją od razu podczas zamiany notatki.
 
 Przykładowo, po podyktowaniu „ziemia, doniczki” wstaw podział wiersza zamiast przecinka. Wybierz **Utwórz listę zakupów**, wpisz nazwę „Balkon” i sprawdź, czy licznik pokazuje dwa produkty. Stuknij **Utwórz listę**. W potwierdzeniu możesz wybrać **Otwórz listę**.
 
@@ -258,7 +266,7 @@ Otwórz **Skrzynkę**. Najstarsze sprawy są na początku. Stuknij treść wpisu
 | Mogę teraz zadzwonić do schroniska | **Następne**. Dodaj kontekst „Telefon”. |
 | Kupuję bilety w piątek o 8.15 | **Kalendarz**. Wybierz dzień. Godzina jest opcjonalna. |
 | Czekam na potwierdzenie noclegu | **Czekam**. Wpisz, od kogo lub na co czekasz. Możesz wybrać dzień sprawdzenia. |
-| Spakowanie kompasu zajmie mniej niż dwie minuty | **Zrobię od razu**. Po wykonaniu wybierz **Potwierdzam wykonanie**. |
+| Spakowanie kompasu zajmie mniej niż dwie minuty | **Zrobię od razu**. Wybierz **Zamknij**, aby zapisać otwarte zadanie w **Następnych**, lub **Potwierdzam wykonanie**, jeśli jest już gotowe. |
 | Przyda mi się numer do przewodnika | **Materiały**. Treść i notatkę znajdziesz później przez wyszukiwarkę. |
 | Może wrócę tu jesienią | **Kiedyś / może**. Gdy zechcesz zacząć, zmień listę na **Następne**. |
 | Chcę zaplanować całą wyprawę | **Projekt · kilka działań**. Zapisz oczekiwany wynik i pierwszy krok lub oczekiwanie. |
@@ -282,7 +290,7 @@ Widok **Dzisiaj** działa według lokalnej daty urządzenia. Po północy otwart
 
 Rozwiń pole wyboru listy pod skrótami **Skrzynka**, **Dzisiaj**, **Następne**. Wybierz **Wszystkie sprawy**, by przeszukać wpisy poza koszem. W **Następnych** możesz wskazać kontekst, np. „Dom”, lub wybrać **Bez kontekstu**. Własne konteksty wpisz w zadaniu, oddzielając je przecinkami. **Wyczyść filtry** usuwa kontekst i szukaną frazę z widoku.
 
-Stuknij kwadrat, aby zakończyć zadanie. Odznacz go w **Wykonanych**, aby przywrócić zadanie na poprzednią listę z jego datami i celem. Żeby zrezygnować z zadania, otwórz je i zmień **Stan** na **Anulowane**. Możesz je wznowić z listy **Anulowane**. Wpisy w koszu można przywrócić lub usunąć trwale po potwierdzeniu.
+Stuknij kwadrat, aby zakończyć zadanie. Gdy zniknie z widoku, możesz wybrać **Cofnij** w komunikacie. Jeśli właśnie wykonano ostatni krok projektu, pojawi się skrót do tego projektu. Odznacz go w **Wykonanych**, aby przywrócić zadanie na poprzednią listę z jego datami i celem. Żeby zrezygnować z zadania, otwórz je i zmień **Stan** na **Anulowane**. Możesz je wznowić z listy **Anulowane**. Wpisy w koszu można przywrócić lub usunąć trwale po potwierdzeniu.
 
 ## Jak prowadzić projekt?
 

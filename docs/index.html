@@ -433,7 +433,7 @@
   <section id="instalacja" hidden>
     <h1 tabindex="-1">Instalacja i aktualizacje</h1>
     <div class="paper stack" id="updates">
-      <h2><span id="version-label">Wersja</span> <span id="app-version">0.11.5</span></h2>
+      <h2><span id="version-label">Wersja</span> <span id="app-version">0.11.6</span></h2>
       <button id="check-update" class="secondary" aria-describedby="update-note">Sprawdź aktualizacje</button>
       <div role="status" id="update-note"></div>
       <p>Aktualizacja zachowuje wpisy. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline” w stopce.</p>
@@ -543,9 +543,15 @@
         <details>
           <summary>Jak zamienić notatkę w zadania lub zakupy?</summary>
           <p>Otwórz zapisaną notatkę i uzupełnij tekst. W polu „Co chcesz zrobić?” wybierz „Utwórz jedno zadanie” lub „Podziel na zadania”. Wybierz „Następne” albo „Skrzynka” i opcjonalnie wskaż cel.</p>
+          <p>Przy jednym zadaniu możesz też wybrać „Zrobię od razu”. Stuknij „Zamknij”, żeby zapisać je w „Następnych”. Gdy skończysz, otwórz zadanie i wybierz „Potwierdzam wykonanie” albo zaznacz kwadrat na liście.</p>
           <p>Do zakupów wybierz „Utwórz listę zakupów” lub „Dopisz do listy zakupów”. Przy podziale każdy niepusty wiersz tworzy jedno zadanie lub produkt. Sprawdź liczbę pozycji przed zapisem.</p>
           <p>Opcja „Zachowaj notatkę” jest domyślnie zaznaczona. Wolna notatka połączy się z jednym zadaniem lub listą. Przy kilku zadaniach pozostanie osobno. Jeśli odznaczysz tę opcję, po udanym zapisie pozostanie tylko wynik.</p>
           <a data-organize class="study" href="proba.html?practice=organize" target="_blank" rel="noopener">Przećwicz zamianę notatki w nowej karcie</a>
+        </details>
+        <details>
+          <summary>Co oznaczają ikony przy notatkach?</summary>
+          <p>Kartka oznacza zwykłą notatkę, tarcza cel, a koszyk listę zakupów. Przy powiązanym zadaniu zobaczysz listę z haczykami, a po jego wykonaniu haczyk w kółku.</p>
+          <p>Stuknij kwadrat przy notatce, aby oznaczyć powiązane zadanie jako wykonane. Stuknij ponownie, aby cofnąć wykonanie. Stan zmieni się też w „Moich zadaniach” i przy innych notatkach tego zadania.</p>
         </details>
         <details>
           <summary>Jak zmienić kolejność notatek?</summary>
@@ -663,7 +669,9 @@
         <details>
           <summary>Jak zacząć od skrzynki?</summary>
           <p>Stuknij plus na górnym pasku, wpisz sprawę i wybierz <b>Do skrzynki</b>. W <a href="#zadania" data-view="inbox">Skrzynce</a> otwórz najstarszy wpis. W polu <b>Czy wymaga działania?</b> wybierz listę i zapisz decyzję.</p>
-          <p>Jeśli wystarczą dwie minuty, zrób to od razu i potwierdź wykonanie. Inne czynności zapisz w <b>Następnych</b>, dodając np. kontekst „Telefon”. W <b>Czekam</b> wpisz, kto ma odpowiedzieć. Informacje zachowaj w <b>Materiałach</b>, pomysły w <b>Kiedyś / może</b>. Z <b>Kosza</b> możesz przywrócić wpis.</p>
+          <p>Po wybraniu „Zrobię od razu” stuknij „Zamknij”, jeśli chcesz wrócić do zadania później. Znajdziesz je w „Następnych”. Dopiero „Potwierdzam wykonanie” oznaczy je jako wykonane.</p>
+          <p>Kwadrat obok zadania pozwala je wykonać lub cofnąć wykonanie bez otwierania wpisu. Jeśli zadanie zniknie z bieżącej listy, możesz wybrać „Cofnij” w komunikacie.</p>
+          <p>Inne czynności zapisz w <b>Następnych</b>, dodając np. kontekst „Telefon”. W <b>Czekam</b> wpisz, kto ma odpowiedzieć. Informacje zachowaj w <b>Materiałach</b>, pomysły w <b>Kiedyś / może</b>. Z <b>Kosza</b> możesz przywrócić wpis.</p>
         </details>
         <details>
           <summary>Jak utworzyć projekt i dodać pierwszy krok?</summary>
@@ -761,7 +769,7 @@
   <section id="informacje" hidden>
     <h1 tabindex="-1">O aplikacji Cele</h1>
     <div class="paper stack">
-      <h2><span>Wersja beta</span> 0.11.5</h2>
+      <h2><span>Wersja beta</span> 0.11.6</h2>
       <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. W „Moich zadaniach” możesz zebrać sprawy w skrzynce, przypisać działania do celów i zaplanować dzień. Plus na górnym pasku dodaje sprawę do skrzynki. Na karcie celu zaplanujesz projekt i sprawdzisz postępy. Wyszukiwarka obejmuje też notatki i listy zakupów. Na długich listach możesz wybrać zakres wpisów, a w opcjach celu wpisać jego nową pozycję.</p>
       <a class="secondary" href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Samouczek i pomoc</a>
       <a id="open-trial" class="study" href="proba.html" target="_blank" rel="noopener">Wypróbuj na fikcyjnych danych (nowa karta)</a>
@@ -776,7 +784,7 @@
     <a class="install" href="#instalacja"><svg aria-hidden="true"><use href="#download"/></svg>Zainstaluj</a>
     <span class="footer-version">
       <a id="update-bell" href="#instalacja" aria-label="Nowa wersja jest gotowa. Przejdź do aktualizacji." title="Nowa wersja jest gotowa. Przejdź do aktualizacji." hidden><svg aria-hidden="true"><use href="#bell"/></svg></a>
-      <a href="#informacje">Cele 0.11.5</a>
+      <a href="#informacje">Cele 0.11.6</a>
     </span>
   </footer>
   <button type="button" class="to-top" title="Na górę" hidden><svg aria-hidden="true"><use href="#arrow"/></svg><span>Na górę</span></button>
@@ -847,8 +855,9 @@
     <div id="convert-note" hidden>
       <div id="convert-tasks" hidden>
         <label>Lista zadań<select id="convert-destination">
-          <option value="next">Następne</option><option value="inbox">Skrzynka</option>
+          <option value="next">Następne</option><option value="now">Zrobię od razu</option><option value="inbox">Skrzynka</option>
         </select></label>
+        <p id="convert-now-hint" hidden>„Zamknij” zapisze otwarte zadanie w „Następnych”. Gdy skończysz, wybierz „Potwierdzam wykonanie”.</p>
         <label>Cel<select id="convert-goal"></select></label>
       </div>
       <div id="convert-shopping" hidden>
@@ -871,6 +880,7 @@
     <div class="buttons">
       <button class="primary" id="save-note">Zapisz notatkę</button>
       <button type="button" class="secondary" id="cancel-note">Anuluj</button>
+      <button type="submit" class="study" id="confirm-note-done" hidden><svg aria-hidden="true"><use href="#check"/></svg>Potwierdzam wykonanie</button>
     </div>
     <button type="button" id="delete-note" hidden>Usuń notatkę</button>
   </form>
@@ -1112,6 +1122,7 @@
     <div class="buttons">
       <button type="submit" class="primary" id="save-task">Dodaj zadanie</button>
       <button type="button" class="secondary" id="cancel-task">Anuluj</button>
+      <button type="submit" class="study" id="confirm-task-done" hidden><svg aria-hidden="true"><use href="#check"/></svg>Potwierdzam wykonanie</button>
     </div>
     <button id="delete-task" type="button" hidden><svg aria-hidden="true"><use href="#bin"/></svg><span id="delete-task-label">Do kosza</span></button>
   </form>

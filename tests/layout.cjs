@@ -113,6 +113,10 @@ module.exports = async function layout(url) {
               for (const mode of ['note','task','tasks','list','append']) show('#notes button','note-editor',()=>{
                 q('#note-action').value = mode
                 q('#note-action').onchange()
+                if (mode==='task') {
+                  q('#convert-destination').value = 'now'
+                  q('#convert-destination').onchange()
+                }
                 if (mode==='list') {
                   q('#convert-type').value = 'task'
                   q('#convert-type').onchange()
@@ -142,7 +146,7 @@ module.exports = async function layout(url) {
                 view.onchange()
                 check(section,'zadania-'+value)
               }
-              for (const list of ['calendar','waiting']) show('#add-task','task-editor',()=>{
+              for (const list of ['calendar','waiting','now']) show('#add-task','task-editor',()=>{
                 const select = q('#task-list')
                 select.value = list
                 select.onchange()

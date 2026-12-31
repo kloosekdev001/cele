@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 0.11.6 – Zadania przy notatkach
+
+- Po wybraniu **Zrobię od razu** można zapisać zadanie bez oznaczenia go jako wykonane. **Zamknij** zapisuje je w **Następnych**, a **Potwierdzam wykonanie** kończy zadanie. Ten sam wybór jest dostępny przy zamianie notatki w jedno zadanie.
+- Ikony i podpisy w **Notatkach** pokazują powiązania. Kwadrat przy powiązanej notatce zmienia stan tego samego zadania co w **Moich zadaniach**.
+- Po odhaczeniu zadania, które znika z wybranego widoku, można od razu cofnąć zmianę. Przy ostatnim kroku projektu zachowaliśmy skrót do projektu.
+- Uzupełniliśmy samouczek w obu językach. Format kopii pozostaje w wersji 9.
+
 ## 0.11.5 – Widoczny dzwonek aktualizacji
 
 - Przycisk **Na górę** znajduje się pod stopką i pojawia się tylko wtedy, gdy treść zajmuje więcej niż dwie wysokości ekranu. Rozmiar tekstu, długość list i obrót telefonu wpływają na widoczność przycisku.

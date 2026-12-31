@@ -35,6 +35,7 @@ module.exports = async function notebook(url, serverOnline) {
       assert.deepEqual(errors,[])
       return
     }
+    await require('./task-completion.cjs')({url,page,read,failWrite,serverOnline})
     await require('./note-order.cjs')({url,page,read,failWrite,serverOnline})
     const p = await page()
     const go = async route=>{

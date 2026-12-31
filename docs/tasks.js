@@ -217,10 +217,10 @@ export function setupTasks(getState, save, openCard, notebook) {
   el('this-day').onclick = () => { calendar.value = today; renderList() }
   el('any-day').onclick = () => { calendar.value = ''; renderList() }
 
-  function row(task, linked) {
-    const item = node('li','')
-    item.dataset.task = task.id
-    const label = node('label','')
+  function completionControl(task, linked, refocus) {
+    if (!linkable(task)) return null
+    const label = node('label','','task-check')
+    label.title = task.completed ? msg('Cofnij wykonanie') : msg('Oznacz jako wykonane')
     const box = document.createElement('input')
     box.type = 'checkbox'
     box.checked = !!task.completed
@@ -228,15 +228,34 @@ export function setupTasks(getState, save, openCard, notebook) {
     box.onchange = async () => {
       const completed = box.checked ? new Date().toISOString() : null
       if (busy) { box.checked = !!task.completed; return }
-      const ok = await change(task,{...task, completed},linked==='project' ? el('project-error') : linked===true ? el('card-error') : el('error'))
+      const next = {...task,completed}
+      const ok = await change(task,next,linked==='project' ? el('project-error') : linked===true ? el('card-error') : el('error'))
       if (!ok) {
         box.checked = !!task.completed
         return
       }
-      if (el('feedback').hidden) feedback(completed ? msg('Oznaczono jako wykonane.') : msg('Cofnięto wykonanie zadania.'))
-      focusTask(task.id, 'input')
+      if (el('feedback').hidden) {
+        const message = completed ? msg('Oznaczono jako wykonane.') : msg('Cofnięto wykonanie zadania.')
+        // Po zmianie stanu wpis może zniknąć z wybranego widoku.
+        if (!linked && !visibleIn(next,view.value,today)) {
+          feedback(message,async ()=>{
+            if (await change(next,{...task},el('error'))) {
+              feedback(msg('Cofnięto zmianę stanu zadania.'))
+              focusTask(task.id,'input')
+            }
+          })
+        } else feedback(message)
+      }
+      refocus()
     }
     label.append(box)
+    return label
+  }
+
+  function row(task, linked) {
+    const item = node('li','')
+    item.dataset.task = task.id
+    const label = completionControl(task,linked,()=>focusTask(task.id,'input'))
     const body = node('div','')
     const edit = node('button',task.title,'task-edit')
     edit.append(icon('pen'))
@@ -270,7 +289,7 @@ export function setupTasks(getState, save, openCard, notebook) {
     const info = node('p',details(task,today,linked ? '' : view.value),'task-info')
     if (todayGroup(task,today)===0) info.classList.add('late')
     if (info.textContent) body.append(info)
-    if (linkable(task)) item.append(label)
+    if (label) item.append(label)
     else body.classList.add('no-check')
     item.append(body)
     return item
@@ -419,5 +438,5 @@ export function setupTasks(getState, save, openCard, notebook) {
       focusTask(task.id)
     }
   }
-  return {render, show, analysis, dirty:form.dirty, forGoal, resume, tick, selectView}
+  return {render, show, analysis, dirty:form.dirty, forGoal, resume, tick, selectView, completionControl}
 }

@@ -1,6 +1,6 @@
 import { feedback } from './feedback.js'
 import { msg } from './i18n.js'
-import { isAction, taskDefaults } from './planner.js'
+import { isAction, isOpen, taskDefaults } from './planner.js'
 
 const el = id => document.getElementById(id)
 const hints = {
@@ -11,7 +11,7 @@ const hints = {
   waiting:'Data sprawdzenia przypomni Ci o kontakcie w widoku „Dzisiaj”.',
   reference:'Zachowaj informację do wyszukania w materiałach.',
   someday:'Wróć do pomysłu później. Możesz wtedy przenieść go do „Następnych”.',
-  now:'Zajmie mniej niż dwie minuty? Zrób to teraz i dopiero potem potwierdź wykonanie.',
+  now:'„Zamknij” zapisze otwarte zadanie w „Następnych”. Gdy skończysz, wybierz „Potwierdzam wykonanie”.',
   trash:'Wpis będzie można przywrócić z kosza.'
 }
 function contexts(value) {
@@ -34,6 +34,7 @@ export function setupTaskForm({notebook,getGoals,goalLabel,saveTask,onSaved,isBu
   const waiting = el('task-waiting')
   const day = el('task-day')
   const save = el('save-task')
+  const confirmDone = el('confirm-task-done')
   const error = el('task-error')
   const projectField = el('task-project')
   const firstType = el('first-type')
@@ -72,10 +73,10 @@ export function setupTaskForm({notebook,getGoals,goalLabel,saveTask,onSaved,isBu
   firstType.onchange = updateFirst
   function updateFields() {
     const value = list.value
-    const action = isAction({list:value})
+    const action = value==='now' || isAction({list:value})
     const project = value==='project'
     el('task-content-label').textContent = project ? msg('Oczekiwany wynik') : msg('Treść')
-    el('task-project-field').hidden = (!action && value!=='now') || projectField.options.length===1
+    el('task-project-field').hidden = !action || projectField.options.length===1
     updateFirst()
     updateHint()
     el('schedule-fields').hidden = value!=='calendar'
@@ -89,7 +90,8 @@ export function setupTaskForm({notebook,getGoals,goalLabel,saveTask,onSaved,isBu
       const group = el(id)
       for (const input of group.querySelectorAll('input')) input.disabled = group.hidden || capture || !!editing?.trashed
     }
-    el('state-field').hidden = !action || !editing
+    el('state-field').hidden = !action || value==='now' || !editing
+    updateConfirmation()
     el('decision-hint').textContent = editingProject ? msg('Zmiana celu obejmie wszystkie kroki tego projektu.') : msg(hints[value])
     const lost = []
     if (editing?.projectId && !action) lost.push(msg('przypisanie do projektu'))
@@ -99,9 +101,13 @@ export function setupTaskForm({notebook,getGoals,goalLabel,saveTask,onSaved,isBu
     if ((editing?.completed || editing?.cancelled) && !action) lost.push(msg('stan zadania'))
     el('decision-warning').textContent = lost.length ? msg('Zmiana listy usunie ') + lost.join(', ') + '.' : ''
     save.textContent = project ? (editingProject ? msg('Zapisz projekt') : msg('Utwórz projekt')) : capture ? msg('Do skrzynki') : editing?.trashed ? msg('Przywróć') :
-      value==='now' ? msg('Potwierdzam wykonanie') : value==='trash' ? msg('Do kosza') :
+      value==='now' ? msg('Zamknij') : value==='trash' ? msg('Do kosza') :
       editing ? msg('Zapisz zmiany') : action ? msg('Dodaj zadanie') : msg('Zapisz wpis')
   }
+  function updateConfirmation() {
+    confirmDone.hidden = list.value!=='now' && !(list.value==='next' && editing && isOpen(editing) && state.value==='open')
+  }
+  state.onchange = updateConfirmation
   list.onchange = updateFields
 
   function open(task, goalId, initial = 'next', date = '', fast = false, projectId = null, project = null) {
@@ -137,7 +143,8 @@ export function setupTaskForm({notebook,getGoals,goalLabel,saveTask,onSaved,isBu
     list.value = task?.list || initial
     list.querySelector('[value=project]').hidden = !inbox && !projectMode
     list.querySelector('[value=trash]').hidden = !inbox
-    list.querySelector('[value=now]').hidden = !!task && !inbox
+    const immediate = list.querySelector('[value=now]')
+    immediate.hidden = immediate.disabled = !!task && !inbox && !(task.list==='next' && isOpen(task))
     for (const key of ['waiting','time','review','due']) el('task-'+key).value = task?.[key] || ''
     day.value = task?.day || date
     el('task-contexts').value = task?.contexts.join(', ') || ''
@@ -214,8 +221,10 @@ export function setupTaskForm({notebook,getGoals,goalLabel,saveTask,onSaved,isBu
     next.projectId = project?.id || null
     if (project) next.goalId = null
     const action = isAction(next)
-    next.completed = action && (state.value==='done' || list.value==='now') ? base.completed || now : null
-    next.cancelled = action && state.value==='cancelled' ? base.cancelled || now : null
+    const confirmed = event.submitter===confirmDone && !confirmDone.hidden
+    const status = el('state-field').hidden ? 'open' : state.value
+    next.completed = action && (status==='done' || confirmed) ? base.completed || now : null
+    next.cancelled = action && status==='cancelled' ? base.cancelled || now : null
     next.day = next.list==='calendar' ? day.value : ''
     next.time = next.day ? el('task-time').value : ''
     next.waiting = next.list==='waiting' ? waiting.value.trim() : ''

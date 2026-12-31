@@ -596,7 +596,7 @@ el('restore').onclick = async () => {
 const notebook = setupNotebook(() => state,save,list=>{
   goals.tasks.selectView(list)
   location.hash = 'zadania'
-})
+},(task,refocus)=>goals.tasks.completionControl(task,'note',refocus))
 const goals = setupGoals(() => state, save, notebook)
 const dictation = setupDictation()
 function setPageTitle(page) {

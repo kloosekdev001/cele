@@ -1,5 +1,6 @@
 import { msg, locale } from './i18n.js'
 import { icon } from './icon.js'
+import { lists, isAction } from './planner.js'
 import { pages, dragRow } from './pages.js'
 import { feedback, clearFeedback, activePanel } from './feedback.js'
 import { parent, goalOf, newTask, linesOf, products, organize } from './organize.js'
@@ -28,7 +29,7 @@ function row(entry,title,detail,open) {
   return button
 }
 
-export function setupNotebook(getState,save,showTasks) {
+export function setupNotebook(getState,save,showTasks,taskCheck) {
   const note = el('note-editor')
   const shop = el('shopping-editor')
   const text = el('note-text')
@@ -134,7 +135,7 @@ export function setupNotebook(getState,save,showTasks) {
       } else if (key==='notes' && !activePanel() && extra.tasks) {
         feedback(msg(message),()=>{
           clearFeedback()
-          showTasks(extra.tasks[0].list)
+          showTasks(extra.tasks[0].completed ? 'done' : extra.tasks[0].list)
         },msg('Pokaż zadania'))
       } else feedback(msg(message))
       return true
@@ -146,6 +147,8 @@ export function setupNotebook(getState,save,showTasks) {
   }
 
   const mode = el('note-action')
+  const destination = el('convert-destination')
+  const confirmDone = el('confirm-note-done')
   const keep = el('keep-note')
   const existing = el('convert-list')
   const shopType = el('shopping-type')
@@ -221,6 +224,16 @@ export function setupNotebook(getState,save,showTasks) {
       shopping ? msg('Notatka zostanie przypięta do listy zakupów.') :
       single || n===1 ? msg('Notatka zostanie przypięta do zadania.') : msg('Notatka pozostanie osobno.')
   }
+  function updateDestination() {
+    const single = mode.value==='task'
+    const immediate = destination.querySelector('[value=now]')
+    immediate.hidden = immediate.disabled = !single
+    if (!single && destination.value==='now') destination.value = 'next'
+    const now = single && destination.value==='now'
+    confirmDone.hidden = el('convert-now-hint').hidden = !now
+    if (single) el('save-note').textContent = now ? msg('Zamknij') : msg('Utwórz zadanie')
+  }
+  destination.onchange = updateDestination
   function updateMode() {
     const value = mode.value
     const normal = value==='note'
@@ -231,8 +244,9 @@ export function setupNotebook(getState,save,showTasks) {
     el('convert-shopping').hidden = value!=='list'
     el('convert-existing').hidden = value!=='append'
     el('delete-note').hidden = !normal || !noteEntry
-    el('save-note').textContent = normal ? msg('Zapisz notatkę') : value==='task' ? msg('Utwórz zadanie') :
+    el('save-note').textContent = normal ? msg('Zapisz notatkę') :
       tasks ? msg('Utwórz zadania') : value==='list' ? msg('Utwórz listę') : msg('Dopisz produkty')
+    updateDestination()
     error().textContent = ''
     const source = {...parent(type.value,link.value),shoppingId:type.value==='shopping' ? link.value : null}
     if (tasks) choices(el('convert-goal'),'goal',goalOf(getState(),source),msg('Bez celu'))
@@ -271,7 +285,7 @@ export function setupNotebook(getState,save,showTasks) {
     keep.checked = true
     el('convert-name').value = ''
     el('convert-when').value = 'now'
-    el('convert-destination').value = 'next'
+    destination.value = 'next'
     note.showModal()
     setParent('note',getKind(entry) || kind,targetId(entry) || id)
     updateMode()
@@ -321,8 +335,10 @@ export function setupNotebook(getState,save,showTasks) {
           error().textContent = msg('Cel jest niedostępny. Wybierz inny cel.')
           return
         }
-        options.destination = el('convert-destination').value
-        message = options.destination==='next' ? 'Zapisano w zadaniach na liście „Następne”.' : 'Dodano do skrzynki.'
+        options.destination = destination.value==='inbox' ? 'inbox' : 'next'
+        options.completed = event.submitter===confirmDone && !confirmDone.hidden
+        message = options.completed ? 'Zapisano jako wykonane.' :
+          options.destination==='next' ? 'Zapisano w zadaniach na liście „Następne”.' : 'Dodano do skrzynki.'
       }
       result = organize(getState(),source,options)
     }
@@ -387,6 +403,18 @@ export function setupNotebook(getState,save,showTasks) {
   }
   el('cancel-move-note').onclick = ()=>mover.close()
 
+  function noteType(kind,target) {
+    if (!target) return ['memo','Notatka']
+    if (kind==='shopping') return ['basket','Zakupy']
+    if (target.trashed) return ['bin','W koszu']
+    if (kind==='goal') return ['target','Cel']
+    if (target.cancelled) return ['close','Anulowane']
+    if (target.completed) return ['check','Wykonane']
+    if (isAction(target)) return ['list','Zadanie']
+    const symbol = {inbox:'folder',reference:'book',someday:'star'}[target.list]
+    return [symbol,lists[target.list]]
+  }
+
   function renderNotes() {
     const data = getState()
     const term = normalize(query.value.trim())
@@ -400,13 +428,30 @@ export function setupNotebook(getState,save,showTasks) {
       msg('Przeciągnij uchwyt lub stuknij go, aby wybrać pozycję.')
     notes.render(matches,n=>{
       const target = n.goalId ? data.goals.find(g=>g.id===n.goalId) : n.taskId ? data.tasks.find(t=>t.id===n.taskId) : targets.get(n.shoppingId)
-      const title = target ? (n.goalId ? msg('Cel') : n.shoppingId ? msg('Zakupy') : msg('Zadanie'))+' · '+short(choiceName(target)) : msg('Bez powiązania')
-      const open = row(n,short(n.text),new Date(n.modified).toLocaleDateString(locale)+' · '+title,openNote)
-      if (term || matches.length<2) return open
-      const index = data.notes.indexOf(n)
+      const [symbol,label] = noteType(getKind(n),target)
+      const badge = node('span',msg(label))
+      badge.className = 'note-kind'
+      badge.dataset.icon = symbol
+      badge.prepend(icon(symbol))
+      const date = new Date(n.modified).toLocaleDateString(locale)
+      const name = target && choiceName(target)
+      const open = row(n,short(n.text),date,openNote)
+      const meta = open.querySelector('small')
+      meta.prepend(badge)
+      if (name && name!==n.text) meta.append(node('span',short(name)))
       const item = node('div','')
       item.className = 'paper note-row'
       open.classList.remove('paper')
+      if (n.taskId && target) {
+        const check = taskCheck(target,()=>{
+          const current = Array.from(el('notes').querySelectorAll('[data-entry]')).find(row=>row.dataset.entry===n.id)
+          current?.parentElement.querySelector('input')?.focus({preventScroll:true})
+        })
+        if (check) item.append(check)
+      }
+      item.append(open)
+      if (term || matches.length<2) return item
+      const index = data.notes.indexOf(n)
       const handle = node('button','')
       handle.type = 'button'
       handle.className = 'handle'
@@ -416,7 +461,7 @@ export function setupNotebook(getState,save,showTasks) {
       handle.onpointerdown = event=>{
         if (!busy) dragRow(event,item,index,target=>moveNote(n,target),renderNotes)
       }
-      item.append(open,handle)
+      item.append(handle)
       return item
     },term)
   }

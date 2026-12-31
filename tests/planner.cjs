@@ -82,8 +82,11 @@ module.exports = async function planner(url, serverOnline) {
         await preview('decyzja')
       }
       if (i===6) await p.fill('#task-note','Kontakt do biura na szlaku')
-      if (i===8) assert.match(await p.textContent('#save-task'),/Potwierdzam/)
-      await save()
+      if (list==='now') {
+        assert.equal(await p.textContent('#save-task'),'Zamknij')
+        await tap('#confirm-task-done')
+        await closed()
+      } else await save()
     }
     assert.deepEqual(await titles(),[])
     await tap('#task-tools [data-view=today]')

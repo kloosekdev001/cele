@@ -30,6 +30,7 @@ export function organize(data,source,options) {
   if (mode==='task' || mode==='tasks') {
     const titles = mode==='task' ? [source.text] : lines
     const tasks = titles.map(title=>newTask(title,options.goalId,options.destination,now))
+    if (mode==='task' && options.completed) tasks[0].completed = now
     patch.tasks = [...tasks,...data.tasks]
     if (tasks.length===1) target = {taskId:tasks[0].id}
   } else {

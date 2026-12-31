@@ -17,7 +17,9 @@ Numery wersji oznaczają planowane wydania. Faktycznie opublikowane zmiany opisu
 | 9 · 0.9 | Pełny odbiór P0 | Sprawdzamy wszystkie 27 wymagań, aktualizację ze starszej wersji, import oraz próbę z pięcioma użytkownikami. |
 | 10 · 1.0 | Pierwsze stabilne wydanie | Działa instalacja na iPhonie i Androidzie, instrukcja, link i kod QR. Udostępnianie aplikacji nie ujawnia wpisów. |
 
-## Stan wersji 0.11.5
+## Stan wersji 0.11.6
+
+„Zrobię od razu” pozwala zapisać otwarte zadanie lub potwierdzić jego wykonanie. [Lista notatek](docs/przewodnik.md#co-oznaczają-ikony-przy-notatkach) pokazuje powiązania i pozwala zmieniać stan zadania.
 
 [Notatki można układać ręcznie](docs/przewodnik.md#jak-zmienić-kolejność-notatek) przez przeciąganie lub wybór pozycji. Edycja zachowuje miejsce wpisu.
 
