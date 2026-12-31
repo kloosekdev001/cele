@@ -1,6 +1,6 @@
 import { feedback } from './feedback.js'
 import { msg, locale } from './i18n.js'
-import { pages } from './pages.js'
+import { pages, dragRow } from './pages.js'
 import { remember, recoveryPlan, forget } from './relations.js'
 import { icon } from './icon.js'
 import { recordChange, setupJournal } from './journal.js'
@@ -118,7 +118,9 @@ export function setupGoals(getState, save, notebook) {
       handle.hidden = !canMove() || rows.length < 2
       handle.setAttribute('aria-label',msg('Przenieś cel ') + rank)
       handle.onclick = () => openCard(goal,true)
-      handle.onpointerdown = event => drag(event, row, goal)
+      handle.onpointerdown = event => {
+        if (!busy) dragRow(event,row,rank-1,index=>move(goal,index),renderList)
+      }
       const actions = row.querySelector('.actions')
       actions.setAttribute('aria-label',msg('Opcje wpisu „') + goal.title + '”')
       actions.onclick = () => openCard(goal,true)
@@ -402,63 +404,5 @@ export function setupGoals(getState, save, notebook) {
     }
   }
 
-  function drag(event, row, goal) {
-    if (!event.isPrimary || event.button !== 0 || busy) return
-    const handle = event.currentTarget
-    const start = event.clientY
-    const offset = start - row.getBoundingClientRect().top
-    const initial = ranks.get(goal.id)-1
-    let y = start, frame, moved = false
-    handle.setPointerCapture(event.pointerId)
-    function position() {
-      row.style.transform = ''
-      const rect = row.getBoundingClientRect()
-      const center = y-offset+rect.height/2
-      const siblings = Array.from(list.children).filter(item => item !== row)
-      const before = siblings.find(item => {
-        const box = item.getBoundingClientRect()
-        return center < box.top + box.height/2
-      })
-      if (row.nextElementSibling !== (before || null)) {
-        list.insertBefore(row, before || null)
-        handle.setPointerCapture(event.pointerId)
-      }
-      row.style.transform = 'translateY(' + (y-offset-row.getBoundingClientRect().top) + 'px)'
-    }
-    function scroll() {
-      if (!row.isConnected || !row.getClientRects().length || !handle.hasPointerCapture(event.pointerId)) {
-        renderList()
-        return
-      }
-      const delta = y < 64 ? -10 : y > innerHeight - 64 ? 10 : 0
-      if (delta) {
-        window.scrollBy(0,delta)
-        position()
-      }
-      frame = requestAnimationFrame(scroll)
-    }
-    handle.onpointermove = e => {
-      y = e.clientY
-      if (!moved && Math.abs(y-start) < 5) return
-      if (!moved) {
-        moved = true
-        row.classList.add('dragging')
-        frame = requestAnimationFrame(scroll)
-      }
-      position()
-    }
-    handle.onpointercancel = handle.onpointerup = e => {
-      handle.onpointermove = handle.onpointerup = handle.onpointercancel = null
-      cancelAnimationFrame(frame)
-      if (!moved) return
-      row.classList.remove('dragging')
-      row.style.transform = ''
-      handle.onclick = null
-      const local = Array.from(list.children).indexOf(row)
-      const index = local + list.start - 1
-      if (e.type === 'pointercancel' || index === initial || local < 0) renderList()
-      else move(goal,index)
-    }
-  }
   return {render, dirty, reading, tasks, openCard}
 }

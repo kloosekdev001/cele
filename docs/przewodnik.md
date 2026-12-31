@@ -39,6 +39,16 @@ W edytorze zadania pole **Notatka (opcjonalnie)** służy do dopisania szczegó�
 
 Notatka zachowuje powiązanie z wpisem przeniesionym do kosza. Po trwałym usunięciu wpisu lub zamianie sprawy ze skrzynki w projekt notatka pozostanie osobno. Samodzielne usunięcie notatki wymaga potwierdzenia i jest trwałe.
 
+### Jak zmienić kolejność notatek?
+
+Otwórz [Notatki](https://kloosekdev001.github.io/cele/#notatki) i wyczyść pole wyszukiwania. Gdy masz co najmniej dwie notatki, po prawej stronie każdej z nich zobaczysz uchwyt z sześcioma kropkami.
+
+- Przeciągnij uchwyt palcem lub myszą i puść w wybranym miejscu.
+- Możesz też stuknąć uchwyt lub przejść do niego klawiszem Tab i nacisnąć Enter. Wybierz **W górę**, **W dół**, **Na początek** albo **Na koniec**.
+- Aby przenieść wpis dalej, wpisz numer w polu **Pozycja** i wybierz **Przenieś**. Liczysz od 1 na całej liście. Na przykład pozycja 51 to początek drugiej strony.
+
+Po zapisaniu zobaczysz nową pozycję. Kolejność zostaje na urządzeniu także offline i trafia do kopii zapasowej. Nowa notatka pojawia się na górze. Edycja treści lub zmiana powiązania zachowuje miejsce notatki.
+
 ### Jak zamienić notatkę w zadania lub zakupy?
 
 W [Notatkach](https://kloosekdev001.github.io/cele/#notatki) otwórz zapisany tekst. Popraw go lub uzupełnij. W polu **Co chcesz zrobić?** wybierz działanie.

@@ -191,6 +191,7 @@
       <input id="note-query" type="search" autocomplete="off" placeholder="Szukaj w notatkach" aria-label="Szukaj w notatkach">
     </div>
     <p id="notes-empty" role="status"></p>
+    <p id="note-order-hint" hidden></p>
     <div class="project-list" id="notes"></div>
   </section>
   <section id="zakupy" hidden>
@@ -432,7 +433,7 @@
   <section id="instalacja" hidden>
     <h1 tabindex="-1">Instalacja i aktualizacje</h1>
     <div class="paper stack" id="updates">
-      <h2><span id="version-label">Wersja</span> <span id="app-version">0.11.3</span></h2>
+      <h2><span id="version-label">Wersja</span> <span id="app-version">0.11.4</span></h2>
       <button id="check-update" class="secondary" aria-describedby="update-note">Sprawdź aktualizacje</button>
       <div role="status" id="update-note"></div>
       <p>Aktualizacja zachowuje wpisy. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline” w stopce.</p>
@@ -545,6 +546,12 @@
           <p>Do zakupów wybierz „Utwórz listę zakupów” lub „Dopisz do listy zakupów”. Przy podziale każdy niepusty wiersz tworzy jedno zadanie lub produkt. Sprawdź liczbę pozycji przed zapisem.</p>
           <p>Opcja „Zachowaj notatkę” jest domyślnie zaznaczona. Wolna notatka połączy się z jednym zadaniem lub listą. Przy kilku zadaniach pozostanie osobno. Jeśli odznaczysz tę opcję, po udanym zapisie pozostanie tylko wynik.</p>
           <a data-organize class="study" href="proba.html?practice=organize" target="_blank" rel="noopener">Przećwicz zamianę notatki w nowej karcie</a>
+        </details>
+        <details>
+          <summary>Jak zmienić kolejność notatek?</summary>
+          <p>Gdy masz co najmniej dwie notatki, wyczyść wyszukiwanie. Przeciągnij uchwyt z sześcioma kropkami po prawej stronie notatki.</p>
+          <p>Możesz też stuknąć uchwyt i wybrać kierunek albo wpisać numer pozycji i nacisnąć „Przenieś”. Numer pozwala przenieść notatkę także na inną stronę listy.</p>
+          <p>Nowa notatka trafia na początek. Po edycji pozostaje na swoim miejscu.</p>
         </details>
         <details>
           <summary>Jak odpiąć lub usunąć notatkę?</summary>
@@ -754,7 +761,7 @@
   <section id="informacje" hidden>
     <h1 tabindex="-1">O aplikacji Cele</h1>
     <div class="paper stack">
-      <h2><span>Wersja beta</span> 0.11.3</h2>
+      <h2><span>Wersja beta</span> 0.11.4</h2>
       <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. W „Moich zadaniach” możesz zebrać sprawy w skrzynce, przypisać działania do celów i zaplanować dzień. Plus na górnym pasku dodaje sprawę do skrzynki. Na karcie celu zaplanujesz projekt i sprawdzisz postępy. Wyszukiwarka obejmuje też notatki i listy zakupów. Na długich listach możesz wybrać zakres wpisów, a w opcjach celu wpisać jego nową pozycję.</p>
       <a class="secondary" href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Samouczek i pomoc</a>
       <a id="open-trial" class="study" href="proba.html" target="_blank" rel="noopener">Wypróbuj na fikcyjnych danych (nowa karta)</a>
@@ -769,7 +776,7 @@
     <a class="install" href="#instalacja"><svg aria-hidden="true"><use href="#download"/></svg>Zainstaluj</a>
     <span class="footer-version">
       <a id="update-bell" href="#instalacja" aria-label="Nowa wersja jest gotowa. Przejdź do aktualizacji." title="Nowa wersja jest gotowa. Przejdź do aktualizacji." hidden><svg aria-hidden="true"><use href="#bell"/></svg></a>
-      <a href="#informacje">Cele 0.11.3</a>
+      <a href="#informacje">Cele 0.11.4</a>
     </span>
   </footer>
   <button type="button" class="to-top" title="Na górę" hidden><svg aria-hidden="true"><use href="#arrow"/></svg><span>Na górę</span></button>
@@ -802,6 +809,22 @@
       <button type="button" id="cancel-edit">Anuluj</button>
     </div>
   </form>
+</dialog>
+<dialog id="move-note" aria-labelledby="move-note-title">
+  <h2 id="move-note-title">Przenieś notatkę</h2>
+  <p id="note-move-preview"></p>
+  <b id="note-rank"></b>
+  <div id="note-moves">
+    <button class="secondary" data-note-move="up">W górę</button>
+    <button class="secondary" data-note-move="down">W dół</button>
+    <button class="secondary" data-note-move="first">Na początek</button>
+    <button class="secondary" data-note-move="last">Na koniec</button>
+  </div>
+  <form id="note-move-form" autocomplete="off">
+    <label>Pozycja<input id="note-position" type="number" inputmode="numeric" min="1" required></label>
+    <button class="primary">Przenieś</button>
+  </form>
+  <button id="cancel-move-note">Anuluj</button>
 </dialog>
 <dialog id="note-editor" aria-labelledby="note-heading">
   <h2 id="note-heading">Nowa notatka</h2>

@@ -17,7 +17,9 @@ Numery wersji oznaczają planowane wydania. Faktycznie opublikowane zmiany opisu
 | 9 · 0.9 | Pełny odbiór P0 | Sprawdzamy wszystkie 27 wymagań, aktualizację ze starszej wersji, import oraz próbę z pięcioma użytkownikami. |
 | 10 · 1.0 | Pierwsze stabilne wydanie | Działa instalacja na iPhonie i Androidzie, instrukcja, link i kod QR. Udostępnianie aplikacji nie ujawnia wpisów. |
 
-## Stan wersji 0.11.3
+## Stan wersji 0.11.4
+
+[Notatki można układać ręcznie](docs/przewodnik.md#jak-zmienić-kolejność-notatek) przez przeciąganie lub wybór pozycji. Edycja zachowuje miejsce wpisu.
 
 Wszystkie ekrany oferują [powrót na górę](docs/przewodnik.md#jak-poruszać-się-po-aplikacji). Dzwonek w stopce sygnalizuje gotową aktualizację.
 

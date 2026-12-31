@@ -35,6 +35,7 @@ module.exports = async function notebook(url, serverOnline) {
       assert.deepEqual(errors,[])
       return
     }
+    await require('./note-order.cjs')({url,page,read,failWrite,serverOnline})
     const p = await page()
     const go = async route=>{
       await p.goto(url+'#'+route)
@@ -107,7 +108,9 @@ module.exports = async function notebook(url, serverOnline) {
     await tap('#save-note')
     await closed('#note-editor')
     assert.equal((await read(p)).notes.filter(n=>!!n.taskId).length,2)
-    await p.locator('#notes button').first().tap()
+    const map = p.locator('#notes .project-row').filter({hasText:'Mapa'})
+    assert(await map.evaluate(row=>row===document.activeElement))
+    await map.tap()
     await p.selectOption('#note-type','')
     await tap('#save-note')
     await closed('#note-editor')

@@ -1,6 +1,6 @@
 import { msg, locale } from './i18n.js'
 import { icon } from './icon.js'
-import { pages } from './pages.js'
+import { pages, dragRow } from './pages.js'
 import { feedback, clearFeedback, activePanel } from './feedback.js'
 import { parent, goalOf, newTask, linesOf, products, organize } from './organize.js'
 
@@ -99,7 +99,9 @@ export function setupNotebook(getState,save,showTasks) {
     if (key==='shopping' && !next) {
       extra.notes = getState().notes.map(n=>n.shoppingId===previous.id ? {...n,shoppingId:null} : n)
     }
-    if (next) updated.unshift({...next,id:before?.id || crypto.randomUUID(),created:before?.created || now,modified:now})
+    const saved = next ? {...next,id:before?.id || crypto.randomUUID(),created:before?.created || now,modified:now} : undefined
+    // Tylko nowa notatka trafia na początek. Listy zakupów zachowują kolejność ostatnich zmian.
+    if (saved) updated.splice(key==='notes' && before ? entries.indexOf(before) : 0,0,saved)
     alert.textContent = ''
     busy = true
     const editor = panel()
@@ -114,12 +116,12 @@ export function setupNotebook(getState,save,showTasks) {
         return false
       }
       if (key==='notes') {
-        noteEntry = next ? updated[0] : undefined
+        noteEntry = saved
         if (shop.open && listEntry && extra.shopping?.[0].id===listEntry.id) {
           listEntry = extra.shopping[0]
           renderItems()
         }
-      } else listEntry = next ? updated[0] : undefined
+      } else listEntry = saved
       if (finish) editor.close()
       if (key==='notes' && !activePanel() && extra.shopping) {
         const id = extra.shopping[0].id
@@ -327,9 +329,63 @@ export function setupNotebook(getState,save,showTasks) {
     if (await write(result.note,message,true,result.patch) && !el('notatki').hidden) {
       query.value = ''
       renderNotes()
+      if (noteEntry) focusNote(noteEntry.id)
     }
   }
   el('delete-note').onclick = ()=>confirmRemoval(msg('Usunąć notatkę?'),()=>write(null,'Usunięto notatkę.',true))
+
+  const mover = el('move-note')
+  const position = el('note-position')
+  const directions = mover.querySelectorAll('[data-note-move]')
+  function focusNote(id,handle=false) {
+    if (el('notatki').hidden || activePanel()) return
+    notes.reveal(id)
+    const entry = Array.from(el('notes').querySelectorAll('[data-entry]')).find(row=>row.dataset.entry===id)
+    if (entry) (handle ? entry.nextElementSibling : entry)?.focus()
+  }
+
+  async function moveNote(entry,index) {
+    if (busy) return
+    mover.close()
+    const entries = getState().notes
+    const from = entries.indexOf(entry)
+    if (from<0 || query.value.trim()) {
+      renderNotes()
+      feedback(msg('Wpis zmienił się. Sprawdź aktualną listę.'))
+      return
+    }
+    if (from===index) return
+    busy = true
+    try {
+      const updated = entries.slice()
+      updated.splice(from,1)
+      updated.splice(index,0,entry)
+      if (await save(()=>({notes:updated}))) {
+        focusNote(entry.id,true)
+        feedback(msg('Pozycja ')+(index+1)+msg(' z ')+entries.length)
+      }
+    } finally { busy = false }
+  }
+
+  function choosePosition(entry,index,count) {
+    const targets = {up:index-1,down:index+1,first:0,last:count-1}
+    el('note-move-preview').textContent = short(entry.text)
+    el('note-rank').textContent = msg('Pozycja ')+(index+1)+msg(' z ')+count
+    for (const button of directions) {
+      const target = targets[button.dataset.noteMove]
+      button.disabled = target===index || target<0 || target>=count
+      button.onclick = ()=>moveNote(entry,target)
+    }
+    position.value = index+1
+    position.max = count
+    position.form.onsubmit = event=>{
+      event.preventDefault()
+      moveNote(entry,position.valueAsNumber-1)
+    }
+    mover.showModal()
+    mover.scrollTop = 0
+  }
+  el('cancel-move-note').onclick = ()=>mover.close()
 
   function renderNotes() {
     const data = getState()
@@ -338,10 +394,30 @@ export function setupNotebook(getState,save,showTasks) {
     const matches = data.notes.filter(n=>normalize(n.text).includes(term))
     el('notes-empty').textContent = matches.length ? '' : term ? msg('Brak wyników w tym widoku.') :
       msg('Zapisz myśl od razu. Później możesz ją przypiąć do innego wpisu lub zamienić w zadania albo zakupy.')
+    const hint = el('note-order-hint')
+    hint.hidden = data.notes.length<2 || !matches.length
+    hint.textContent = term ? msg('Wyczyść wyszukiwanie, aby zmienić kolejność notatek.') :
+      msg('Przeciągnij uchwyt lub stuknij go, aby wybrać pozycję.')
     notes.render(matches,n=>{
       const target = n.goalId ? data.goals.find(g=>g.id===n.goalId) : n.taskId ? data.tasks.find(t=>t.id===n.taskId) : targets.get(n.shoppingId)
       const title = target ? (n.goalId ? msg('Cel') : n.shoppingId ? msg('Zakupy') : msg('Zadanie'))+' · '+short(choiceName(target)) : msg('Bez powiązania')
-      return row(n,short(n.text),new Date(n.modified).toLocaleDateString(locale)+' · '+title,openNote)
+      const open = row(n,short(n.text),new Date(n.modified).toLocaleDateString(locale)+' · '+title,openNote)
+      if (term || matches.length<2) return open
+      const index = data.notes.indexOf(n)
+      const item = node('div','')
+      item.className = 'paper note-row'
+      open.classList.remove('paper')
+      const handle = node('button','')
+      handle.type = 'button'
+      handle.className = 'handle'
+      handle.setAttribute('aria-label',msg('Przenieś notatkę')+' · '+short(n.text))
+      handle.append(icon('grip'))
+      handle.onclick = ()=>{ if (!busy) choosePosition(n,index,matches.length) }
+      handle.onpointerdown = event=>{
+        if (!busy) dragRow(event,item,index,target=>moveNote(n,target),renderNotes)
+      }
+      item.append(open,handle)
+      return item
     },term)
   }
   query.oninput = renderNotes

@@ -73,3 +73,66 @@ export function pages(list,label,position = {}) {
   }
   return {render,reveal}
 }
+
+// Przesunięcie na widocznej stronie wyznacza nową pozycję na całej liście.
+export function dragRow(event, row, initial, move, restore) {
+  if (!event.isPrimary || event.button !== 0) return
+  const handle = event.currentTarget
+  const start = event.clientY
+  const offset = start - row.getBoundingClientRect().top
+  const list = row.parentElement
+  const startIndex = Array.from(list.children).indexOf(row)
+  let y = start, frame, moved = false
+  handle.setPointerCapture(event.pointerId)
+  function position() {
+    row.style.transform = ''
+    const rect = row.getBoundingClientRect()
+    const center = y-offset+rect.height/2
+    const siblings = Array.from(list.children).filter(item => item !== row)
+    const before = siblings.find(item => {
+      const box = item.getBoundingClientRect()
+      return center < box.top + box.height/2
+    })
+    if (row.nextElementSibling !== (before || null)) {
+      list.insertBefore(row, before || null)
+      handle.setPointerCapture(event.pointerId)
+    }
+    row.style.transform = 'translateY(' + (y-offset-row.getBoundingClientRect().top) + 'px)'
+  }
+  function scroll() {
+    if (!row.isConnected || !row.getClientRects().length || !handle.hasPointerCapture(event.pointerId)) {
+      restore()
+      return
+    }
+    const delta = y < 64 ? -10 : y > innerHeight - 64 ? 10 : 0
+    if (delta) {
+      window.scrollBy(0,delta)
+      position()
+    }
+    frame = requestAnimationFrame(scroll)
+  }
+  // Na uchwycie gest przesuwa wpis. Przewijanie przy krawędzi obsługuje scroll().
+  handle.ontouchmove = e=>{ if (moved && e.cancelable) e.preventDefault() }
+  handle.onpointermove = e => {
+    y = e.clientY
+    if (!moved && Math.abs(y-start) < 5) return
+    if (!moved) {
+      moved = true
+      row.classList.add('dragging')
+      frame = requestAnimationFrame(scroll)
+    }
+    position()
+  }
+  handle.onpointercancel = handle.onpointerup = e => {
+    handle.ontouchmove = handle.onpointermove = handle.onpointerup = handle.onpointercancel = null
+    cancelAnimationFrame(frame)
+    if (!moved) return
+    row.classList.remove('dragging')
+    row.style.transform = ''
+    handle.onclick = null
+    const local = Array.from(list.children).indexOf(row)
+    const index = initial + local - startIndex
+    if (e.type === 'pointercancel' || index === initial || local < 0) restore()
+    else move(index)
+  }
+}

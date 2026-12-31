@@ -14,7 +14,11 @@ Pomysł na prywatną listę marzeń i regularne czytanie pochodzi z „It Works!
 
 W menu wybierz **Samouczek i pomoc**. U góry możesz od razu wybrać **Cele i zadania** lub **Notatki i zakupy**. Każdy temat ma pięć kroków i działa offline po pobraniu aplikacji. Przyciski **Dalej** i **Wstecz** prowadzą między krokami. W ostatnim kroku wybierz **Zakończ samouczek**.
 
-## Nowości w wersji 0.11.3
+## Nowości w wersji 0.11.4
+
+- W [Notatkach](https://kloosekdev001.github.io/cele/#notatki) przeciągnij uchwyt z sześcioma kropkami lub stuknij go i wybierz pozycję. Edycja zachowuje miejsce notatki. [Instrukcja zmiany kolejności](docs/przewodnik.md#jak-zmienić-kolejność-notatek)
+
+## Wcześniejsze zmiany
 
 - Po przewinięciu dowolnego ekranu wybierz **Na górę**. W długim oknie lub menu ten przycisk znajdziesz na końcu treści.
 - Dzwonek przy numerze wersji w stopce pojawia się, gdy aktualizacja jest gotowa. Wybierz go, a następnie **Zaktualizuj teraz**. Sam numer wersji nadal otwiera informacje o aplikacji.
@@ -152,7 +156,7 @@ Układ ekranów sprawdzisz przez `node tests/cele.cjs --layout` oraz `node tests
 
 Uruchom `node tests/cele.cjs --organize` w Chromium lub dodaj `--webkit`. Test obejmuje zamianę notatki w zadania i zakupy, powiązania w obu kierunkach, awarie zapisu, zachowanie odhaczonych produktów, migrację i odtworzenie kopii.
 
-Uruchom `node tests/cele.cjs --notebook` w Chromium lub dodaj `--webkit`. Test obejmuje notatki, powiązania, zakupy, tryb offline, ochronę szkicu, awarie zapisu, odtworzenie i odrzucanie kopii oraz symulację rozpoznawania mowy. Do sprawdzenia mikrofonu i klawiatury potrzebny jest prawdziwy telefon.
+Uruchom `node tests/cele.cjs --notebook` w Chromium lub dodaj `--webkit`. Test obejmuje ręczną zmianę kolejności notatek także między stronami, powiązania, zakupy, tryb offline, ochronę szkicu, awarie zapisu, odtworzenie i odrzucanie kopii oraz symulację rozpoznawania mowy. Do sprawdzenia mikrofonu i klawiatury potrzebny jest prawdziwy telefon.
 
 Uruchom `node tests/cele.cjs --feedback` w Chromium lub dodaj `--webkit`. Test obejmuje opóźniony zapis, brak miejsca, zachowanie szkicu, ponowną próbę, błędy eksportu, importu, instalatora oraz odświeżania widoku.
 

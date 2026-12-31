@@ -1,5 +1,11 @@
 # Historia zmian
 
+## 0.11.4 – Ręczna kolejność notatek
+
+- W **Notatkach** uchwyt po prawej stronie pozwala przeciągnąć wpis. Po stuknięciu lub naciśnięciu Enter można przesunąć go o jedno miejsce, na początek, na koniec lub na wybraną pozycję na całej liście.
+- Nowe notatki trafiają na górę. Edycja, zmiana powiązania i zamiana z zachowaniem notatki pozostawiają ją na dotychczasowym miejscu. Przesunięcie nie zmienia daty edycji.
+- Kolejność zapisuje się lokalnie i w kopii zapasowej w dotychczasowym formacie 9. Uzupełniliśmy samouczek w obu językach.
+
 ## 0.11.3 – Powrót na górę i dzwonek aktualizacji
 
 - Po przewinięciu ekranu przy dolnej krawędzi pojawia się **Na górę**. W przewijanych oknach przycisk na końcu treści przenosi na początek danego okna. Formularz pozostaje otwarty, a szkic i pozycja strony są zachowane.
