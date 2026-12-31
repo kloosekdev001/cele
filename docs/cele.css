@@ -156,12 +156,10 @@ main { width:min(1010px,92%); margin:clamp(34px,6.6vh,78px) auto 24px }
 }
 .to-top svg { transform:rotate(-90deg) }
 main > .to-top {
-  position:sticky; bottom:0; z-index:1; width:100%; min-height:48px;
-  padding:10px 0 calc(10px + var(--safe-bottom)); border-radius:0;
+  width:100%; min-height:48px; padding:10px 0; border-radius:0;
   color:var(--warm); background:var(--header); border-top:1px solid var(--line);
 }
 main > .to-top:focus-visible { outline-offset:-4px }
-html { scroll-padding-bottom:calc(48px + var(--safe-bottom) + 1rem) }
 body:has(dialog[open],.dragging) main > .to-top,
 main:has(> #feedback:not([hidden])) > .to-top { visibility:hidden }
 footer { margin-top:32px; border-top:1px solid var(--line); padding-top:8px; font-size:.875rem }

@@ -247,21 +247,34 @@ async function backToTop(p,url) {
     await p.goto(url+'#'+route)
     await p.waitForSelector('#'+route)
     await p.evaluate(()=>scrollTo(0,0))
-    await button.waitFor({state:'hidden'})
   }
   const scroll = async()=>{
-    await p.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight))
     await button.waitFor({state:'visible'})
+    await p.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight))
   }
   const top = async()=>{
     await p.waitForFunction(()=>window.scrollY===0 && document.activeElement.matches('.brand'))
-    await button.waitFor({state:'hidden'})
+    assert((await button.boundingBox()).y>=p.viewportSize().height)
   }
+  await go('start')
+  await p.setViewportSize({width:360,height:740})
+  await p.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight))
+  await p.waitForFunction(()=>window.scrollY>0)
+  assert(await button.isHidden())
   await p.setViewportSize({width:360,height:480})
   await p.evaluate(()=>{document.documentElement.style.fontSize='200%'})
+  await button.waitFor({state:'visible'})
+  await p.setViewportSize({width:1280,height:1100})
+  await button.waitFor({state:'hidden'})
+  await p.setViewportSize({width:360,height:480})
   const routes = await p.locator('main section').evaluateAll(nodes=>nodes.map(node=>node.id))
   for (const route of routes) {
     await go(route)
+    const long = await p.evaluate(()=>document.querySelector('footer').getBoundingClientRect().bottom>2*innerHeight)
+    if (!long) {
+      await button.waitFor({state:'hidden'})
+      continue
+    }
     await scroll()
     const box = await button.boundingBox()
     assert(box.y>=0 && box.y+box.height<=480 && box.width>=44 && box.height>=44,route)
@@ -275,8 +288,7 @@ async function backToTop(p,url) {
   await go('samouczek')
   await p.tap('#topic-notes')
   await p.tap('#lesson-next')
-  await p.evaluate(()=>scrollTo(0,480))
-  await button.waitFor({state:'visible'})
+  await scroll()
   if (process.env.TOP_PREVIEW) await p.screenshot({path:process.env.TOP_PREVIEW+'-page.png'})
   await button.press('Enter')
   await top()
@@ -305,6 +317,7 @@ async function backToTop(p,url) {
   await p.setViewportSize({width:1280,height:800})
   await p.goto(url+'proba.html?lang=en#samouczek')
   await p.waitForSelector('#capture:enabled')
+  await p.evaluate(()=>{for (const item of document.querySelectorAll('#guide-faq details')) item.open=true})
   await scroll()
   assert.equal(await button.getAttribute('title'),'Back to top')
   await button.click()

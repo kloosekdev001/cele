@@ -14,13 +14,14 @@ Pomysł na prywatną listę marzeń i regularne czytanie pochodzi z „It Works!
 
 W menu wybierz **Samouczek i pomoc**. U góry możesz od razu wybrać **Cele i zadania** lub **Notatki i zakupy**. Każdy temat ma pięć kroków i działa offline po pobraniu aplikacji. Przyciski **Dalej** i **Wstecz** prowadzą między krokami. W ostatnim kroku wybierz **Zakończ samouczek**.
 
-## Nowości w wersji 0.11.4
+## Nowości w wersji 0.11.5
 
-- W [Notatkach](https://kloosekdev001.github.io/cele/#notatki) przeciągnij uchwyt z sześcioma kropkami lub stuknij go i wybierz pozycję. Edycja zachowuje miejsce notatki. [Instrukcja zmiany kolejności](docs/przewodnik.md#jak-zmienić-kolejność-notatek)
+- Przycisk **Na górę** pojawia się pod stopką tylko na długich stronach. Dzwonek aktualizacji obok numeru wersji pozostaje dostępny podczas przewijania.
 
 ## Wcześniejsze zmiany
 
-- Po przewinięciu dowolnego ekranu wybierz **Na górę**. W długim oknie lub menu ten przycisk znajdziesz na końcu treści.
+- W [Notatkach](https://kloosekdev001.github.io/cele/#notatki) przeciągnij uchwyt z sześcioma kropkami lub stuknij go i wybierz pozycję. Edycja zachowuje miejsce notatki. [Instrukcja zmiany kolejności](docs/przewodnik.md#jak-zmienić-kolejność-notatek)
+
 - Dzwonek przy numerze wersji w stopce pojawia się, gdy aktualizacja jest gotowa. Wybierz go, a następnie **Zaktualizuj teraz**. Sam numer wersji nadal otwiera informacje o aplikacji.
 
 - W trybie próbnym wybierz **Wyjdź z trybu próbnego** u góry ekranu lub w menu. Wrócisz do zwykłej aplikacji. Wpisy z ćwiczenia znikną.

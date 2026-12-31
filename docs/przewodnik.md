@@ -157,7 +157,9 @@ Tryb próbny działa w pamięci karty. Nie otwiera Twojej bazy. Pobieranie i odt
 
 ## Jak poruszać się po aplikacji?
 
-Po przewinięciu ekranu w dół wybierz **↑ Na górę** przy dolnej krawędzi. Wrócisz do górnego paska na tym samym ekranie. Filtry, wybrany zakres wpisów i krok samouczka pozostaną bez zmian. W przewijanym menu lub oknie przycisk na końcu treści przewija tylko to okno. Możesz go użyć także podczas edycji bez zapisywania lub zamykania formularza.
+Jeśli strona jest dłuższa niż dwa ekrany, pod stopką znajdziesz przycisk **↑ Na górę**. Na krótszych stronach jest ukryty. Aplikacja uwzględnia rozmiar tekstu i obrót telefonu.
+
+Stuknij przycisk, aby wrócić do górnego paska. Filtry, wybrany zakres wpisów i krok samouczka pozostaną bez zmian. W przewijanym menu lub oknie przycisk na końcu treści przewija tylko to okno. Możesz go użyć także podczas edycji bez zapisywania lub zamykania formularza.
 
 Gdy otworzysz ustawienia z listy zadań, a następnie kopie, wybierz **Wróć** dwa razy. Zobaczysz poprzednią listę z ustawionymi filtrami.
 

@@ -4,7 +4,7 @@ export const english = {
   "Zapisuj marzenia i wracaj do swojej listy bez logowania, także offline. Zobacz, jak zainstalować bezpłatną aplikację Cele na iPhonie i Androidzie.": "Save your dreams and revisit your list offline without signing in. Learn how to install Cele for free on iPhone and Android.",
   "Ikona aplikacji Cele ze wschodzącym słońcem": "Cele app icon with a rising sun",
   "Nowa wersja jest gotowa. Przejdź do aktualizacji.": "A new version is ready. Go to updates.",
-  "Po przewinięciu ekranu wybierz „Na górę”, aby wrócić do początku. W długim oknie przycisk pod treścią przewija tylko to okno.": "After scrolling down, select “Back to top” to return to the start. In a long dialog, the button at the bottom scrolls only that dialog.",
+  "Na długich stronach przycisk „Na górę” znajdziesz pod stopką. Na krótkich stronach jest ukryty. W przewijanym oknie przycisk na końcu treści przewija tylko to okno.": "On long pages, you’ll find “Back to top” below the footer. It’s hidden on short pages. In a scrollable dialog, the button at the end scrolls only that dialog.",
   "Na górę": "Back to top",
   "Przejdź do treści": "Skip to content",
   "Cele – strona główna": "Cele – home",

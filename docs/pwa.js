@@ -96,6 +96,11 @@ export function setupPwa(dirty) {
     }
   }
   function offerUpdate() {
+    // Komunikat u góry wydłuża stronę. Jeśli użytkownik dotarł do końca,
+    // zachowaj stopkę w polu widzenia bez przewijania pozostałych widoków.
+    const page = document.scrollingElement
+    const atEnd = bell.hidden && page.scrollTop>0 && page.scrollTop+page.clientHeight>=page.scrollHeight-1 &&
+      !document.querySelector('dialog[open]')
     el('update-message').textContent = msg('Nowa wersja jest gotowa.')
     el('update').hidden = false
     bell.hidden = false
@@ -104,6 +109,7 @@ export function setupPwa(dirty) {
     check.textContent = msg('Zaktualizuj teraz')
     check.className = 'primary'
     note.textContent = msg('Nowa wersja jest gotowa do zainstalowania.')
+    if (atEnd) page.scrollTop = page.scrollHeight
   }
   let controlled = !!navigator.serviceWorker.controller
   navigator.serviceWorker.addEventListener('controllerchange', () => {

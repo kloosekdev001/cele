@@ -44,28 +44,35 @@ for (const panel of [menu, el('invitation')]) {
 // Okna przewijają się niezależnie od strony. Dodaj przyciski przed
 // powiązaniem tłumaczeń, poza formularzami i listami wpisów.
 const toTop = document.querySelector('main > .to-top')
-function bindTopButton(button,scroller,target) {
-  const events = scroller===document.scrollingElement ? window : scroller
-  events.addEventListener('scroll',()=>{
-    const hide = scroller.scrollTop<=0
-    if (button.hidden===hide) return
-    // Po skoku na koniec (np. End) pozostaw stopkę i przycisk w zasięgu.
-    const end = !hide && scroller.scrollTop+scroller.clientHeight>=scroller.scrollHeight-1
-    button.hidden = hide
-    if (end) scroller.scrollTop = scroller.scrollHeight
-  },{passive:true})
-  button.onclick = ()=>{
-    target.focus({preventScroll:true})
-    scroller.scrollTop = 0
-  }
+const footer = document.querySelector('main > footer')
+function sizeTopButton() {
+  // Mierzymy do końca stopki, żeby sam przycisk nie wpływał na próg dwóch ekranów.
+  const length = footer.getBoundingClientRect().bottom + window.scrollY
+  toTop.hidden = length <= 2 * document.documentElement.clientHeight
 }
-bindTopButton(toTop,document.scrollingElement,document.querySelector('.brand'))
+window.addEventListener('resize',sizeTopButton)
+new ResizeObserver(()=>requestAnimationFrame(sizeTopButton)).observe(document.body)
+toTop.onclick = ()=>{
+  document.querySelector('.brand').focus({preventScroll:true})
+  window.scrollTo(0,0)
+}
 for (const panel of document.querySelectorAll('dialog')) {
   const button = toTop.cloneNode(true)
   panel.append(button)
   const heading = el(panel.getAttribute('aria-labelledby'))
   heading.tabIndex = -1
-  bindTopButton(button,panel,heading)
+  panel.addEventListener('scroll',()=>{
+    const hide = panel.scrollTop<=0
+    if (button.hidden===hide) return
+    // Po skoku na koniec (np. End) pozostaw przycisk w zasięgu.
+    const end = !hide && panel.scrollTop+panel.clientHeight>=panel.scrollHeight-1
+    button.hidden = hide
+    if (end) panel.scrollTop = panel.scrollHeight
+  },{passive:true})
+  button.onclick = ()=>{
+    heading.focus({preventScroll:true})
+    panel.scrollTop = 0
+  }
 }
 
 const pages = Array.from(document.querySelectorAll('main section'))

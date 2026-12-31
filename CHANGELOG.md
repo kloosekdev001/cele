@@ -1,5 +1,11 @@
 # Historia zmian
 
+## 0.11.5 – Widoczny dzwonek aktualizacji
+
+- Przycisk **Na górę** znajduje się pod stopką i pojawia się tylko wtedy, gdy treść zajmuje więcej niż dwie wysokości ekranu. Rozmiar tekstu, długość list i obrót telefonu wpływają na widoczność przycisku.
+- Jeśli aktualizacja jest gotowa, gdy użytkownik jest na końcu przewiniętej strony, dzwonek pozostaje w zasięgu. Przycisk powrotu nie przykrywa stopki.
+- Zaktualizowaliśmy pomoc po polsku i angielsku. Menu i okna nadal mają własne przyciski powrotu.
+
 ## 0.11.4 – Ręczna kolejność notatek
 
 - W **Notatkach** uchwyt po prawej stronie pozwala przeciągnąć wpis. Po stuknięciu lub naciśnięciu Enter można przesunąć go o jedno miejsce, na początek, na koniec lub na wybraną pozycję na całej liście.
