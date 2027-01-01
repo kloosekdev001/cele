@@ -214,7 +214,8 @@ module.exports = async function guide(url, serverOnline) {
       await ex.tap('#practice-help summary')
       await ex.fill('#note-text',tasks ? 'Posadzić bazylię\nPosadzić miętę' : 'Basil\nMint')
       await ex.selectOption('#note-action',tasks ? 'tasks' : 'list')
-      if (!tasks) {
+      if (tasks) await ex.selectOption('#convert-destination','next')
+      else {
         await ex.fill('#convert-name','Herbs')
         await ex.selectOption('#convert-type','goal')
       }

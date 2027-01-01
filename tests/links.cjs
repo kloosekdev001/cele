@@ -87,6 +87,8 @@ module.exports = async function links(url, serverOnline) {
     await closed('#project-card')
     assert(await p.isHidden('#link-project'))
     await tap('#new-goal-task')
+    assert.equal(await p.inputValue('#task-list'),'inbox')
+    await p.selectOption('#task-list','next')
     await p.fill('#task-title',done)
     await save()
     await p.locator('#linked-tasks li').filter({hasText:done}).locator('input').tap()

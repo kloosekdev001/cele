@@ -245,6 +245,7 @@ module.exports = async function acceptance(url, serverOnline) {
     assert.equal(await trial.locator('#goals .row-copy span').first().textContent(),idea)
     await trial.locator('#goals .title-button').first().tap()
     await trial.tap('#new-goal-task')
+    await trial.selectOption('#task-list','next')
     await trial.fill('#task-title','Sprawdzić połączenia do Tromsø')
     await trial.tap('#save-task')
     await trial.waitForSelector('#task-editor',{state:'hidden'})

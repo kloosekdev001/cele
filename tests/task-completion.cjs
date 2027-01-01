@@ -139,7 +139,7 @@ module.exports = async function taskCompletion({url,page,read,failWrite,serverOn
   await now()
   await p.selectOption('#note-action','tasks')
   assert(await p.isHidden('#confirm-note-done'))
-  assert.equal(await p.inputValue('#convert-destination'),'next')
+  assert.equal(await p.inputValue('#convert-destination'),'inbox')
   await now()
   await save('#confirm-note-done')
   assert.equal((await read(p)).tasks.filter(t=>t.completed).length,3)

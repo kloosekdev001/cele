@@ -54,6 +54,8 @@ module.exports = async function tasks(url, serverOnline) {
     await closed('#task-editor')
     assert.equal((await snapshot(p)).tasks.length,0)
     await tap('#add-task')
+    assert.equal(await p.inputValue('#task-list'),'inbox')
+    await p.selectOption('#task-list','next')
     await addTask(map)
     await go('marzenia')
     for (const [i,text] of [hike,second].entries()) {
@@ -64,6 +66,8 @@ module.exports = async function tasks(url, serverOnline) {
     }
     await tap('.title-button')
     await tap('#new-goal-task')
+    assert.equal(await p.inputValue('#task-list'),'inbox')
+    await p.selectOption('#task-list','next')
     assert.equal(await p.textContent('#task-goal option:checked'),hike)
     await p.fill('#task-note','Autobus w piątek rano')
     await p.fill('#task-title',ticket)

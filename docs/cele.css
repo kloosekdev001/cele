@@ -510,6 +510,15 @@ dialog .spread { gap:8px }
 @media (hover:hover) { .task-check:hover { background:var(--soft) } }
 .task-list li > div { min-width:0; flex:1 }
 .task-list button { width:100%; text-align:left; justify-content:start; padding:6px 4px }
+.task-list .plan-today { width:44px; min-height:44px; padding:0; justify-content:center; color:var(--blue); background:var(--sky); border-radius:12px }
+#goal-inbox { margin:12px 0; padding:12px; background:var(--soft); border-radius:14px }
+#goal-inbox h4 { margin:0; color:var(--warm) }
+#view-hint { margin:0 4px; color:var(--muted) }
+#task-tools { container-type:inline-size }
+#task-tools > .journal-switch:first-child { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+@container (min-width:30rem) {
+  #task-tools > .journal-switch:first-child { grid-template-columns:repeat(4,minmax(0,1fr)) }
+}
 .task-edit { white-space:pre-wrap; font-size:1rem; line-height:1.4 }
 .task-edit svg { margin-left:auto; color:var(--muted); width:18px }
 .task-list li:has(:checked) .task-edit { color:var(--muted); text-decoration:line-through }
@@ -543,7 +552,8 @@ dialog .spread { gap:8px }
 #task-form input:is([type=date],[type=time]), #calendar-day { appearance:none; padding-inline:9px }
 #task-tools select, #calendar-day, #uiLanguage { background:var(--surface) }
 #task-view { font-weight:620 }
-#task-tools #context-filter { flex:1 1 max(152px,10.5rem) }
+#task-tools :is(#context-filter,#project-filter) { flex:1 1 9.5rem; padding-inline:8px }
+#context-tools { gap:8px }
 #clear-tasks, #calendar-tools button { font-size:.87rem; padding:9px 12px }
 #calendar-tools { container-type:inline-size }
 .day-picker { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; gap:7px; margin-bottom:9px }
@@ -587,7 +597,6 @@ dialog .spread { gap:8px }
 /* Projekty i przegląd tygodnia */
 .planning-links { display:flex; flex-wrap:wrap; margin-top:16px; gap:8px }
 .planning-links a { flex:1 1 auto; font-size:.86rem; padding:9px 10px; gap:6px }
-#task-tools #project-filter { flex:1 1 max(152px,10.5rem) }
 #review-nudge, .review-link { width:100%; margin-top:16px; text-align:center }
 #review-nudge { border:1px solid var(--green) }
 .project-intro, #project-count { margin:16px 0 }

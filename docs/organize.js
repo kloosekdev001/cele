@@ -15,8 +15,8 @@ export function goalOf(data,entry) {
   return data.goals.some(g=>g.id===goalId && !g.trashed) ? goalId : null
 }
 
-export function newTask(title,goalId,list='next',now=new Date().toISOString()) {
-  return {...taskDefaults,id:crypto.randomUUID(),title,goalId,list,created:now,modified:now,
+export function newTask(title,goalId,plan,now=new Date().toISOString()) {
+  return {...taskDefaults,id:crypto.randomUUID(),title,goalId,...plan,created:now,modified:now,
     note:'',completed:null,projectId:null}
 }
 
@@ -29,7 +29,7 @@ export function organize(data,source,options) {
   let target
   if (mode==='task' || mode==='tasks') {
     const titles = mode==='task' ? [source.text] : lines
-    const tasks = titles.map(title=>newTask(title,options.goalId,options.destination,now))
+    const tasks = titles.map(title=>newTask(title,options.goalId,options.plan,now))
     if (mode==='task' && options.completed) tasks[0].completed = now
     patch.tasks = [...tasks,...data.tasks]
     if (tasks.length===1) target = {taskId:tasks[0].id}

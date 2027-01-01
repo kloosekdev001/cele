@@ -1,6 +1,6 @@
 import { msg, locale } from './i18n.js'
 import { icon } from './icon.js'
-import { lists, isAction } from './planner.js'
+import { lists, isAction, taskPlan, localDay } from './planner.js'
 import { pages, dragRow } from './pages.js'
 import { feedback, clearFeedback, activePanel } from './feedback.js'
 import { parent, goalOf, newTask, linesOf, products, organize } from './organize.js'
@@ -29,6 +29,47 @@ function row(entry,title,detail,open) {
   return button
 }
 
+// Te same opcje w notatkach i zakupach. Pola ukryte nie blokują zapisu.
+function planFields(prefix) {
+  const box = el(prefix+'-plan')
+  box.append(el('task-plan').content.cloneNode(true))
+  for (const field of box.querySelectorAll('[data-field]')) field.id = prefix+'-'+field.dataset.field
+  const destination = el(prefix+'-destination')
+  const day = el(prefix+'-day')
+  const waiting = el(prefix+'-waiting')
+  const review = el(prefix+'-review')
+  const immediate = destination.querySelector('[value=now]')
+  function update(active,single=false) {
+    immediate.hidden = immediate.disabled = !single
+    if (!single && destination.value==='now') destination.value = 'inbox'
+    for (const field of [day,waiting,review]) {
+      field.disabled = field.parentElement.hidden = !active ||
+        destination.value!==(field===day ? 'calendar' : 'waiting')
+    }
+  }
+  function reset() {
+    destination.value = 'inbox'
+    day.value = waiting.value = review.value = ''
+  }
+  function read(error) {
+    const plan = taskPlan(destination.value,{day:day.value,waiting:waiting.value,review:review.value})
+    if (plan.list==='calendar' && (!plan.day || !day.validity.valid)) {
+      error.textContent = msg('Podaj poprawną datę z rokiem od 1 do 9999.')
+      return null
+    }
+    if (plan.list==='waiting' && !plan.waiting) {
+      error.textContent = msg('Wpisz, na kogo lub na co czekasz.')
+      return null
+    }
+    if (plan.list==='waiting' && !review.validity.valid) {
+      error.textContent = msg('Podaj poprawną datę z rokiem od 1 do 9999.')
+      return null
+    }
+    return plan
+  }
+  return {destination,update,reset,read,draft:()=>[destination.value,day.value,waiting.value,review.value]}
+}
+
 export function setupNotebook(getState,save,showTasks,taskCheck) {
   const note = el('note-editor')
   const shop = el('shopping-editor')
@@ -49,7 +90,7 @@ export function setupNotebook(getState,save,showTasks,taskCheck) {
   const noteDraft = ()=>JSON.stringify(Array.from(el('note-form').querySelectorAll('input,textarea,select'),
     field=>field.type==='checkbox' ? field.checked : field.value))
   const listDraft = (pending=input.value)=>JSON.stringify([name.value,schedule.value,pending,
-    el('shopping-type').value,el('shopping-link').value,el('shopping-task-title').value])
+    shopType.value,el('shopping-link').value,taskTitle.value,shopType.value==='new' ? shoppingPlan.draft() : null])
   const listDirty = ()=>!!editing || listDraft()!==listOriginal
   const currentDirty = ()=>note.open ? noteDraft()!==noteOriginal : listDirty()
   const dirty = ()=>busy || (note.open && currentDirty()) || (shop.open && listDirty())
@@ -132,11 +173,13 @@ export function setupNotebook(getState,save,showTasks,taskCheck) {
           if (list) openList(list)
           else feedback(msg('Wpis zmienił się. Sprawdź aktualną listę.'))
         },msg('Otwórz listę'))
-      } else if (key==='notes' && !activePanel() && extra.tasks) {
+      } else if (!activePanel() && extra.tasks) {
+        const task = extra.tasks[0]
+        const target = task.completed ? 'done' : task.day===localDay() ? 'today' : task.list
         feedback(msg(message),()=>{
           clearFeedback()
-          showTasks(extra.tasks[0].completed ? 'done' : extra.tasks[0].list)
-        },msg('Pokaż zadania'))
+          showTasks(target)
+        },target==='inbox' ? msg('Otwórz skrzynkę') : msg('Pokaż zadania'))
       } else feedback(msg(message))
       return true
     } finally {
@@ -147,7 +190,9 @@ export function setupNotebook(getState,save,showTasks,taskCheck) {
   }
 
   const mode = el('note-action')
-  const destination = el('convert-destination')
+  const conversion = planFields('convert')
+  const shoppingPlan = planFields('shopping')
+  const {destination} = conversion
   const confirmDone = el('confirm-note-done')
   const keep = el('keep-note')
   const existing = el('convert-list')
@@ -226,12 +271,13 @@ export function setupNotebook(getState,save,showTasks,taskCheck) {
   }
   function updateDestination() {
     const single = mode.value==='task'
-    const immediate = destination.querySelector('[value=now]')
-    immediate.hidden = immediate.disabled = !single
-    if (!single && destination.value==='now') destination.value = 'next'
-    const now = single && destination.value==='now'
-    confirmDone.hidden = el('convert-now-hint').hidden = !now
-    if (single) el('save-note').textContent = now ? msg('Zamknij') : msg('Utwórz zadanie')
+    const active = single || mode.value==='tasks'
+    conversion.update(active,single)
+    confirmDone.hidden = el('convert-now-hint').hidden = !single || destination.value!=='now'
+    if (active) el('save-note').textContent = msg({
+      inbox:'Do skrzynki',next:'Dodaj do Następnych',today:'Zaplanuj na dziś',
+      calendar:'Zapisz w kalendarzu',waiting:'Dodaj do „Czekam”',now:'Zamknij'
+    }[destination.value])
   }
   destination.onchange = updateDestination
   function updateMode() {
@@ -286,7 +332,7 @@ export function setupNotebook(getState,save,showTasks,taskCheck) {
     keep.checked = true
     el('convert-name').value = ''
     el('convert-when').value = 'now'
-    destination.value = 'next'
+    conversion.reset()
     // showModal ustawia fokus od razu. Nawet chwilowe wejście w pole może otworzyć klawiaturę.
     heading.autofocus = !!entry
     text.autofocus = !entry
@@ -340,10 +386,13 @@ export function setupNotebook(getState,save,showTasks,taskCheck) {
           error().textContent = msg('Cel jest niedostępny. Wybierz inny cel.')
           return
         }
-        options.destination = destination.value==='inbox' ? 'inbox' : 'next'
+        options.plan = conversion.read(error())
+        if (!options.plan) return
         options.completed = event.submitter===confirmDone && !confirmDone.hidden
         message = options.completed ? 'Zapisano jako wykonane.' :
-          options.destination==='next' ? 'Zapisano w zadaniach na liście „Następne”.' : 'Dodano do skrzynki.'
+          options.plan.day===localDay() ? 'Zaplanowano na dziś.' :
+          {inbox:'Dodano do skrzynki.',next:'Zapisano w zadaniach na liście „Następne”.',
+            calendar:'Zapisano w kalendarzu.',waiting:'Dodano do „Czekam”.'}[options.plan.list]
       }
       result = organize(getState(),source,options)
     }
@@ -528,6 +577,7 @@ export function setupNotebook(getState,save,showTasks,taskCheck) {
     input.autofocus = !entry
     el('shopping-meta').open = !entry
     taskTitle.value = ''
+    shoppingPlan.reset()
     setParent('shopping',getKind(entry) || kind,targetId(entry) || id)
     describeList()
     el('shopping-error').textContent = ''
@@ -543,13 +593,15 @@ export function setupNotebook(getState,save,showTasks,taskCheck) {
   function describeList() {
     const title = name.value.trim()
     const creating = shopType.value==='new'
-    el('shopping-new').hidden = el('shopping-task-hint').hidden = !creating
+    el('shopping-new').hidden = el('shopping-plan').hidden = !creating
+    shoppingPlan.update(creating)
     const target = el('shopping-link').selectedOptions[0]
     const linked = target?.value ? ' · '+short(target.textContent) : ''
     el('shopping-summary').textContent = (title ? short(title) : msg('Nazwa, termin i powiązanie'))+' · '+
       (schedule.value==='later' ? msg('Na później') : msg('Na teraz'))+linked
   }
   name.oninput = schedule.onchange = describeList
+  shoppingPlan.destination.onchange = describeList
   function resetItem() {
     editing = undefined
     input.value = ''
@@ -592,10 +644,17 @@ export function setupNotebook(getState,save,showTasks,taskCheck) {
         error().textContent = msg('Wpisz nazwę zadania lub wybierz inne powiązanie.')
         return false
       }
-      const task = newTask(taskTitle.value.trim(),goalOf(getState(),listEntry || listOrigin))
+      const plan = shoppingPlan.read(error())
+      if (!plan) {
+        el('shopping-meta').open = true
+        return false
+      }
+      const task = newTask(taskTitle.value.trim(),goalOf(getState(),listEntry || listOrigin),plan)
       extra.tasks = [task,...getState().tasks]
       relation = parent('task',task.id)
-      message = 'Zapisano listę i utworzono zadanie w „Następnych”.'
+      message = plan.day===localDay() ? 'Zapisano listę i zaplanowano zadanie na dziś.' :
+        {inbox:'Zapisano listę i dodano sprawę do skrzynki.',next:'Zapisano listę i utworzono zadanie w „Następnych”.',
+          calendar:'Zapisano listę i zadanie w kalendarzu.',waiting:'Zapisano listę i zadanie w „Czekam”.'}[plan.list]
     } else relation = readParent('shopping',listEntry)
     if (!relation || !await write({title,later:schedule.value==='later',items,...relation},message,finish,extra)) return false
     if (extra.tasks) {

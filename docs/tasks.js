@@ -1,11 +1,11 @@
-import { feedback } from './feedback.js'
+import { feedback, clearFeedback } from './feedback.js'
 import { msg, locale } from './i18n.js'
 import { pages } from './pages.js'
 import { forget } from './relations.js'
 import { setupSearch } from './search.js'
 import { setupProjects } from './projects.js'
 import { setupWeekly } from './weekly.js'
-import { arrange, details, heading, isAction, isOpen, lists, localDay, todayGroup, visibleIn } from './planner.js'
+import { arrange, details, heading, isAction, isOpen, lists, localDay, taskPlan, todayGroup, visibleIn } from './planner.js'
 import { setupTaskForm } from './task-form.js'
 import { icon } from './icon.js'
 import { statuses, detachNotebook } from './store.js'
@@ -24,6 +24,7 @@ const goalLabel = goal => goal.status === 'active' && !goal.trashed
 export function setupTasks(getState, save, openCard, notebook) {
   const pager = pages(el('tasks'),'Moje zadania')
   const linkedPager = pages(el('linked-tasks'),'Zadania celu')
+  const inboxPager = pages(el('goal-inbox-list'),'Skrzynka')
   const picker = el('task-picker')
   const choice = el('task-choice')
   const query = el('task-query')
@@ -141,12 +142,16 @@ export function setupTasks(getState, save, openCard, notebook) {
     projects.showForGoal(goal)
     analysis(goal)
     const linked = forGoal(id)
+    const pending = arrange(getState().tasks.filter(t=>t.goalId===id && visibleIn(t,'inbox',today)),'inbox',today)
     const n = linked.filter(isOpen).length
     el('review-open').hidden = !n
     el('review-open').textContent = msg('Przejrzyj otwarte zadania (')+n+')'
     el('goal-task-count').textContent = linked.length
-      ? msg('Wykonano ') + linked.filter(t=>t.completed).length + msg(' z ') + linked.length : msg('Brak zadań')
+      ? msg('Wykonano ') + linked.filter(t=>t.completed).length + msg(' z ') + linked.length
+      : pending.length ? msg('Skrzynka')+' ('+pending.length+')' : msg('Brak zadań')
     el('link-task').hidden = !getState().tasks.some(t=>linkable(t) && !t.projectId && t.goalId!==id)
+    el('goal-inbox').hidden = !pending.length
+    inboxPager.render(pending,task=>row(task,true),id)
     linkedPager.render(linked,task=>row(task,true),id)
   }
 
@@ -173,14 +178,26 @@ export function setupTasks(getState, save, openCard, notebook) {
     const empty = !tasks.length && filter==='all'
     el('task-empty').hidden = !empty
     el('states').hidden = empty || !['all','open','done'].includes(filter)
+    const hint = {
+      inbox:'Otwórz sprawę i zdecyduj, co dalej. Najstarsze są na górze.',
+      next:'Zadania na wolną chwilę. Stuknij ikonę kalendarza, aby zaplanować zadanie na dziś.',
+      today:'Plan dnia, zaległości, terminy i sprawy do sprawdzenia. Widok zmienia się automatycznie.',
+      done:'Zadania zakończone. Odznacz kwadrat, aby przywrócić zadanie.',
+      calendar:'Zadania zaplanowane na konkretny dzień.',
+      waiting:'Sprawy, w których czekasz na kogoś lub na coś.',
+      open:'Otwarte zadania z list „Następne”, „Kalendarz” i „Czekam”.',
+      all:'Wszystkie wpisy poza koszem, także te ze skrzynki.'
+    }[filter]
+    el('view-hint').hidden = !hint
+    el('view-hint').textContent = hint ? msg(hint) : ''
     el('context-tools').hidden = filter!=='next'
     el('calendar-tools').hidden = filter!=='calendar'
     el('add-task-label').textContent = filter==='inbox' ? msg('Do skrzynki') : msg('Dodaj')
     el('task-search').hidden = !tasks.length
     const narrowed = term || (filter==='next' && (context.value || projectFilter.value)) || (filter==='calendar' && calendar.value)
-    el('task-count').hidden = !narrowed && (filter!=='inbox' || !matches.length)
-    el('task-count').textContent = narrowed ? msg('Widoczne wpisy (') + matches.length + ')' :
-      msg('Od najstarszej sprawy. Otwórz wpis, aby wybrać, co z nim zrobić.')
+    el('clear-tasks').hidden = !narrowed
+    el('task-count').hidden = !narrowed
+    el('task-count').textContent = msg('Widoczne wpisy (') + matches.length + ')'
     el('tasks').hidden = !matches.length
     el('task-none').hidden = empty || !!matches.length
     el('task-none').textContent = term || (filter==='next' && (context.value || projectFilter.value)) ? msg('Brak wyników dla tych filtrów.') :
@@ -205,7 +222,10 @@ export function setupTasks(getState, save, openCard, notebook) {
     button.onclick = () => selectView(button.dataset.view || button.dataset.tasks)
   view.onchange = () => selectView(view.value)
   query.oninput = context.onchange = projectFilter.onchange = calendar.onchange = renderList
-  el('clear-tasks').onclick = () => selectView('next')
+  el('clear-tasks').onclick = () => {
+    selectView('next')
+    context.focus({preventScroll:true})
+  }
   function shiftDay(by) {
     const date = new Date((calendar.validity.valid && calendar.value || today)+'T12:00')
     date.setDate(date.getDate()+by)
@@ -292,6 +312,24 @@ export function setupTasks(getState, save, openCard, notebook) {
     if (label) item.append(label)
     else body.classList.add('no-check')
     item.append(body)
+    if (!linked && view.value==='next' && task.list==='next' && isOpen(task)) {
+      const plan = node('button','','plan-today')
+      plan.title = msg('Zaplanuj na dziś')
+      plan.setAttribute('aria-label',plan.title+' — '+task.title)
+      plan.append(icon('calendar'))
+      plan.onclick = async ()=>{
+        const scheduled = {...task,...taskPlan('today')}
+        if (!await change(task,scheduled,el('error'))) return
+        feedback(msg('Zaplanowano na dziś.'),async ()=>{
+          if (await change(scheduled,{...task},el('error'))) {
+            feedback(msg('Przywrócono do „Następnych”.'))
+            focusTask(task.id,'.plan-today')
+          }
+        })
+        focusTask(task.id)
+      }
+      item.append(plan)
+    }
     return item
   }
 
@@ -303,10 +341,13 @@ export function setupTasks(getState, save, openCard, notebook) {
       return
     }
     const inReview = !el('przeglad').hidden && !linked && !inProject
-    if (linked) linkedPager.reveal(id)
+    if (linked) {
+      inboxPager.reveal(id)
+      linkedPager.reveal(id)
+    }
     else if (inProject) projects.revealTask(id)
     else if (!inReview) pager.reveal(id)
-    const list = el(linked ? 'linked-tasks' : inProject ? 'project-tasks' : inReview ? 'review-content' : 'tasks')
+    const list = el(linked ? 'goal-tasks' : inProject ? 'project-tasks' : inReview ? 'review-content' : 'tasks')
     const item = Array.from(list.querySelectorAll('[data-task]')).find(row=>row.dataset.task===id && row.getClientRects().length)
     const fallback = linked ? el('new-goal-task') : inProject ? el('exit-project') : inReview ? el('review-add') : el('add-task')
     const target = item?.querySelector(selector) || item?.querySelector('.task-edit') || fallback
@@ -375,8 +416,8 @@ export function setupTasks(getState, save, openCard, notebook) {
       return
     }
     if (view.value==='inbox') return form.open(null,null,'inbox','',true)
-    const initial = ['calendar','waiting','someday','reference'].includes(view.value) ? view.value :
-      view.value==='today' ? 'calendar' : 'next'
+    const initial = ['next','calendar','waiting','someday','reference'].includes(view.value) ? view.value :
+      view.value==='today' ? 'calendar' : 'inbox'
     const projectId = view.value==='next' ? projectFilter.value.slice(1) : ''
     form.open(null,projects.find(projectId)?.goalId,initial,initial==='calendar' ? calendar.value || today : '',false,projectId)
   }
@@ -388,8 +429,20 @@ export function setupTasks(getState, save, openCard, notebook) {
     }
     const message = !next ? msg('Usunięto trwale.') : next.trashed ? msg('Przeniesiono do kosza.') :
       next.completed ? msg('Zapisano jako wykonane.') : next.cancelled ? msg('Zadanie anulowane.') :
-      msg('Zapisano na liście „')+msg(lists[next.list])+'”.'
-    if (el('feedback').hidden) feedback(message)
+      next.list==='inbox' ? msg('Dodano do skrzynki.') :
+      next.day===today ? msg('Zaplanowano na dziś.') : msg('Zapisano na liście „')+msg(lists[next.list])+'”.'
+    if (el('feedback').hidden) {
+      const moved = previous && next && isOpen(next) && !el('zadania').hidden &&
+        !el('card').open && !el('project-card').open && !visibleIn(next,view.value,today)
+      if (moved) {
+        const target = next.day===today ? 'today' : next.list
+        feedback(message,()=>{
+          clearFeedback()
+          selectView(target)
+          focusTask(next.id)
+        },msg('Pokaż zadanie'))
+      } else feedback(message)
+    }
     if (!el('szukaj').hidden && !el('card').open && !el('project-card').open) return
     if (!el('card').open && !el('project-card').open && el('przeglad').hidden) {
       if (!previous) {

@@ -30,8 +30,9 @@ module.exports = async function notebook(url, serverOnline) {
     }
   })
   try {
-    if (process.argv.includes('--organize')) {
-      await require('./organize.cjs')({url,page,read,failWrite,serverOnline})
+    if (process.argv.includes('--organize') || process.argv.includes('--flow')) {
+      const suite = process.argv.includes('--flow') ? require('./flow.cjs') : require('./organize.cjs')
+      await suite({url,page,read,failWrite,serverOnline})
       assert.deepEqual(errors,[])
       return
     }
@@ -95,6 +96,7 @@ module.exports = async function notebook(url, serverOnline) {
     await tap('#close-card')
     await go('zadania')
     await tap('#add-task')
+    await p.selectOption('#task-list','next')
     await p.fill('#task-title','Zarezerwować schronisko')
     await tap('#save-task')
     await tap('#tasks .task-edit')

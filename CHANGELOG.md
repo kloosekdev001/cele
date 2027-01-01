@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 0.12.0 – Od skrzynki do wykonania
+
+- Domyślna **Skrzynka** przy dodawaniu ogólnym, na karcie celu i przy tworzeniu zadań z notatek lub zakupów. Sprawy czekające na decyzję widać osobno przy celu.
+- Wspólny wybór miejsca zapisu, także przy podziale notatki. Można od razu wybrać **Następne**, zaplanować dzień lub podać, na co się czeka.
+- Cztery główne skróty z opisami. W **Następnych** ikona kalendarza planuje zadanie na dziś z możliwością cofnięcia. Po przeniesieniu zadania z bieżącej listy można otworzyć je przez **Pokaż zadanie**.
+- Zaktualizowane instrukcje po polsku i angielsku oraz testy przepływu offline. Format kopii pozostaje w wersji 9. Aktualizacja nie przenosi dotychczasowych zadań.
+
 ## 0.11.7 – Otwieranie zapisanych notatek
 
 - Po otwarciu zapisanej notatki fokus trafia na nagłówek. Klawiatura ekranowa nie zasłania dostępnych opcji. Stuknij treść lub naciśnij Tab, aby ją edytować.

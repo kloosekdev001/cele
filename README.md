@@ -14,11 +14,15 @@ Pomysł na prywatną listę marzeń i regularne czytanie pochodzi z „It Works!
 
 W menu wybierz **Samouczek i pomoc**. U góry możesz od razu wybrać **Cele i zadania** lub **Notatki i zakupy**. Każdy temat ma pięć kroków i działa offline po pobraniu aplikacji. Przyciski **Dalej** i **Wstecz** prowadzą między krokami. W ostatnim kroku wybierz **Zakończ samouczek**.
 
-## Nowości w wersji 0.11.7
+## Nowości w wersji 0.12.0
 
-- Zapisana notatka otwiera się bez klawiatury. Możesz od razu wybrać **Co chcesz zrobić?** lub stuknąć treść, aby ją poprawić. W nowej notatce piszesz od razu.
+- **Skrzynka** jest domyślnym miejscem na nowe sprawy, również z notatek, zakupów i karty celu. Jeśli znasz plan, możesz od razu wybrać listę albo dzień.
+- W **Następnych** stuknij ikonę kalendarza, żeby zaplanować zadanie na dziś. **Dzisiaj** pokazuje plan, zaległości, terminy i oczekiwania. Po odhaczeniu zadanie trafia do **Wykonanych**.
+- [Przećwicz drogę od notatki do wykonanego zadania](docs/przewodnik.md#od-skrzynki-do-wykonania).
 
 ## Wcześniejsze zmiany
+
+- Zapisana notatka otwiera się bez klawiatury. Możesz od razu wybrać **Co chcesz zrobić?** lub stuknąć treść, aby ją poprawić. W nowej notatce piszesz od razu.
 
 - Przy **Zrobię od razu** wybierz **Zamknij**, żeby zapisać otwarte zadanie w **Następnych**. Gdy skończysz, wybierz **Potwierdzam wykonanie**. Obie opcje są też dostępne przy zamianie notatki w jedno zadanie.
 - [Ikony przy notatkach](docs/przewodnik.md#co-oznaczają-ikony-przy-notatkach) pokazują powiązania. Kwadrat przy zadaniu lub powiązanej notatce pozwala zakończyć zadanie i cofnąć wykonanie.
@@ -91,7 +95,7 @@ W menu pod motywami wybierz **Język interfejsu → English**. Zmiana obejmuje o
 ## Skrzynka i plan dnia
 
 - **Zbierz sprawy.** Stuknij plus na górnym pasku. Wpisz jedno zdanie i wybierz **Do skrzynki**. Możesz od razu wrócić do czytania celów.
-- **Zdecyduj, co dalej.** W skrzynce otwórz sprawę. Wybierz **Następne**, **Kalendarz** lub **Czekam**. Krótką czynność możesz wykonać od razu. Informacje zachowasz w **Materiałach**, pomysły na liście **Kiedyś / może**, a zbędne wpisy przeniesiesz do kosza.
+- **Zdecyduj, co dalej.** W skrzynce otwórz sprawę. Wybierz **Następne**, **Zaplanuj na dziś**, **Kalendarz** lub **Czekam**. Krótką czynność możesz wykonać od razu. Informacje zachowasz w **Materiałach**, pomysły na liście **Kiedyś / może**, a zbędne wpisy przeniesiesz do kosza.
 - **Zaplanuj dzień.** Na ekranie głównym wybierz **Dzisiaj**. Zobaczysz zaległe sprawy, plan, terminy i oczekiwania do sprawdzenia. W **Następnych** wybierz kontekst, np. „Telefon”.
 
 [Jak korzystać ze skrzynki i kalendarza](docs/przewodnik.md#jak-uporządkować-skrzynkę) · [Otwórz Moje zadania](https://kloosekdev001.github.io/cele/#zadania)
@@ -141,7 +145,7 @@ Do sprawdzenia lokalnego można użyć `python3 -m http.server 8080 --bind 127.0
 
 ## Jak połączyć cel z zadaniem?
 
-Otwórz cel „Chcę swobodnie mówić po włosku”. Wybierz **Dodaj zadanie**, wpisz „Napisz do lektorki” i zapisz. Jeśli ten krok jest już na Twojej liście, wybierz **Przypnij istniejące**. Pod zadaniem widać nazwę celu. Stuknij ją, aby wrócić do jego karty.
+Otwórz cel „Chcę swobodnie mówić po włosku”. Wybierz **Dodaj zadanie**, wpisz „Napisz do lektorki”, wybierz **Następne** i zapisz. Jeśli ten krok jest już na Twojej liście, wybierz **Przypnij istniejące**. Pod zadaniem widać nazwę celu. Stuknij ją, aby wrócić do jego karty.
 
 Jeden cel może mieć wiele zadań. W edycji zadania możesz zmienić cel lub wybrać **Bez celu**. Zaznaczenie wszystkich zadań jako wykonanych pozostawia Tobie decyzję o osiągnięciu celu. [Zobacz przykład ze zrzutami ekranu](docs/przewodnik.md#jak-połączyć-zadania-z-celem).
 
@@ -175,6 +179,8 @@ Uruchom `node tests/cele.cjs --large` w Chromium lub dodaj `--webkit` dla WebKit
 Uruchom `node tests/cele.cjs --links` w Chromium lub dodaj `--webkit` dla WebKit. Test obejmuje analizę celu, łączenie i odpinanie projektów, pracę bez sieci, wyszukiwanie, kosz, przywracanie po zmianie przypisań i odrzucanie kopii z błędnymi powiązaniami.
 
 Uruchom `node tests/cele.cjs --projects` w Chromium lub dodaj `--webkit` dla WebKit. Test obejmuje utworzenie projektu ze skrzynki, awarię zapisu, przypisania i filtry, zamknięcie projektu, trzy etapy przeglądu, wznowienie offline, zmianę czasu, odtworzenie w drugim profilu i odrzucanie niepoprawnych kopii.
+
+Uruchom `node tests/cele.cjs --flow` w Chromium lub dodaj `--webkit`. Test sprawdza zamianę notatki na sprawę, skrzynkę na karcie celu, planowanie, odhaczanie, cofanie, błędy zapisu i powiązania zakupów offline.
 
 Uruchom `node tests/cele.cjs --planner` w Chromium lub dodaj `--webkit` dla WebKit. Test obejmuje decyzje w skrzynce, zmianę stanu, konteksty, wyszukiwanie, kosz, daty i przejście przez zmianę czasu w Polsce, zapis offline, import starszych zadań i odrzucanie niepoprawnych kopii.
 

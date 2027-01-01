@@ -63,9 +63,11 @@ W [Notatkach](https://kloosekdev001.github.io/cele/#notatki) otwórz zapisany te
 | --- | --- |
 | **Zapisz jako notatkę** | Zostaje tekst. W polu **Powiązanie** możesz przypiąć go do istniejącego wpisu. |
 | **Utwórz jedno zadanie** | Cały tekst, także wielowierszowy, staje się treścią jednego zadania. |
-| **Podziel na zadania** | Z każdego niepustego wiersza powstaje osobne zadanie. Wybierz **Następne** lub **Skrzynka** i opcjonalnie cel. |
+| **Podziel na zadania** | Z każdego niepustego wiersza powstaje osobne zadanie. Jedna decyzja i wybrany cel dotyczą wszystkich wierszy. |
 | **Utwórz listę zakupów** | Każdy niepusty wiersz to produkt. Możesz nadać liście nazwę, wybrać **Na teraz** albo **Na później** i wskazać cel lub zadanie. |
 | **Dopisz do listy zakupów** | Wskaż istniejącą listę. Nowe produkty pojawią się na końcu. Kupione pozostaną zaznaczone. |
+
+W polu **Gdzie zapisać?** domyślnie wybrana jest **Skrzynka**. Stuknij **Do skrzynki**, a w komunikacie **Otwórz skrzynkę**, aby od razu przejrzeć wpisy. Jeżeli wiesz, co z nimi zrobić, wybierz **Następne**, **Zaplanuj na dziś**, **Wybierz dzień** albo **Czekam**. Podaj datę lub osobę, gdy aplikacja o to poprosi. Możesz też wskazać cel.
 
 Przy **Utwórz jedno zadanie** możesz wybrać **Zrobię od razu**. Jeśli chcesz wrócić do zadania później, wybierz **Zamknij**. Zadanie pozostanie otwarte w **Moje zadania → Następne**. Gdy skończysz, otwórz je i wybierz **Potwierdzam wykonanie** albo zaznacz kwadrat przy zadaniu. Jeśli praca jest już gotowa, możesz potwierdzić ją od razu podczas zamiany notatki.
 
@@ -77,7 +79,7 @@ Jeśli wystarczy Ci wynik, odznacz **Zachowaj notatkę**. Aplikacja usunie orygi
 
 ### Jak połączyć zakupy z planem?
 
-1. Otwórz listę „Balkon” i rozwiń wiersz z nazwą i terminem. W polu **Powiązanie** wskaż cel lub zadanie. Możesz też wybrać **Utwórz nowe zadanie** i wpisać „Odwiedzić sklep ogrodniczy”. Zapis listy utworzy zadanie w **Następnych**.
+1. Otwórz listę „Balkon” i rozwiń wiersz z nazwą i terminem. W polu **Powiązanie** wskaż cel lub zadanie. Możesz też wybrać **Utwórz nowe zadanie** i wpisać „Odwiedzić sklep ogrodniczy”. W polu **Gdzie zapisać?** zostaw **Skrzynkę** lub od razu wybierz np. **Zaplanuj na dziś**. Termin zakupów **Na teraz** lub **Na później** dotyczy samej listy.
 2. Stuknij **Gotowe**. Listę otworzysz również z edycji powiązanego zadania lub karty celu. Przy celu widać też listy przypięte przez jego zadania. Przyciskiem **Dodaj listę zakupów** utworzysz kolejną listę.
 3. Aby zapisać godziny otwarcia sklepu, stuknij **Dodaj notatkę** pod produktami. Aby dołączyć istniejącą notatkę, otwórz ją, wybierz **Powiązanie → Lista zakupów → Balkon** i zapisz.
 
@@ -114,7 +116,7 @@ W [samouczku](https://kloosekdev001.github.io/cele/#samouczek) wybierz **Notatki
 1. Wybierz **Dodaj notatkę**, wpisz „Bazylia” i stuknij **Zapisz notatkę**. Na razie zostaw ją bez powiązania.
 2. Stuknij **Otwórz notatkę**. Pod słowem „Bazylia” dopisz „Mięta” w osobnym wierszu. Jeśli potrzebujesz podpowiedzi, rozwiń **Instrukcja ćwiczenia** w edytorze.
 3. W polu **Co chcesz zrobić?** wybierz jeden wariant.
-   - **Zadania**. Zmień tekst na „Posadzić bazylię” i „Posadzić miętę”, każde w osobnym wierszu. Wybierz **Podziel na zadania**, pozostaw **Następne** i wskaż cel **Założyć ogród na balkonie**. Wybierz **Utwórz zadania**.
+   - **Zadania**. Zmień tekst na „Posadzić bazylię” i „Posadzić miętę”, każde w osobnym wierszu. Wybierz **Podziel na zadania**, w polu **Gdzie zapisać?** wybierz **Następne** i wskaż cel **Założyć ogród na balkonie**. Stuknij **Dodaj do Następnych**.
    - **Zakupy**. Zachowaj nazwy ziół. Wybierz **Utwórz listę zakupów** i nazwij ją „Zioła”. Wybierz **Powiązanie listy → Cel → Założyć ogród na balkonie**. Stuknij **Utwórz listę**.
 4. Wybierz **Sprawdź cel**. Na karcie ogrodu znajdź oba nowe zadania albo otwórz listę „Zioła” i sprawdź, czy są na niej bazylia i mięta.
 
@@ -255,6 +257,30 @@ Wybierz **Zapisz komentarz**. Odpowiedź znajdziesz też w **Komentarzach** i **
 
 Po powrocie z wyprawy otwórz cel i wybierz **Zmień stan → Oznacz jako osiągnięte**. W przełączniku list wybierz **Osiągnięte**. Wpis zachowa datę osiągnięcia, komentarze i historię. Możesz go później ponownie dodać do aktywnej listy.
 
+## Od skrzynki do wykonania
+
+**Skrzynka** to miejsce na sprawy, o których zdecydujesz później. Trafiają tu wpisy z górnego plusa. Skrzynka jest też domyślnie wybrana, gdy dodajesz zadanie we **Wszystkich sprawach**, na karcie celu, z notatki lub z zakupów. Zwykła notatka pozostaje w Notatkach, dopóki nie zdecydujesz o jej zamianie.
+
+Jeżeli znasz już następny krok, możesz od razu wybrać listę. Przycisk **Dodaj** w **Następnych** proponuje tę listę, a w **Dzisiaj** ustawia dzisiejszy dzień w kalendarzu. Dodając krok w projekcie, od razu przypisujesz go do projektu.
+
+| Kiedy otworzyć widok | Co można zrobić |
+| --- | --- |
+| **Skrzynka** — jeszcze decyduję | Otwórz sprawę. Wybierz listę lub **Zaplanuj na dziś**. Po zmianie listy możesz użyć skrótu **Pokaż zadanie**. |
+| **Następne** — mogę zacząć w wolnej chwili | Stuknij ikonę kalendarza obok zadania, aby zaplanować je na dziś. **Cofnij** przywraca je do Następnych. Termin graniczny pozostaje bez zmian. |
+| **Dzisiaj** — co wymaga mojej uwagi? | Sprawdź plan, zaległości, terminy i oczekiwania do sprawdzenia. To widok tych samych zadań, które znajdziesz na ich listach. |
+| **Wykonane** — co już za mną? | Odznacz kwadrat, aby przywrócić zadanie z dotychczasową datą i powiązaniami. |
+
+| Zamiana zapisanej notatki | Zadanie w planie dnia |
+| --- | --- |
+| ![Notatka Kupić bilety, wybór skrzynki i celu](poradnik/do-skrzynki.png) | ![Zadanie Kupić bilety w planie dnia z przypisanym celem](poradnik/plan-dnia.png) |
+
+**Przykład z notatką „Kupić bilety”**
+
+1. Zapisz notatkę, otwórz ją ponownie i wybierz **Utwórz jedno zadanie**. Pozostaw zaznaczoną opcję **Zachowaj notatkę**.
+2. Stuknij **Do skrzynki**, potem **Otwórz skrzynkę**. Wpis czeka na decyzję, więc nie ma jeszcze kwadratu do odhaczenia.
+3. Otwórz „Kupić bilety”, wybierz **Zaplanuj na dziś** i zatwierdź. Wpis znika ze Skrzynki. Znajdziesz go teraz w **Dzisiaj** i **Kalendarzu**.
+4. Po zakupie biletów odhacz zadanie przy notatce. W **Wykonanych** zobaczysz jeden wpis. Odznacz go, jeśli chcesz wrócić do planu dnia.
+
 ## Jak uporządkować skrzynkę?
 
 Przypomina Ci się, że trzeba kupić bilety. Stuknij **+** na górnym pasku, wpisz „Kupić bilety” i wybierz **Do skrzynki**. Nadal jesteś na poprzednim ekranie. Po powrocie na ekran główny obok **Skrzynki** zobaczysz liczbę spraw do uporządkowania.
@@ -276,7 +302,7 @@ Zatwierdź decyzję przyciskiem u dołu formularza. Możesz też zacząć bezpo�
 
 | Skrzynka | Dzisiaj |
 | --- | --- |
-| ![Sprawy w kolejności dodawania](poradnik/skrzynka.png) | ![Zaległe zadanie i plan dnia z terminem zakupu biletów](poradnik/dzisiaj.png) |
+| ![Sprawy w kolejności dodawania](poradnik/skrzynka.png) | ![Widok Dzisiaj z zaległym zadaniem i nagłówkiem planu dnia](poradnik/dzisiaj.png) |
 
 ### Co oznaczają trzy daty?
 
@@ -288,7 +314,7 @@ Widok **Dzisiaj** działa według lokalnej daty urządzenia. Po północy otwart
 
 ### Jak znaleźć sprawę, anulować zadanie albo cofnąć wykonanie?
 
-Rozwiń pole wyboru listy pod skrótami **Skrzynka**, **Dzisiaj**, **Następne**. Wybierz **Wszystkie sprawy**, by przeszukać wpisy poza koszem. W **Następnych** możesz wskazać kontekst, np. „Dom”, lub wybrać **Bez kontekstu**. Własne konteksty wpisz w zadaniu, oddzielając je przecinkami. **Wyczyść filtry** usuwa kontekst i szukaną frazę z widoku.
+Rozwiń pole wyboru listy pod skrótami **Skrzynka**, **Następne**, **Dzisiaj**, **Wykonane**. Wybierz **Wszystkie sprawy**, by przeszukać wpisy poza koszem. W **Następnych** możesz wskazać kontekst, np. „Dom”, lub wybrać **Bez kontekstu**. Własne konteksty wpisz w zadaniu, oddzielając je przecinkami. **Wyczyść filtry** usuwa kontekst i szukaną frazę z widoku.
 
 Stuknij kwadrat, aby zakończyć zadanie. Gdy zniknie z widoku, możesz wybrać **Cofnij** w komunikacie. Jeśli właśnie wykonano ostatni krok projektu, pojawi się skrót do tego projektu. Odznacz go w **Wykonanych**, aby przywrócić zadanie na poprzednią listę z jego datami i celem. Żeby zrezygnować z zadania, otwórz je i zmień **Stan** na **Anulowane**. Możesz je wznowić z listy **Anulowane**. Wpisy w koszu można przywrócić lub usunąć trwale po potwierdzeniu.
 
@@ -349,7 +375,7 @@ W **Moich zadaniach** otwórz [Przegląd tygodnia](https://kloosekdev001.github.
 ## Jak połączyć zadania z celem?
 
 1. Otwórz **Marzenia i cele** i stuknij w treść celu „Przejść z plecakiem przez Bieszczady”.
-2. Wybierz **Dodaj zadanie**. Cel jest już wybrany. Wpisz „Sprawdzić dojazd do Cisnej”, opcjonalnie dodaj notatkę i zatwierdź przyciskiem **Dodaj zadanie**.
+2. Wybierz **Dodaj zadanie**. Cel jest już wybrany. Wpisz „Sprawdzić dojazd do Cisnej”, wybierz **Następne** i stuknij **Dodaj do Następnych**. Gdy wybierzesz **Do skrzynki**, wpis zobaczysz na karcie celu w sekcji **W skrzynce · do decyzji**. Do licznika trafi po wybraniu działania.
 3. Jeśli „Kupić mapę szlaków” masz już na liście, wybierz **Przypnij istniejące**, wskaż zadanie i stuknij **Przypnij**. Przycisk pojawia się, gdy masz choć jedno zadanie do przypięcia. Jeśli zadanie było przypisane do innego celu, przed zapisem zobaczysz, które powiązanie się zmieni.
 4. Zaznacz kwadrat obok sprawdzonego dojazdu. Na karcie zobaczysz „Wykonano 1 z 2”. Możesz cofnąć zaznaczenie. Nawet po wykonaniu wszystkich kroków to Ty decydujesz o osiągnięciu celu.
 

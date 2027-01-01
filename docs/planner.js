@@ -5,6 +5,19 @@ export const lists = {
 }
 export const isAction = task => ['next','calendar','waiting'].includes(task.list)
 export const isOpen = task => isAction(task) && !task.completed && !task.cancelled && !task.trashed
+// Skróty formularza nie tworzą nowych rodzajów list w bazie.
+// Domyślne pola starych kopii (taskDefaults) pozostają bez zmian.
+export function taskPlan(choice, {day='', time='', waiting='', review=''} = {}) {
+  const list = choice==='today' ? 'calendar' : choice==='now' ? 'next' : choice
+  return {
+    list,
+    day:choice==='today' ? localDay() : list==='calendar' ? day : '',
+    time:list==='calendar' ? time : '',
+    waiting:list==='waiting' ? waiting.trim() : '',
+    review:list==='waiting' ? review : ''
+  }
+}
+
 export const taskDefaults = {
   list:'next', contexts:[], day:'', time:'', due:'', waiting:'', review:'', cancelled:null, trashed:null
 }

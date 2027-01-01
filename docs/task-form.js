@@ -1,12 +1,13 @@
 import { feedback } from './feedback.js'
 import { msg } from './i18n.js'
-import { isAction, isOpen, taskDefaults } from './planner.js'
+import { isAction, isOpen, taskDefaults, taskPlan, displayDate } from './planner.js'
 
 const el = id => document.getElementById(id)
 const hints = {
   inbox:'Wróć do tej sprawy później lub wybierz inną listę.',
   project:'Opisz oczekiwany wynik projektu i wybierz, jak zaczniesz.',
   next:'Zapisz konkretną czynność, którą możesz wykonać przy najbliższej okazji.',
+  today:'Zadanie pojawi się w kalendarzu i w widoku „Dzisiaj”.',
   calendar:'Wybierz dzień, w którym chcesz wykonać tę czynność.',
   waiting:'Data sprawdzenia przypomni Ci o kontakcie w widoku „Dzisiaj”.',
   reference:'Zachowaj informację do wyszukania w materiałach.',
@@ -41,7 +42,7 @@ export function setupTaskForm({notebook,getGoals,goalLabel,saveTask,onSaved,isBu
   const first = el('first-title')
   let editing, capture, original, editingProject
   function selectedProject() {
-    return isAction({list:list.value}) || list.value==='now' ? getProjects().find(projectField.value) : null
+    return isAction(taskPlan(list.value)) ? getProjects().find(projectField.value) : null
   }
   const draft = () => JSON.stringify([...form.querySelectorAll('textarea,input,select')].map(field=>field.value))
   const dirty = () => editor.open && draft()!==original
@@ -73,13 +74,14 @@ export function setupTaskForm({notebook,getGoals,goalLabel,saveTask,onSaved,isBu
   firstType.onchange = updateFirst
   function updateFields() {
     const value = list.value
-    const action = value==='now' || isAction({list:value})
+    const action = isAction(taskPlan(value))
     const project = value==='project'
     el('task-content-label').textContent = project ? msg('Oczekiwany wynik') : msg('Treść')
     el('task-project-field').hidden = !action || projectField.options.length===1
     updateFirst()
     updateHint()
-    el('schedule-fields').hidden = value!=='calendar'
+    el('schedule-fields').hidden = value!=='calendar' && value!=='today'
+    day.parentElement.hidden = value!=='calendar'
     el('waiting-fields').hidden = value!=='waiting'
     day.required = value==='calendar' && !editing?.trashed
     waiting.required = value==='waiting' && !editing?.trashed
@@ -90,19 +92,24 @@ export function setupTaskForm({notebook,getGoals,goalLabel,saveTask,onSaved,isBu
       const group = el(id)
       for (const input of group.querySelectorAll('input')) input.disabled = group.hidden || capture || !!editing?.trashed
     }
+    day.disabled = day.parentElement.hidden || capture || !!editing?.trashed
     el('state-field').hidden = !action || value==='now' || !editing
     updateConfirmation()
     el('decision-hint').textContent = editingProject ? msg('Zmiana celu obejmie wszystkie kroki tego projektu.') : msg(hints[value])
     const lost = []
     if (editing?.projectId && !action) lost.push(msg('przypisanie do projektu'))
-    if (editing?.day && value!=='calendar') lost.push(msg('dzień i godzinę wykonania'))
+    if (editing?.day && value!=='calendar' && value!=='today') lost.push(msg('dzień i godzinę wykonania'))
     if (editing?.waiting && value!=='waiting') lost.push(msg('dane oczekiwania'))
     if (editing?.due && !action) lost.push(msg('termin graniczny'))
     if ((editing?.completed || editing?.cancelled) && !action) lost.push(msg('stan zadania'))
     el('decision-warning').textContent = lost.length ? msg('Zmiana listy usunie ') + lost.join(', ') + '.' : ''
+    if (value==='today' && editing?.day && editing.day!==taskPlan(value).day) {
+      el('decision-warning').textContent = msg('Zmienisz dzień wykonania z ') + displayDate(editing.day) + msg(' na dziś.')
+    }
     save.textContent = project ? (editingProject ? msg('Zapisz projekt') : msg('Utwórz projekt')) : capture ? msg('Do skrzynki') : editing?.trashed ? msg('Przywróć') :
       value==='now' ? msg('Zamknij') : value==='trash' ? msg('Do kosza') :
-      editing ? msg('Zapisz zmiany') : action ? msg('Dodaj zadanie') : msg('Zapisz wpis')
+      value==='today' ? msg('Zaplanuj na dziś') : value==='inbox' && !editing ? msg('Do skrzynki') :
+      editing ? msg('Zapisz zmiany') : value==='next' ? msg('Dodaj do Następnych') : action ? msg('Dodaj zadanie') : msg('Zapisz wpis')
   }
   function updateConfirmation() {
     confirmDone.hidden = list.value!=='now' && !(list.value==='next' && editing && isOpen(editing) && state.value==='open')
@@ -110,7 +117,7 @@ export function setupTaskForm({notebook,getGoals,goalLabel,saveTask,onSaved,isBu
   state.onchange = updateConfirmation
   list.onchange = updateFields
 
-  function open(task, goalId, initial = 'next', date = '', fast = false, projectId = null, project = null) {
+  function open(task, goalId, initial = 'inbox', date = '', fast = false, projectId = null, project = null) {
     editing = task
     editingProject = project
     const projectMode = initial==='project'
@@ -212,7 +219,9 @@ export function setupTaskForm({notebook,getGoals,goalLabel,saveTask,onSaved,isBu
       return
     }
     if (list.value==='trash') return commit({...base,...fields,trashed:now})
-    const next = {...base,...fields,list:list.value==='now' ? 'next' : list.value}
+    const plan = taskPlan(list.value,{day:day.value,time:el('task-time').value,
+      waiting:waiting.value,review:el('task-review').value})
+    const next = {...base,...fields,...plan}
     const project = selectedProject()
     if (projectField.value && !project && isAction(next)) {
       error.textContent = msg('Projekt jest niedostępny. Wybierz inny projekt.')
@@ -225,10 +234,6 @@ export function setupTaskForm({notebook,getGoals,goalLabel,saveTask,onSaved,isBu
     const status = el('state-field').hidden ? 'open' : state.value
     next.completed = action && (status==='done' || confirmed) ? base.completed || now : null
     next.cancelled = action && status==='cancelled' ? base.cancelled || now : null
-    next.day = next.list==='calendar' ? day.value : ''
-    next.time = next.day ? el('task-time').value : ''
-    next.waiting = next.list==='waiting' ? waiting.value.trim() : ''
-    next.review = next.waiting ? el('task-review').value : ''
     next.due = action ? el('task-due').value : ''
     await commit(next)
   }
