@@ -8,6 +8,77 @@ Cele pomagają wracać do planów, które łatwo odłożyć na później. Możes
 
 Wybierz **Dalej**, aby zobaczyć kolejny krok, lub **Wstecz**, aby wrócić do poprzedniego. W piątym kroku wybierz **Zakończ samouczek**. Po pierwszym temacie możesz otworzyć własną listę lub przejść do notatek i zakupów. Po drugim możesz otworzyć ćwiczenie w nowej karcie. Przycisk **Powtórz samouczek** rozpoczyna wybrany temat od początku. Nazwy takie jak „Dodaj do mojej listy” w treści instrukcji wskazują przyciski, których użyjesz na własnej liście.
 
+## Cel, projekt czy zadanie?
+
+**Zacznij od zadania.** Jeśli chcesz po prostu „Kupić bilety”, wystarczy jeden wpis. Dodaj projekt, gdy chcesz śledzić kilka kroków prowadzących do wspólnego wyniku. Dodaj cel, jeśli chcesz pamiętać, po co to robisz i do czego wrócić przy przeglądzie planów.
+
+| Pytanie | Gdzie to zapisać | Przykład |
+| --- | --- | --- |
+| Co chcę osiągnąć? | **Cel** | Przejść z plecakiem przez Bieszczady. |
+| Jaki wynik wymaga kilku czynności? | **Projekt** | Mam zapewniony dojazd. Muszę wybrać trasę i kupić bilety. |
+| Co mogę wykonać i odhaczyć? | **Zadanie** | Kupić bilety do Cisnej. |
+| Kiedy chcę to zrobić? | **Lista lub data** | Wybieram „Następne” albo od razu planuję zakup na dziś. |
+
+### Co do czego należy?
+
+```text
+Cel · Przejść przez Bieszczady
+├─ Projekt · Mam zapewniony dojazd
+│  ├─ Zadanie · Wybrać trasę
+│  └─ Zadanie · Kupić bilety do Cisnej
+└─ Zadanie · Pożyczyć plecak
+
+Zadanie samodzielne · Oddać książkę
+```
+
+„Pożyczyć plecak” możesz przypiąć wprost do celu, bez projektu. „Oddać książkę” może pozostać bez obu powiązań. Projekt również może istnieć samodzielnie. Wybierz wtedy **Bez celu**.
+
+Zadanie może należeć do jednego projektu i przejmuje jego cel. Zmiana celu projektu dotyczy wszystkich jego zadań. Aby przypisać pojedyncze zadanie do innego celu, w edycji wybierz **Bez projektu**, wskaż cel i zapisz.
+
+### Jak jedno zadanie przechodzi między listami?
+
+Poniżej jeden z możliwych przebiegów. Jeśli już znasz dzień zakupu, zacznij od **Kalendarza**. Jeśli kupujesz bilet od razu, możesz od razu potwierdzić wykonanie.
+
+| Co robię z wpisem „Kupić bilety do Cisnej” | Gdzie go znajdę |
+| --- | --- |
+| Zapisuję pomysł górnym plusem. | **Skrzynka**. Dopiero zdecyduję, co dalej. |
+| Otwieram wpis, wybieram **Następne** i projekt „Mam zapewniony dojazd”. | **Następne** i karta projektu. To jedno zadanie. |
+| Stukam ikonę kalendarza obok zadania. | **Kalendarz** z dzisiejszą datą i widok **Dzisiaj**. Zadanie znika z Następnych i pozostaje w projekcie. |
+| Po zakupie odhaczam zadanie. | **Wykonane** i karta projektu. Mogę cofnąć wykonanie, odznaczając kwadrat. |
+| Sprawdzam, czy cały dojazd jest zapewniony. | Jeśli tak, wybieram **Zamknij projekt**. Jeśli trzeba jeszcze zamówić transport, dodaję kolejny krok. |
+| Po wyprawie sprawdzam, czy udało mi się przejść zaplanowaną trasę. | Na karcie celu wybieram **Zmień stan → Oznacz jako osiągnięte**. |
+
+**Co, jeśli czekam na odpowiedź?** Zamiast planować zakup, wybierz **Czekam**, wpisz, na co czekasz, i opcjonalnie ustaw **Sprawdź ponownie**. Gdy otrzymasz odpowiedź, zmień listę na **Następne** lub zaplanuj dzień. Przy zmianie listy sprawdź komunikat o usunięciu danych oczekiwania.
+
+**Dlaczego widzę to samo zadanie w dwóch miejscach?** Skrzynka, Następne, Kalendarz i Czekam to listy. **Dzisiaj** to automatyczny widok planu, zaległości, terminów i spraw do sprawdzenia. Zadanie z terminem granicznym na dziś może pozostać w Następnych i pojawić się w Dzisiaj. **Wykonane** pokazuje zadania oznaczone jako zakończone. Te same wpisy można otwierać także na karcie projektu i celu.
+
+**Co oznacza „Brak kroku”?** Gdy odhaczysz ostatnie otwarte zadanie, projekt czeka na decyzję. Możesz go zamknąć lub dopisać kolejny krok. Zamknięcie projektu i osiągnięcie celu potwierdzasz oddzielnie.
+
+W aplikacji rozwiń **Cel, projekt czy zadanie?** u góry **Samouczka i pomocy**, w **Projektach** albo pod listą **Moje zadania**. Dalej znajdziesz [instrukcję prowadzenia projektu](#jak-prowadzić-projekt) i [ćwiczenie z notatką](#od-skrzynki-do-wykonania).
+
+## Jak przenieść kilka zadań naraz?
+
+1. Otwórz **Moje zadania** i wybierz listę, np. **Następne**. Możesz zawęzić wyniki wyszukiwaniem lub filtrem projektu.
+2. Stuknij **Wybierz** obok pola wyszukiwania. Dopiero w tym oknie kwadraty służą do wybierania wpisów. Na zwykłej liście kwadrat nadal oznacza wykonanie.
+3. Zaznacz np. „Wybrać trasę” i „Kupić bilety do Cisnej”. **Zaznacz wszystkie na stronie** obejmuje tylko dostępne wpisy na bieżącej stronie po filtrowaniu, maksymalnie 50. Wykonane, anulowane i usunięte są pomijane.
+4. W polu **Przenieś do** wybierz **Zaplanuj na dziś** i stuknij **Dalej**. Sprawdź liczbę zmian, daty i ostrzeżenia przy każdym wpisie. Pozycje, które mają już wybrane ustawienia, nie wymagają zmiany. **Zmień wybór** pozwala wrócić do zaznaczeń, a **Anuluj** zamyka okno bez zapisu.
+5. Stuknij **Przenieś**. Pozostajesz na dotychczasowej liście. Zaplanowane zadania znajdziesz teraz w **Dzisiaj** i **Kalendarzu**. Aby odwrócić całą operację, od razu stuknij **Cofnij** w komunikacie.
+
+| Wybór | Wpływ na zaznaczone wpisy |
+| --- | --- |
+| **Następne** | Usuwa zaplanowany dzień, godzinę lub szczegóły oczekiwania. Zachowuje termin graniczny. |
+| **Zaplanuj na dziś** lub **Kalendarz** | Ustawia jeden dzień dla całej grupy. Zachowuje dotychczasowe godziny i terminy graniczne. Usuwa szczegóły oczekiwania. |
+| **Czekam** | Ustawia wspólny opis oczekiwania i opcjonalną datę sprawdzenia. Zastępuje wcześniejsze dane oczekiwania i usuwa planowany dzień oraz godzinę. |
+| **Skrzynka**, **Kiedyś / może**, **Materiały** | Usuwa plan, termin graniczny i dane oczekiwania. Nie można w ten sposób odpiąć zadania od projektu. |
+
+**Dlaczego nie mogę przenieść grupy do skrzynki?** Jeśli wśród wybranych wpisów jest zadanie projektu, grupa musi pozostać w Następnych, Kalendarzu lub Czekam. Odznacz zadanie projektu albo zmień miejsce docelowe. Aby świadomie je odłączyć, otwórz je osobno, wybierz **Bez projektu** i sprawdź przypisanie celu.
+
+**Co z powiązaniami?** Przenoszenie zachowuje powiązania z celami, projektami, notatkami i zakupami. Aplikacja zapisuje całą grupę razem. W razie błędu sprawdź komunikat. Jeśli ktoś zmienił wpis w innej karcie, otwórz wybór ponownie i sprawdź aktualną listę.
+
+| Wybór zadań | Podgląd przed przeniesieniem |
+| --- | --- |
+| ![Dwa wybrane zadania jednego projektu](poradnik/wybor-zadan.png) | ![Podgląd zmiany listy i zachowanego terminu granicznego](poradnik/przenoszenie-zadan.png) |
+
 ## Notatki, zakupy i dyktowanie
 
 ### Kiedy wybrać notatkę, zadanie lub listę zakupów?
@@ -324,7 +395,7 @@ Po zaznaczeniu ostatniego kroku na liście zadań możesz wybrać **Otwórz proj
 
 Cel „Przejść z plecakiem przez Bieszczady” może wymagać kilku przygotowań. Jednym z nich jest projekt „Mam gotowy plan wyprawy”.
 
-1. W **Moich zadaniach** otwórz [Projekty](https://kloosekdev001.github.io/cele/#projekty) i wybierz **Dodaj projekt**. Jeśli masz już sprawę w skrzynce, otwórz ją i wybierz **Projekt · kilka działań**. Dopiero zapis projektu usunie ją ze skrzynki.
+1. W **Moich zadaniach** otwórz [Projekty](https://kloosekdev001.github.io/cele/#projekty) i wybierz **Dodaj projekt**. Jeśli masz już sprawę w skrzynce, otwórz ją i wybierz **Projekt · kilka działań**. Dopiero zapis projektu usunie ją ze skrzynki. Przypięte do tej sprawy notatki i listy zakupów pozostaną osobno. Aby zachować powiązania, utwórz projekt oddzielnie. Następnie otwórz wpis w skrzynce, wybierz **Następne** i przypisz projekt.
 2. Opisz oczekiwany wynik. W polu **Pierwszy krok** wybierz **Następne działanie** i wpisz „Sprawdzić trasę na mapie”. Jeśli czekasz na kogoś, wybierz **Czekam na odpowiedź** i podaj szczegóły. Możesz też wybrać **Dodam później**.
 3. Opcjonalnie wskaż cel i dodaj notatkę. Wybierz **Utwórz projekt**. Na karcie projektu możesz dopisywać kolejne kroki i oczekiwania, edytować zadania i zaznaczać wykonanie.
 4. Aby przypisać istniejące zadanie, otwórz je i wybierz **Projekt**. Zadanie przejmie cel projektu. Jeśli projekt nie ma celu, aplikacja poinformuje, że wcześniejsze przypisanie zostanie zastąpione. Wybierz **Bez projektu**, aby znów móc wskazać cel samodzielnie.

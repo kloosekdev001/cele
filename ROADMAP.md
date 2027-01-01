@@ -17,7 +17,9 @@ Numery wersji oznaczają planowane wydania. Faktycznie opublikowane zmiany opisu
 | 9 · 0.9 | Pełny odbiór P0 | Sprawdzamy wszystkie 27 wymagań, aktualizację ze starszej wersji, import oraz próbę z pięcioma użytkownikami. |
 | 10 · 1.0 | Pierwsze stabilne wydanie | Działa instalacja na iPhonie i Androidzie, instrukcja, link i kod QR. Udostępnianie aplikacji nie ujawnia wpisów. |
 
-## Stan wersji 0.12.0
+## Stan wersji 0.13.0
+
+[Grupowe przenoszenie](docs/przewodnik.md#jak-przenieść-kilka-zadań-naraz) obejmuje wybrane wpisy na jednej stronie. Podgląd pokazuje skutki zmiany przed zapisem, a przycisk **Cofnij** przywraca poprzedni plan. Pomoc wyjaśnia, [kiedy wystarczy zadanie, a kiedy warto dodać projekt](docs/przewodnik.md#cel-projekt-czy-zadanie).
 
 Nowe sprawy bez wybranej listy trafiają do skrzynki. Można je od razu zaplanować na dziś, wskazać inny dzień lub zapisać oczekiwanie. [Od skrzynki do wykonania](docs/przewodnik.md#od-skrzynki-do-wykonania) opisuje ten przepływ na przykładzie notatki.
 

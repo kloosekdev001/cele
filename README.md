@@ -14,13 +14,18 @@ Pomysł na prywatną listę marzeń i regularne czytanie pochodzi z „It Works!
 
 W menu wybierz **Samouczek i pomoc**. U góry możesz od razu wybrać **Cele i zadania** lub **Notatki i zakupy**. Każdy temat ma pięć kroków i działa offline po pobraniu aplikacji. Przyciski **Dalej** i **Wstecz** prowadzą między krokami. W ostatnim kroku wybierz **Zakończ samouczek**.
 
-## Nowości w wersji 0.12.0
+[Cel, projekt czy zadanie?](docs/przewodnik.md#cel-projekt-czy-zadanie) Na przykładzie wyjazdu w Bieszczady zobaczysz, kiedy przydaje się projekt i jak jedno zadanie trafia ze skrzynki do planu dnia.
+
+## Nowości w wersji 0.13.0
+
+- W **Moich zadaniach** stuknij **Wybierz** obok wyszukiwania. Zaznacz wpisy, wskaż listę i wybierz **Dalej**. Sprawdź skutki zmiany, zanim stukniesz **Przenieś**. Po zapisie możesz cofnąć całą operację. [Instrukcja ze zrzutami ekranu](docs/przewodnik.md#jak-przenieść-kilka-zadań-naraz).
+- Rozwiń **Cel, projekt czy zadanie?** w samouczku, w Projektach lub pod listą zadań. Ten sam przykład jest dostępny po angielsku i bez połączenia z internetem.
+
+## Wcześniejsze zmiany
 
 - **Skrzynka** jest domyślnym miejscem na nowe sprawy, również z notatek, zakupów i karty celu. Jeśli znasz plan, możesz od razu wybrać listę albo dzień.
 - W **Następnych** stuknij ikonę kalendarza, żeby zaplanować zadanie na dziś. **Dzisiaj** pokazuje plan, zaległości, terminy i oczekiwania. Po odhaczeniu zadanie trafia do **Wykonanych**.
 - [Przećwicz drogę od notatki do wykonanego zadania](docs/przewodnik.md#od-skrzynki-do-wykonania).
-
-## Wcześniejsze zmiany
 
 - Zapisana notatka otwiera się bez klawiatury. Możesz od razu wybrać **Co chcesz zrobić?** lub stuknąć treść, aby ją poprawić. W nowej notatce piszesz od razu.
 
@@ -179,6 +184,8 @@ Uruchom `node tests/cele.cjs --large` w Chromium lub dodaj `--webkit` dla WebKit
 Uruchom `node tests/cele.cjs --links` w Chromium lub dodaj `--webkit` dla WebKit. Test obejmuje analizę celu, łączenie i odpinanie projektów, pracę bez sieci, wyszukiwanie, kosz, przywracanie po zmianie przypisań i odrzucanie kopii z błędnymi powiązaniami.
 
 Uruchom `node tests/cele.cjs --projects` w Chromium lub dodaj `--webkit` dla WebKit. Test obejmuje utworzenie projektu ze skrzynki, awarię zapisu, przypisania i filtry, zamknięcie projektu, trzy etapy przeglądu, wznowienie offline, zmianę czasu, odtworzenie w drugim profilu i odrzucanie niepoprawnych kopii.
+
+Uruchom `node tests/cele.cjs --batch` w Chromium lub dodaj `--webkit`. Test sprawdza przenoszenie na bieżącej stronie, filtry, podgląd, cofanie, błędy zapisu, konflikt kart, zachowanie projektu i dostępność instrukcji offline.
 
 Uruchom `node tests/cele.cjs --flow` w Chromium lub dodaj `--webkit`. Test sprawdza zamianę notatki na sprawę, skrzynkę na karcie celu, planowanie, odhaczanie, cofanie, błędy zapisu i powiązania zakupów offline.
 

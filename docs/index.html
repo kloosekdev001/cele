@@ -309,9 +309,12 @@
         <select id="project-filter" aria-label="Filtr projektów"></select>
         <button class="secondary" id="clear-tasks">Wyczyść filtry</button>
       </div>
-      <div class="search-box" id="task-search">
-        <svg aria-hidden="true"><use href="#search"/></svg>
-        <input id="task-query" type="search" autocomplete="off" placeholder="Szukaj sprawy lub celu" aria-label="Szukaj sprawy lub celu">
+      <div class="spread" id="task-search">
+        <div class="search-box">
+          <svg aria-hidden="true"><use href="#search"/></svg>
+          <input id="task-query" type="search" autocomplete="off" placeholder="Szukaj sprawy lub celu" aria-label="Szukaj sprawy lub celu">
+        </div>
+        <button id="move-tasks" class="explore" aria-haspopup="dialog" hidden>Wybierz</button>
       </div>
       <p id="task-count" role="status"></p>
     </div>
@@ -346,7 +349,7 @@
       <h1 tabindex="-1">Projekty</h1>
       <button id="new-project" class="primary" data-planning disabled><svg aria-hidden="true"><use href="#plus"/></svg>Dodaj projekt</button>
     </div>
-    <p class="project-intro">Projekt to wynik, który wymaga kilku działań. Sprawdź, co możesz zrobić dalej.</p>
+    <p class="project-intro">Projekt łączy zadania, które prowadzą do jednego wyniku. Jeśli masz tylko jedną rzecz do zrobienia, wystarczy zadanie.</p>
     <div class="journal-switch" role="group" aria-label="Stan projektu">
       <button data-projects="active" aria-pressed="true">Aktywne</button>
       <button data-projects="missing" aria-pressed="false">Brak kroku</button>
@@ -434,7 +437,7 @@
   <section id="instalacja" hidden>
     <h1 tabindex="-1">Instalacja i aktualizacje</h1>
     <div class="paper stack" id="updates">
-      <h2><span id="version-label">Wersja</span> <span id="app-version">0.12.0</span></h2>
+      <h2><span id="version-label">Wersja</span> <span id="app-version">0.13.0</span></h2>
       <button id="check-update" class="secondary" aria-describedby="update-note">Sprawdź aktualizacje</button>
       <div role="status" id="update-note"></div>
       <p>Aktualizacja zachowuje wpisy. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline” w stopce.</p>
@@ -460,6 +463,35 @@
   <section id="samouczek" hidden>
     <h1 tabindex="-1">Jak korzystać z aplikacji Cele?</h1>
     <p>Cele pomagają wracać do planów, które łatwo odłożyć na później. Ułóż prywatną listę marzeń według ważności i wybierz, co możesz zrobić już dziś.</p>
+
+    <details class="task-guide">
+      <summary>Cel, projekt czy zadanie?</summary>
+      <p>Jeśli wystarczy jedna czynność, dodaj zadanie. Projekt przyda się, gdy kilka czynności prowadzi do wspólnego wyniku.</p>
+      <dl>
+        <div>
+          <dt><svg aria-hidden="true"><use href="#target"/></svg>Cel</dt>
+          <dd><b>Co chcę osiągnąć?</b> Przejść z plecakiem przez Bieszczady.</dd>
+        </div>
+        <div>
+          <dt><svg aria-hidden="true"><use href="#folder"/></svg>Projekt</dt>
+          <dd><b>Jaki wynik wymaga kilku kroków?</b> Mam zapewniony dojazd. Muszę wybrać trasę i kupić bilety.</dd>
+        </div>
+        <div>
+          <dt><svg aria-hidden="true"><use href="#list"/></svg>Zadanie</dt>
+          <dd><b>Co konkretnie zrobię?</b> Kupić bilety do Cisnej.</dd>
+        </div>
+      </dl>
+      <p>Zadanie może być samodzielne, przypięte wprost do celu lub do projektu. Gdy wybierzesz projekt, zadanie przejmie jego cel. Projekt może też istnieć bez celu.</p>
+      <h3>Gdzie zobaczę „Kupić bilety”?</h3>
+      <ol>
+        <li><b>Skrzynka</b> Zapisuję „Kupić bilety”, żeby wrócić do decyzji później.</li>
+        <li><b>Następne</b> Mogę już kupić bilety. Wybieram tę listę i wskazuję projekt.</li>
+        <li><b>Dzisiaj</b> W „Następnych” stukam ikonę kalendarza. Zadanie trafia do kalendarza na dziś i pojawia się też tutaj. Nadal należy do projektu.</li>
+        <li><b>Wykonane</b> Po zakupie odhaczam zadanie. Projekt zamykam, gdy mam zapewniony dojazd. Cel oznaczę jako osiągnięty po wyprawie.</li>
+      </ol>
+      <p>Możesz pominąć kroki. Jeśli od razu znasz datę, wybierz „Kalendarz”. Jeśli czekasz na potwierdzenie, wybierz „Czekam” i ustaw dzień sprawdzenia.</p>
+      <p>„Dzisiaj” zbiera plan dnia, zaległości, terminy i oczekiwania do sprawdzenia. Zadanie z terminem na dziś może być widoczne też w „Następnych”. Wystarczy odhaczyć je raz.</p>
+    </details>
 
     <div class="paper lesson" role="group" aria-labelledby="lesson-title">
       <div class="spread">
@@ -679,8 +711,15 @@
           <p>Inne czynności zapisz w <b>Następnych</b>, dodając np. kontekst „Telefon”. W <b>Czekam</b> wpisz, kto ma odpowiedzieć. Informacje zachowaj w <b>Materiałach</b>, pomysły w <b>Kiedyś / może</b>. Z <b>Kosza</b> możesz przywrócić wpis.</p>
         </details>
         <details>
+          <summary>Jak przenieść kilka zadań naraz?</summary>
+          <p>W „Moich zadaniach” otwórz listę i stuknij „Wybierz” obok wyszukiwania. W osobnym oknie zaznacz wpisy. „Zaznacz wszystkie na stronie” obejmuje tylko dostępne pozycje z bieżącej strony po filtrowaniu.</p>
+          <p>Na przykład zaznacz „Wybrać trasę” i „Kupić bilety”. Wybierz „Zaplanuj na dziś” i stuknij „Dalej”. Sprawdź daty i ostrzeżenia. Dopiero „Przenieś” zapisuje całą grupę. Tuż po zapisie możesz stuknąć „Cofnij”.</p>
+          <p>Zadania projektu możesz przenosić między „Następnymi”, kalendarzem i „Czekam”. Aby wrócić z nimi do skrzynki, najpierw zdecyduj w edycji każdego zadania, czy odpiąć je od projektu.</p>
+        </details>
+        <details>
           <summary>Jak utworzyć projekt i dodać pierwszy krok?</summary>
           <p>W <b>Moich zadaniach</b> otwórz <a href="#projekty">Projekty</a> i wybierz <b>Dodaj projekt</b>. Możesz też wybrać <b>Projekt · kilka działań</b> w skrzynce. Opisz wynik, np. „Mam zaplanowany wyjazd”. Dodaj pierwszą czynność, np. „Sprawdzić trasę”, albo wskaż, na co czekasz.</p>
+          <p>Przy zamianie sprawy ze skrzynki w projekt przypięte do niej notatki i listy zakupów zostają zapisane osobno. Jeśli chcesz zachować te powiązania, utwórz projekt oddzielnie, a sprawę przenieś do „Następnych” i wybierz ten projekt.</p>
           <p>Wybierz <b>Dodam później</b>, aby zachować sam wynik. Znajdziesz go w filtrze <b>Brak kroku</b>. Istniejące zadanie dodasz do projektu w edycji zadania. Na liście <b>Następne</b> możesz łączyć filtry projektu i kontekstu.</p>
         </details>
         <details>
@@ -775,7 +814,7 @@
   <section id="informacje" hidden>
     <h1 tabindex="-1">O aplikacji Cele</h1>
     <div class="paper stack">
-      <h2><span>Wersja beta</span> 0.12.0</h2>
+      <h2><span>Wersja beta</span> 0.13.0</h2>
       <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. W „Moich zadaniach” możesz zebrać sprawy w skrzynce, przypisać działania do celów i zaplanować dzień. Plus na górnym pasku dodaje sprawę do skrzynki. Na karcie celu zaplanujesz projekt i sprawdzisz postępy. Wyszukiwarka obejmuje też notatki i listy zakupów. Na długich listach możesz wybrać zakres wpisów, a w opcjach celu wpisać jego nową pozycję.</p>
       <a class="secondary" href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Samouczek i pomoc</a>
       <a id="open-trial" class="study" href="proba.html" target="_blank" rel="noopener">Wypróbuj na fikcyjnych danych (nowa karta)</a>
@@ -790,7 +829,7 @@
     <a class="install" href="#instalacja"><svg aria-hidden="true"><use href="#download"/></svg>Zainstaluj</a>
     <span class="footer-version">
       <a id="update-bell" href="#instalacja" aria-label="Nowa wersja jest gotowa. Przejdź do aktualizacji." title="Nowa wersja jest gotowa. Przejdź do aktualizacji." hidden><svg aria-hidden="true"><use href="#bell"/></svg></a>
-      <a href="#informacje">Cele 0.12.0</a>
+      <a href="#informacje">Cele 0.13.0</a>
     </span>
   </footer>
   <button type="button" class="to-top" title="Na górę" hidden><svg aria-hidden="true"><use href="#arrow"/></svg><span>Na górę</span></button>
@@ -1079,6 +1118,42 @@
     <button id="review-return" class="secondary" autofocus>Wróć</button>
     <button id="review-finish" class="primary">Potwierdź zakończenie</button>
   </div>
+</dialog>
+<dialog id="group-move" aria-labelledby="batch-title">
+  <h2 id="batch-title" autofocus>Wybierz zadania</h2>
+  <form id="batch-form" autocomplete="off">
+    <div id="batch-pick">
+      <p>Wybierz wpisy z bieżącej strony. Zaznaczenie tutaj nie kończy zadania.</p>
+      <label class="move-option"><input id="batch-all" type="checkbox">Zaznacz wszystkie na stronie</label>
+      <div id="batch-items"></div>
+      <p id="batch-count" role="status"></p>
+      <label class="move-field">Przenieś do
+        <select id="batch-target" required>
+          <option value="">Wybierz miejsce</option>
+          <option value="inbox">Skrzynka</option>
+          <option value="next">Następne</option>
+          <option value="today">Zaplanuj na dziś</option>
+          <option value="calendar">Kalendarz</option>
+          <option value="waiting">Czekam</option>
+          <option value="someday">Kiedyś / może</option>
+          <option value="reference">Materiały</option>
+        </select>
+      </label>
+      <label class="move-field" hidden>Dzień wykonania<input id="batch-day" type="date" min="0001-01-01" max="9999-12-31" required disabled></label>
+      <label class="move-field" hidden>Na kogo lub na co czekasz?<input id="batch-waiting" type="text" required disabled></label>
+      <label class="move-field" hidden>Sprawdź ponownie (opcjonalnie)<input id="batch-review" type="date" min="0001-01-01" max="9999-12-31" disabled></label>
+    </div>
+    <div id="batch-preview" hidden>
+      <p id="batch-summary"></p>
+      <ul id="batch-changes"></ul>
+      <button type="button" class="secondary" id="batch-back">Zmień wybór</button>
+    </div>
+    <p id="batch-error" role="alert"></p>
+    <div class="buttons">
+      <button class="primary" id="batch-save" type="submit">Dalej</button>
+      <button class="secondary" id="batch-cancel" type="button">Anuluj</button>
+    </div>
+  </form>
 </dialog>
 <dialog id="task-editor" aria-labelledby="task-editor-title">
   <h2 id="task-editor-title">Nowe zadanie</h2>

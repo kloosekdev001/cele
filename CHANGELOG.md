@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 0.13.0 – Grupowe przenoszenie zadań
+
+- **Wybierz** otwiera osobne okno zaznaczania wpisów z bieżącej strony po filtrowaniu. Podgląd pokazuje stare i nowe ustawienia oraz ostrzega o usuwanych datach lub szczegółach oczekiwania.
+- **Przenieś** zapisuje grupę w jednej transakcji. **Cofnij** odwraca całą zmianę. Przenoszenie nie odłącza zadań od projektów.
+- Pomoc w obu językach wyjaśnia rolę celu, opcjonalnego projektu i zadania na przykładzie przygotowań do wyprawy. W podręczniku dodaliśmy schemat i instrukcję ze zrzutami ekranu.
+- Format danych i kopii zapasowej pozostał bez zmian.
+
 ## 0.12.0 – Od skrzynki do wykonania
 
 - Domyślna **Skrzynka** przy dodawaniu ogólnym, na karcie celu i przy tworzeniu zadań z notatek lub zakupów. Sprawy czekające na decyzję widać osobno przy celu.

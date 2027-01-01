@@ -394,6 +394,20 @@ dialog .spread { gap:8px }
 }
 /* Samouczek i pomoc */
 .guide-link { display:flex; width:fit-content; margin:18px auto 0 }
+.task-guide { margin:14px 0; color:var(--ink); overflow-wrap:anywhere }
+.task-guide summary { padding:12px 0; font-weight:650; color:var(--warm) }
+.task-guide p { padding:0; margin:0 0 12px }
+.task-guide dl { margin:14px 0; display:grid; gap:8px }
+.task-guide dl > div { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px }
+.task-guide dt { display:flex; align-items:center; gap:8px; color:var(--warm); font-weight:700 }
+.task-guide dt svg { width:20px; height:20px }
+.task-guide dd { margin:6px 0 0 }
+.task-guide dd b { display:block }
+.task-guide h3 { margin:18px 0 10px; font-size:1.08rem }
+.task-guide ol { padding-left:1.6em; line-height:1.5 }
+.task-guide li { margin-bottom:12px }
+.task-guide li::marker { color:var(--warm); font-weight:700 }
+.task-guide li b { display:block }
 .lesson { padding:clamp(18px,3.8vw,26px); margin-block:22px; scroll-margin-top:12px }
 #lesson-topics { margin-top:14px }
 #lesson-more { width:100%; margin-top:10px }
@@ -500,6 +514,25 @@ dialog .spread { gap:8px }
 #goal-tasks h3 { margin:0; font-size:1.12rem }
 #goal-tasks .buttons { margin-block:12px 4px; gap:7px }
 #goal-tasks .buttons button { font-size:.875rem; padding:9px 10px; gap:5px }
+#move-tasks { min-height:46px; padding:8px 12px; font-size:.9rem }
+#task-search .search-box { flex-basis:11rem }
+#group-move { width:min(94%,510px) }
+#batch-form p { margin:10px 0 }
+#batch-form .move-option { display:flex; gap:12px; align-items:center; min-height:46px; cursor:pointer; padding:10px 6px; border-bottom:1px solid var(--line) }
+#batch-form .move-option:has(:checked) { background:var(--sky) }
+#batch-form input[type=checkbox] { width:22px; height:22px; flex:none; margin:0; accent-color:var(--blue) }
+#batch-form small { display:block; font-size:.87rem; color:var(--muted); margin-top:3px }
+#batch-form .move-field { display:grid; grid-template-columns:minmax(0,1fr); margin:14px 0; gap:6px; font-weight:620 }
+#batch-form :is(select,input:not([type=checkbox])) { appearance:auto; font:inherit; font-size:1rem; width:100%; min-width:0; padding:10px; min-height:46px; border:1px solid var(--line); border-radius:12px; color:inherit; background:var(--page) }
+#batch-form input[type=date] { appearance:none }
+#batch-summary,#batch-count { color:var(--blue); font-weight:650 }
+#batch-changes { list-style:none; margin:12px 0; padding:0 }
+#batch-changes li { padding:10px 0; border-top:1px solid var(--line) }
+#batch-changes .loss, #batch-error { color:var(--danger) }
+#batch-error:empty { display:none }
+#batch-form .buttons { margin-top:16px }
+#batch-form .buttons button { padding-inline:10px }
+#batch-title:focus { outline:none }
 .task-list { margin:0; padding:0; list-style:none }
 #tasks { padding:4px 14px 4px 6px }
 .task-list li { display:flex; align-items:start; gap:4px; padding:7px 0 }

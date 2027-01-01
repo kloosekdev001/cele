@@ -6,6 +6,7 @@ import { setupSearch } from './search.js'
 import { setupProjects } from './projects.js'
 import { setupWeekly } from './weekly.js'
 import { arrange, details, heading, isAction, isOpen, lists, localDay, taskPlan, todayGroup, visibleIn } from './planner.js'
+import { setupTaskMove, movable } from './task-move.js'
 import { setupTaskForm } from './task-form.js'
 import { icon } from './icon.js'
 import { statuses, detachNotebook } from './store.js'
@@ -194,6 +195,7 @@ export function setupTasks(getState, save, openCard, notebook) {
     el('calendar-tools').hidden = filter!=='calendar'
     el('add-task-label').textContent = filter==='inbox' ? msg('Do skrzynki') : msg('Dodaj')
     el('task-search').hidden = !tasks.length
+    el('move-tasks').hidden = !matches.some(movable)
     const narrowed = term || (filter==='next' && (context.value || projectFilter.value)) || (filter==='calendar' && calendar.value)
     el('clear-tasks').hidden = !narrowed
     el('task-count').hidden = !narrowed
@@ -403,6 +405,7 @@ export function setupTasks(getState, save, openCard, notebook) {
     } finally { busy = false }
   }
 
+  const moving = setupTaskMove(getState,save,pager.current,()=>busy)
   const form = setupTaskForm({
     notebook, getGoals:()=>goals, getState, getProjects:()=>projects, goalLabel, saveTask:change, isBusy:()=>busy, onSaved
   })
@@ -491,5 +494,5 @@ export function setupTasks(getState, save, openCard, notebook) {
       focusTask(task.id)
     }
   }
-  return {render, show, analysis, dirty:form.dirty, forGoal, resume, tick, selectView, completionControl}
+  return {render, show, analysis, dirty:()=>form.dirty() || moving(), forGoal, resume, tick, selectView, completionControl}
 }

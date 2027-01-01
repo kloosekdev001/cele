@@ -71,7 +71,7 @@ export function pages(list,label,position = {}) {
     index = Math.floor(offset/size)
     paint()
   }
-  return {render,reveal}
+  return {render,reveal,current:()=>items.slice(index*size,(index+1)*size)}
 }
 
 // Przesunięcie na widocznej stronie wyznacza nową pozycję na całej liście.

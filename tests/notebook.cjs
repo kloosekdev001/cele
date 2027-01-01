@@ -30,8 +30,10 @@ module.exports = async function notebook(url, serverOnline) {
     }
   })
   try {
-    if (process.argv.includes('--organize') || process.argv.includes('--flow')) {
-      const suite = process.argv.includes('--flow') ? require('./flow.cjs') : require('./organize.cjs')
+    const suite = process.argv.includes('--batch') ? require('./batch.cjs') :
+      process.argv.includes('--flow') ? require('./flow.cjs') :
+      process.argv.includes('--organize') ? require('./organize.cjs') : null
+    if (suite) {
       await suite({url,page,read,failWrite,serverOnline})
       assert.deepEqual(errors,[])
       return

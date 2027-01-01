@@ -610,6 +610,10 @@ function localiseView() {
   showDate()
   setPageTitle(current)
 }
+// Ten sam przykład w pomocy i przy planowaniu. Każdy panel rozwija się niezależnie.
+const taskGuide = document.querySelector('#samouczek .task-guide')
+document.querySelector('#projekty .project-intro').after(taskGuide.cloneNode(true))
+el('task-demo').before(taskGuide.cloneNode(true))
 setupLanguage(trial, previous=>{
   for (const id of ['network','update-message','update-note','version-label','check-update','error','install-error','session-error','review-error']) {
     for (const part of el(id).childNodes) translateStatus(part,previous)
