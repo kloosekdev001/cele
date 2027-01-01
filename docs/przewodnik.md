@@ -17,7 +17,7 @@ Wybierz **Dalej**, aby zobaczyć kolejny krok, lub **Wstecz**, aby wrócić do p
 | Co chcę osiągnąć? | **Cel** | Przejść z plecakiem przez Bieszczady. |
 | Jaki wynik wymaga kilku czynności? | **Projekt** | Mam zapewniony dojazd. Muszę wybrać trasę i kupić bilety. |
 | Co mogę wykonać i odhaczyć? | **Zadanie** | Kupić bilety do Cisnej. |
-| Kiedy chcę to zrobić? | **Lista lub data** | Wybieram „Następne” albo od razu planuję zakup na dziś. |
+| Kiedy chcę to zrobić? | **Lista lub data** | Wybieram „Do zrobienia” albo od razu planuję zakup na dziś. |
 
 ### Co do czego należy?
 
@@ -42,23 +42,42 @@ Poniżej jeden z możliwych przebiegów. Jeśli już znasz dzień zakupu, zaczni
 | Co robię z wpisem „Kupić bilety do Cisnej” | Gdzie go znajdę |
 | --- | --- |
 | Zapisuję pomysł górnym plusem. | **Skrzynka**. Dopiero zdecyduję, co dalej. |
-| Otwieram wpis, wybieram **Następne** i projekt „Mam zapewniony dojazd”. | **Następne** i karta projektu. To jedno zadanie. |
-| Stukam ikonę kalendarza obok zadania. | **Kalendarz** z dzisiejszą datą i widok **Dzisiaj**. Zadanie znika z Następnych i pozostaje w projekcie. |
+| Otwieram wpis, wybieram **Do zrobienia** i projekt „Mam zapewniony dojazd”. | **Do zrobienia** i karta projektu. To jedno zadanie. |
+| Stukam ikonę kalendarza obok zadania. | **Kalendarz** z dzisiejszą datą i widok **Dzisiaj**. Zadanie znika z listy **Do zrobienia** i pozostaje w projekcie. |
 | Po zakupie odhaczam zadanie. | **Wykonane** i karta projektu. Mogę cofnąć wykonanie, odznaczając kwadrat. |
 | Sprawdzam, czy cały dojazd jest zapewniony. | Jeśli tak, wybieram **Zamknij projekt**. Jeśli trzeba jeszcze zamówić transport, dodaję kolejny krok. |
 | Po wyprawie sprawdzam, czy udało mi się przejść zaplanowaną trasę. | Na karcie celu wybieram **Zmień stan → Oznacz jako osiągnięte**. |
 
-**Co, jeśli czekam na odpowiedź?** Zamiast planować zakup, wybierz **Czekam**, wpisz, na co czekasz, i opcjonalnie ustaw **Sprawdź ponownie**. Gdy otrzymasz odpowiedź, zmień listę na **Następne** lub zaplanuj dzień. Przy zmianie listy sprawdź komunikat o usunięciu danych oczekiwania.
+**Co, jeśli czekam na odpowiedź?** Zamiast planować zakup, wybierz **Czekam**, wpisz, na co czekasz, i opcjonalnie ustaw **Sprawdź ponownie**. Gdy otrzymasz odpowiedź, zmień listę na **Do zrobienia** lub zaplanuj dzień. Przy zmianie listy sprawdź komunikat o usunięciu danych oczekiwania.
 
-**Dlaczego widzę to samo zadanie w dwóch miejscach?** Skrzynka, Następne, Kalendarz i Czekam to listy. **Dzisiaj** to automatyczny widok planu, zaległości, terminów i spraw do sprawdzenia. Zadanie z terminem granicznym na dziś może pozostać w Następnych i pojawić się w Dzisiaj. **Wykonane** pokazuje zadania oznaczone jako zakończone. Te same wpisy można otwierać także na karcie projektu i celu.
+**Czym różni się „Do zrobienia” od „Wszystkie otwarte”?** Na liście **Do zrobienia** znajdziesz zadania, które możesz już wykonać. Gdy zaplanujesz zakup biletów na dziś, zadanie przejdzie z tej listy do kalendarza. W widoku **Wszystkie otwarte** nadal je zobaczysz, dopóki go nie odhaczysz lub nie anulujesz. Ten widok obejmuje też listę **Czekam**. Sprawy ze skrzynki czekają jeszcze na decyzję.
+
+**Dlaczego widzę to samo zadanie w dwóch miejscach?** **Skrzynka**, **Do zrobienia**, **Kalendarz** i **Czekam** to listy. **Dzisiaj** to automatyczny widok planu, zaległości, terminów i spraw do sprawdzenia. Zadanie z terminem granicznym na dziś może pozostać na liście **Do zrobienia** i pojawić się w Dzisiaj. **Wykonane** pokazuje zadania oznaczone jako zakończone. Te same wpisy można otwierać także na karcie projektu i celu.
 
 **Co oznacza „Brak kroku”?** Gdy odhaczysz ostatnie otwarte zadanie, projekt czeka na decyzję. Możesz go zamknąć lub dopisać kolejny krok. Zamknięcie projektu i osiągnięcie celu potwierdzasz oddzielnie.
 
 W aplikacji rozwiń **Cel, projekt czy zadanie?** u góry **Samouczka i pomocy**, w **Projektach** albo pod listą **Moje zadania**. Dalej znajdziesz [instrukcję prowadzenia projektu](#jak-prowadzić-projekt) i [ćwiczenie z notatką](#od-skrzynki-do-wykonania).
 
+## Jak zmienić kolejność zadań?
+
+Załóżmy, że chcesz najpierw sprawdzić trasę, a dopiero potem kupić bilety.
+
+1. W **Moich zadaniach** otwórz **Do zrobienia**. Gdy widzisz co najmniej dwa wpisy, po prawej stronie każdego znajdziesz uchwyt z sześcioma kropkami. Jeśli go nie widać, wyczyść wyszukiwanie i filtry. W kalendarzu wyświetl wszystkie dni.
+2. Przeciągnij „Sprawdzić trasę” nad „Kupić bilety”. Możesz też stuknąć uchwyt lub wybrać go klawiszem Tab i nacisnąć Enter. Wybierz **W górę**, **W dół**, **Na początek** albo **Na koniec**.
+3. Na długiej liście wpisz numer w polu **Pozycja** i wybierz **Przenieś**. Numer dotyczy całego widoku, więc możesz przenieść zadanie z pozycji 51 na pierwszą.
+4. Sprawdź komunikat z nową pozycją. Stuknij **Cofnij**, jeśli chcesz odwrócić ostatnią zmianę. Aby wrócić do domyślnego układu całego widoku, wybierz **Przywróć kolejność automatyczną**.
+
+| Uchwyt po prawej stronie zadania | Wybór kierunku lub numeru |
+| --- | --- |
+| ![Trzy zadania na liście Do zrobienia z uchwytami](poradnik/kolejnosc-zadan.png) | ![Okno zmiany pozycji zadania Kupić bilety](poradnik/pozycja-zadania.png) |
+
+**Czy zmieni się też plan dnia?** Każdy widok zapamiętuje własny układ, również **Wszystkie sprawy** i **Wszystkie otwarte**. Przesunięcie zmienia wyłącznie pozycję w bieżącym widoku. Zadanie zachowuje datę, godzinę, listę, projekt i cel. W **Dzisiaj** możesz ustawić kolejność na bieżący dzień. Następnego dnia aplikacja ponownie ułoży plan automatycznie.
+
+**Jak zmienić listę zadania?** Otwórz je i wybierz inną listę. Do zmiany listy wielu zadań służy przycisk **Wybierz**.
+
 ## Jak przenieść kilka zadań naraz?
 
-1. Otwórz **Moje zadania** i wybierz listę, np. **Następne**. Możesz zawęzić wyniki wyszukiwaniem lub filtrem projektu.
+1. Otwórz **Moje zadania** i wybierz listę, np. **Do zrobienia**. Możesz zawęzić wyniki wyszukiwaniem lub filtrem projektu.
 2. Stuknij **Wybierz** obok pola wyszukiwania. Dopiero w tym oknie kwadraty służą do wybierania wpisów. Na zwykłej liście kwadrat nadal oznacza wykonanie.
 3. Zaznacz np. „Wybrać trasę” i „Kupić bilety do Cisnej”. **Zaznacz wszystkie na stronie** obejmuje tylko dostępne wpisy na bieżącej stronie po filtrowaniu, maksymalnie 50. Wykonane, anulowane i usunięte są pomijane.
 4. W polu **Przenieś do** wybierz **Zaplanuj na dziś** i stuknij **Dalej**. Sprawdź liczbę zmian, daty i ostrzeżenia przy każdym wpisie. Pozycje, które mają już wybrane ustawienia, nie wymagają zmiany. **Zmień wybór** pozwala wrócić do zaznaczeń, a **Anuluj** zamyka okno bez zapisu.
@@ -66,12 +85,12 @@ W aplikacji rozwiń **Cel, projekt czy zadanie?** u góry **Samouczka i pomocy**
 
 | Wybór | Wpływ na zaznaczone wpisy |
 | --- | --- |
-| **Następne** | Usuwa zaplanowany dzień, godzinę lub szczegóły oczekiwania. Zachowuje termin graniczny. |
+| **Do zrobienia** | Usuwa zaplanowany dzień, godzinę lub szczegóły oczekiwania. Zachowuje termin graniczny. |
 | **Zaplanuj na dziś** lub **Kalendarz** | Ustawia jeden dzień dla całej grupy. Zachowuje dotychczasowe godziny i terminy graniczne. Usuwa szczegóły oczekiwania. |
 | **Czekam** | Ustawia wspólny opis oczekiwania i opcjonalną datę sprawdzenia. Zastępuje wcześniejsze dane oczekiwania i usuwa planowany dzień oraz godzinę. |
 | **Skrzynka**, **Kiedyś / może**, **Materiały** | Usuwa plan, termin graniczny i dane oczekiwania. Nie można w ten sposób odpiąć zadania od projektu. |
 
-**Dlaczego nie mogę przenieść grupy do skrzynki?** Jeśli wśród wybranych wpisów jest zadanie projektu, grupa musi pozostać w Następnych, Kalendarzu lub Czekam. Odznacz zadanie projektu albo zmień miejsce docelowe. Aby świadomie je odłączyć, otwórz je osobno, wybierz **Bez projektu** i sprawdź przypisanie celu.
+**Dlaczego nie mogę przenieść grupy do skrzynki?** Jeśli wśród wybranych wpisów jest zadanie projektu, wybierz **Do zrobienia**, **Kalendarz** lub **Czekam**. Odznacz zadanie projektu albo zmień miejsce docelowe. Aby świadomie je odłączyć, otwórz je osobno, wybierz **Bez projektu** i sprawdź przypisanie celu.
 
 **Co z powiązaniami?** Przenoszenie zachowuje powiązania z celami, projektami, notatkami i zakupami. Aplikacja zapisuje całą grupę razem. W razie błędu sprawdź komunikat. Jeśli ktoś zmienił wpis w innej karcie, otwórz wybór ponownie i sprawdź aktualną listę.
 
@@ -138,9 +157,9 @@ W [Notatkach](https://kloosekdev001.github.io/cele/#notatki) otwórz zapisany te
 | **Utwórz listę zakupów** | Każdy niepusty wiersz to produkt. Możesz nadać liście nazwę, wybrać **Na teraz** albo **Na później** i wskazać cel lub zadanie. |
 | **Dopisz do listy zakupów** | Wskaż istniejącą listę. Nowe produkty pojawią się na końcu. Kupione pozostaną zaznaczone. |
 
-W polu **Gdzie zapisać?** domyślnie wybrana jest **Skrzynka**. Stuknij **Do skrzynki**, a w komunikacie **Otwórz skrzynkę**, aby od razu przejrzeć wpisy. Jeżeli wiesz, co z nimi zrobić, wybierz **Następne**, **Zaplanuj na dziś**, **Wybierz dzień** albo **Czekam**. Podaj datę lub osobę, gdy aplikacja o to poprosi. Możesz też wskazać cel.
+W polu **Gdzie zapisać?** domyślnie wybrana jest **Skrzynka**. Stuknij **Do skrzynki**, a w komunikacie **Otwórz skrzynkę**, aby od razu przejrzeć wpisy. Jeżeli wiesz, co z nimi zrobić, wybierz **Do zrobienia**, **Zaplanuj na dziś**, **Wybierz dzień** albo **Czekam**. Podaj datę lub osobę, gdy aplikacja o to poprosi. Możesz też wskazać cel.
 
-Przy **Utwórz jedno zadanie** możesz wybrać **Zrobię od razu**. Jeśli chcesz wrócić do zadania później, wybierz **Zamknij**. Zadanie pozostanie otwarte w **Moje zadania → Następne**. Gdy skończysz, otwórz je i wybierz **Potwierdzam wykonanie** albo zaznacz kwadrat przy zadaniu. Jeśli praca jest już gotowa, możesz potwierdzić ją od razu podczas zamiany notatki.
+Przy **Utwórz jedno zadanie** możesz wybrać **Zrobię od razu**. Jeśli chcesz wrócić do zadania później, wybierz **Zamknij**. Zadanie pozostanie otwarte w **Moje zadania → Do zrobienia**. Gdy skończysz, otwórz je i wybierz **Potwierdzam wykonanie** albo zaznacz kwadrat przy zadaniu. Jeśli praca jest już gotowa, możesz potwierdzić ją od razu podczas zamiany notatki.
 
 Przykładowo, po podyktowaniu „ziemia, doniczki” wstaw podział wiersza zamiast przecinka. Wybierz **Utwórz listę zakupów**, wpisz nazwę „Balkon” i sprawdź, czy licznik pokazuje dwa produkty. Stuknij **Utwórz listę**. W potwierdzeniu możesz wybrać **Otwórz listę**.
 
@@ -187,7 +206,7 @@ W [samouczku](https://kloosekdev001.github.io/cele/#samouczek) wybierz **Notatki
 1. Wybierz **Dodaj notatkę**, wpisz „Bazylia” i stuknij **Zapisz notatkę**. Na razie zostaw ją bez powiązania.
 2. Stuknij **Otwórz notatkę**. Pod słowem „Bazylia” dopisz „Mięta” w osobnym wierszu. Jeśli potrzebujesz podpowiedzi, rozwiń **Instrukcja ćwiczenia** w edytorze.
 3. W polu **Co chcesz zrobić?** wybierz jeden wariant.
-   - **Zadania**. Zmień tekst na „Posadzić bazylię” i „Posadzić miętę”, każde w osobnym wierszu. Wybierz **Podziel na zadania**, w polu **Gdzie zapisać?** wybierz **Następne** i wskaż cel **Założyć ogród na balkonie**. Stuknij **Dodaj do Następnych**.
+   - **Zadania**. Zmień tekst na „Posadzić bazylię” i „Posadzić miętę”, każde w osobnym wierszu. Wybierz **Podziel na zadania**, w polu **Gdzie zapisać?** wybierz **Do zrobienia** i wskaż cel **Założyć ogród na balkonie**. Stuknij **Dodaj do listy**.
    - **Zakupy**. Zachowaj nazwy ziół. Wybierz **Utwórz listę zakupów** i nazwij ją „Zioła”. Wybierz **Powiązanie listy → Cel → Założyć ogród na balkonie**. Stuknij **Utwórz listę**.
 4. Wybierz **Sprawdź cel**. Na karcie ogrodu znajdź oba nowe zadania albo otwórz listę „Zioła” i sprawdź, czy są na niej bazylia i mięta.
 
@@ -332,12 +351,13 @@ Po powrocie z wyprawy otwórz cel i wybierz **Zmień stan → Oznacz jako osiąg
 
 **Skrzynka** to miejsce na sprawy, o których zdecydujesz później. Trafiają tu wpisy z górnego plusa. Skrzynka jest też domyślnie wybrana, gdy dodajesz zadanie we **Wszystkich sprawach**, na karcie celu, z notatki lub z zakupów. Zwykła notatka pozostaje w Notatkach, dopóki nie zdecydujesz o jej zamianie.
 
-Jeżeli znasz już następny krok, możesz od razu wybrać listę. Przycisk **Dodaj** w **Następnych** proponuje tę listę, a w **Dzisiaj** ustawia dzisiejszy dzień w kalendarzu. Dodając krok w projekcie, od razu przypisujesz go do projektu.
+Jeżeli znasz już następny krok, możesz od razu wybrać listę. Przycisk **Dodaj** na liście **Do zrobienia** proponuje tę listę, a w **Dzisiaj** ustawia dzisiejszy dzień w kalendarzu. Dodając krok w projekcie, od razu przypisujesz go do projektu.
 
 | Kiedy otworzyć widok | Co można zrobić |
 | --- | --- |
 | **Skrzynka** — jeszcze decyduję | Otwórz sprawę. Wybierz listę lub **Zaplanuj na dziś**. Po zmianie listy możesz użyć skrótu **Pokaż zadanie**. |
-| **Następne** — mogę zacząć w wolnej chwili | Stuknij ikonę kalendarza obok zadania, aby zaplanować je na dziś. **Cofnij** przywraca je do Następnych. Termin graniczny pozostaje bez zmian. |
+| **Do zrobienia** — mogę zacząć w wolnej chwili | Stuknij ikonę kalendarza obok zadania, aby zaplanować je na dziś. **Cofnij** przywraca je na listę **Do zrobienia**. Termin graniczny pozostaje bez zmian. |
+| **Wszystkie otwarte** — co pozostało do wykonania? | Rozwiń menu pod skrótami, żeby zobaczyć razem otwarte zadania z list **Do zrobienia**, **Kalendarz** i **Czekam**. W edycji pojedynczego zadania zobaczysz stan **Otwarte**. |
 | **Dzisiaj** — co wymaga mojej uwagi? | Sprawdź plan, zaległości, terminy i oczekiwania do sprawdzenia. To widok tych samych zadań, które znajdziesz na ich listach. |
 | **Wykonane** — co już za mną? | Odznacz kwadrat, aby przywrócić zadanie z dotychczasową datą i powiązaniami. |
 
@@ -356,24 +376,24 @@ Jeżeli znasz już następny krok, możesz od razu wybrać listę. Przycisk **Do
 
 Przypomina Ci się, że trzeba kupić bilety. Stuknij **+** na górnym pasku, wpisz „Kupić bilety” i wybierz **Do skrzynki**. Nadal jesteś na poprzednim ekranie. Po powrocie na ekran główny obok **Skrzynki** zobaczysz liczbę spraw do uporządkowania.
 
-Otwórz **Skrzynkę**. Najstarsze sprawy są na początku. Stuknij treść wpisu. W polu **Czy wymaga działania?** wybierz, co chcesz zrobić. Jeśli przerwiesz edycję, oryginał zostanie w skrzynce.
+Otwórz **Skrzynkę**. W układzie automatycznym najstarsze sprawy są na początku. Stuknij treść wpisu. W polu **Czy wymaga działania?** wybierz, co chcesz zrobić. Jeśli przerwiesz edycję, oryginał zostanie w skrzynce.
 
 | Sytuacja | Wybór |
 | --- | --- |
-| Mogę teraz zadzwonić do schroniska | **Następne**. Dodaj kontekst „Telefon”. |
+| Mogę teraz zadzwonić do schroniska | **Do zrobienia**. Dodaj kontekst „Telefon”. |
 | Kupuję bilety w piątek o 8.15 | **Kalendarz**. Wybierz dzień. Godzina jest opcjonalna. |
 | Czekam na potwierdzenie noclegu | **Czekam**. Wpisz, od kogo lub na co czekasz. Możesz wybrać dzień sprawdzenia. |
-| Spakowanie kompasu zajmie mniej niż dwie minuty | **Zrobię od razu**. Wybierz **Zamknij**, aby zapisać otwarte zadanie w **Następnych**, lub **Potwierdzam wykonanie**, jeśli jest już gotowe. |
+| Spakowanie kompasu zajmie mniej niż dwie minuty | **Zrobię od razu**. Wybierz **Zamknij**, aby zapisać otwarte zadanie na liście **Do zrobienia**, lub **Potwierdzam wykonanie**, jeśli jest już gotowe. |
 | Przyda mi się numer do przewodnika | **Materiały**. Treść i notatkę znajdziesz później przez wyszukiwarkę. |
-| Może wrócę tu jesienią | **Kiedyś / może**. Gdy zechcesz zacząć, zmień listę na **Następne**. |
+| Może wrócę tu jesienią | **Kiedyś / może**. Gdy zechcesz zacząć, zmień listę na **Do zrobienia**. |
 | Chcę zaplanować całą wyprawę | **Projekt · kilka działań**. Zapisz oczekiwany wynik i pierwszy krok lub oczekiwanie. |
 | Mam nieaktualny rozkład | **Niepotrzebne · do kosza**. Możesz później wybrać **Kosz**, otworzyć wpis i go przywrócić. |
 
-Zatwierdź decyzję przyciskiem u dołu formularza. Możesz też zacząć bezpośrednio od **Następnych** i wybrać **Dodaj**.
+Zatwierdź decyzję przyciskiem u dołu formularza. Możesz też zacząć bezpośrednio od listy **Do zrobienia** i wybrać **Dodaj**.
 
 | Skrzynka | Dzisiaj |
 | --- | --- |
-| ![Sprawy w kolejności dodawania](poradnik/skrzynka.png) | ![Widok Dzisiaj z zaległym zadaniem i nagłówkiem planu dnia](poradnik/dzisiaj.png) |
+| ![Sprawy w kolejności dodawania](poradnik/skrzynka.png) | ![Widok Dzisiaj z zaległym zadaniem i uchwytem do zmiany kolejności](poradnik/dzisiaj.png) |
 
 ### Co oznaczają trzy daty?
 
@@ -385,7 +405,7 @@ Widok **Dzisiaj** działa według lokalnej daty urządzenia. Po północy otwart
 
 ### Jak znaleźć sprawę, anulować zadanie albo cofnąć wykonanie?
 
-Rozwiń pole wyboru listy pod skrótami **Skrzynka**, **Następne**, **Dzisiaj**, **Wykonane**. Wybierz **Wszystkie sprawy**, by przeszukać wpisy poza koszem. W **Następnych** możesz wskazać kontekst, np. „Dom”, lub wybrać **Bez kontekstu**. Własne konteksty wpisz w zadaniu, oddzielając je przecinkami. **Wyczyść filtry** usuwa kontekst i szukaną frazę z widoku.
+Rozwiń pole wyboru listy pod skrótami **Skrzynka**, **Do zrobienia**, **Dzisiaj**, **Wykonane**. Wybierz **Wszystkie otwarte**, aby znaleźć niezakończone zadania, lub **Wszystkie sprawy**, by przeszukać wszystkie wpisy poza koszem, również skrzynkę i wykonane zadania. Na liście **Do zrobienia** możesz wskazać kontekst, np. „Dom”, lub wybrać **Bez kontekstu**. Własne konteksty wpisz w zadaniu, oddzielając je przecinkami. **Wyczyść filtry** usuwa kontekst i szukaną frazę z widoku.
 
 Stuknij kwadrat, aby zakończyć zadanie. Gdy zniknie z widoku, możesz wybrać **Cofnij** w komunikacie. Jeśli właśnie wykonano ostatni krok projektu, pojawi się skrót do tego projektu. Odznacz go w **Wykonanych**, aby przywrócić zadanie na poprzednią listę z jego datami i celem. Żeby zrezygnować z zadania, otwórz je i zmień **Stan** na **Anulowane**. Możesz je wznowić z listy **Anulowane**. Wpisy w koszu można przywrócić lub usunąć trwale po potwierdzeniu.
 
@@ -395,8 +415,8 @@ Po zaznaczeniu ostatniego kroku na liście zadań możesz wybrać **Otwórz proj
 
 Cel „Przejść z plecakiem przez Bieszczady” może wymagać kilku przygotowań. Jednym z nich jest projekt „Mam gotowy plan wyprawy”.
 
-1. W **Moich zadaniach** otwórz [Projekty](https://kloosekdev001.github.io/cele/#projekty) i wybierz **Dodaj projekt**. Jeśli masz już sprawę w skrzynce, otwórz ją i wybierz **Projekt · kilka działań**. Dopiero zapis projektu usunie ją ze skrzynki. Przypięte do tej sprawy notatki i listy zakupów pozostaną osobno. Aby zachować powiązania, utwórz projekt oddzielnie. Następnie otwórz wpis w skrzynce, wybierz **Następne** i przypisz projekt.
-2. Opisz oczekiwany wynik. W polu **Pierwszy krok** wybierz **Następne działanie** i wpisz „Sprawdzić trasę na mapie”. Jeśli czekasz na kogoś, wybierz **Czekam na odpowiedź** i podaj szczegóły. Możesz też wybrać **Dodam później**.
+1. W **Moich zadaniach** otwórz [Projekty](https://kloosekdev001.github.io/cele/#projekty) i wybierz **Dodaj projekt**. Jeśli masz już sprawę w skrzynce, otwórz ją i wybierz **Projekt · kilka działań**. Dopiero zapis projektu usunie ją ze skrzynki. Przypięte do tej sprawy notatki i listy zakupów pozostaną osobno. Aby zachować powiązania, utwórz projekt oddzielnie. Następnie otwórz wpis w skrzynce, wybierz **Do zrobienia** i przypisz projekt.
+2. Opisz oczekiwany wynik. W polu **Pierwszy krok** wybierz **Do zrobienia** i wpisz „Sprawdzić trasę na mapie”. Jeśli czekasz na kogoś, wybierz **Czekam na odpowiedź** i podaj szczegóły. Możesz też wybrać **Dodam później**.
 3. Opcjonalnie wskaż cel i dodaj notatkę. Wybierz **Utwórz projekt**. Na karcie projektu możesz dopisywać kolejne kroki i oczekiwania, edytować zadania i zaznaczać wykonanie.
 4. Aby przypisać istniejące zadanie, otwórz je i wybierz **Projekt**. Zadanie przejmie cel projektu. Jeśli projekt nie ma celu, aplikacja poinformuje, że wcześniejsze przypisanie zostanie zastąpione. Wybierz **Bez projektu**, aby znów móc wskazać cel samodzielnie.
 
@@ -404,9 +424,9 @@ Cel „Przejść z plecakiem przez Bieszczady” może wymagać kilku przygotowa
 | --- | --- |
 | ![Trzy projekty z różnymi stanami](poradnik/projekty.png) | ![Plan wyprawy z działaniem i oczekiwaniem](poradnik/projekt.png) |
 
-**Brak kroku** oznacza, że aktywny projekt nie ma otwartego działania, wpisu w kalendarzu ani oczekiwania. **Czekam** oznacza, że zostały tylko oczekiwania. **W toku** oznacza, że przynajmniej jedno działanie jest na liście „Następne” lub w kalendarzu.
+**Brak kroku** oznacza, że aktywny projekt nie ma otwartego działania, wpisu w kalendarzu ani oczekiwania. **Czekam** oznacza, że zostały tylko oczekiwania. **W toku** oznacza, że przynajmniej jedno działanie jest na liście „Do zrobienia” lub w kalendarzu.
 
-W **Następnych** wybierz projekt i kontekst, np. „Dom”. Filtr **Bez projektu** pokaże samodzielne zadania. **Wyczyść filtry** przywróci całą listę.
+Na liście **Do zrobienia** wybierz projekt i kontekst, np. „Dom”. Filtr **Bez projektu** pokaże samodzielne zadania. **Wyczyść filtry** przywróci całą listę.
 
 **Jak zamknąć projekt?** Wybierz **Zamknij projekt**. Jeśli pozostały otwarte zadania, wybierz, czy chcesz je odłączyć, oznaczyć jako wykonane czy anulować. Wybór obejmuje wszystkie otwarte działania i oczekiwania tego projektu. **Wróć** pozostawia wszystko bez zmian. Odłączone zadania zachowają dotychczasowy cel. Zamknięcie projektu nie oznacza osiągnięcia celu. W zakładce **Zamknięte** możesz wybrać **Wznów projekt**. Wznowienie nie cofa wcześniejszych decyzji dotyczących zadań.
 
@@ -436,8 +456,8 @@ Na ekranie startowym lub w menu wybierz [Szukaj w Cele](https://kloosekdev001.gi
 W **Moich zadaniach** otwórz [Przegląd tygodnia](https://kloosekdev001.github.io/cele/#przeglad) i wybierz **Rozpocznij przegląd**. Rozwiń grupę spraw i stuknij wpis, aby go zmienić.
 
 1. **Zbierz.** Dodaj do skrzynki sprawy, o których pamiętasz. Uporządkuj je. Licznik pokaże, ile zostało. Gdy skrzynka będzie pusta, wybierz **Dalej**. Jeśli chcesz zostawić część spraw na później, wybierz **Pomiń etap**.
-2. **Zaktualizuj.** Otwórz projekty bez kroku i dopisz działania. Zajrzyj do pozostałych projektów, następnych działań, minionych i nadchodzących dat, oczekiwań i materiałów. Możesz tu edytować również własne listy kontrolne zapisane w notatkach materiałów.
-3. **Wybierz.** Przejrzyj **Kiedyś / może** i dodaj pomysł lub przenieś go do **Następnych**. Opcjonalnie zajrzyj do celów. Wybierz **Zakończ przegląd** i sprawdź podsumowanie przed potwierdzeniem.
+2. **Zaktualizuj.** Otwórz projekty bez kroku i dopisz działania. Zajrzyj do pozostałych projektów, listy **Do zrobienia**, minionych i nadchodzących dat, oczekiwań i materiałów. Możesz tu edytować również własne listy kontrolne zapisane w notatkach materiałów.
+3. **Wybierz.** Przejrzyj **Kiedyś / może** i dodaj pomysł lub przenieś go na listę **Do zrobienia**. Opcjonalnie zajrzyj do celów. Wybierz **Zakończ przegląd** i sprawdź podsumowanie przed potwierdzeniem.
 
 ![Drugi etap przeglądu z otwartą grupą projektów bez kroku](poradnik/przeglad.png)
 
@@ -446,7 +466,7 @@ W **Moich zadaniach** otwórz [Przegląd tygodnia](https://kloosekdev001.github.
 ## Jak połączyć zadania z celem?
 
 1. Otwórz **Marzenia i cele** i stuknij w treść celu „Przejść z plecakiem przez Bieszczady”.
-2. Wybierz **Dodaj zadanie**. Cel jest już wybrany. Wpisz „Sprawdzić dojazd do Cisnej”, wybierz **Następne** i stuknij **Dodaj do Następnych**. Gdy wybierzesz **Do skrzynki**, wpis zobaczysz na karcie celu w sekcji **W skrzynce · do decyzji**. Do licznika trafi po wybraniu działania.
+2. Wybierz **Dodaj zadanie**. Cel jest już wybrany. Wpisz „Sprawdzić dojazd do Cisnej”, wybierz **Do zrobienia** i stuknij **Dodaj do listy**. Gdy wybierzesz **Do skrzynki**, wpis zobaczysz na karcie celu w sekcji **W skrzynce · do decyzji**. Do licznika trafi po wybraniu działania.
 3. Jeśli „Kupić mapę szlaków” masz już na liście, wybierz **Przypnij istniejące**, wskaż zadanie i stuknij **Przypnij**. Przycisk pojawia się, gdy masz choć jedno zadanie do przypięcia. Jeśli zadanie było przypisane do innego celu, przed zapisem zobaczysz, które powiązanie się zmieni.
 4. Zaznacz kwadrat obok sprawdzonego dojazdu. Na karcie zobaczysz „Wykonano 1 z 2”. Możesz cofnąć zaznaczenie. Nawet po wykonaniu wszystkich kroków to Ty decydujesz o osiągnięciu celu.
 
@@ -520,9 +540,11 @@ Wpisy zostają w profilu przeglądarki. Aplikacja nie wysyła ich na serwer. Dos
 
 W **Wygląd i ustawienia** znajdziesz datę ostatniego utworzenia pliku w tym profilu. Sprawdź też, czy masz plik w bezpiecznym miejscu. Import na innym urządzeniu nie przenosi tej daty.
 
-Kopię z wersji 0.11 odtworzysz w Cele 0.11.0 lub nowszych. Kopia z wersji 0.10 wymaga Cele 0.10.0 lub nowszej wersji. **Przywrócenie pełnej kopii sprzed 0.10 usuwa z aplikacji bieżące notatki i listy zakupów.** Zanim potwierdzisz, pobierz aktualną kopię.
+Kopia z wersji 0.14 zawiera także kolejność zadań w poszczególnych widokach. Odtworzysz ją w Cele 0.14.0 lub nowszych. Po przywróceniu starszej pełnej kopii zadania będą ułożone automatycznie.
 
-Kopię z wersji 0.7, 0.8 lub 0.9 otworzysz w Cele 0.7.0 lub nowszej wersji. Zawiera ona także kosz projektów i powiązania potrzebne do przywracania. Cele 0.9 przyjmują także kopie z 0.6. Przywrócenie pełnej kopii sprzed 0.6 usunie obecne projekty i historię przeglądów tygodnia. Najpierw pobierz aktualną kopię. Przy aktualizacji z 0.4.5 otwarte zadania trafią do **Następnych**, a ukończone znajdziesz w **Wykonanych**. **Przywrócenie pełnej kopii z wersji 0.2–0.4.4 usuwa obecne zadania**, ponieważ w tych plikach ich nie było. Przed przywróceniem pobierz aktualną kopię.
+Kopię z wersji 0.11–0.13 odtworzysz w Cele 0.11.0 lub nowszych. Kopia z wersji 0.10 wymaga Cele 0.10.0 lub nowszej wersji. **Przywrócenie pełnej kopii sprzed 0.10 usuwa z aplikacji bieżące notatki i listy zakupów.** Zanim potwierdzisz, pobierz aktualną kopię.
+
+Kopię z wersji 0.7, 0.8 lub 0.9 otworzysz w Cele 0.7.0 lub nowszej wersji. Zawiera ona także kosz projektów i powiązania potrzebne do przywracania. Cele 0.9 przyjmują także kopie z 0.6. Przywrócenie pełnej kopii sprzed 0.6 usunie obecne projekty i historię przeglądów tygodnia. Najpierw pobierz aktualną kopię. Przy aktualizacji z 0.4.5 otwarte zadania trafią na listę **Do zrobienia**, a ukończone znajdziesz w **Wykonanych**. **Przywrócenie pełnej kopii z wersji 0.2–0.4.4 usuwa obecne zadania**, ponieważ w tych plikach ich nie było. Przed przywróceniem pobierz aktualną kopię.
 
 **Jak zainstalować i aktualizować aplikację? Czy działa offline?**
 

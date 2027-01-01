@@ -100,7 +100,7 @@ export function setupWeekly({getState,save,form,projects,row,openCard}) {
       dated.sort((a,b)=>earliest(a).localeCompare(earliest(b)))
       group('missing',msg('Projekty bez kroku'),active.filter(missing),projects.button,true)
       group('projects',msg('Pozostałe projekty'),active.filter(p=>!missing(p)),projects.button)
-      group('next',msg('Następne działania'),tasks.filter(t=>visibleIn(t,'next',today)))
+      group('next',msg('Do zrobienia'),tasks.filter(t=>visibleIn(t,'next',today)))
       group('past',msg('Minione daty'),dated.filter(t=>earliest(t)<today))
       group('future',msg('Dzisiaj i później'),dated.filter(t=>[t.day,t.due,t.review].some(d=>d>=today)))
       group('waiting',msg('Czekam'),tasks.filter(t=>visibleIn(t,'waiting',today)))

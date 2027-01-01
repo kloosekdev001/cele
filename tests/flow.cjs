@@ -59,7 +59,12 @@ module.exports = async function flow({url,page,read,failWrite,serverOnline}) {
   assert.equal(await p.locator('#linked-tasks li').count(),1)
   await tap('#close-card')
   await p.waitForSelector('#card',{state:'hidden'})
-  for (const [v,count] of [['inbox',0],['next',0],['calendar',1],['all',1],['today',1]]) {
+  assert.equal(await p.textContent('#task-tools [data-view=next]'),'Do zrobienia')
+  assert.equal(await p.textContent('[data-tasks=open]'),'Wszystkie otwarte')
+  assert.equal(await p.textContent('#task-state option[value=open]'),'Otwarte')
+  assert.equal(await p.textContent('#task-view option[value=next]'),'Do zrobienia (0)')
+  assert.equal(await p.textContent('#task-view option[value=open]'),'Wszystkie otwarte (1)')
+  for (const [v,count] of [['inbox',0],['next',0],['open',1],['calendar',1],['all',1],['today',1]]) {
     await view(v)
     assert.equal(await p.locator('#tasks .task-edit').count(),count)
   }

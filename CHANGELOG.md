@@ -1,5 +1,14 @@
 # Historia zmian
 
+## 0.14.0 – Ręczna kolejność i czytelniejsze nazwy zadań
+
+- W **Moich zadaniach** przeciągnij uchwyt lub stuknij go i wybierz kierunek albo numer pozycji. Każdy widok pamięta swój układ, a **Dzisiaj** wraca do automatycznej kolejności następnego dnia.
+- **Cofnij** odwraca ostatnie przesunięcie. **Przywróć kolejność automatyczną** usuwa ręczny układ bieżącego widoku.
+
+- Lista „Następne” nazywa się teraz **Do zrobienia**. Dotychczasowy filtr „Do zrobienia” to **Wszystkie otwarte**. W edycji pojedynczego zadania stan ma nazwę **Otwarte**.
+- Samouczek i pomoc w obu językach oraz ilustrowany podręcznik wyjaśniają różnicę między listą a widokiem zbiorczym.
+- Zadania zachowują swoje listy, daty i powiązania. Baza i kopie w formacie 10 przechowują również kolejność zadań. Starsze kopie otwierają się z automatyczną kolejnością.
+
 ## 0.13.0 – Grupowe przenoszenie zadań
 
 - **Wybierz** otwiera osobne okno zaznaczania wpisów z bieżącej strony po filtrowaniu. Podgląd pokazuje stare i nowe ustawienia oraz ostrzega o usuwanych datach lub szczegółach oczekiwania.

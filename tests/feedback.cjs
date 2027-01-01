@@ -70,7 +70,7 @@ module.exports = async function feedback(url, serverOnline) {
     await p.selectOption('#task-list','next')
     assert(await p.isDisabled('#task-day'))
     await enter('#save-task')
-    await notice('Zapisano na liście „Następne”.')
+    await notice('Zapisano na liście „Do zrobienia”.')
     await quota()
     await p.tap('#tasks input[type=checkbox]')
     await alert('#error',/Brak miejsca/)

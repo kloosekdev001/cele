@@ -30,7 +30,8 @@ module.exports = async function notebook(url, serverOnline) {
     }
   })
   try {
-    const suite = process.argv.includes('--batch') ? require('./batch.cjs') :
+    const suite = process.argv.includes('--order') ? require('./task-order.cjs') :
+      process.argv.includes('--batch') ? require('./batch.cjs') :
       process.argv.includes('--flow') ? require('./flow.cjs') :
       process.argv.includes('--organize') ? require('./organize.cjs') : null
     if (suite) {
@@ -223,7 +224,7 @@ module.exports = async function notebook(url, serverOnline) {
       await other.waitForFunction(()=>document.querySelector('#result').textContent.includes('bez zmian'))
       assert.deepEqual(await read(other),saved)
     }
-    const {notes,shopping,...old} = copy
+    const {notes,shopping,taskOrders,...old} = copy
     await upload({...old,schema:7})
     await other.waitForSelector('#confirm')
     assert.match(await other.textContent('#summary'),/notatki i listy zakupów zostaną zastąpione/)

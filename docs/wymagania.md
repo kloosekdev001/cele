@@ -12,7 +12,7 @@
 
 **Rano.** Czytam listę. Przy celu „Chcę swobodnie rozmawiać po włosku” dopisuję, że zależy mi na piętnastominutowej rozmowie bez przechodzenia na polski. Przesuwam cel wyżej. Pozostałe marzenia zostawiam bez planu.
 
-**W ciągu dnia.** Zakładam projekt „Umówić pierwszą rozmowę z lektorem”. Na liście „Następne” zapisuję „Wyślij wiadomość do szkoły”. Po wysłaniu kończę zadanie i dodaję „Czekam na odpowiedź szkoły” z datą sprawdzenia w piątek.
+**W ciągu dnia.** Zakładam projekt „Umówić pierwszą rozmowę z lektorem”. Na liście „Do zrobienia” zapisuję „Wyślij wiadomość do szkoły”. Po wysłaniu kończę zadanie i dodaję „Czekam na odpowiedź szkoły” z datą sprawdzenia w piątek.
 
 **Podczas przeglądu tygodnia.** Widzę, że lekcja jest umówiona. Zamykam projekt, a termin rozmowy wpisuję do kalendarza. Cel językowy pozostaje aktywny. Mogę wybrać kolejny krok lub poprzestać na komentarzu.
 
@@ -36,7 +36,7 @@ Komentarze, historia, analiza przeszkód i połączenie z GTD są rozszerzeniami
 
 Metoda obejmuje pięć etapów. Zbieram sprawy, wyjaśniam ich znaczenie, organizuję wyniki decyzji, regularnie przeglądam system i wybieram działanie. Wpis „Dentysta” wystarczy w skrzynce. Przy porządkowaniu warto zmienić go w „Zadzwoń do gabinetu i ustal wizytę”.
 
-Projekt opisuje wynik wymagający więcej niż jednego działania. Lista następnych działań odpowiada na pytanie, co można już zrobić. Kalendarz służy zobowiązaniom przypisanym do dnia lub godziny. Przegląd tygodniowy pozwala znaleźć przeoczone zobowiązania i ponownie rozważyć odłożone sprawy.
+Projekt opisuje wynik wymagający więcej niż jednego działania. Lista „Do zrobienia” odpowiada na pytanie, co można już zrobić. Kalendarz służy zobowiązaniom przypisanym do dnia lub godziny. Przegląd tygodniowy pozwala znaleźć przeoczone zobowiązania i ponownie rozważyć odłożone sprawy.
 
 ### Które funkcje mają największą wartość
 
@@ -82,20 +82,22 @@ Użytkownik może zapisać nawet luźny pomysł. Dopiero gdy uzna go za ważny, 
 | Zrobię od razu | Przy drobnej czynności aplikacja podpowiada regułę dwóch minut. Sam potwierdzam wykonanie. |
 | Ktoś inny ma zadziałać | Wybieram „Czekam”, zapisuję na kogo lub na co i opcjonalną datę sprawdzenia. |
 | Muszę działać konkretnego dnia | Wybieram „Kalendarz” i datę, opcjonalnie godzinę. Wpis pojawia się w planie dnia. |
-| Mogę działać przy najbliższej okazji | Zapisuję konkretną czynność na liście „Następne”. Mogę dodać kontekst, np. „Telefon”. |
+| Mogę działać przy najbliższej okazji | Zapisuję konkretną czynność na liście „Do zrobienia”. Mogę dodać kontekst, np. „Telefon”. |
 | Wynik wymaga kilku działań | Tworzę projekt z opisem rezultatu i wskazuję pierwszy krok lub oczekiwanie. Brak kroku jest widoczny w przeglądzie. |
 
-**Z03. Edycja i zakończenie.** Mogę poprawić treść, zmienić listę, dopisać notatkę, oznaczyć wykonanie lub anulować zadanie. Cofnięcie wykonania przywraca poprzednią listę i relacje. „Czekam” po nadejściu odpowiedzi mogę zakończyć lub zmienić w następne działanie.
+**Z03. Edycja i zakończenie.** Mogę poprawić treść, zmienić listę, dopisać notatkę, oznaczyć wykonanie lub anulować zadanie. Cofnięcie wykonania przywraca poprzednią listę i relacje. „Czekam” po nadejściu odpowiedzi mogę zakończyć lub przenieść na listę „Do zrobienia”.
 
 ## Jak wybrać działanie i utrzymać porządek
 
-**Z04. Dzisiaj.** Najpierw widzę zaległości, dalej plan dnia z godzinami, terminy upływające dziś oraz oczekiwania do sprawdzenia. Pozycja spełniająca dwa kryteria pojawia się raz, z obiema informacjami. Mogę otworzyć listę „Następne”, gdy mam wolny czas. Data przeglądu oczekiwania nie staje się terminem wykonania.
+**Z04. Dzisiaj.** W układzie automatycznym najpierw widzę zaległości, dalej plan dnia z godzinami, terminy upływające dziś oraz oczekiwania do sprawdzenia. Pozycja spełniająca dwa kryteria pojawia się raz, z obiema informacjami. Mogę otworzyć listę „Do zrobienia”, gdy mam wolny czas. Data przeglądu oczekiwania nie staje się terminem wykonania.
 
 **Z05. Kalendarz.** Widok listy według dni pozwala przejść do przeszłości i przyszłości. Wpis bez godziny pozostaje przy wybranej dacie. Minione, otwarte zobowiązanie pozostaje widoczne jako zaległe do czasu decyzji. Aplikacja nie przesuwa dat samodzielnie.
 
-**Z06. Następne działania.** Filtruję po kontekście i projekcie. Mogę wybrać również „Bez kontekstu”. Po wyczyszczeniu filtrów wracają wszystkie dostępne działania. Zmiana pozycji marzenia nie przestawia zadań. O wyborze decyduję samodzielnie.
+**Z06. Do zrobienia.** Na tej liście widzę zadania, które mogę już wykonać. Widok „Wszystkie otwarte” łączy je z otwartymi zadaniami z kalendarza i listy „Czekam”. Nie obejmuje spraw ze skrzynki. Na liście „Do zrobienia” filtruję po kontekście i projekcie. Mogę wybrać również „Bez kontekstu”. Po wyczyszczeniu filtrów wracają wszystkie dostępne działania. Zmiana pozycji marzenia nie przestawia zadań. O wyborze decyduję samodzielnie.
 
-**Z07. Projekty.** Karta zawiera oczekiwany wynik, notatki oraz powiązane działania i oczekiwania. Projekt aktywny bez następnego działania, daty w kalendarzu ani oczekiwania otrzymuje oznaczenie „Brak kroku”. Projekt wyłącznie z oczekiwaniem pokazuje „Czekam”. Przy zamknięciu projektu z otwartymi sprawami trzeba je zakończyć, anulować lub odłączyć. Można zrezygnować z zamykania.
+**Kolejność zadań.** Na liście bez dodatkowych filtrów i wyszukiwania mogę przeciągnąć uchwyt albo wybrać kierunek lub pozycję na całej liście. Każdy widok zapamiętuje układ niezależnie, również offline i w kopii. W „Dzisiaj” układ obowiązuje do końca dnia. Przesunięcie nie zmienia dat, godzin, statusów ani powiązań. Mogę cofnąć zmianę i przywrócić układ automatyczny. Po błędzie zapisu widzę komunikat i poprzedni układ.
+
+**Z07. Projekty.** Karta zawiera oczekiwany wynik, notatki oraz powiązane działania i oczekiwania. Projekt aktywny bez zadania na liście „Do zrobienia”, daty w kalendarzu ani oczekiwania otrzymuje oznaczenie „Brak kroku”. Projekt wyłącznie z oczekiwaniem pokazuje „Czekam”. Przy zamknięciu projektu z otwartymi sprawami trzeba je zakończyć, anulować lub odłączyć. Można zrezygnować z zamykania.
 
 ### Z08. Przegląd tygodniowy
 
@@ -152,7 +154,7 @@ Każdy wpis ma trwały identyfikator, daty utworzenia i zmiany oraz opcjonalną 
 | Cel | Treść, opis, kryterium, wymarzona data, stan, pozycja i data osiągnięcia. |
 | Komentarz i zmiana | Identyfikator celu, czas, rodzaj zdarzenia, tekst lub wersja sprzed edycji. |
 | Sprawa | Tekst, notatka, rodzaj, projekt lub cel, konteksty, daty, opis oczekiwania. Rodzaje obejmują wpis skrzynki, materiał, możliwość na później i zadanie. |
-| Zadanie | Lista robocza „Następne”, „Czekam” lub „Kalendarz”. Stan otwarte, wykonane lub anulowane. Data zakończenia zapisywana osobno. „Dzisiaj” jest widokiem. |
+| Zadanie | Lista robocza „Do zrobienia”, „Czekam” lub „Kalendarz”. Stan otwarte, wykonane lub anulowane. Data zakończenia zapisywana osobno. „Dzisiaj” jest widokiem. |
 | Projekt | Rezultat, notatki, opcjonalny cel, stan aktywny lub zakończony. |
 | Przegląd | Rodzaj, start, etap, pominięcia i zakończenie. Licznik czytania uwzględnia tylko zakończone sesje. |
 

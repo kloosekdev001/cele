@@ -112,7 +112,7 @@ export function setupGoals(getState, save, notebook) {
       else if (goal.target) sub.push(msg('Cel na ') + date(goal.target + 'T12:00'))
       if (goal.comments.length) sub.push(msg('Komentarze (') + goal.comments.length + ')')
       const linked = tasks.forGoal(goal.id)
-      if (linked.length) sub.push(msg('Zadania do zrobienia (') + linked.filter(t=>!t.completed).length + ')')
+      if (linked.length) sub.push(msg('Otwarte zadania (') + linked.filter(t=>!t.completed).length + ')')
       row.querySelector('small').textContent = sub.join(' · ')
       const handle = row.querySelector('.handle')
       handle.hidden = !canMove() || rows.length < 2

@@ -14,7 +14,7 @@ export const prompts = {
   obstacle:'Co mi przeszkadza?',
   step:'Jaki krok mogę podjąć?'
 }
-const schema = 9
+const schema = 10
 
 function exactly(value, keys) {
   return value !== null && typeof value === 'object' && !Array.isArray(value) &&
@@ -107,6 +107,34 @@ function validateTasks(tasks, goals, version = schema) {
     (version<5 || validPlan(task)))) {
     throw new DataError(msg('Nieprawidłowe zadanie lub powiązanie z celem.'))
   }
+}
+
+// Widoki mają niezależne kolejności. Tylko układ „Dzisiaj” ma datę ważności.
+function validateTaskOrders({taskOrders,tasks}) {
+  const valid = new Set([...Object.keys(lists),'all','today','open','done','cancelled','trash'])
+  const ids = new Set(tasks.map(task=>task.id))
+  if (!taskOrders || typeof taskOrders!=='object' || Array.isArray(taskOrders) ||
+      !Object.entries(taskOrders).every(([view,order])=>
+        valid.has(view) && exactly(order,['day','ids']) &&
+        (view==='today' ? order.day && date(order.day) : order.day==='') &&
+        Array.isArray(order.ids) && order.ids.length<=ids.size &&
+        new Set(order.ids).size===order.ids.length && order.ids.every(id=>ids.has(id)))) {
+    throw new DataError(msg('Nieprawidłowa kolejność zadań.'))
+  }
+}
+
+// Usunięcie wpisu na stałe usuwa również jego pozycje w tej samej transakcji.
+export function applyPatch(state,patch) {
+  const next = {...state,...patch,revision:state.revision+1}
+  if (patch.tasks && !patch.taskOrders && Object.keys(state.taskOrders).length) {
+    const ids = new Set(patch.tasks.map(task=>task.id))
+    next.taskOrders = {}
+    for (const [view,order] of Object.entries(state.taskOrders)) {
+      const remaining = order.ids.filter(id=>ids.has(id))
+      if (remaining.length>1) next.taskOrders[view] = {...order,ids:remaining}
+    }
+  }
+  return next
 }
 
 function migrateTasks({tasks,goals}) {
@@ -249,11 +277,13 @@ function upgradeList(data, version) {
     list.shopping = list.shopping.map(l=>({...l,goalId:null,taskId:null}))
   }
   validateNotebook(list)
+  list.taskOrders = version<10 ? {} : data.taskOrders
+  validateTaskOrders(list)
   return list
 }
 
-export function exportText({settings, goals, order, sessions, tasks, projects, weekly, recovery, notes, shopping}, date) {
-  return JSON.stringify({app:'cele', schema, exportedAt:date, settings, goals, order, sessions, tasks, projects, weekly, recovery, notes, shopping}, null, 2)
+export function exportText({settings, goals, order, sessions, tasks, taskOrders, projects, weekly, recovery, notes, shopping}, date) {
+  return JSON.stringify({app:'cele', schema, exportedAt:date, settings, goals, order, sessions, tasks, taskOrders, projects, weekly, recovery, notes, shopping}, null, 2)
 }
 
 export async function readBackup(file) {
@@ -262,7 +292,7 @@ export async function readBackup(file) {
   try { copy = JSON.parse(await file.text()) }
   catch { throw new DataError(msg('Nie udało się odczytać pliku JSON.')) }
   if (copy?.app !== 'cele') throw new DataError(msg('To nie jest kopia Cele.'))
-  if (![1,2,3,4,5,6,7,8,schema].includes(copy.schema)) throw new DataError(msg('Ta wersja kopii nie jest obsługiwana.'))
+  if (![1,2,3,4,5,6,7,8,9,schema].includes(copy.schema)) throw new DataError(msg('Ta wersja kopii nie jest obsługiwana.'))
   const keys = ['app','schema','exportedAt','settings']
   if (copy.schema >= 2) keys.push('goals','order')
   if (copy.schema >= 3) keys.push('sessions')
@@ -270,6 +300,7 @@ export async function readBackup(file) {
   if (copy.schema >= 6) keys.push('projects','weekly')
   if (copy.schema >= 7) keys.push('recovery')
   if (copy.schema >= 8) keys.push('notes','shopping')
+  if (copy.schema >= 10) keys.push('taskOrders')
   if (!exactly(copy, keys) || !timestamp(copy.exportedAt)) throw new DataError(msg('Nieprawidłowa struktura kopii.'))
   const {settings} = copy
   validateSettings(settings, copy.schema < 3)
@@ -325,6 +356,7 @@ export function validateState(state) {
   validateList(state)
   validateSessions(state.sessions)
   validateTasks(state.tasks, state.goals)
+  validateTaskOrders(state)
   validateProjects(state)
   validateNotebook(state)
 }
@@ -345,16 +377,16 @@ export function snapshot(db, patch, revision) {
     }
     list.onsuccess = () => {
       try {
-        state = {...state, ...(list.result ?? {goals:[], order:[], sessions:[], tasks:[], projects:[], recovery:[], notes:[], shopping:[], weekly:{current:null,history:[]}})}
+        state = {...state, ...(list.result ?? {goals:[], order:[], sessions:[], tasks:[], taskOrders:{}, projects:[], recovery:[], notes:[], shopping:[], weekly:{current:null,history:[]}})}
         if (patch) {
           if (state.revision !== revision) throw new Error('conflict')
-          state = {...state, ...patch, revision:revision + 1}
+          state = applyPatch(state,patch)
         }
         validateState(state)
         if (!patch) return
-        const {goals, order, sessions, tasks, projects, weekly, recovery, notes, shopping, ...metadata} = state
+        const {goals, order, sessions, tasks, taskOrders, projects, weekly, recovery, notes, shopping, ...metadata} = state
         prefs.put(metadata, 'current')
-        if (patch.goals || patch.order || patch.sessions || patch.tasks || patch.projects || patch.weekly || patch.recovery || patch.notes || patch.shopping) lists.put({goals, order, sessions, tasks, projects, weekly, recovery, notes, shopping}, 'goals')
+        if (patch.goals || patch.order || patch.sessions || patch.tasks || patch.taskOrders || patch.projects || patch.weekly || patch.recovery || patch.notes || patch.shopping) lists.put({goals, order, sessions, tasks, taskOrders, projects, weekly, recovery, notes, shopping}, 'goals')
       } catch (error) {
         reason = error
         tx.abort()

@@ -284,7 +284,7 @@
     <div id="task-tools">
       <div class="journal-switch" role="group" aria-label="Najczęściej używane listy">
         <button data-view="inbox" id="inbox-tab">Skrzynka</button>
-        <button data-view="next">Następne</button>
+        <button data-view="next">Do zrobienia</button>
         <button data-view="today">Dzisiaj</button>
         <button data-tasks="done" aria-pressed="false">Wykonane</button>
       </div>
@@ -302,7 +302,7 @@
       </div>
       <div class="journal-switch" id="states" role="group" aria-label="Stan zadania">
         <button data-tasks="all" aria-pressed="true">Wszystkie</button>
-        <button data-tasks="open" aria-pressed="false">Do zrobienia</button>
+        <button data-tasks="open" aria-pressed="false">Wszystkie otwarte</button>
       </div>
       <div id="context-tools" class="spread" hidden>
         <select id="context-filter" aria-label="Kontekst"></select>
@@ -317,6 +317,10 @@
         <button id="move-tasks" class="explore" aria-haspopup="dialog" hidden>Wybierz</button>
       </div>
       <p id="task-count" role="status"></p>
+      <div id="task-order-tools" hidden>
+        <p id="task-order-hint"></p>
+        <button id="reset-task-order" class="secondary" hidden>Przywróć kolejność automatyczną</button>
+      </div>
     </div>
     <div id="task-empty" class="paper stack" hidden>
       <img class="trip" src="art/jezioro.webp" alt="" width="800" height="400">
@@ -437,7 +441,7 @@
   <section id="instalacja" hidden>
     <h1 tabindex="-1">Instalacja i aktualizacje</h1>
     <div class="paper stack" id="updates">
-      <h2><span id="version-label">Wersja</span> <span id="app-version">0.13.0</span></h2>
+      <h2><span id="version-label">Wersja</span> <span id="app-version">0.14.0</span></h2>
       <button id="check-update" class="secondary" aria-describedby="update-note">Sprawdź aktualizacje</button>
       <div role="status" id="update-note"></div>
       <p>Aktualizacja zachowuje wpisy. Przed odłączeniem sieci poczekaj na komunikat „Gotowa do pracy offline” w stopce.</p>
@@ -485,12 +489,13 @@
       <h3>Gdzie zobaczę „Kupić bilety”?</h3>
       <ol>
         <li><b>Skrzynka</b> Zapisuję „Kupić bilety”, żeby wrócić do decyzji później.</li>
-        <li><b>Następne</b> Mogę już kupić bilety. Wybieram tę listę i wskazuję projekt.</li>
-        <li><b>Dzisiaj</b> W „Następnych” stukam ikonę kalendarza. Zadanie trafia do kalendarza na dziś i pojawia się też tutaj. Nadal należy do projektu.</li>
+        <li><b>Do zrobienia</b> Mogę już kupić bilety. Wybieram tę listę i wskazuję projekt.</li>
+        <li><b>Dzisiaj</b> Na liście „Do zrobienia” stukam ikonę kalendarza. Zadanie trafia do kalendarza na dziś i pojawia się też tutaj. Nadal należy do projektu.</li>
         <li><b>Wykonane</b> Po zakupie odhaczam zadanie. Projekt zamykam, gdy mam zapewniony dojazd. Cel oznaczę jako osiągnięty po wyprawie.</li>
       </ol>
       <p>Możesz pominąć kroki. Jeśli od razu znasz datę, wybierz „Kalendarz”. Jeśli czekasz na potwierdzenie, wybierz „Czekam” i ustaw dzień sprawdzenia.</p>
-      <p>„Dzisiaj” zbiera plan dnia, zaległości, terminy i oczekiwania do sprawdzenia. Zadanie z terminem na dziś może być widoczne też w „Następnych”. Wystarczy odhaczyć je raz.</p>
+      <p>Na liście „Do zrobienia” są zadania, które możesz już wykonać. Widok „Wszystkie otwarte” obejmuje też zadania z kalendarza i listy „Czekam”. Sprawy ze skrzynki czekają jeszcze na decyzję.</p>
+      <p>„Dzisiaj” zbiera plan dnia, zaległości, terminy i oczekiwania do sprawdzenia. Zadanie z terminem na dziś może być widoczne też na liście „Do zrobienia”. Wystarczy odhaczyć je raz.</p>
     </details>
 
     <div class="paper lesson" role="group" aria-labelledby="lesson-title">
@@ -533,7 +538,8 @@
       <article hidden>
         <h3 tabindex="-1">Zaplanuj mały krok</h3>
         <p>Otwórz cel. W zakładce <b>Analiza</b> wybierz <b>Odpowiedz</b> pod jednym z pytań. Wpisz odpowiedź i wybierz <b>Zapisz komentarz</b>.</p>
-        <p>Aby zapisać działanie, wybierz „Dodaj zadanie” na karcie celu. Wpisz „Sprawdzić dojazd”. Zostaw „Skrzynka”, jeśli chcesz zdecydować później, albo wybierz „Zaplanuj na dziś”.</p>
+        <p>Aby zapisać działanie, wybierz „Dodaj zadanie” na karcie celu. Wpisz „Sprawdzić dojazd”. Wybierz „Do zrobienia”, jeśli możesz już zacząć, lub „Zaplanuj na dziś”, jeśli chcesz zrobić to dzisiaj. Jeśli wolisz zdecydować później, zostaw „Skrzynka”.</p>
+        <p>Chcesz zacząć od innego zadania? W „Moich zadaniach” przeciągnij uchwyt z sześcioma kropkami albo stuknij go i wybierz „W górę”.</p>
         <div class="example">
           <small>Jaki krok mogę podjąć?</small>
           <strong>Sprawdzę dojazd do Cisnej na piątek.</strong>
@@ -576,9 +582,9 @@
         <p>W polu „Powiązanie” wybierz „Cel”, jeśli informacja dotyczy całego ogrodu. Jeśli przyda się przy wyborze roślin, wybierz „Zadanie”, wskaż „Wybrać nasiona ziół” i zapisz notatkę.</p>
         <details>
           <summary>Jak zamienić notatkę w zadania lub zakupy?</summary>
-          <p>W polu „Co chcesz zrobić?” wybierz „Utwórz jedno zadanie” lub „Podziel na zadania”. W „Gdzie zapisać?” zostaw skrzynkę lub wybierz „Następne”, „Zaplanuj na dziś”, „Wybierz dzień” albo „Czekam”. Wybór i wskazany cel dotyczą wszystkich wierszy.</p>
+          <p>W polu „Co chcesz zrobić?” wybierz „Utwórz jedno zadanie” lub „Podziel na zadania”. W „Gdzie zapisać?” zostaw skrzynkę lub wybierz „Do zrobienia”, „Zaplanuj na dziś”, „Wybierz dzień” albo „Czekam”. Wybór i wskazany cel dotyczą wszystkich wierszy.</p>
           <p>Spróbuj z notatką „Kupić bilety”. Wybierz „Utwórz jedno zadanie”, potem „Do skrzynki” i „Otwórz skrzynkę”. Otwórz wpis i wybierz „Zaplanuj na dziś”. W „Dzisiaj” odhacz zadanie i sprawdź je w „Wykonanych”.</p>
-          <p>Przy jednym zadaniu możesz też wybrać „Zrobię od razu”. Stuknij „Zamknij”, żeby zapisać je w „Następnych”. Gdy skończysz, otwórz zadanie i wybierz „Potwierdzam wykonanie” albo zaznacz kwadrat na liście.</p>
+          <p>Przy jednym zadaniu możesz też wybrać „Zrobię od razu”. Stuknij „Zamknij”, żeby zapisać je na liście „Do zrobienia”. Gdy skończysz, otwórz zadanie i wybierz „Potwierdzam wykonanie” albo zaznacz kwadrat na liście.</p>
           <p>Do zakupów wybierz „Utwórz listę zakupów” lub „Dopisz do listy zakupów”. Przy podziale każdy niepusty wiersz tworzy jedno zadanie lub produkt. Sprawdź liczbę pozycji przed zapisem.</p>
           <p>Opcja „Zachowaj notatkę” jest domyślnie zaznaczona. Wolna notatka połączy się z jednym zadaniem lub listą. Przy kilku zadaniach pozostanie osobno. Jeśli odznaczysz tę opcję, po udanym zapisie pozostanie tylko wynik.</p>
           <a data-organize class="study" href="proba.html?practice=organize" target="_blank" rel="noopener">Przećwicz zamianę notatki w nowej karcie</a>
@@ -662,7 +668,7 @@
             <li>Wybierz „Dodaj notatkę”. Wpisz „Bazylia” i stuknij „Zapisz notatkę”.</li>
             <li>Wybierz „Otwórz notatkę”. Dopisz „Mięta” w drugim wierszu. W polu „Co chcesz zrobić?” wybierz jeden z dwóch wariantów.
               <ul>
-                <li><b>Zadania</b> — zmień wiersze na „Posadzić bazylię” i „Posadzić miętę”. Wybierz „Podziel na zadania”, a w polu „Gdzie zapisać?” wybierz „Następne”. Wskaż cel „Założyć ogród na balkonie” i stuknij „Dodaj do Następnych”.</li>
+                <li><b>Zadania</b> — zmień wiersze na „Posadzić bazylię” i „Posadzić miętę”. Wybierz „Podziel na zadania”, a w polu „Gdzie zapisać?” wybierz „Do zrobienia”. Wskaż cel „Założyć ogród na balkonie” i stuknij „Dodaj do listy”.</li>
                 <li><b>Zakupy</b> — zostaw nazwy ziół. Wybierz „Utwórz listę zakupów” i nazwij ją „Zioła”. W polu „Powiązanie listy” wybierz „Cel” → „Założyć ogród na balkonie”. Stuknij „Utwórz listę”.</li>
               </ul>
             </li>
@@ -704,23 +710,30 @@
         <details>
           <summary>Jak zacząć od skrzynki?</summary>
           <p>Stuknij plus na górnym pasku, wpisz sprawę i wybierz <b>Do skrzynki</b>. W <a href="#zadania" data-view="inbox">Skrzynce</a> otwórz najstarszy wpis. W polu <b>Czy wymaga działania?</b> wybierz listę i zapisz decyzję.</p>
-          <p>W skrzynce sprawa czeka na decyzję. Wybierz „Następne”, jeśli możesz zacząć w wolnej chwili. W „Następnych” ikona kalendarza przenosi zadanie do planu na dziś. Jeśli zmienisz zdanie, stuknij „Cofnij”.</p>
+          <p>W skrzynce sprawa czeka na decyzję. Wybierz „Do zrobienia”, jeśli możesz zacząć w wolnej chwili. Na liście „Do zrobienia” ikona kalendarza przenosi zadanie do planu na dziś. Jeśli zmienisz zdanie, stuknij „Cofnij”.</p>
           <p>„Dzisiaj” pokazuje plan z kalendarza, zaległości, dzisiejsze terminy i oczekiwania do sprawdzenia. To samo zadanie możesz odhaczyć tutaj lub przy powiązanej notatce. Znajdziesz je w „Wykonanych”.</p>
-          <p>Po wybraniu „Zrobię od razu” stuknij „Zamknij”, jeśli chcesz wrócić do zadania później. Znajdziesz je w „Następnych”. Dopiero „Potwierdzam wykonanie” oznaczy je jako wykonane.</p>
+          <p>Po wybraniu „Zrobię od razu” stuknij „Zamknij”, jeśli chcesz wrócić do zadania później. Znajdziesz je na liście „Do zrobienia”. Dopiero „Potwierdzam wykonanie” oznaczy je jako wykonane.</p>
           <p>Kwadrat obok zadania pozwala je wykonać lub cofnąć wykonanie bez otwierania wpisu. Jeśli zadanie zniknie z bieżącej listy, możesz wybrać „Cofnij” w komunikacie.</p>
-          <p>Inne czynności zapisz w <b>Następnych</b>, dodając np. kontekst „Telefon”. W <b>Czekam</b> wpisz, kto ma odpowiedzieć. Informacje zachowaj w <b>Materiałach</b>, pomysły w <b>Kiedyś / może</b>. Z <b>Kosza</b> możesz przywrócić wpis.</p>
+          <p>Inne czynności zapisz na liście <b>Do zrobienia</b>, dodając np. kontekst „Telefon”. W <b>Czekam</b> wpisz, kto ma odpowiedzieć. Informacje zachowaj w <b>Materiałach</b>, pomysły w <b>Kiedyś / może</b>. Z <b>Kosza</b> możesz przywrócić wpis.</p>
+        </details>
+        <details>
+          <summary>Jak zmienić kolejność zadań?</summary>
+          <p>W „Moich zadaniach” otwórz np. „Dzisiaj” lub „Do zrobienia”. Gdy są co najmniej dwa wpisy, wyczyść wyszukiwanie i filtry. Przeciągnij uchwyt z sześcioma kropkami po prawej stronie zadania.</p>
+          <p>Możesz też stuknąć uchwyt. Wybierz „W górę”, „W dół”, „Na początek” lub „Na koniec”. Aby przejść na inną stronę listy, wpisz numer pozycji i wybierz „Przenieś”.</p>
+          <p>Każdy widok ma własną kolejność. Przesunięcie nie zmienia daty, godziny ani listy zadania. W „Dzisiaj” układ obowiązuje do końca dnia.</p>
+          <p>Tuż po zmianie możesz stuknąć „Cofnij”. Aby usunąć ręczny układ w tym widoku, wybierz „Przywróć kolejność automatyczną”.</p>
         </details>
         <details>
           <summary>Jak przenieść kilka zadań naraz?</summary>
           <p>W „Moich zadaniach” otwórz listę i stuknij „Wybierz” obok wyszukiwania. W osobnym oknie zaznacz wpisy. „Zaznacz wszystkie na stronie” obejmuje tylko dostępne pozycje z bieżącej strony po filtrowaniu.</p>
           <p>Na przykład zaznacz „Wybrać trasę” i „Kupić bilety”. Wybierz „Zaplanuj na dziś” i stuknij „Dalej”. Sprawdź daty i ostrzeżenia. Dopiero „Przenieś” zapisuje całą grupę. Tuż po zapisie możesz stuknąć „Cofnij”.</p>
-          <p>Zadania projektu możesz przenosić między „Następnymi”, kalendarzem i „Czekam”. Aby wrócić z nimi do skrzynki, najpierw zdecyduj w edycji każdego zadania, czy odpiąć je od projektu.</p>
+          <p>Zadania projektu możesz przenosić między listami „Do zrobienia”, „Kalendarz” i „Czekam”. Aby wrócić z nimi do skrzynki, najpierw zdecyduj w edycji każdego zadania, czy odpiąć je od projektu.</p>
         </details>
         <details>
           <summary>Jak utworzyć projekt i dodać pierwszy krok?</summary>
           <p>W <b>Moich zadaniach</b> otwórz <a href="#projekty">Projekty</a> i wybierz <b>Dodaj projekt</b>. Możesz też wybrać <b>Projekt · kilka działań</b> w skrzynce. Opisz wynik, np. „Mam zaplanowany wyjazd”. Dodaj pierwszą czynność, np. „Sprawdzić trasę”, albo wskaż, na co czekasz.</p>
-          <p>Przy zamianie sprawy ze skrzynki w projekt przypięte do niej notatki i listy zakupów zostają zapisane osobno. Jeśli chcesz zachować te powiązania, utwórz projekt oddzielnie, a sprawę przenieś do „Następnych” i wybierz ten projekt.</p>
-          <p>Wybierz <b>Dodam później</b>, aby zachować sam wynik. Znajdziesz go w filtrze <b>Brak kroku</b>. Istniejące zadanie dodasz do projektu w edycji zadania. Na liście <b>Następne</b> możesz łączyć filtry projektu i kontekstu.</p>
+          <p>Przy zamianie sprawy ze skrzynki w projekt przypięte do niej notatki i listy zakupów zostają zapisane osobno. Jeśli chcesz zachować te powiązania, utwórz projekt oddzielnie, a sprawę przenieś na listę „Do zrobienia” i wybierz ten projekt.</p>
+          <p>Wybierz <b>Dodam później</b>, aby zachować sam wynik. Znajdziesz go w filtrze <b>Brak kroku</b>. Istniejące zadanie dodasz do projektu w edycji zadania. Na liście <b>Do zrobienia</b> możesz łączyć filtry projektu i kontekstu.</p>
         </details>
         <details>
           <summary>Jak działa przegląd tygodnia?</summary>
@@ -744,7 +757,7 @@
         <details>
           <summary>Jak połączyć zadanie z celem?</summary>
           <p>Otwórz cel i wybierz <b>Dodaj zadanie</b>. Jeśli masz już zadanie na liście, wybierz <b>Przypnij istniejące</b>. Ta opcja pojawi się, gdy masz zadanie do przypięcia. Możesz też otworzyć zadanie w module <a href="#zadania">Moje zadania</a> i wybrać cel. Aby je odpiąć, wybierz <b>Bez celu</b> i zapisz zmiany.</p>
-          <p>Na karcie celu sprawy ze skrzynki widać osobno. Otwórz sprawę i wybierz „Następne” lub „Zaplanuj na dziś”, żeby uwzględnić ją w liczniku zadań.</p>
+          <p>Na karcie celu sprawy ze skrzynki widać osobno. Otwórz sprawę i wybierz „Do zrobienia” lub „Zaplanuj na dziś”, żeby uwzględnić ją w liczniku zadań.</p>
           <p>Zadania w projekcie przejmują jego cel. Zmień cel w edycji projektu lub wybierz „Bez projektu” w zadaniu, aby przypisać mu osobny cel. Wykonanie zadań nie zmienia stanu celu. Tylko Ty decydujesz o jego osiągnięciu. Po usunięciu celu zadania pozostają na liście.</p>
         </details>
         <details>
@@ -814,7 +827,7 @@
   <section id="informacje" hidden>
     <h1 tabindex="-1">O aplikacji Cele</h1>
     <div class="paper stack">
-      <h2><span>Wersja beta</span> 0.13.0</h2>
+      <h2><span>Wersja beta</span> 0.14.0</h2>
       <p>Zapisuj marzenia i cele, układaj je według ważności i czytaj offline. Na karcie celu możesz dodawać komentarze, odpowiadać na pytania i sprawdzać historię zmian. W „Moich zadaniach” możesz zebrać sprawy w skrzynce, przypisać działania do celów i zaplanować dzień. Plus na górnym pasku dodaje sprawę do skrzynki. Na karcie celu zaplanujesz projekt i sprawdzisz postępy. Wyszukiwarka obejmuje też notatki i listy zakupów. Na długich listach możesz wybrać zakres wpisów, a w opcjach celu wpisać jego nową pozycję.</p>
       <a class="secondary" href="#samouczek"><svg aria-hidden="true"><use href="#book"/></svg>Samouczek i pomoc</a>
       <a id="open-trial" class="study" href="proba.html" target="_blank" rel="noopener">Wypróbuj na fikcyjnych danych (nowa karta)</a>
@@ -829,7 +842,7 @@
     <a class="install" href="#instalacja"><svg aria-hidden="true"><use href="#download"/></svg>Zainstaluj</a>
     <span class="footer-version">
       <a id="update-bell" href="#instalacja" aria-label="Nowa wersja jest gotowa. Przejdź do aktualizacji." title="Nowa wersja jest gotowa. Przejdź do aktualizacji." hidden><svg aria-hidden="true"><use href="#bell"/></svg></a>
-      <a href="#informacje">Cele 0.13.0</a>
+      <a href="#informacje">Cele 0.14.0</a>
     </span>
   </footer>
   <button type="button" class="to-top" title="Na górę" hidden><svg aria-hidden="true"><use href="#arrow"/></svg><span>Na górę</span></button>
@@ -863,26 +876,26 @@
     </div>
   </form>
 </dialog>
-<dialog id="move-note" aria-labelledby="move-note-title">
-  <h2 id="move-note-title">Przenieś notatkę</h2>
-  <p id="note-move-preview"></p>
-  <b id="note-rank"></b>
-  <div id="note-moves">
-    <button class="secondary" data-note-move="up">W górę</button>
-    <button class="secondary" data-note-move="down">W dół</button>
-    <button class="secondary" data-note-move="first">Na początek</button>
-    <button class="secondary" data-note-move="last">Na koniec</button>
+<dialog id="move-entry" aria-labelledby="move-entry-title">
+  <h2 id="move-entry-title">Przenieś notatkę</h2>
+  <p id="entry-move-preview"></p>
+  <b id="entry-rank"></b>
+  <div id="entry-moves">
+    <button class="secondary" data-entry-move="up">W górę</button>
+    <button class="secondary" data-entry-move="down">W dół</button>
+    <button class="secondary" data-entry-move="first">Na początek</button>
+    <button class="secondary" data-entry-move="last">Na koniec</button>
   </div>
-  <form id="note-move-form" autocomplete="off">
-    <label>Pozycja<input id="note-position" type="number" inputmode="numeric" min="1" required></label>
+  <form id="entry-move-form" autocomplete="off">
+    <label>Pozycja<input id="entry-position" type="number" inputmode="numeric" min="1" required></label>
     <button class="primary">Przenieś</button>
   </form>
-  <button id="cancel-move-note">Anuluj</button>
+  <button id="cancel-move-entry">Anuluj</button>
 </dialog>
 <template id="task-plan">
   <label>Gdzie zapisać?<select data-field="destination">
     <option value="inbox">Skrzynka · zdecyduję później</option>
-    <option value="next">Następne</option>
+    <option value="next">Do zrobienia</option>
     <option value="today">Zaplanuj na dziś</option>
     <option value="calendar">Wybierz dzień</option>
     <option value="waiting">Czekam</option>
@@ -913,7 +926,7 @@
     <div id="convert-note" hidden>
       <div id="convert-tasks" hidden>
         <div id="convert-plan"></div>
-        <p id="convert-now-hint" hidden>„Zamknij” zapisze otwarte zadanie w „Następnych”. Gdy skończysz, wybierz „Potwierdzam wykonanie”.</p>
+        <p id="convert-now-hint" hidden>„Zamknij” zapisze otwarte zadanie na liście „Do zrobienia”. Gdy skończysz, wybierz „Potwierdzam wykonanie”.</p>
         <label>Cel<select id="convert-goal"></select></label>
       </div>
       <div id="convert-shopping" hidden>
@@ -1131,7 +1144,7 @@
         <select id="batch-target" required>
           <option value="">Wybierz miejsce</option>
           <option value="inbox">Skrzynka</option>
-          <option value="next">Następne</option>
+          <option value="next">Do zrobienia</option>
           <option value="today">Zaplanuj na dziś</option>
           <option value="calendar">Kalendarz</option>
           <option value="waiting">Czekam</option>
@@ -1166,7 +1179,7 @@
         <select id="task-list">
           <option value="inbox">Skrzynka · zdecyduję później</option>
           <optgroup label="Tak, wymaga działania">
-            <option value="next">Następne</option>
+            <option value="next">Do zrobienia</option>
             <option value="today">Zaplanuj na dziś</option>
             <option value="project">Projekt · kilka działań</option>
             <option value="calendar">Kalendarz</option>
@@ -1184,7 +1197,7 @@
       <p id="decision-warning" role="status"></p>
       <div id="first-fields" hidden>
         <label>Pierwszy krok<select id="first-type">
-          <option value="next">Następne działanie</option>
+          <option value="next">Do zrobienia</option>
           <option value="waiting">Czekam na odpowiedź</option>
           <option value="none">Dodam później</option>
         </select></label>
@@ -1203,7 +1216,7 @@
       <label id="context-field">Konteksty (oddziel przecinkiem)<input id="task-contexts" type="text" list="known-contexts" placeholder="Np. Telefon, Dom"></label>
       <datalist id="known-contexts"></datalist>
       <label id="state-field">Stan<select id="task-state">
-        <option value="open">Do zrobienia</option>
+        <option value="open">Otwarte</option>
         <option value="done">Wykonane</option>
         <option value="cancelled">Anulowane</option>
       </select></label>

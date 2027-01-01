@@ -182,7 +182,7 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
   const download = p.waitForEvent('download')
   await p.click('#kopia [data-export]')
   const copy = JSON.parse(fs.readFileSync(await (await download).path(),'utf8'))
-  assert.equal(copy.schema,9)
+  assert.equal(copy.schema,10)
   assert.equal(copy.goals.length,5)
   assert.equal(copy.goals.find(g=>g.title===c).achievements.length,1)
   assert.equal(copy.goals.find(g=>g.title===a).description,'Szlak na wrzesień')
@@ -200,7 +200,7 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
     await p.waitForFunction(()=>document.querySelector('#result').textContent.includes('bez zmian'))
   }
 
-  for (const version of [1,2,3,4,5,6,7,8]) {
+  for (const version of [1,2,3,4,5,6,7,8,9]) {
     const other = await context.browser().newContext()
     try {
       const restored = await other.newPage()
@@ -223,10 +223,14 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
                 waiting:'',review:'',cancelled:null,trashed:null}))
               if (version>=6) {
                 if (version>=7) data.recovery=[]
-                if (version===8) {
+                if (version>=8) {
                   data.notes=[{id:'n',text:'Szlak',created,modified:created,taskId:'task-0',goalId:null}]
                   data.shopping=[{id:'s',title:'Wyjazd',created,modified:created,later:true,
                     items:[{id:'a',text:'Woda',bought:true}]}]
+                }
+                if (version>=9) {
+                  data.notes[0].shoppingId=null
+                  data.shopping[0].taskId=data.shopping[0].goalId=null
                 }
                 data.tasks=data.tasks.map(t=>({...t,projectId:null}))
                 data.weekly={current:{started:created,step:1,skipped:[0]},history:[]}
@@ -248,7 +252,7 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
       await restored.goto(url+'#kopia')
       await restored.waitForSelector('html[data-theme=oled][data-size=large]')
       assert.equal(await restored.isChecked('#counter'),version<3)
-      if (version===8) {
+      if (version>=8) {
         const {notes,shopping}=await restored.evaluate(async()=>{
           const store=await import('./store.js')
           const db=await store.openDatabase(()=>{},()=>{})
@@ -300,5 +304,5 @@ module.exports = async function testGoals({p, context, url, navigate, theme, upl
   await navigate('ustawienia')
   await p.check('[value=sage]')
   await theme('sage')
-  console.log('Migracja z baz 1–8, kopie ustawień i wpisów oraz odtworzenie w drugim profilu OK')
+  console.log('Migracja z baz 1–9, kopie ustawień i wpisów oraz odtworzenie w drugim profilu OK')
 }

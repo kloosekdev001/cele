@@ -276,6 +276,7 @@ details p { padding:0 8px 18px }
 .row-copy { min-width:0; white-space:pre-wrap }
 .row-copy small:not(:empty) { display:block; margin-top:4px; color:var(--muted); font-weight:500; font-size:.86rem }
 #goals .actions, .handle { width:44px; height:44px; padding:0; font-size:1.08rem; color:var(--muted) }
+.handle svg { max-width:28px; max-height:28px }
 .handle { touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none }
 .dragging { position:relative; z-index:1; box-shadow:0 5px 22px #14130e26; border-radius:12px; outline:2px solid var(--accent) }
 .dragging .handle { cursor:grabbing }
@@ -713,15 +714,15 @@ dialog .spread { gap:8px }
 }
 .list-pages button { padding:8px 11px; flex:1 1 auto; max-width:14rem }
 .list-pages button:disabled { cursor:default; opacity:.5 }
-.list-pages select, #move-position, #note-position {
+.list-pages select, #move-position, #entry-position {
   font:inherit; min-width:0; max-width:100%; min-height:44px; padding:8px;
   background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:12px;
 }
 .list-pages select { text-align:center; font-size:1rem }
-:is(#move-form,#note-move-form) { display:flex; flex-wrap:wrap; width:100%; gap:10px; align-items:end; margin-block:8px }
-:is(#move-form,#note-move-form) label { display:flex; flex:1; align-items:center; gap:10px; flex-wrap:wrap }
-:is(#move-form,#note-move-form) button { flex:1 }
-#move-position, #note-position { width:5.5em; font-size:1rem; background:var(--page) }
+:is(#move-form,#entry-move-form) { display:flex; flex-wrap:wrap; width:100%; gap:10px; align-items:end; margin-block:8px }
+:is(#move-form,#entry-move-form) label { display:flex; flex:1; align-items:center; gap:10px; flex-wrap:wrap }
+:is(#move-form,#entry-move-form) button { flex:1 }
+#move-position, #entry-position { width:5.5em; font-size:1rem; background:var(--page) }
 @media (max-width:520px) {
   .list-pages select { flex:1 1 100% }
 }
@@ -804,11 +805,19 @@ input::placeholder, textarea::placeholder, #query::placeholder { color:var(--mut
 .note-kind[data-icon=target] { color:var(--warm); background:var(--peach) }
 .note-kind[data-icon=check] { color:var(--green); background:var(--mint) }
 .project-row .note-kind svg { color:inherit; width:1.15em; height:1.15em }
-.note-row .handle:hover { background:var(--soft) }
-#note-rank { display:block; color:var(--warm) }
-#note-moves { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-block:10px 18px }
-#note-moves button { padding:9px 5px }
-#note-moves button:disabled { cursor:default; opacity:.55 }
+#task-order-tools { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-inline:4px }
+#task-order-hint { flex:1 1 16rem; margin:0; color:var(--muted); font-size:.875rem }
+#reset-task-order { width:auto; padding:8px 10px }
+#tasks:has(.handle) { padding-right:6px }
+#tasks .handle { width:44px; flex:none; padding:0; justify-content:center }
+#tasks .dragging { background:var(--surface) }
+#tasks .handle:hover, .note-row .handle:hover { background:var(--soft) }
+#entry-move-form button { flex-basis:5.5em }
+#entry-move-preview { overflow-wrap:anywhere; white-space:pre-wrap }
+#entry-rank { display:block; color:var(--warm) }
+#entry-moves { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-block:10px 18px }
+#entry-moves button { padding:9px 5px }
+#entry-moves button:disabled { cursor:default; opacity:.55 }
 #notes strong, .linked-notes .project-row strong {
   display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; white-space:pre-wrap
 }

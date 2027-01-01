@@ -139,7 +139,7 @@ module.exports = async function organize({url,page,read,failWrite,serverOnline})
     const store = await import('./store.js')
     return JSON.parse(store.exportText(state,new Date().toISOString()))
   },full)
-  assert.equal(backup.schema,9)
+  assert.equal(backup.schema,10)
   serverOnline(true)
   const other = await page()
   await other.goto(url+'#kopia')
@@ -150,7 +150,8 @@ module.exports = async function organize({url,page,read,failWrite,serverOnline})
     await other.tap('#restore')
     await other.waitForFunction(()=>document.querySelector('#result').textContent.includes('Przywrócono'))
   }
-  const old = {...backup,schema:8,notes:backup.notes.map(({shoppingId,...n})=>n),
+  const {taskOrders,...legacy} = backup
+  const old = {...legacy,schema:8,notes:backup.notes.map(({shoppingId,...n})=>n),
     shopping:backup.shopping.map(({goalId,taskId,...list})=>list)}
   await restore(old)
   const migrated = await read(other)
@@ -204,5 +205,5 @@ module.exports = async function organize({url,page,read,failWrite,serverOnline})
   assert.equal(after.shopping.length,0)
   assert.equal(after.notes[1].shoppingId,null)
   assert.equal(after.tasks.length,full.tasks.length)
-  console.log('Migracja kopii 8, odtworzenie 9, odrzucanie zerwanych powiązań i usunięcie listy OK')
+  console.log('Migracja kopii 8, odtworzenie 10, odrzucanie zerwanych powiązań i usunięcie listy OK')
 }

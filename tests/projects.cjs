@@ -257,7 +257,7 @@ await go('kopia')
     const downloaded = p.waitForEvent('download')
     await tap('#kopia [data-export]')
     const copy = JSON.parse(fs.readFileSync(await (await downloaded).path(),'utf8'))
-    assert.equal(copy.schema,9)
+    assert.equal(copy.schema,10)
     assert.equal(copy.weekly.current.step,1)
     serverOnline(true)
     const other=await page()
@@ -279,7 +279,7 @@ await go('kopia')
       await other.waitForFunction(()=>document.querySelector('#result').textContent.includes('bez zmian'))
       assert.deepEqual(await snapshot(other),saved)
     }
-    const {projects,weekly,recovery,notes,shopping,...legacy}=copy
+    const {projects,weekly,recovery,notes,shopping,taskOrders,...legacy}=copy
     await upload({...legacy,schema:6,weekly,projects:projects.map(({trashed,...p})=>p)})
     await other.waitForSelector('#confirm[open]')
     await other.click('#restore')

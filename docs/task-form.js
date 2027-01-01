@@ -11,8 +11,8 @@ const hints = {
   calendar:'Wybierz dzień, w którym chcesz wykonać tę czynność.',
   waiting:'Data sprawdzenia przypomni Ci o kontakcie w widoku „Dzisiaj”.',
   reference:'Zachowaj informację do wyszukania w materiałach.',
-  someday:'Wróć do pomysłu później. Możesz wtedy przenieść go do „Następnych”.',
-  now:'„Zamknij” zapisze otwarte zadanie w „Następnych”. Gdy skończysz, wybierz „Potwierdzam wykonanie”.',
+  someday:'Wróć do pomysłu później. Możesz wtedy przenieść go na listę „Do zrobienia”.',
+  now:'„Zamknij” zapisze otwarte zadanie na liście „Do zrobienia”. Gdy skończysz, wybierz „Potwierdzam wykonanie”.',
   trash:'Wpis będzie można przywrócić z kosza.'
 }
 function contexts(value) {
@@ -109,7 +109,7 @@ export function setupTaskForm({notebook,getGoals,goalLabel,saveTask,onSaved,isBu
     save.textContent = project ? (editingProject ? msg('Zapisz projekt') : msg('Utwórz projekt')) : capture ? msg('Do skrzynki') : editing?.trashed ? msg('Przywróć') :
       value==='now' ? msg('Zamknij') : value==='trash' ? msg('Do kosza') :
       value==='today' ? msg('Zaplanuj na dziś') : value==='inbox' && !editing ? msg('Do skrzynki') :
-      editing ? msg('Zapisz zmiany') : value==='next' ? msg('Dodaj do Następnych') : action ? msg('Dodaj zadanie') : msg('Zapisz wpis')
+      editing ? msg('Zapisz zmiany') : value==='next' ? msg('Dodaj do listy') : action ? msg('Dodaj zadanie') : msg('Zapisz wpis')
   }
   function updateConfirmation() {
     confirmDone.hidden = list.value!=='now' && !(list.value==='next' && editing && isOpen(editing) && state.value==='open')

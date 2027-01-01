@@ -31,7 +31,7 @@ async function run() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
   const url = 'http://127.0.0.1:' + server.address().port + '/cele/'
   if (process.argv.includes('--layout')) return require('./layout.cjs')(url)
-  if (['--notebook','--organize','--flow','--batch'].some(flag=>process.argv.includes(flag))) return require('./notebook.cjs')(url, online => {version = online ? baseVersion : null})
+  if (['--notebook','--organize','--flow','--batch','--order'].some(flag=>process.argv.includes(flag))) return require('./notebook.cjs')(url, online => {version = online ? baseVersion : null})
   if (process.argv.includes('--feedback')) return require('./feedback.cjs')(url, online => {version = online ? baseVersion : null})
   if (process.argv.includes('--language')) return require('./language.cjs')(url, online => {version = online ? baseVersion : null})
   if (process.argv.includes('--acceptance')) return require('./acceptance.cjs')(url, online => {version = online ? baseVersion : null})
@@ -143,7 +143,7 @@ async function run() {
     await theme('dark')
     await navigate('kopia')
     const upload = content => p.setInputFiles('#file',{name:'cele.json',mimeType:'application/json',buffer:Buffer.from(content)})
-    for (const invalid of ['{',JSON.stringify({...copy,schema:10}),JSON.stringify({...copy,order:["missing"]}),
+    for (const invalid of ['{',JSON.stringify({...copy,schema:11}),JSON.stringify({...copy,order:["missing"]}),
       JSON.stringify({...copy,settings:{theme:'wrong',size:'normal'}})]) {
       await p.evaluate(()=>document.querySelector('#result').textContent='')
       await upload(invalid)

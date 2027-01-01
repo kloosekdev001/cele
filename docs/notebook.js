@@ -1,7 +1,7 @@
 import { msg, locale } from './i18n.js'
 import { icon } from './icon.js'
 import { lists, isAction, taskPlan, localDay } from './planner.js'
-import { pages, dragRow } from './pages.js'
+import { pages, orderHandle } from './pages.js'
 import { feedback, clearFeedback, activePanel } from './feedback.js'
 import { parent, goalOf, newTask, linesOf, products, organize } from './organize.js'
 
@@ -275,7 +275,7 @@ export function setupNotebook(getState,save,showTasks,taskCheck) {
     conversion.update(active,single)
     confirmDone.hidden = el('convert-now-hint').hidden = !single || destination.value!=='now'
     if (active) el('save-note').textContent = msg({
-      inbox:'Do skrzynki',next:'Dodaj do Następnych',today:'Zaplanuj na dziś',
+      inbox:'Do skrzynki',next:'Dodaj do listy',today:'Zaplanuj na dziś',
       calendar:'Zapisz w kalendarzu',waiting:'Dodaj do „Czekam”',now:'Zamknij'
     }[destination.value])
   }
@@ -391,7 +391,7 @@ export function setupNotebook(getState,save,showTasks,taskCheck) {
         options.completed = event.submitter===confirmDone && !confirmDone.hidden
         message = options.completed ? 'Zapisano jako wykonane.' :
           options.plan.day===localDay() ? 'Zaplanowano na dziś.' :
-          {inbox:'Dodano do skrzynki.',next:'Zapisano w zadaniach na liście „Następne”.',
+          {inbox:'Dodano do skrzynki.',next:'Zapisano na liście „Do zrobienia”.',
             calendar:'Zapisano w kalendarzu.',waiting:'Dodano do „Czekam”.'}[options.plan.list]
       }
       result = organize(getState(),source,options)
@@ -404,9 +404,6 @@ export function setupNotebook(getState,save,showTasks,taskCheck) {
   }
   el('delete-note').onclick = ()=>confirmRemoval(msg('Usunąć notatkę?'),()=>write(null,'Usunięto notatkę.',true))
 
-  const mover = el('move-note')
-  const position = el('note-position')
-  const directions = mover.querySelectorAll('[data-note-move]')
   function focusNote(id,handle=false) {
     if (el('notatki').hidden || activePanel()) return
     notes.reveal(id)
@@ -416,7 +413,6 @@ export function setupNotebook(getState,save,showTasks,taskCheck) {
 
   async function moveNote(entry,index) {
     if (busy) return
-    mover.close()
     const entries = getState().notes
     const from = entries.indexOf(entry)
     if (from<0 || query.value.trim()) {
@@ -436,26 +432,6 @@ export function setupNotebook(getState,save,showTasks,taskCheck) {
       }
     } finally { busy = false }
   }
-
-  function choosePosition(entry,index,count) {
-    const targets = {up:index-1,down:index+1,first:0,last:count-1}
-    el('note-move-preview').textContent = short(entry.text)
-    el('note-rank').textContent = msg('Pozycja ')+(index+1)+msg(' z ')+count
-    for (const button of directions) {
-      const target = targets[button.dataset.noteMove]
-      button.disabled = target===index || target<0 || target>=count
-      button.onclick = ()=>moveNote(entry,target)
-    }
-    position.value = index+1
-    position.max = count
-    position.form.onsubmit = event=>{
-      event.preventDefault()
-      moveNote(entry,position.valueAsNumber-1)
-    }
-    mover.showModal()
-    mover.scrollTop = 0
-  }
-  el('cancel-move-note').onclick = ()=>mover.close()
 
   function noteType(kind,target) {
     if (!target) return ['memo','Notatka']
@@ -506,16 +482,8 @@ export function setupNotebook(getState,save,showTasks,taskCheck) {
       item.append(open)
       if (term || matches.length<2) return item
       const index = data.notes.indexOf(n)
-      const handle = node('button','')
-      handle.type = 'button'
-      handle.className = 'handle'
-      handle.setAttribute('aria-label',msg('Przenieś notatkę')+' · '+short(n.text))
-      handle.append(icon('grip'))
-      handle.onclick = ()=>{ if (!busy) choosePosition(n,index,matches.length) }
-      handle.onpointerdown = event=>{
-        if (!busy) dragRow(event,item,index,target=>moveNote(n,target),renderNotes)
-      }
-      item.append(handle)
+      item.append(orderHandle(item,'Przenieś notatkę',short(n.text),index,matches.length,
+        ()=>busy,target=>moveNote(n,target),renderNotes))
       return item
     },term)
   }
@@ -653,7 +621,7 @@ export function setupNotebook(getState,save,showTasks,taskCheck) {
       extra.tasks = [task,...getState().tasks]
       relation = parent('task',task.id)
       message = plan.day===localDay() ? 'Zapisano listę i zaplanowano zadanie na dziś.' :
-        {inbox:'Zapisano listę i dodano sprawę do skrzynki.',next:'Zapisano listę i utworzono zadanie w „Następnych”.',
+        {inbox:'Zapisano listę i dodano sprawę do skrzynki.',next:'Zapisano listę i utworzono zadanie na liście „Do zrobienia”.',
           calendar:'Zapisano listę i zadanie w kalendarzu.',waiting:'Zapisano listę i zadanie w „Czekam”.'}[plan.list]
     } else relation = readParent('shopping',listEntry)
     if (!relation || !await write({title,later:schedule.value==='later',items,...relation},message,finish,extra)) return false

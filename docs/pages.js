@@ -1,4 +1,5 @@
 import { msg } from './i18n.js'
+import { icon } from './icon.js'
 // Każda lista ma własną stronę. Filtr i kolejność dotyczą pełnego zbioru.
 const size = 50
 export function pages(list,label,position = {}) {
@@ -72,6 +73,48 @@ export function pages(list,label,position = {}) {
     paint()
   }
   return {render,reveal,current:()=>items.slice(index*size,(index+1)*size)}
+}
+
+// Wspólny uchwyt dla notatek i zadań. Numer pozycji obejmuje także inne strony.
+export function orderHandle(row, title, preview, index, count, busy, move, restore) {
+  const handle = document.createElement('button')
+  handle.type = 'button'
+  handle.className = 'handle'
+  handle.setAttribute('aria-label',msg(title)+' · '+preview)
+  handle.setAttribute('aria-haspopup','dialog')
+  handle.append(icon('grip'))
+  handle.onpointerdown = event=>{
+    if (!busy()) dragRow(event,row,index,move,restore)
+  }
+  handle.onclick = ()=>{
+    if (busy()) return
+    const el = id=>document.getElementById(id)
+    const dialog = el('move-entry')
+    const position = el('entry-position')
+    const targets = {up:index-1,down:index+1,first:0,last:count-1}
+    const select = target=>{
+      dialog.close()
+      if (target!==index) move(target)
+    }
+    el('move-entry-title').textContent = msg(title)
+    el('entry-move-preview').textContent = preview
+    el('entry-rank').textContent = msg('Pozycja ')+(index+1)+msg(' z ')+count
+    for (const button of dialog.querySelectorAll('[data-entry-move]')) {
+      const target = targets[button.dataset.entryMove]
+      button.disabled = target===index || target<0 || target>=count
+      button.onclick = ()=>select(target)
+    }
+    position.value = index+1
+    position.max = count
+    position.form.onsubmit = event=>{
+      event.preventDefault()
+      select(position.valueAsNumber-1)
+    }
+    el('cancel-move-entry').onclick = ()=>dialog.close()
+    dialog.showModal()
+    dialog.scrollTop = 0
+  }
+  return handle
 }
 
 // Przesunięcie na widocznej stronie wyznacza nową pozycję na całej liście.

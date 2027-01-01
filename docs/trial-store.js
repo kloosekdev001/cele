@@ -1,7 +1,7 @@
 import { msg } from './i18n.js'
 // Wpisy do próby pozostają w tej karcie. Brak połączenia z IndexedDB.
 import { taskDefaults } from './planner.js'
-import { validateState } from './store.js'
+import { validateState, applyPatch } from './store.js'
 
 export async function openDatabase() {
   const created = new Date().toISOString()
@@ -12,7 +12,7 @@ export async function openDatabase() {
   const state = {
     settings:{theme:'light',size:'normal',counter:true},revision:0,lastExport:null,
     goals:[goal('g1',msg('Założyć ogród na balkonie')),goal('g2',msg('Przejść z plecakiem przez Bieszczady'))],
-    order:['g1','g2'],sessions:[],projects:[],recovery:[],notes:[],shopping:[],weekly:{current:null,history:[]},
+    order:['g1','g2'],sessions:[],taskOrders:{},projects:[],recovery:[],notes:[],shopping:[],weekly:{current:null,history:[]},
     tasks:[
       {...task('t1',msg('Sprawdzić rozkład pociągów')),list:'calendar',day:'2030-06-11',time:'09:00'},
       {...task('t2',msg('Potwierdzić nocleg')),goalId:'g2',list:'waiting',waiting:msg('Odpowiedź schroniska'),
@@ -43,7 +43,7 @@ export async function openDatabase() {
 
 export async function snapshot(db,patch,revision) {
   if (patch && db.state.revision!==revision) throw new Error('conflict')
-  const next = patch ? {...db.state,...patch,revision:revision+1} : db.state
+  const next = patch ? applyPatch(db.state,patch) : db.state
   validateState(next)
   db.state = structuredClone(next)
   return structuredClone(next)

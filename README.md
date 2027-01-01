@@ -16,20 +16,25 @@ W menu wybierz **Samouczek i pomoc**. U góry możesz od razu wybrać **Cele i z
 
 [Cel, projekt czy zadanie?](docs/przewodnik.md#cel-projekt-czy-zadanie) Na przykładzie wyjazdu w Bieszczady zobaczysz, kiedy przydaje się projekt i jak jedno zadanie trafia ze skrzynki do planu dnia.
 
-## Nowości w wersji 0.13.0
+## Nowości w wersji 0.14.0
+
+- **Do zrobienia** to lista zadań, które możesz już wykonać.
+- **Wszystkie otwarte** to widok łączący tę listę z otwartymi zadaniami z **Kalendarza** i listy **Czekam**. W **Moich zadaniach** wybierz go z rozwijanego menu pod skrótami.
+- [Ustaw kolejność zadań](docs/przewodnik.md#jak-zmienić-kolejność-zadań) tak jak w notatkach. Przeciągnij uchwyt z sześcioma kropkami albo stuknij go i wybierz kierunek lub pozycję. Każdy widok ma własny układ. W **Dzisiaj** obowiązuje on do końca dnia.
+- Twoje zadania pozostają na swoich listach. [Zobacz przykład z zakupem biletów](docs/przewodnik.md#cel-projekt-czy-zadanie).
+
+## Wcześniejsze zmiany
 
 - W **Moich zadaniach** stuknij **Wybierz** obok wyszukiwania. Zaznacz wpisy, wskaż listę i wybierz **Dalej**. Sprawdź skutki zmiany, zanim stukniesz **Przenieś**. Po zapisie możesz cofnąć całą operację. [Instrukcja ze zrzutami ekranu](docs/przewodnik.md#jak-przenieść-kilka-zadań-naraz).
 - Rozwiń **Cel, projekt czy zadanie?** w samouczku, w Projektach lub pod listą zadań. Ten sam przykład jest dostępny po angielsku i bez połączenia z internetem.
 
-## Wcześniejsze zmiany
-
 - **Skrzynka** jest domyślnym miejscem na nowe sprawy, również z notatek, zakupów i karty celu. Jeśli znasz plan, możesz od razu wybrać listę albo dzień.
-- W **Następnych** stuknij ikonę kalendarza, żeby zaplanować zadanie na dziś. **Dzisiaj** pokazuje plan, zaległości, terminy i oczekiwania. Po odhaczeniu zadanie trafia do **Wykonanych**.
+- Na liście **Do zrobienia** stuknij ikonę kalendarza, żeby zaplanować zadanie na dziś. **Dzisiaj** pokazuje plan, zaległości, terminy i oczekiwania. Po odhaczeniu zadanie trafia do **Wykonanych**.
 - [Przećwicz drogę od notatki do wykonanego zadania](docs/przewodnik.md#od-skrzynki-do-wykonania).
 
 - Zapisana notatka otwiera się bez klawiatury. Możesz od razu wybrać **Co chcesz zrobić?** lub stuknąć treść, aby ją poprawić. W nowej notatce piszesz od razu.
 
-- Przy **Zrobię od razu** wybierz **Zamknij**, żeby zapisać otwarte zadanie w **Następnych**. Gdy skończysz, wybierz **Potwierdzam wykonanie**. Obie opcje są też dostępne przy zamianie notatki w jedno zadanie.
+- Przy **Zrobię od razu** wybierz **Zamknij**, żeby zapisać otwarte zadanie na liście **Do zrobienia**. Gdy skończysz, wybierz **Potwierdzam wykonanie**. Obie opcje są też dostępne przy zamianie notatki w jedno zadanie.
 - [Ikony przy notatkach](docs/przewodnik.md#co-oznaczają-ikony-przy-notatkach) pokazują powiązania. Kwadrat przy zadaniu lub powiązanej notatce pozwala zakończyć zadanie i cofnąć wykonanie.
 
 - Przycisk **Na górę** pojawia się pod stopką tylko na długich stronach. Dzwonek aktualizacji obok numeru wersji pozostaje dostępny podczas przewijania.
@@ -93,19 +98,19 @@ W menu pod motywami wybierz **Język interfejsu → English**. Zmiana obejmuje o
 
 - **[Projekty](https://kloosekdev001.github.io/cele/#projekty)**. Opisz wynik, dodaj pierwsze działanie albo zapisz, na co czekasz. Sprawę ze skrzynki możesz od razu przekształcić w projekt. Filtr **Brak kroku** pokazuje, gdzie warto ustalić następne działanie.
 - **[Przegląd tygodnia](https://kloosekdev001.github.io/cele/#przeglad)**. W trzech etapach porządkujesz skrzynkę, aktualizujesz zadania i projekty, a potem wybierasz pomysły na najbliższe dni. Przegląd możesz wznowić offline. Po siedmiu dniach od zakończenia na ekranie głównym pojawi się przypomnienie.
-- **Następne**. Połącz filtr projektu z kontekstem, np. „Mam gotowy plan wyprawy” i „Dom”. Do istniejącego zadania możesz wybrać projekt w jego edycji. Zadanie dziedziczy cel tego projektu.
+- **Do zrobienia**. Połącz filtr projektu z kontekstem, np. „Mam gotowy plan wyprawy” i „Dom”. Do istniejącego zadania możesz wybrać projekt w jego edycji. Zadanie dziedziczy cel tego projektu.
 
 [Jak prowadzić projekt i zamykać go bez utraty zadań](docs/przewodnik.md#jak-prowadzić-projekt) · [Przegląd krok po kroku](docs/przewodnik.md#jak-zrobić-przegląd-tygodnia)
 
 ## Skrzynka i plan dnia
 
 - **Zbierz sprawy.** Stuknij plus na górnym pasku. Wpisz jedno zdanie i wybierz **Do skrzynki**. Możesz od razu wrócić do czytania celów.
-- **Zdecyduj, co dalej.** W skrzynce otwórz sprawę. Wybierz **Następne**, **Zaplanuj na dziś**, **Kalendarz** lub **Czekam**. Krótką czynność możesz wykonać od razu. Informacje zachowasz w **Materiałach**, pomysły na liście **Kiedyś / może**, a zbędne wpisy przeniesiesz do kosza.
-- **Zaplanuj dzień.** Na ekranie głównym wybierz **Dzisiaj**. Zobaczysz zaległe sprawy, plan, terminy i oczekiwania do sprawdzenia. W **Następnych** wybierz kontekst, np. „Telefon”.
+- **Zdecyduj, co dalej.** W skrzynce otwórz sprawę. Wybierz **Do zrobienia**, **Zaplanuj na dziś**, **Kalendarz** lub **Czekam**. Krótką czynność możesz wykonać od razu. Informacje zachowasz w **Materiałach**, pomysły na liście **Kiedyś / może**, a zbędne wpisy przeniesiesz do kosza.
+- **Zaplanuj dzień.** Na ekranie głównym wybierz **Dzisiaj**. Zobaczysz zaległe sprawy, plan, terminy i oczekiwania do sprawdzenia. Na liście **Do zrobienia** wybierz kontekst, np. „Telefon”.
 
 [Jak korzystać ze skrzynki i kalendarza](docs/przewodnik.md#jak-uporządkować-skrzynkę) · [Otwórz Moje zadania](https://kloosekdev001.github.io/cele/#zadania)
 
-Po aktualizacji z 0.4.5 otwarte zadania znajdziesz w **Następnych**, zakończone w **Wykonanych**. Zachowują kolejność, notatki i powiązania z celami.
+Po aktualizacji z 0.4.5 otwarte zadania znajdziesz na liście **Do zrobienia**, zakończone w **Wykonanych**. Zachowują kolejność, notatki i powiązania z celami.
 
 ## Marzenia i cele
 
@@ -150,7 +155,7 @@ Do sprawdzenia lokalnego można użyć `python3 -m http.server 8080 --bind 127.0
 
 ## Jak połączyć cel z zadaniem?
 
-Otwórz cel „Chcę swobodnie mówić po włosku”. Wybierz **Dodaj zadanie**, wpisz „Napisz do lektorki”, wybierz **Następne** i zapisz. Jeśli ten krok jest już na Twojej liście, wybierz **Przypnij istniejące**. Pod zadaniem widać nazwę celu. Stuknij ją, aby wrócić do jego karty.
+Otwórz cel „Chcę swobodnie mówić po włosku”. Wybierz **Dodaj zadanie**, wpisz „Napisz do lektorki”, wybierz **Do zrobienia** i zapisz. Jeśli ten krok jest już na Twojej liście, wybierz **Przypnij istniejące**. Pod zadaniem widać nazwę celu. Stuknij ją, aby wrócić do jego karty.
 
 Jeden cel może mieć wiele zadań. W edycji zadania możesz zmienić cel lub wybrać **Bez celu**. Zaznaczenie wszystkich zadań jako wykonanych pozostawia Tobie decyzję o osiągnięciu celu. [Zobacz przykład ze zrzutami ekranu](docs/przewodnik.md#jak-połączyć-zadania-z-celem).
 
@@ -163,9 +168,9 @@ Jeden cel może mieć wiele zadań. W edycji zadania możesz zmienić cel lub wy
 
 ## Testy
 
-Uruchom `node tests/cele.cjs` z katalogu głównego w środowisku z Node.js, pakietem `playwright` oraz Chromium. Domyślna ścieżka to `/usr/bin/chromium`. Można ją zmienić zmienną `CHROMIUM`. Test korzysta z tymczasowego profilu i lokalnego serwera pod ścieżką `/cele/`. Obejmuje kryteria instalowalności w Chromium, migrację z wersji bazy 1–8, import kopii, awarie, edycję, wyszukiwanie, kosz, komentarze, historię, analizę i przegląd przez północ w strefie Europe/Warsaw. Sprawdza też przeciąganie symulowanym dotykiem i myszą, obsługę klawiaturą, odłączenie sieci i aktualizacje. Faktyczna instalacja i uruchomienie z ikony wymagają oddzielnej próby na urządzeniach.
+Uruchom `node tests/cele.cjs` z katalogu głównego w środowisku z Node.js, pakietem `playwright` oraz Chromium. Domyślna ścieżka to `/usr/bin/chromium`. Można ją zmienić zmienną `CHROMIUM`. Test korzysta z tymczasowego profilu i lokalnego serwera pod ścieżką `/cele/`. Obejmuje kryteria instalowalności w Chromium, migrację z wersji bazy 1–9, import kopii, awarie, edycję, wyszukiwanie, kosz, komentarze, historię, analizę i przegląd przez północ w strefie Europe/Warsaw. Sprawdza też przeciąganie symulowanym dotykiem i myszą, obsługę klawiaturą, odłączenie sieci i aktualizacje. Faktyczna instalacja i uruchomienie z ikony wymagają oddzielnej próby na urządzeniach.
 
-Do pełnego odbioru technicznego użyj `node tests/p0.cjs`. Potrzebny jest także WebKit z Playwright (`npx playwright install webkit`). Skrypt sprawdza listę wymagań w raporcie i uruchamia 33 zestawy testów. Próby na prawdziwych telefonach oraz badanie z uczestnikami prowadzi się osobno.
+Do pełnego odbioru technicznego użyj `node tests/p0.cjs`. Potrzebny jest także WebKit z Playwright (`npx playwright install webkit`). Skrypt sprawdza listę wymagań w raporcie i uruchamia 39 zestawów testów. Próby na prawdziwych telefonach oraz badanie z uczestnikami prowadzi się osobno.
 
 Układ ekranów sprawdzisz przez `node tests/cele.cjs --layout` oraz `node tests/cele.cjs --layout --webkit`. Test przechodzi przez 14 sekcji i okna dialogowe w obu językach. Sprawdza wymiary, nakładanie się kontrolek i dostęp do przycisków po przewinięciu okna. Używa długich nazw, szerokości od 320 do 1280 px i tekstu do 200%.
 
@@ -184,6 +189,8 @@ Uruchom `node tests/cele.cjs --large` w Chromium lub dodaj `--webkit` dla WebKit
 Uruchom `node tests/cele.cjs --links` w Chromium lub dodaj `--webkit` dla WebKit. Test obejmuje analizę celu, łączenie i odpinanie projektów, pracę bez sieci, wyszukiwanie, kosz, przywracanie po zmianie przypisań i odrzucanie kopii z błędnymi powiązaniami.
 
 Uruchom `node tests/cele.cjs --projects` w Chromium lub dodaj `--webkit` dla WebKit. Test obejmuje utworzenie projektu ze skrzynki, awarię zapisu, przypisania i filtry, zamknięcie projektu, trzy etapy przeglądu, wznowienie offline, zmianę czasu, odtworzenie w drugim profilu i odrzucanie niepoprawnych kopii.
+
+Uruchom `node tests/cele.cjs --order` w Chromium lub dodaj `--webkit`. Test sprawdza ręczną kolejność w kilku widokach, dotyk, klawiaturę, cofnięcie, przeniesienie między stronami, błąd zapisu, restart offline i kopie danych.
 
 Uruchom `node tests/cele.cjs --batch` w Chromium lub dodaj `--webkit`. Test sprawdza przenoszenie na bieżącej stronie, filtry, podgląd, cofanie, błędy zapisu, konflikt kart, zachowanie projektu i dostępność instrukcji offline.
 
@@ -209,7 +216,7 @@ Aplikacja działa bez konta. Cele, zadania i ustawienia pozostają w profilu prz
 
 Pobieraj kopię z menu **Kopia zapasowa**, szczególnie przed czyszczeniem danych lub zmianą urządzenia. Plik JSON zawiera również notatki, listy zakupów, zadania i ich powiązania, kosz, komentarze, historię celu i daty przeglądów. Nie jest szyfrowany. Usunięcie komentarza nie zmienia wcześniej pobranych kopii.
 
-Plik z wersji 0.11 wymaga Cele 0.11.0 lub nowszej wersji. Plik z wersji 0.10 wymaga Cele 0.10.0 lub nowszej wersji. **Przywrócenie pełnej kopii sprzed 0.10 usuwa obecne notatki i listy zakupów.** Przed zastąpieniem danych pobierz aktualną kopię.
+Kopie z ręcznym układem zadań i pozostałe pliki z wersji 0.14 wymagają Cele 0.14.0 lub nowszej wersji. Plik z wersji 0.11–0.13 wymaga Cele 0.11.0 lub nowszej wersji. Plik z wersji 0.10 wymaga Cele 0.10.0 lub nowszej wersji. **Przywrócenie pełnej kopii sprzed 0.10 usuwa obecne notatki i listy zakupów.** Przed zastąpieniem danych pobierz aktualną kopię.
 
 Wersje 0.7, 0.8 i 0.9 używają tego samego formatu kopii. Takie kopie wymagają co najmniej wersji 0.7.0. Aplikacja przyjmuje też kopie z 0.6. **Przywrócenie pełnej kopii sprzed 0.6 usuwa bieżące projekty i przeglądy tygodnia.** Sama aktualizacja zachowuje wcześniejsze zadania, ich daty i cele. Możesz przywrócić kopię z 0.4.5, ale nie zawiera ona późniejszych spraw ani przypisanych im dat. Przywrócenie pełnej kopii zastępuje wszystkie wpisy i ustawienia. **Kopie z wersji 0.2–0.4.4 nie zawierają zadań. Przywrócenie takiego pliku usuwa obecne zadania i ich powiązania.** **Kopia z 0.2 nie zawiera komentarzy, historii zmian ani sesji**, więc jej przywrócenie usuwa te dane z aplikacji. Plik z 0.1 zmienia tylko motyw i rozmiar tekstu. Nigdy nie załączaj prywatnych wpisów ani kopii danych do publicznych zgłoszeń.
 

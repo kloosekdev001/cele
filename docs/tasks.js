@@ -1,11 +1,11 @@
 import { feedback, clearFeedback } from './feedback.js'
 import { msg, locale } from './i18n.js'
-import { pages } from './pages.js'
+import { pages, orderHandle } from './pages.js'
 import { forget } from './relations.js'
 import { setupSearch } from './search.js'
 import { setupProjects } from './projects.js'
 import { setupWeekly } from './weekly.js'
-import { arrange, details, heading, isAction, isOpen, lists, localDay, taskPlan, todayGroup, visibleIn } from './planner.js'
+import { arrange, orderedTasks, details, heading, isAction, isOpen, lists, localDay, taskPlan, todayGroup, visibleIn } from './planner.js'
 import { setupTaskMove, movable } from './task-move.js'
 import { setupTaskForm } from './task-form.js'
 import { icon } from './icon.js'
@@ -34,7 +34,7 @@ export function setupTasks(getState, save, openCard, notebook) {
   const context = el('context-filter')
   const projectFilter = el('project-filter')
   const calendar = el('calendar-day')
-  const views = {all:'Wszystkie sprawy', ...lists, today:'Dzisiaj', open:'Do zrobienia', done:'Wykonane', cancelled:'Anulowane', trash:'Kosz'}
+  const views = {all:'Wszystkie sprawy', ...lists, today:'Dzisiaj', open:'Wszystkie otwarte', done:'Wykonane', cancelled:'Anulowane', trash:'Kosz'}
   for (const [value,name] of Object.entries(views)) view.add(new Option(name,value))
   let busy = false, linkedGoalId, returnTaskId, today = localDay()
   let goals = new Map(), byGoal = new Map()
@@ -156,10 +156,36 @@ export function setupTasks(getState, save, openCard, notebook) {
     linkedPager.render(linked,task=>row(task,true),id)
   }
 
+  async function saveOrder(filter,order,id,undo=false) {
+    if (busy) return
+    const before = getState().taskOrders[filter]
+    busy = true
+    try {
+      const ok = await save(()=>{
+        const taskOrders = {...getState().taskOrders}
+        if (order) taskOrders[filter] = order
+        else delete taskOrders[filter]
+        return {taskOrders}
+      })
+      if (!ok) return
+      if (filter===view.value && !el('zadania').hidden) {
+        if (id) focusTask(id,'.handle')
+        else view.focus({preventScroll:true})
+      }
+      if (undo) return feedback(msg('Przywrócono poprzednią kolejność.'))
+      const message = id && order ? msg('Pozycja ')+(order.ids.indexOf(id)+1)+msg(' z ')+order.ids.length :
+        msg('Przywrócono kolejność automatyczną.')
+      feedback(message,()=>saveOrder(filter,before,id,true))
+    } finally { busy = false }
+  }
+
   function renderList() {
     if (!getState()) return
-    const {tasks} = getState()
+    const state = getState()
+    const {tasks,taskOrders} = state
     const filter = view.value
+    const day = filter==='today' ? today : ''
+    const order = taskOrders[filter]?.day===day ? taskOrders[filter] : null
     const term = normalize(query.value.trim())
     const badDate = filter==='calendar' && !calendar.validity.valid
     const calendarError = el('calendar-error')
@@ -180,13 +206,13 @@ export function setupTasks(getState, save, openCard, notebook) {
     el('task-empty').hidden = !empty
     el('states').hidden = empty || !['all','open','done'].includes(filter)
     const hint = {
-      inbox:'Otwórz sprawę i zdecyduj, co dalej. Najstarsze są na górze.',
-      next:'Zadania na wolną chwilę. Stuknij ikonę kalendarza, aby zaplanować zadanie na dziś.',
+      inbox:order ? 'Otwórz sprawę i zdecyduj, co dalej.' : 'Otwórz sprawę i zdecyduj, co dalej. Najstarsze są na górze.',
+      next:'Zadania, które możesz już wykonać. Stuknij ikonę kalendarza, aby zaplanować zadanie na dziś.',
       today:'Plan dnia, zaległości, terminy i sprawy do sprawdzenia. Widok zmienia się automatycznie.',
       done:'Zadania zakończone. Odznacz kwadrat, aby przywrócić zadanie.',
       calendar:'Zadania zaplanowane na konkretny dzień.',
       waiting:'Sprawy, w których czekasz na kogoś lub na coś.',
-      open:'Otwarte zadania z list „Następne”, „Kalendarz” i „Czekam”.',
+      open:'Otwarte zadania z list „Do zrobienia”, „Kalendarz” i „Czekam”.',
       all:'Wszystkie wpisy poza koszem, także te ze skrzynki.'
     }[filter]
     el('view-hint').hidden = !hint
@@ -203,13 +229,39 @@ export function setupTasks(getState, save, openCard, notebook) {
     el('tasks').hidden = !matches.length
     el('task-none').hidden = empty || !!matches.length
     el('task-none').textContent = term || (filter==='next' && (context.value || projectFilter.value)) ? msg('Brak wyników dla tych filtrów.') :
-      ({today:msg('Na dziś nie ma zaplanowanych spraw. Zajrzyj do „Następnych”.'), inbox:msg('Skrzynka jest pusta. Dodaj sprawę plusem na górnym pasku.'),
+      ({today:msg('Na dziś nie ma zaplanowanych spraw. Sprawdź listę „Do zrobienia”.'), inbox:msg('Skrzynka jest pusta. Dodaj sprawę plusem na górnym pasku.'),
         calendar:msg('Brak zaplanowanych działań. Wybierz inny dzień lub dodaj zadanie.')})[filter] || msg('Brak wpisów w tym widoku.')
+    const canOrder = matches.length>1 && !narrowed && !badDate
+    el('task-order-tools').hidden = !matches.length || (!order && matches.length<2)
+    el('task-order-hint').textContent = msg(narrowed || badDate ?
+      'Wyczyść wyszukiwanie i filtry, aby zmienić kolejność.' : order ?
+      'Kolejność ręczna w tym widoku.' : 'Przeciągnij uchwyt lub stuknij go, aby wybrać pozycję.')
+    const reset = el('reset-task-order')
+    reset.hidden = !order || !!narrowed || badDate
+    reset.onclick = ()=>saveOrder(filter,null)
     let last = ''
     const key = JSON.stringify([filter,term,projectFilter.value,context.value,calendar.value])
-    pager.render(arrange(matches,filter,today),(task,i)=>{
+    const sorted = orderedTasks(arrange(matches,filter,today),order)
+    pager.render(sorted,(task,i)=>{
       const group = heading(task,filter,today)
       const item = row(task,false)
+      if (canOrder) {
+        const index = sorted.indexOf(task)
+        const move = target=>{
+          if (busy || getState()!==state || !item.isConnected || (day && day!==localDay())) {
+            tick()
+            renderList()
+            feedback(msg('Wpis zmienił się. Sprawdź aktualną listę.'))
+            return
+          }
+          const ids = sorted.map(t=>t.id)
+          ids.splice(index,1)
+          ids.splice(target,0,task.id)
+          saveOrder(filter,{day,ids},task.id)
+        }
+        const title = task.title.length>140 ? task.title.slice(0,140)+'…' : task.title
+        item.append(orderHandle(item,'Zmień pozycję zadania',title,index,sorted.length,()=>busy,move,renderList))
+      }
       if (group && (!i || group!==last)) item.prepend(node('h3',group,'task-heading'))
       last = group
       return item
@@ -324,7 +376,7 @@ export function setupTasks(getState, save, openCard, notebook) {
         if (!await change(task,scheduled,el('error'))) return
         feedback(msg('Zaplanowano na dziś.'),async ()=>{
           if (await change(scheduled,{...task},el('error'))) {
-            feedback(msg('Przywrócono do „Następnych”.'))
+            feedback(msg('Przywrócono na listę „Do zrobienia”.'))
             focusTask(task.id,'.plan-today')
           }
         })

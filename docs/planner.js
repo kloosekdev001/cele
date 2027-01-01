@@ -1,6 +1,6 @@
 import { msg, locale } from './i18n.js'
 export const lists = {
-  inbox:'Skrzynka', next:'Następne', calendar:'Kalendarz', waiting:'Czekam',
+  inbox:'Skrzynka', next:'Do zrobienia', calendar:'Kalendarz', waiting:'Czekam',
   someday:'Kiedyś / może', reference:'Materiały'
 }
 export const isAction = task => ['next','calendar','waiting'].includes(task.list)
@@ -67,6 +67,16 @@ export function arrange(tasks, view, today) {
   return tasks
 }
 
+// Nowe sprawy zachowują domyślne miejsca. Układamy tylko wpisy objęte zapisaną kolejnością.
+export function orderedTasks(tasks,order) {
+  if (!order) return tasks
+  const byId = new Map(tasks.map(task=>[task.id,task]))
+  const saved = order.ids.map(id=>byId.get(id)).filter(Boolean)
+  const known = new Set(saved)
+  let index = 0
+  return tasks.map(task=>known.has(task) ? saved[index++] : task)
+}
+
 export function heading(task, view, today) {
   if (view === 'today') return msg(groups[todayGroup(task,today)])
   if (view === 'calendar') return (task.day === today ? msg('Dzisiaj · ') : '') + displayDate(task.day)
@@ -76,8 +86,10 @@ export function heading(task, view, today) {
 export function details(task,today,view) {
   const planned = view==='today' && todayGroup(task,today)===1
   const labels = task.list===view || planned ? [] : [msg(lists[task.list])]
-  if (task.cancelled) labels.push(msg('Anulowane'))
-  if (task.completed) labels.push(msg('Wykonane'))
+  if (task.cancelled || task.completed) {
+    if (labels.length) labels[0] = msg('Z listy „')+labels[0]+'”'
+    labels.unshift(task.completed ? msg('Wykonane') : msg('Anulowane'))
+  }
   if (task.day) {
     if (planned || view==='calendar') labels.push(task.time || msg('Bez ustalonej godziny'))
     else labels.push(displayDate(task.day) + (task.time ? ', '+task.time : ''))

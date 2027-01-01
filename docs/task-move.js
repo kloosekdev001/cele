@@ -114,7 +114,7 @@ export function setupTaskMove(getState,save,currentPage,isBusy) {
     }
     const items = selected()
     if (!isAction(plan) && items.some(t=>t.projectId)) {
-      error.textContent = msg('Zadania projektu wymagają listy „Następne”, „Kalendarz” lub „Czekam”. Odznacz je albo wybierz inną listę.')
+      error.textContent = msg('Zadania projektu wymagają listy „Do zrobienia”, „Kalendarz” lub „Czekam”. Odznacz je albo wybierz inną listę.')
       return
     }
     const changes = items.map(t=>prepare(t,plan)).filter(c=>!same(c.before,c.after))
