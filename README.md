@@ -14,12 +14,14 @@ Pomysł na prywatną listę marzeń i regularne czytanie pochodzi z „It Works!
 
 W menu wybierz **Samouczek i pomoc**. U góry możesz od razu wybrać **Cele i zadania** lub **Notatki i zakupy**. Każdy temat ma pięć kroków i działa offline po pobraniu aplikacji. Przyciski **Dalej** i **Wstecz** prowadzą między krokami. W ostatnim kroku wybierz **Zakończ samouczek**.
 
-## Nowości w wersji 0.11.6
+## Nowości w wersji 0.11.7
+
+- Zapisana notatka otwiera się bez klawiatury. Możesz od razu wybrać **Co chcesz zrobić?** lub stuknąć treść, aby ją poprawić. W nowej notatce piszesz od razu.
+
+## Wcześniejsze zmiany
 
 - Przy **Zrobię od razu** wybierz **Zamknij**, żeby zapisać otwarte zadanie w **Następnych**. Gdy skończysz, wybierz **Potwierdzam wykonanie**. Obie opcje są też dostępne przy zamianie notatki w jedno zadanie.
 - [Ikony przy notatkach](docs/przewodnik.md#co-oznaczają-ikony-przy-notatkach) pokazują powiązania. Kwadrat przy zadaniu lub powiązanej notatce pozwala zakończyć zadanie i cofnąć wykonanie.
-
-## Wcześniejsze zmiany
 
 - Przycisk **Na górę** pojawia się pod stopką tylko na długich stronach. Dzwonek aktualizacji obok numeru wersji pozostaje dostępny podczas przewijania.
 

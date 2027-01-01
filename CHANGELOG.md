@@ -1,5 +1,10 @@
 # Historia zmian
 
+## 0.11.7 – Otwieranie zapisanych notatek
+
+- Po otwarciu zapisanej notatki fokus trafia na nagłówek. Klawiatura ekranowa nie zasłania dostępnych opcji. Stuknij treść lub naciśnij Tab, aby ją edytować.
+- Przy tworzeniu notatki pole tekstowe pozostaje aktywne od razu.
+
 ## 0.11.6 – Zadania przy notatkach
 
 - Po wybraniu **Zrobię od razu** można zapisać zadanie bez oznaczenia go jako wykonane. **Zamknij** zapisuje je w **Następnych**, a **Potwierdzam wykonanie** kończy zadanie. Ten sam wybór jest dostępny przy zamianie notatki w jedno zadanie.

@@ -35,7 +35,7 @@ W edytorze zadania pole **Notatka (opcjonalnie)** służy do dopisania szczegó�
 1. Na ekranie głównym stuknij **+** przy **Notatkach**. Plus na górnym pasku nadal prowadzi do skrzynki zadań.
 2. Wpisz lub podyktuj tekst. W polu **Powiązanie** zostaw **Bez powiązania** albo wybierz **Cel**, **Zadanie** lub **Lista zakupów** i wskaż pozycję z listy.
 3. Stuknij **Zapisz notatkę**. Jeśli zaczniesz od przycisku **Dodaj notatkę** na karcie celu, w edycji istniejącego zadania lub pod produktami na zapisanej liście, aplikacja sama wybierze powiązanie.
-4. W [Notatkach](https://kloosekdev001.github.io/cele/#notatki) wyszukaj fragment tekstu. Otwórz wpis, aby go poprawić, przypiąć w innym miejscu lub wybrać **Bez powiązania**.
+4. W [Notatkach](https://kloosekdev001.github.io/cele/#notatki) wyszukaj fragment tekstu. Otwórz wpis. Możesz od razu wybrać **Co chcesz zrobić?** lub zmienić powiązanie. Aby zacząć pisać, stuknij treść notatki.
 
 Notatka zachowuje powiązanie z wpisem przeniesionym do kosza. Po trwałym usunięciu wpisu lub zamianie sprawy ze skrzynki w projekt notatka pozostanie osobno. Samodzielne usunięcie notatki wymaga potwierdzenia i jest trwałe.
 

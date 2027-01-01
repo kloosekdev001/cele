@@ -280,18 +280,23 @@ export function setupNotebook(getState,save,showTasks,taskCheck) {
     noteEntry = entry
     text.value = entry?.text || ''
     text.setCustomValidity('')
-    el('note-heading').textContent = entry ? msg('Edytuj notatkę') : msg('Nowa notatka')
+    const heading = el('note-heading')
+    heading.textContent = entry ? msg('Edytuj notatkę') : msg('Nowa notatka')
     mode.value = 'note'
     keep.checked = true
     el('convert-name').value = ''
     el('convert-when').value = 'now'
     destination.value = 'next'
+    // showModal ustawia fokus od razu. Nawet chwilowe wejście w pole może otworzyć klawiaturę.
+    heading.autofocus = !!entry
+    text.autofocus = !entry
     note.showModal()
     setParent('note',getKind(entry) || kind,targetId(entry) || id)
     updateMode()
     noteOriginal = noteDraft()
     note.scrollTop = 0
-    text.focus()
+    const initialFocus = entry ? heading : text
+    initialFocus.focus({preventScroll:true})
   }
   for (const button of document.querySelectorAll('[data-new-note]')) button.onclick = ()=>openNote()
   text.oninput = ()=>{ text.setCustomValidity(''); updatePreview() }

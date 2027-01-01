@@ -38,8 +38,16 @@ module.exports = async function taskCompletion({url,page,read,failWrite,serverOn
   await save()
   await note('Podlać zioła')
   await save()
+  await p.evaluate(()=>{
+    window.noteTextFocused = false
+    document.getElementById('note-text').addEventListener('focus',()=>{ window.noteTextFocused = true },{once:true})
+  })
   await p.locator('#notes .project-row').first().tap()
+  assert.equal(await p.evaluate(()=>document.activeElement.id),'note-heading')
+  assert.equal(await p.locator('#note-editor').evaluate(dialog=>dialog.scrollTop),0)
+  await shot('saved-note')
   await now()
+  assert.equal(await p.evaluate(()=>window.noteTextFocused),false)
   assert.equal(await p.textContent('#save-note'),'Zamknij')
   await p.selectOption('#convert-goal',{index:1})
   await p.locator('#confirm-note-done').scrollIntoViewIfNeeded()

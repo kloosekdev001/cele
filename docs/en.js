@@ -856,7 +856,7 @@ export const english = {
   "Zapisz myśl i przypnij ją później": "Save a thought and link it later",
   "Na ekranie głównym stuknij plus przy „Notatkach”. Plus na górnym pasku dodaje sprawę do skrzynki zadań.": "On the home screen, tap the plus next to Notes. The plus at the top adds an item to your task inbox.",
   "Słońce po południu": "Afternoon sun",
-  "Wpisz lub podyktuj tekst. Zostaw „Bez powiązania” i stuknij „Zapisz notatkę”. W „Notatkach” wyszukaj fragment tekstu i otwórz wpis, aby go poprawić lub przypiąć.": "Type or dictate your text. Leave “Unlinked” selected and tap “Save note”. In Notes, search for part of the text and open the note to edit or link it.",
+  "Wpisz lub podyktuj tekst. Zostaw „Bez powiązania” i stuknij „Zapisz notatkę”. W „Notatkach” wyszukaj fragment tekstu i otwórz wpis. Jeśli chcesz pisać, stuknij treść notatki.": "Type or dictate your text. Leave “Unlinked” selected and tap “Save note”. In Notes, search for part of the text and open the note. Tap the text to start typing.",
   "W polu „Powiązanie” wybierz „Cel”, jeśli informacja dotyczy całego ogrodu. Jeśli przyda się przy wyborze roślin, wybierz „Zadanie”, wskaż „Wybrać nasiona ziół” i zapisz notatkę.": "Under “Link to”, choose “Goal” if the information applies to the whole garden. If it will help you pick plants, choose “Task”, select “Choose herb seeds” and save the note.",
   "Przenieś notatkę": "Move note",
   "Na koniec": "Move to bottom",
